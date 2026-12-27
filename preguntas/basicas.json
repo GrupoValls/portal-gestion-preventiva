@@ -160,7 +160,13 @@
     "dirección de la mutua",
     "qué mutua tenemos"
    ],
-   "respuesta": "En Frimancha la mutua es Umivale (urgencias 24 h: 900 365 012). El centro al que acudir depende de tu isla; PRL o DyGP te lo confirman. Si eres de ETT, acude a la mutua que indique tu ETT, no a Umivale."
+   "respuesta": "En Frimancha la mutua es Umivale (urgencias 24 h: 900 365 012). El centro al que acudir depende de tu isla; PRL o DyGP te lo confirman. Si eres de ETT, acude a la mutua que indique tu ETT, no a Umivale.",
+   "porCentro": {
+    "MONTESANO": "En Frimancha, en Tenerife: Umivale Activa, Av. Tres de Mayo 24, Santa Cruz (922 595 453), lunes a viernes de 8 a 15 h. Fuera de ese horario, Hospital Quirónsalud Tenerife, C/ Poeta Rodríguez Herrera 1 (922 270 700), 24 h. Si eres de ETT, acude a la mutua que indique tu ETT. Antes avisa a tu superior y rellena el Reporte; si es grave, llama al 112.",
+    "ORTIGAL": "En Frimancha, en Tenerife: Umivale Activa, Av. Tres de Mayo 24, Santa Cruz (922 595 453), lunes a viernes de 8 a 15 h. Fuera de ese horario, Hospital Quirónsalud Tenerife, C/ Poeta Rodríguez Herrera 1 (922 270 700), 24 h. Si eres de ETT, acude a la mutua que indique tu ETT. Antes avisa a tu superior y rellena el Reporte; si es grave, llama al 112.",
+    "GRANCANARIA": "En Frimancha, en Gran Canaria: Clínica Umivale Activa, C/ Albareda 27, Las Palmas (928 297 541), lunes a viernes de 8 a 15 h. Fuera de ese horario, Clínica Perpetuo Socorro, León y Castillo 407 (928 499 900), 24 h. Si eres de ETT, acude a la mutua que indique tu ETT. Antes avisa a tu superior y rellena el Reporte; si es grave, llama al 112.",
+    "LANZAROTE": "En Frimancha, en Lanzarote: Mutua Fraternidad en Arrecife, C/ Guenia esquina C/ Tofio (928 814 548), lunes a viernes de 8 a 15:30 h. Fuera de ese horario llama a Umivale (900 365 012, 24 h). Si eres de ETT, acude a la mutua que indique tu ETT. Antes avisa a tu superior y rellena el Reporte; si es grave, llama al 112."
+   }
   },
   {
    "n": 16,
@@ -221,7 +227,13 @@
     "dónde nos juntamos en una evacuación",
     "salidas de emergencia"
    ],
-   "respuesta": "Depende de tu centro:\n- El Ortigal: en el palmeral, junto a la puerta de cruce con SADA.\n- Gran Canaria: fuera, en la zona de la parada de guaguas.\n- Montesano: en el aparcamiento de tierra de la parte superior y en la zona exterior enfrente del almacén de cartón.\n- Lanzarote: en el parking."
+   "respuesta": "Depende de tu centro:\n- El Ortigal: en el palmeral, junto a la puerta de cruce con SADA.\n- Gran Canaria: fuera, en la zona de la parada de guaguas.\n- Montesano: en el aparcamiento de tierra de la parte superior y en la zona exterior enfrente del almacén de cartón.\n- Lanzarote: en el parking.",
+   "porCentro": {
+    "MONTESANO": "En Frimancha Montesano hay dos puntos de reunión: en el aparcamiento de tierra de la parte superior y en la zona exterior enfrente del almacén de cartón.",
+    "ORTIGAL": "En Frimancha El Ortigal el punto de reunión está en el palmeral, junto a la puerta de cruce con SADA.",
+    "GRANCANARIA": "En Frimancha Gran Canaria el punto de reunión está fuera, en la zona de la parada de guaguas.",
+    "LANZAROTE": "En Frimancha Lanzarote el punto de reunión está en el parking."
+   }
   },
   {
    "n": 22,
@@ -243,7 +255,13 @@
     "dónde hay gasas",
     "quién tiene el botiquín"
    ],
-   "respuesta": "En Frimancha hay botiquines en las zonas de trabajo; en Montesano están marcados en la Nave 1 y en la Nave 2. Si no encuentras uno, avisa a tu superior o llama a PRL."
+   "respuesta": "En Frimancha hay botiquines en las zonas de trabajo; en Montesano están marcados en la Nave 1 y en la Nave 2. Si no encuentras uno, avisa a tu superior o llama a PRL.",
+   "porCentro": {
+    "MONTESANO": "En Frimancha Montesano hay botiquines marcados en la Nave 1 y en la Nave 2. Si no encuentras uno, avisa a tu superior o llama a PRL.",
+    "ORTIGAL": "En Frimancha hay botiquines en las zonas de trabajo. Si no encuentras uno, avisa a tu superior o llama a PRL.",
+    "GRANCANARIA": "En Frimancha hay botiquines en las zonas de trabajo. Si no encuentras uno, avisa a tu superior o llama a PRL.",
+    "LANZAROTE": "En Frimancha hay botiquines en las zonas de trabajo. Si no encuentras uno, avisa a tu superior o llama a PRL."
+   }
   },
   {
    "n": 24,

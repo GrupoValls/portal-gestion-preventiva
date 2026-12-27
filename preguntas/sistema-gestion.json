@@ -36,7 +36,13 @@
     "número de la mutua",
     "a quién llamo"
    ],
-   "respuesta": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536. En Frimancha Montesano, además: Policía Local de La Laguna 922 601 175 y Bomberos de La Laguna 922 533 487."
+   "respuesta": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536. En Frimancha Montesano, además: Policía Local de La Laguna 922 601 175 y Bomberos de La Laguna 922 533 487.",
+   "porCentro": {
+    "MONTESANO": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536. En Frimancha Montesano, además: Policía Local de La Laguna 922 601 175 y Bomberos de La Laguna 922 533 487.",
+    "ORTIGAL": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536.",
+    "GRANCANARIA": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536.",
+    "LANZAROTE": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536."
+   }
   },
   {
    "n": 769,
@@ -65,7 +71,13 @@
     "armario de ozono",
     "limpiar cuchillos"
    ],
-   "respuesta": "En Frimancha cada uno limpia sus utensilios y los coloca en el armario desinfectador de ozono; en Montesano, en los cajones de esterilización. Revisa que estén en buen estado y avisa de cualquier deterioro."
+   "respuesta": "En Frimancha cada uno limpia sus utensilios y los coloca en el armario desinfectador de ozono; en Montesano, en los cajones de esterilización. Revisa que estén en buen estado y avisa de cualquier deterioro.",
+   "porCentro": {
+    "MONTESANO": "En Frimancha cada uno limpia sus utensilios y los coloca en los cajones de esterilización. Revisa que estén en buen estado y avisa de cualquier deterioro.",
+    "ORTIGAL": "En Frimancha cada uno limpia sus utensilios y los coloca en el armario desinfectador de ozono. Revisa que estén en buen estado y avisa de cualquier deterioro.",
+    "GRANCANARIA": "En Frimancha cada uno limpia sus utensilios y los coloca en el armario desinfectador de ozono. Revisa que estén en buen estado y avisa de cualquier deterioro.",
+    "LANZAROTE": "En Frimancha cada uno limpia sus utensilios y los coloca en el armario desinfectador de ozono. Revisa que estén en buen estado y avisa de cualquier deterioro."
+   }
   },
   {
    "n": 772,
@@ -954,7 +966,13 @@
     "polar azul",
     "desayuno"
    ],
-   "respuesta": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación. En Montesano, para desayunar cámbiate y ponte tu ropa de calle."
+   "respuesta": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación. En Montesano, para desayunar cámbiate y ponte tu ropa de calle.",
+   "porCentro": {
+    "MONTESANO": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación. Para desayunar cámbiate y ponte tu ropa de calle.",
+    "ORTIGAL": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación.",
+    "GRANCANARIA": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación.",
+    "LANZAROTE": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación."
+   }
   },
   {
    "n": 877,

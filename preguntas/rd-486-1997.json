@@ -148,7 +148,13 @@
     "ir al comedor con la bata",
     "salir a la calle con el uniforme"
    ],
-   "respuesta": "No. En Frimancha la ropa de calle y la de trabajo van en zonas separadas de la taquilla, que debe estar limpia, cerrada y sin comida ni bebida. En Montesano las botas no se guardan dentro: van limpias en los estantes del vestuario; en los demás centros, en el último espacio de la taquilla. La empresa puede revisarlas con el trabajador presente."
+   "respuesta": "No. En Frimancha la ropa de calle y la de trabajo van en zonas separadas de la taquilla, que debe estar limpia, cerrada y sin comida ni bebida. En Montesano las botas no se guardan dentro: van limpias en los estantes del vestuario; en los demás centros, en el último espacio de la taquilla. La empresa puede revisarlas con el trabajador presente.",
+   "porCentro": {
+    "MONTESANO": "No. En Frimancha la ropa de calle y la de trabajo van en zonas separadas de la taquilla, que debe estar limpia, cerrada y sin comida ni bebida. Las botas no se guardan dentro: van limpias en los estantes del vestuario. La empresa puede revisarlas con el trabajador presente.",
+    "ORTIGAL": "No. En Frimancha la ropa de calle y la de trabajo van en zonas separadas de la taquilla, que debe estar limpia, cerrada y sin comida ni bebida. El calzado va en el último espacio de la taquilla. La empresa puede revisarlas con el trabajador presente.",
+    "GRANCANARIA": "No. En Frimancha la ropa de calle y la de trabajo van en zonas separadas de la taquilla, que debe estar limpia, cerrada y sin comida ni bebida. El calzado va en el último espacio de la taquilla. La empresa puede revisarlas con el trabajador presente.",
+    "LANZAROTE": "No. En Frimancha la ropa de calle y la de trabajo van en zonas separadas de la taquilla, que debe estar limpia, cerrada y sin comida ni bebida. El calzado va en el último espacio de la taquilla. La empresa puede revisarlas con el trabajador presente."
+   }
   },
   {
    "n": 114,
