@@ -22,6 +22,12 @@
     .portal h2 { font-size: 1.1rem; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0b4f9c; }
     .portal a { display: block; margin-bottom: 8px; padding: 14px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; text-decoration: none; }
     .portal a:hover, .portal a:focus { border-color: #0b4f9c; background: #eef5fd; }
+    .portal summary { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 14px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; cursor: pointer; list-style: none; }
+    .portal summary::-webkit-details-marker { display: none; }
+    .portal summary::after { content: "▾"; color: #0b4f9c; }
+    .portal details[open] summary { border-color: #0b4f9c; background: #eef5fd; }
+    .portal details[open] summary::after { content: "▴"; }
+    .portal details a { margin-left: 20px; }
     .portal footer { margin-top: 56px; padding: 20px 0 40px; border-top: 2px solid #0b4f9c; text-align: center; font-size: .85rem; line-height: 1.6; color: #555; }
     .portal footer p { margin: 4px 0; }
     .portal footer .lema { font-size: 1rem; font-weight: bold; color: #0b4f9c; margin-bottom: 10px; }
@@ -49,7 +55,12 @@
     <a href="permiso-caliente.html">Trabajos en caliente</a>
     <a href="permiso-altura.html">Trabajos en altura</a>
     <a href="permiso-tension.html">Trabajos en tensión</a>
-    <a href="permiso-loto.html">LOTO (bloqueo y etiquetado)</a>
+    <details class="loto">
+      <summary>LOTO (bloqueo y etiquetado)</summary>
+      <a href="permiso-loto.html">Permiso de consignación</a>
+      <a href="loto-ficha.html">Ficha de consignación del equipo</a>
+      <a href="loto-retirada.html">Retirada excepcional de candado</a>
+    </details>
     <a href="permiso-confinado.html">Espacios confinados</a>
 
     <h2>Registros</h2>
