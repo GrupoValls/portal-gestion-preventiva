@@ -2,6 +2,8 @@
 (function () {
   const URL_CHAT = 'https://chat-prevencion.frimanchaprl.workers.dev/';
   const TOPE_DIARIO = 15; // preguntas por dispositivo y día
+  // Para hacer pruebas: añade ?fuentes al final de la dirección y verás los documentos usados
+  const VER_FUENTES = /[?&]fuentes/.test(location.search);
 
   const estilo = document.createElement('style');
   estilo.textContent =
@@ -32,7 +34,7 @@
     '<div id="chat-lista" aria-live="polite"></div>' +
     '<form id="chat-form"><input id="chat-texto" maxlength="500" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta">' +
     '<button id="chat-enviar" aria-label="Enviar">➤</button></form>' +
-    '<footer>Puede equivocarse: comprueba el documento citado. No escribas datos personales.</footer></section>');
+    '<footer>Puede equivocarse. No escribas datos personales.</footer></section>');
 
   const $ = id => document.getElementById(id);
   const historial = [];
@@ -73,37 +75,73 @@
     $('chat-enviar').disabled = si;
   }
 
+  // Escribe la respuesta según va llegando
+  async function escribir(respuesta, burbuja) {
+    const lector = respuesta.body.getReader(), traductor = new TextDecoder();
+    let pendiente = '', texto = '', fuentes = [];
+    for (;;) {
+      const { done, value } = await lector.read();
+      pendiente += done ? '\n' : traductor.decode(value, { stream: true });
+      const lineas = pendiente.split('\n');
+      pendiente = lineas.pop();
+      lineas.forEach(linea => {
+        if (!linea.startsWith('data:')) return;
+        let dato;
+        try { dato = JSON.parse(linea.slice(5)); } catch (e) { return; }
+        if (dato.fuentes) fuentes = dato.fuentes;
+        texto += dato.response || dato.choices?.[0]?.delta?.content || '';
+      });
+      // Algunos modelos escriben su razonamiento: no se muestra
+      const visible = texto.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').trim();
+      if (visible) {
+        burbuja.textContent = visible;
+        $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
+      }
+      if (done) {
+        if (!visible) throw new Error('No ha llegado la respuesta. Inténtalo de nuevo.');
+        return { respuesta: visible, fuentes };
+      }
+    }
+  }
+
+  function terminar(burbuja, r) {
+    burbuja.textContent = r.respuesta;
+    historial.push({ rol: 'asistente', texto: r.respuesta });
+    if (VER_FUENTES && r.fuentes.length) {
+      const f = document.createElement('span');
+      f.className = 'chat-fuente';
+      f.textContent = 'Documentos consultados: ' + r.fuentes.join(', ');
+      burbuja.appendChild(f);
+    }
+    if (centro) opcion(burbuja, 'Cambiar de centro', () => {
+      centro = '';
+      $('chat-centro').textContent = 'Pregunta lo que necesites';
+      mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
+    });
+  }
+
   async function consultar() {
     ocupar(true);
     const espera = mensaje('Buscando en los documentos…');
     try {
-      const r = await (await fetch(URL_CHAT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ historial, centro }) })).json();
-      if (r.error) throw new Error(r.error);
-      if (r.preguntarCentro) {
-        espera.textContent = '¿Sobre qué centro quieres consultar?';
-        r.preguntarCentro.forEach(([clave, nombre]) => opcion(espera, nombre, () => {
-          if (ocupado) return;
-          centro = clave;
-          $('chat-centro').textContent = 'Centro: ' + nombre;
-          espera.querySelectorAll('button').forEach(b => b.remove());
-          mensaje(nombre, true);
-          consultar();
-        }));
+      const respuesta = await fetch(URL_CHAT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ historial, centro }) });
+      if ((respuesta.headers.get('Content-Type') || '').includes('event-stream')) {
+        terminar(espera, await escribir(respuesta, espera));
       } else {
-        espera.textContent = r.respuesta;
-        historial.push({ rol: 'asistente', texto: r.respuesta });
-        if (r.fuentes.length) {
-          const f = document.createElement('span');
-          f.className = 'chat-fuente';
-          f.textContent = 'Documentos consultados: ' + r.fuentes.join(', ');
-          espera.appendChild(f);
-        }
-        if (centro) opcion(espera, 'Cambiar de centro', () => {
-          centro = '';
-          $('chat-centro').textContent = 'Pregunta lo que necesites';
-          mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
-        });
+        const r = await respuesta.json();
+        if (r.error) throw new Error(r.error);
+        if (r.preguntarCentro) {
+          espera.textContent = '¿Sobre qué centro quieres consultar?';
+          r.preguntarCentro.forEach(([clave, nombre]) => opcion(espera, nombre, () => {
+            if (ocupado) return;
+            centro = clave;
+            $('chat-centro').textContent = 'Centro: ' + nombre;
+            espera.querySelectorAll('button').forEach(b => b.remove());
+            mensaje(nombre, true);
+            consultar();
+          }));
+        } else terminar(espera, r);
       }
     } catch (error) {
       espera.textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo de nuevo.' : error.message;
