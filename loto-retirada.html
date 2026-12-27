@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirada excepcional de candado</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
+  main { max-width: 600px; margin: 0 auto; padding: 20px; }
+  .logo { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
+  header { border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; margin-bottom: 40px; }
+  h1 { font-size: calc(1.5rem + 5pt); text-align: center; margin-bottom: 6px; }
+  h2 { font-size: 1.1rem; margin-top: 28px; border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; }
+  label { display: block; margin: 16px 0 6px; font-weight: bold; }
+  input, select, textarea, canvas { width: 100%; border: 1px solid #aaa; border-radius: 6px; background: #fff; }
+  input, select, textarea { padding: 9px; font: inherit; font-weight: normal; }
+  canvas { display: block; touch-action: none; }
+  .check { font-weight: normal; margin: 10px 0; }
+  input[type=checkbox] { width: auto; margin-right: 8px; }
+  .explica { background: #eef5fd; border-left: 4px solid #0b4f9c; border-radius: 6px; padding: 4px 14px 12px; margin-top: 28px; line-height: 1.5; font-size: .95rem; }
+  #borrador { background: #eef5fd; padding: 10px 12px; border-radius: 6px; font-size: .9rem; }
+  button { width: 100%; margin-top: 12px; padding: 12px; font: inherit; border: 1px solid #0b4f9c; border-radius: 6px; background: #fff; color: #0b4f9c; }
+  #enviar { background: #ccc; border-color: #ccc; color: #222; }
+  #enviar.listo { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
+  .nota { font-size: .75rem; color: #444; text-align: center; margin: 0; }
+  .ast { color: #c00; }
+  .falta { border: 2px solid #c00 !important; border-radius: 6px; background: #fff0f0 !important; }
+  #aviso { color: #a00; font-weight: bold; }
+  /* En el móvil, fecha y hora con el mismo tamaño que el resto */
+  input[type=date], input[type=time], input[type=datetime-local] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; height: 40px; }
+  input::-webkit-date-and-time-value { text-align: left; }
+</style>
+<script src="espera.js"></script>
+</head>
+<body>
+<main>
+  <p><a href="index.html">Volver al inicio</a></p>
+  <img class="logo" src="logo.png" alt="Frimancha Canarias">
+  <header>
+    <h1>Retirada excepcional de candado</h1>
+    <p class="nota">Cumplimenta todos los datos obligatorios, marcados con <span class="ast">*</span>, antes de enviar el registro.</p>
+  </header>
+  <p id="estado" role="status"></p>
+
+  <form id="f" novalidate>
+    <div id="borrador" hidden>Se ha recuperado un borrador sin enviar.
+      <button type="button" id="descartar">Descartar y empezar de cero</button></div>
+    <p class="explica"><b>Solo de forma excepcional:</b> cuando quien puso el candado no está disponible y es imprescindible restituir el equipo. <b>No retires el candado hasta completar las comprobaciones y tener la autorización.</b></p>
+
+    <label for="centro">Centro de trabajo <span class="ast">*</span></label>
+    <select id="centro" required>
+      <option value="">Selecciona un centro</option>
+      <option>Frimancha / Montesano La Esperanza</option>
+      <option>Frimancha La Laguna El Ortigal</option>
+      <option>Frimancha Gran Canaria</option>
+      <option>Frimancha / Roper Lanzarote</option>
+    </select>
+    <label for="cuando">Fecha y hora <span class="ast">*</span></label>
+    <input id="cuando" type="datetime-local" required>
+    <label for="equipo">Equipo / Código <span class="ast">*</span></label>
+    <input id="equipo" required>
+
+    <h2>Candado</h2>
+    <label for="titular">Titular del candado <span class="ast">*</span></label>
+    <input id="titular" required>
+    <label for="empresa">Empresa del titular <span class="ast">*</span></label>
+    <input id="empresa" required>
+    <label for="candado">Identificación del candado <span class="ast">*</span></label>
+    <input id="candado" required>
+    <label for="motivo">Motivo de la retirada <span class="ast">*</span></label>
+    <textarea id="motivo" rows="3" required></textarea>
+    <label for="emailTitular">Email del titular (para que firme que ha sido informado)</label>
+    <input id="emailTitular" type="email">
+
+    <h2>Comprobaciones <span class="ast">*</span></h2>
+    <label class="check"><input type="checkbox" id="ausente">El titular no está expuesto ni presente en las instalaciones</label>
+    <label for="medio">Medio de comprobación <span class="ast">*</span></label>
+    <input id="medio" required placeholder="Llamada, registro de salida...">
+    <label class="check"><input type="checkbox" id="inspeccion">Inspección completa del equipo y de la zona realizada</label>
+    <label class="check"><input type="checkbox" id="informado">Personal afectado informado</label>
+
+    <h2>Autoriza: Responsable de Mantenimiento</h2>
+    <label for="autoriza">Nombre y apellidos <span class="ast">*</span></label>
+    <input id="autoriza" required>
+    <label for="email">Email <span class="ast">*</span></label>
+    <input id="email" type="email" required>
+    <label>Firma <span class="ast">*</span></label>
+    <canvas id="firmaAutoriza" width="600" height="200"></canvas>
+    <button type="button" class="borrar" data-firma="firmaAutoriza">Borrar firma</button>
+
+    <h2>Retirada ejecutada por</h2>
+    <label for="ejecutor">Nombre y apellidos <span class="ast">*</span></label>
+    <input id="ejecutor" required>
+    <label>Firma <span class="ast">*</span></label>
+    <canvas id="firmaEjecutor" width="600" height="200"></canvas>
+    <button type="button" class="borrar" data-firma="firmaEjecutor">Borrar firma</button>
+
+    <label for="observaciones">Observaciones</label>
+    <textarea id="observaciones" rows="3"></textarea>
+    <p class="explica">Al enviar, BPL recibe el aviso por email y firma desde un enlace. <b>El titular debe ser informado antes de reincorporarse</b> o de hacer una nueva intervención.</p>
+
+    <p id="aviso" role="alert"></p>
+    <button type="submit" id="enviar">Finalizar y enviar registro</button>
+  </form>
+
+  <footer style="margin-top:56px;padding:20px 0 40px;border-top:2px solid #0b4f9c;text-align:center;font-size:.85rem;line-height:1.6;color:#555">
+    Departamento de Bienestar y Prevención Laboral<br>
+    © 2027 Frimancha Canarias
+  </footer>
+</main>
+
+<script>
+  // La misma URL /exec que en el resto de páginas
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
+
+  const CAMPOS = ['centro', 'cuando', 'equipo', 'titular', 'empresa', 'candado', 'motivo', 'emailTitular', 'medio', 'autoriza', 'email', 'ejecutor', 'observaciones'];
+  const OPCIONALES = ['emailTitular', 'observaciones'];
+  const CASILLAS = ['ausente', 'inspeccion', 'informado'];
+  const LIENZOS = ['firmaAutoriza', 'firmaEjecutor'];
+  const BORRADOR = 'frimancha_retirada_loto_borrador';
+  const $ = id => document.getElementById(id);
+  const form = $('f');
+  let idEnvio = Date.now() + '-' + Math.random().toString(36).slice(2);
+  let firmas = {}, intentado = false, listo = false;
+
+  LIENZOS.forEach(id => {
+    const canvas = $(id), ctx = canvas.getContext('2d');
+    let dibujando = false, trazo = false;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    const punto = e => {
+      const r = canvas.getBoundingClientRect();
+      return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height];
+    };
+    canvas.onpointerdown = e => { dibujando = true; canvas.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...punto(e)); };
+    canvas.onpointermove = e => { if (!dibujando) return; ctx.lineTo(...punto(e)); ctx.stroke(); trazo = true; };
+    canvas.onpointerup = canvas.onpointercancel = () => {
+      if (!dibujando) return;
+      dibujando = false;
+      if (trazo) firmas[id] = canvas.toDataURL('image/png');
+      revisar();
+    };
+  });
+  const borrar = id => { const c = $(id); c.getContext('2d').clearRect(0, 0, c.width, c.height); delete firmas[id]; };
+  document.querySelectorAll('.borrar').forEach(b => b.onclick = () => { borrar(b.dataset.firma); revisar(); });
+
+  function pendientes() {
+    const faltan = CAMPOS.filter(id => !OPCIONALES.includes(id) && !$(id).value.trim()).map($);
+    ['email', 'emailTitular'].forEach(id => { if (!$(id).checkValidity() && $(id).value) faltan.push($(id)); });
+    CASILLAS.forEach(id => { if (!$(id).checked) faltan.push($(id).parentElement); });
+    LIENZOS.forEach(id => { if (!firmas[id]) faltan.push($(id)); });
+    return faltan;
+  }
+
+  function revisar() {
+    const faltan = pendientes();
+    $('enviar').classList.toggle('listo', !faltan.length);
+    document.querySelectorAll('.falta').forEach(c => c.classList.remove('falta'));
+    if (intentado) faltan.forEach(c => c.classList.add('falta'));
+    $('aviso').textContent = intentado && faltan.length ? 'Faltan datos obligatorios: revisa lo marcado en rojo.' : '';
+    guardar();
+  }
+
+  // Borrador automático en este dispositivo (incluye las firmas)
+  function guardar() {
+    if (!listo) return;
+    const b = { id: idEnvio, campos: {}, casillas: CASILLAS.map(id => $(id).checked), firmas: firmas };
+    CAMPOS.forEach(id => b.campos[id] = $(id).value);
+    const algo = b.campos.equipo || b.campos.titular || Object.keys(firmas).length;
+    try {
+      if (algo) localStorage.setItem(BORRADOR, JSON.stringify(b)); else localStorage.removeItem(BORRADOR);
+    } catch (e) {}
+  }
+
+  function recuperar() {
+    let b;
+    try { b = JSON.parse(localStorage.getItem(BORRADOR)); } catch (e) {}
+    if (!b) return;
+    idEnvio = b.id;
+    CAMPOS.forEach(id => $(id).value = b.campos[id] || '');
+    CASILLAS.forEach((id, i) => $(id).checked = b.casillas[i]);
+    firmas = b.firmas || {};
+    Object.keys(firmas).forEach(id => {
+      const i = new Image();
+      i.onload = () => $(id).getContext('2d').drawImage(i, 0, 0);
+      i.src = firmas[id];
+    });
+    $('borrador').hidden = false;
+  }
+
+  form.oninput = form.onchange = revisar;
+  $('descartar').onclick = () => {
+    if (!confirm('¿Seguro que quieres borrar el borrador?')) return;
+    listo = false;
+    try { localStorage.removeItem(BORRADOR); } catch (e) {}
+    location.reload();
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const faltan = pendientes();
+    if (faltan.length) {
+      intentado = true;
+      revisar();
+      faltan.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      faltan[0].scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (!confirm('¿Seguro que quieres enviar el registro? Después no se podrá modificar.')) return;
+    const datos = { tipo: 'retirada', id: idEnvio, ausente: true, inspeccion: true, informado: true,
+      firmaAutoriza: firmas.firmaAutoriza, firmaEjecutor: firmas.firmaEjecutor };
+    CAMPOS.forEach(id => datos[id] = $(id).value.trim());
+    $('enviar').disabled = true;
+    $('estado').textContent = 'Enviando… espera unos segundos.';
+    scrollTo(0, 0);
+    try {
+      const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(datos) })).json();
+      if (!r.ok) throw new Error(r.error);
+      listo = false;
+      try { localStorage.removeItem(BORRADOR); } catch (e) {}
+      form.hidden = true;
+      $('estado').textContent = 'Registro enviado. Recuerda informar al titular antes de que se reincorpore.';
+    } catch (err) {
+      $('estado').textContent = navigator.onLine
+        ? 'No se ha podido confirmar el envío (' + err.message + '). Revisa el correo y, si no ha llegado, vuelve a pulsar el botón.'
+        : 'Sin conexión. El borrador queda guardado: vuelve a pulsar el botón cuando tengas cobertura.';
+      $('enviar').disabled = false;
+    }
+  };
+
+  recuperar();
+  listo = true;
+  revisar();
+</script>
+</body>
+</html>
