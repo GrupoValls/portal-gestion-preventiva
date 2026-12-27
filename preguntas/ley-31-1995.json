@@ -175,9 +175,12 @@
    "pregunta": "¿La empresa puede saber el resultado de mi reconocimiento médico?",
    "variantes": [
     "mi jefe ve mis análisis",
-    "confidencialidad del médico"
+    "confidencialidad del médico",
+    "quién guarda mi historial",
+    "confidencialidad del reconocimiento",
+    "la empresa ve mi analítica"
    ],
-   "respuesta": "No los datos médicos, salvo que des tu consentimiento. Solo recibe las conclusiones sobre tu aptitud para el puesto o las medidas que hagan falta."
+   "respuesta": "No los datos médicos, salvo que des tu consentimiento. Tu historial se guarda con secreto y la empresa solo recibe las conclusiones sobre tu aptitud para el puesto o las medidas que hagan falta."
   },
   {
    "n": 87,
@@ -203,9 +206,12 @@
    "pregunta": "Tengo una discapacidad o una condición que me hace más sensible, ¿qué hago?",
    "variantes": [
     "tengo una limitación",
-    "trabajador especialmente sensible"
+    "trabajador especialmente sensible",
+    "soy asmático",
+    "alergia al cloro",
+    "me afecta más que a otros"
    ],
-   "respuesta": "Comunícalo a PRL o DyGP. La empresa debe tenerlo en cuenta al evaluar tu puesto y protegerte de forma específica."
+   "respuesta": "Comunícalo a PRL o DyGP, o díselo al médico de vigilancia de la salud (por ejemplo, si tienes asma o alergia). La empresa debe tenerlo en cuenta al evaluar tu puesto y protegerte de forma específica. No hace falta que des detalles médicos a tu supervisor."
   },
   {
    "n": 90,
@@ -252,9 +258,12 @@
    "pregunta": "¿Qué es un recurso preventivo?",
    "variantes": [
     "para qué sirve el recurso preventivo",
-    "cuándo tiene que haber vigilante"
+    "cuándo tiene que haber vigilante",
+    "recurso preventivo en altura",
+    "en qué trabajos hay recurso preventivo",
+    "quién tiene que vigilar"
    ],
-   "respuesta": "Una persona con formación y capacidad que vigila en el lugar que se cumplan las medidas en trabajos peligrosos o cuando varias tareas a la vez agravan el riesgo."
+   "respuesta": "Una persona con formación y capacidad que vigila en el lugar que se cumplan las medidas. Hace falta cuando varias tareas a la vez agravan el riesgo, en trabajos con riesgo grave de caída, sepultamiento o ahogamiento, en espacios confinados, con ciertas máquinas antiguas o si lo exige Inspección."
   },
   {
    "n": 95,

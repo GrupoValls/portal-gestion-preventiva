@@ -1,0 +1,652 @@
+{
+ "preguntas": [
+  {
+   "n": 585,
+   "pregunta": "¿Qué significan los colores de las señales?",
+   "variantes": [
+    "colores de seguridad",
+    "qué es el color azul",
+    "para qué el rojo",
+    "cartel amarillo",
+    "cartel verde"
+   ],
+   "respuesta": "Rojo: prohibición, alarma o material contra incendios. Amarillo: advertencia de peligro. Azul: obligación, por ejemplo usar un EPI. Verde: salvamento, primeros auxilios o salida de emergencia."
+  },
+  {
+   "n": 586,
+   "pregunta": "¿Cómo distingo los tipos de señales por su forma?",
+   "variantes": [
+    "formas de las señales",
+    "señal triangular",
+    "señal redonda",
+    "qué es un cartel cuadrado",
+    "tipos de carteles"
+   ],
+   "respuesta": "Triángulo amarillo: advertencia. Círculo rojo con banda: prohibición. Círculo azul: obligación. Rectángulo rojo: equipos contra incendios. Rectángulo verde: salvamento y evacuación."
+  },
+  {
+   "n": 587,
+   "pregunta": "¿Es obligatorio hacer caso a las señales?",
+   "variantes": [
+    "tengo que cumplir los carteles",
+    "saltarse una señal",
+    "no entiendo un cartel",
+    "obligatorio según señal",
+    "hacer caso al cartel"
+   ],
+   "respuesta": "Sí. Indican riesgos, prohibiciones u obligaciones que debes cumplir. Si no entiendes una, pregunta antes de seguir."
+  },
+  {
+   "n": 588,
+   "pregunta": "¿Qué significan las franjas amarillas y negras?",
+   "variantes": [
+    "rayas amarillas y negras",
+    "franjas en el suelo",
+    "marca en un escalón",
+    "columna pintada",
+    "bordillo señalizado"
+   ],
+   "respuesta": "Marcan una zona con riesgo de caída, choque o golpe: desniveles, obstáculos o partes que sobresalen. Pasa con atención."
+  },
+  {
+   "n": 589,
+   "pregunta": "¿Qué son las líneas pintadas en el suelo?",
+   "variantes": [
+    "líneas blancas o amarillas",
+    "pasillo pintado",
+    "zona de carretillas",
+    "puedo pisar la raya",
+    "dejar un palé sobre la línea"
+   ],
+   "respuesta": "Delimitan las vías de vehículos y separan distancias de seguridad entre vehículos, objetos y peatones. Camina por las zonas peatonales y no dejes nada sobre las líneas."
+  },
+  {
+   "n": 590,
+   "pregunta": "¿Cómo se señalizan los extintores y las bocas de incendio?",
+   "variantes": [
+    "dónde está el extintor",
+    "señal roja",
+    "tapar un extintor",
+    "manguera señalizada",
+    "material delante del extintor"
+   ],
+   "respuesta": "En rojo, con su señal para localizarlos. No los tapes ni dejes material delante."
+  },
+  {
+   "n": 591,
+   "pregunta": "¿Cómo se reconoce una salida de emergencia o un botiquín?",
+   "variantes": [
+    "cartel verde",
+    "flecha de salida",
+    "señal de botiquín",
+    "lavaojos señalizado",
+    "camino de evacuación"
+   ],
+   "respuesta": "Con señales verdes con dibujo blanco. Localiza las de tu zona desde el primer día."
+  },
+  {
+   "n": 592,
+   "pregunta": "Falta una señal o está rota, sucia o tapada, ¿qué hago?",
+   "variantes": [
+    "cartel caído",
+    "señal borrada",
+    "no se ve el cartel",
+    "han quitado un letrero",
+    "señal despegada"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL para que se limpie o se reponga. No la quites ni la tapes."
+  },
+  {
+   "n": 593,
+   "pregunta": "¿Puedo quitar o poner carteles por mi cuenta?",
+   "variantes": [
+    "quitar una señal",
+    "poner un cartel casero",
+    "la señal ya no hace falta",
+    "señalizar un charco",
+    "mover el cartel"
+   ],
+   "respuesta": "No quites señales. Si ves un riesgo sin señalizar, avisa; puedes acordonar o advertir de forma provisional si es seguro hacerlo."
+  },
+  {
+   "n": 594,
+   "pregunta": "Con poner una señal, ¿ya está resuelto el riesgo?",
+   "variantes": [
+    "solo han puesto un cartel",
+    "señalizar y ya",
+    "no arreglan y ponen aviso",
+    "el cartel no basta",
+    "medidas además de señal"
+   ],
+   "respuesta": "No. La señal no sustituye a las protecciones ni a la formación; primero hay que eliminar o reducir el riesgo."
+  },
+  {
+   "n": 595,
+   "pregunta": "¿Qué hago si suena una alarma o hay una luz de emergencia?",
+   "variantes": [
+    "suena la sirena",
+    "luz parpadeando",
+    "alarma acústica",
+    "es un simulacro",
+    "pitido general"
+   ],
+   "respuesta": "Deja la tarea de forma segura y sigue las instrucciones de emergencia: normalmente evacuar al punto de reunión. No la ignores aunque creas que es una prueba."
+  },
+  {
+   "n": 596,
+   "pregunta": "¿Qué señales se usan para guiar una maniobra?",
+   "variantes": [
+    "guiar un camión",
+    "señas con las manos",
+    "ayudar a aparcar",
+    "señalista",
+    "guiar una grúa"
+   ],
+   "respuesta": "Señales gestuales o instrucciones verbales claras y pactadas entre quien guía y quien maniobra. Si no se ve o no se entiende, se para."
+  },
+  {
+   "n": 597,
+   "pregunta": "¿Cómo se señalizan las tuberías y depósitos con productos peligrosos?",
+   "variantes": [
+    "etiqueta en la tubería",
+    "qué lleva ese tubo",
+    "depósito sin cartel",
+    "válvula de producto",
+    "color de las tuberías"
+   ],
+   "respuesta": "Con etiquetas o señales de peligro visibles, sobre todo cerca de válvulas y conexiones. Si no sabes qué contiene, no lo toques."
+  },
+  {
+   "n": 598,
+   "pregunta": "¿Cómo se señaliza el almacén de productos químicos?",
+   "variantes": [
+    "cartel en el cuarto de químicos",
+    "señal en la puerta",
+    "almacén sin señalizar",
+    "zona de productos",
+    "aviso de peligro químico"
+   ],
+   "respuesta": "Con la señal de advertencia o la etiqueta que corresponda, en el almacén o en su puerta de acceso."
+  },
+  {
+   "n": 599,
+   "pregunta": "Con los cascos no oigo las señales acústicas, ¿qué se hace?",
+   "variantes": [
+    "no oigo el pitido de la carretilla",
+    "alarma con ruido",
+    "señal luminosa",
+    "protector y avisos",
+    "tengo problemas de oído"
+   ],
+   "respuesta": "Hay que tomar medidas adicionales, por ejemplo señales luminosas. Comunícalo a PRL."
+  },
+  {
+   "n": 600,
+   "pregunta": "No distingo bien los colores o tengo mala vista, ¿qué hago?",
+   "variantes": [
+    "daltonismo",
+    "no veo el rojo",
+    "baja visión",
+    "no leo los carteles",
+    "problemas de vista"
+   ],
+   "respuesta": "Díselo al médico de vigilancia de la salud; puede que hagan falta medidas complementarias en tu puesto."
+  },
+  {
+   "n": 601,
+   "pregunta": "¿Me tienen que explicar las señales?",
+   "variantes": [
+    "formación en señalización",
+    "nadie me explicó los carteles",
+    "soy nuevo y no sé las señales",
+    "significado de señales",
+    "curso de señales"
+   ],
+   "respuesta": "Sí, la empresa debe informarte y formarte sobre su significado y cómo actuar, en especial con mensajes y gestos."
+  },
+  {
+   "n": 602,
+   "pregunta": "¿Qué señal hay que poner si estoy limpiando o reparando?",
+   "variantes": [
+    "cartel de suelo mojado",
+    "acordonar",
+    "fuera de servicio",
+    "señalizar un mantenimiento",
+    "cono en el pasillo"
+   ],
+   "respuesta": "Señaliza o delimita la zona para que nadie pase (suelo mojado, obra, equipo fuera de servicio) y retíralo al terminar. Para máquinas, además hay que bloquear."
+  },
+  {
+   "n": 729,
+   "pregunta": "¿Qué es el plan de autoprotección?",
+   "variantes": [
+    "plan de emergencia",
+    "qué es autoprotección",
+    "para qué sirve el plan",
+    "documento de emergencias",
+    "plan de evacuación"
+   ],
+   "respuesta": "El documento que organiza cómo prevenir los riesgos y responder a las emergencias de un centro: riesgos, medios, personas con funciones, evacuación y coordinación con protección civil. Si tienes dudas, ten en cuenta que la norma anterior (RD 393/2007) se ha sustituido por la actual Directriz de Autoprotección de 2026."
+  },
+  {
+   "n": 730,
+   "pregunta": "¿Todos los centros tienen que tener plan de autoprotección?",
+   "variantes": [
+    "mi centro tiene plan",
+    "es obligatorio",
+    "nave pequeña",
+    "quién decide si hace falta",
+    "plan o medidas de emergencia"
+   ],
+   "respuesta": "La Directriz lo exige a las actividades de su catálogo y las administraciones pueden exigirlo a otras con especial riesgo. Las medidas de emergencia son obligatorias en cualquier centro de trabajo. Si tienes dudas, pregunta a PRL y ten en cuenta que la norma anterior (RD 393/2007) se ha sustituido por la actual."
+  },
+  {
+   "n": 731,
+   "pregunta": "¿Estoy obligado a participar en el plan de emergencia?",
+   "variantes": [
+    "me han puesto en el equipo de emergencia",
+    "puedo negarme",
+    "obligación en la evacuación",
+    "mis funciones",
+    "colaborar en emergencias"
+   ],
+   "respuesta": "Sí, en la medida de tus capacidades, y asumiendo las funciones que te asigne el plan."
+  },
+  {
+   "n": 732,
+   "pregunta": "¿Cómo sé si tengo una función asignada en una emergencia?",
+   "variantes": [
+    "soy del equipo de intervención",
+    "jefe de emergencia",
+    "equipo de evacuación",
+    "no sé qué me toca",
+    "lista de designados"
+   ],
+   "respuesta": "Te lo deben comunicar y formarte para ello de forma periódica. Si tienes dudas, pregunta a tu supervisor o a PRL antes de que haga falta."
+  },
+  {
+   "n": 733,
+   "pregunta": "¿Se hacen simulacros y tengo que participar?",
+   "variantes": [
+    "simulacro de incendio",
+    "cada cuánto hay simulacro",
+    "tengo que salir en un simulacro",
+    "no me avisaron",
+    "práctica de evacuación"
+   ],
+   "respuesta": "Sí. Con plan de autoprotección se hacen al menos una vez al año y sirven para entrenar a todo el personal. Actúa como en una emergencia real. Si tienes dudas, ten en cuenta que la norma anterior (RD 393/2007) se ha sustituido por la actual Directriz."
+  },
+  {
+   "n": 734,
+   "pregunta": "Al evacuar, ¿puedo parar a coger mis cosas?",
+   "variantes": [
+    "coger el móvil",
+    "volver al vestuario",
+    "ir a por el coche",
+    "puedo volver a entrar",
+    "recoger la mochila"
+   ],
+   "respuesta": "No. Deja la tarea de forma segura, sal por la vía señalizada sin correr y ve al punto de reunión. No vuelvas hasta que lo autoricen."
+  },
+  {
+   "n": 735,
+   "pregunta": "En una evacuación falta un compañero, ¿qué hago?",
+   "variantes": [
+    "no está en el punto de reunión",
+    "alguien se ha quedado dentro",
+    "recuento",
+    "volver a por un compañero",
+    "desaparecido"
+   ],
+   "respuesta": "No entres a buscarlo. Avisa enseguida al responsable de la emergencia o a los bomberos y di dónde lo viste por última vez."
+  },
+  {
+   "n": 736,
+   "pregunta": "Tengo movilidad reducida o problemas de oído, ¿cómo evacuo?",
+   "variantes": [
+    "evacuar con muletas",
+    "lesión temporal",
+    "embarazada evacuando",
+    "no oigo la sirena",
+    "ayuda para salir"
+   ],
+   "respuesta": "Díselo a PRL para que se prevea cómo avisarte y quién te ayuda. No esperes a una emergencia."
+  },
+  {
+   "n": 737,
+   "pregunta": "Hay visitas o personal externo conmigo y suena la alarma, ¿qué hago?",
+   "variantes": [
+    "visitante en evacuación",
+    "transportista en el muelle",
+    "auditor",
+    "qué hago con la visita",
+    "responsable del externo"
+   ],
+   "respuesta": "Acompáñalos hasta el punto de reunión e informa de su presencia."
+  },
+  {
+   "n": 738,
+   "pregunta": "¿Puedo dejar un palé delante de una salida de emergencia un momento?",
+   "variantes": [
+    "material en la puerta",
+    "bloquear la salida",
+    "pasillo de evacuación ocupado",
+    "cajas delante del extintor",
+    "aparcar la transpaleta en la salida"
+   ],
+   "respuesta": "No, ni un momento. Las salidas, vías de evacuación y equipos contra incendios deben estar siempre libres."
+  },
+  {
+   "n": 739,
+   "pregunta": "¿Qué tipos de fuego hay?",
+   "variantes": [
+    "clases de fuego",
+    "fuego tipo A",
+    "fuego de líquidos",
+    "letra del extintor",
+    "fuego de aceite"
+   ],
+   "respuesta": "A: sólidos. B: líquidos. C: gases. D: metales. F: aceites y grasas de cocina."
+  },
+  {
+   "n": 740,
+   "pregunta": "¿Cómo sé qué extintor usar?",
+   "variantes": [
+    "extintor de polvo o CO2",
+    "cuál cojo",
+    "extintor equivocado",
+    "etiqueta del extintor",
+    "fuego en un cuadro"
+   ],
+   "respuesta": "Mira la etiqueta: indica para qué clases de fuego sirve. Elige el adecuado al material que arde; si hay electricidad, comprueba que se pueda usar en equipos con tensión."
+  },
+  {
+   "n": 741,
+   "pregunta": "¿Cómo se usa un extintor?",
+   "variantes": [
+    "manejo del extintor",
+    "pasador",
+    "apuntar a las llamas",
+    "cómo apago",
+    "pasos del extintor"
+   ],
+   "respuesta": "Quita el pasador, apunta a la base del fuego, aprieta la maneta y barre de lado a lado, con la salida a tu espalda. Solo si es un fuego pequeño y sabes hacerlo."
+  },
+  {
+   "n": 742,
+   "pregunta": "¿Cuándo no debo intentar apagar un fuego?",
+   "variantes": [
+    "fuego grande",
+    "mucho humo",
+    "me quedo o salgo",
+    "no sé usar el extintor",
+    "apagar solo"
+   ],
+   "respuesta": "Si es grande o crece, hay mucho humo, no tienes salida segura o no sabes usar el equipo. Da la alarma, llama al 112 y evacúa."
+  },
+  {
+   "n": 743,
+   "pregunta": "¿A qué distancia tiene que haber un extintor?",
+   "variantes": [
+    "cuántos extintores",
+    "no veo ninguno cerca",
+    "distancia máxima",
+    "falta un extintor",
+    "extintor lejos"
+   ],
+   "respuesta": "Desde cualquier punto de evacuación no debe haber más de 15 metros de recorrido hasta un extintor."
+  },
+  {
+   "n": 744,
+   "pregunta": "¿A qué altura se coloca un extintor?",
+   "variantes": [
+    "altura del extintor",
+    "extintor en el suelo",
+    "soporte roto",
+    "extintor descolgado",
+    "muy alto"
+   ],
+   "respuesta": "En pared, con la parte superior entre 80 y 120 cm del suelo, visible y accesible."
+  },
+  {
+   "n": 745,
+   "pregunta": "¿Cómo sé si un extintor está en buenas condiciones?",
+   "variantes": [
+    "manómetro",
+    "aguja en rojo",
+    "precinto roto",
+    "extintor oxidado",
+    "revisión visual"
+   ],
+   "respuesta": "Debe estar en su sitio, sin golpes, con el precinto puesto, la aguja de presión en la zona correcta y las instrucciones legibles. Si algo falla, avisa."
+  },
+  {
+   "n": 746,
+   "pregunta": "He usado un extintor, aunque sea poco, ¿qué hago?",
+   "variantes": [
+    "extintor gastado",
+    "lo disparé sin querer",
+    "descargado parcialmente",
+    "recargar",
+    "reponer extintor"
+   ],
+   "respuesta": "Avisa para que lo recarguen o repongan. No lo cuelgues otra vez como si estuviera lleno."
+  },
+  {
+   "n": 747,
+   "pregunta": "¿Cada cuánto se revisan los extintores?",
+   "variantes": [
+    "revisión de extintores",
+    "etiqueta de fecha",
+    "caducidad del extintor",
+    "quién los revisa",
+    "mantenimiento"
+   ],
+   "respuesta": "Cada tres meses se hace una comprobación visual; además una empresa mantenedora hace las revisiones anuales y quinquenales."
+  },
+  {
+   "n": 748,
+   "pregunta": "¿Qué es una BIE y cuándo se usa?",
+   "variantes": [
+    "manguera de incendios",
+    "boca de incendio",
+    "usar la manguera",
+    "armario rojo con manguera",
+    "presión de la BIE"
+   ],
+   "respuesta": "Es una boca de incendio equipada, con manguera conectada al agua. La usa personal formado; no la uses en equipos eléctricos con tensión."
+  },
+  {
+   "n": 749,
+   "pregunta": "¿Para qué sirve el pulsador de alarma?",
+   "variantes": [
+    "botón rojo de alarma",
+    "pulsador",
+    "dónde está la alarma",
+    "romper el cristal",
+    "he pulsado por error"
+   ],
+   "respuesta": "Para avisar a todo el centro de que hay un fuego. Púlsalo en cuanto lo detectes, avisa y sigue las instrucciones de emergencia."
+  },
+  {
+   "n": 750,
+   "pregunta": "¿Puedo tapar o desconectar un detector de humo porque salta mucho?",
+   "variantes": [
+    "detector que pita",
+    "tapar el detector",
+    "quitar la sirena",
+    "falsa alarma",
+    "anular la detección"
+   ],
+   "respuesta": "No. Avisa para que mantenimiento o la empresa mantenedora lo revise."
+  },
+  {
+   "n": 751,
+   "pregunta": "Las señales que brillan en la oscuridad no se ven, ¿se cambian?",
+   "variantes": [
+    "señal fotoluminiscente",
+    "no brilla",
+    "señal vieja",
+    "plano de evacuación borroso",
+    "revisión de señales"
+   ],
+   "respuesta": "Sí deben verse. Se comprueban cada año y las fotoluminiscentes se sustituyen o se miden a los 20 años. Avisa a PRL."
+  },
+  {
+   "n": 752,
+   "pregunta": "¿Qué debo saber del centro sobre incendios?",
+   "variantes": [
+    "información contra incendios",
+    "soy nuevo, qué hago con fuego",
+    "conocer el centro",
+    "sectorización",
+    "recorridos"
+   ],
+   "respuesta": "Los medios contra incendios que hay, los recorridos de evacuación, las zonas compartimentadas y cómo actuar si hay fuego. Si no lo sabes, pide que te lo expliquen."
+  },
+  {
+   "n": 753,
+   "pregunta": "¿Puedo dejar calzada una puerta cortafuegos?",
+   "variantes": [
+    "puerta cortafuego abierta",
+    "cuña en la puerta",
+    "puerta que molesta",
+    "puerta que no cierra",
+    "sector de incendio"
+   ],
+   "respuesta": "No. Las puertas cortafuegos deben poder cerrarse para frenar el fuego y el humo. No las bloquees con cuñas ni material."
+  },
+  {
+   "n": 754,
+   "pregunta": "Van a hacer una reforma o cambiar el almacenamiento, ¿afecta a incendios?",
+   "variantes": [
+    "ampliar el almacén",
+    "meter más cartón",
+    "cambiar el uso de una sala",
+    "poner un tabique",
+    "más palés"
+   ],
+   "respuesta": "Puede afectar al nivel de riesgo y a las protecciones. Hay que revisarlo antes; avisa a PRL y mantenimiento."
+  },
+  {
+   "n": 755,
+   "pregunta": "¿Cómo evito que se produzca un incendio en mi puesto?",
+   "variantes": [
+    "prevención de incendios",
+    "acumular cartón",
+    "regletas",
+    "material junto al cuadro",
+    "basura y fuego"
+   ],
+   "respuesta": "Mantén orden y limpieza, no acumules cartón ni plástico junto a focos de calor, no sobrecargues enchufes y avisa de cables dañados."
+  },
+  {
+   "n": 756,
+   "pregunta": "¿Hay inspecciones oficiales de las medidas contra incendios?",
+   "variantes": [
+    "inspección de incendios",
+    "organismo de control",
+    "cada cuánto inspeccionan",
+    "revisión oficial",
+    "acta de inspección"
+   ],
+   "respuesta": "Sí. Los establecimientos industriales tienen inspecciones periódicas por un organismo de control, además del mantenimiento de los equipos."
+  },
+  {
+   "n": 757,
+   "pregunta": "Después de un incendio, ¿hay que comunicarlo a alguien?",
+   "variantes": [
+    "comunicar un incendio",
+    "conato de incendio",
+    "avisar a Industria",
+    "fuego pequeño",
+    "plazo tras incendio"
+   ],
+   "respuesta": "Sí, en ciertos casos, como heridos con atención médica externa, parada de la actividad o daños importantes, la empresa lo comunica a Industria en 15 días hábiles. Avisa siempre a tu responsable y a PRL, aunque sea pequeño."
+  },
+  {
+   "n": 758,
+   "pregunta": "¿Qué norma de autoprotección está vigente?",
+   "variantes": [
+    "sigue vigente el RD 393/2007",
+    "normativa de autoprotección actual",
+    "ha cambiado la norma",
+    "nueva directriz",
+    "la norma antigua"
+   ],
+   "respuesta": "La Directriz Básica de Autoprotección aprobada por la Orden INT/1068/2026, con efectos desde el 11 de octubre de 2026. Sustituye a la norma anterior (RD 393/2007), que ya no se aplica."
+  },
+  {
+   "n": 759,
+   "pregunta": "El plan de mi centro está hecho con la norma anterior, ¿sigue valiendo?",
+   "variantes": [
+    "plan antiguo",
+    "hay que rehacer el plan",
+    "plazo de adaptación",
+    "plan de antes de 2026",
+    "plan según RD 393"
+   ],
+   "respuesta": "Los planes que ya estaban vigentes tienen un máximo de cuatro años para adaptarse a la nueva Directriz. Si tienes dudas, ten en cuenta que la norma anterior se ha sustituido por la actual y pregunta a PRL."
+  },
+  {
+   "n": 760,
+   "pregunta": "¿Cada cuánto se revisa el plan de autoprotección?",
+   "variantes": [
+    "caduca el plan",
+    "vigencia del plan",
+    "actualizar el plan",
+    "revisión cada 5 años",
+    "cuándo se cambia"
+   ],
+   "respuesta": "Se mantiene actualizado y se revisa como mínimo cada cinco años, o antes si la normativa del sector lo exige."
+  },
+  {
+   "n": 761,
+   "pregunta": "¿Quién dirige una emergencia según el plan?",
+   "variantes": [
+    "jefe de emergencia",
+    "quién manda en una evacuación",
+    "director del plan",
+    "responsable de la emergencia",
+    "a quién hago caso"
+   ],
+   "respuesta": "El titular designa al director del plan de autoprotección y al director del plan de actuación ante emergencias. Pregunta quiénes son en tu centro."
+  },
+  {
+   "n": 762,
+   "pregunta": "¿Me tienen que informar del plan de autoprotección?",
+   "variantes": [
+    "no me han explicado el plan",
+    "formación de emergencias",
+    "dónde veo el plan",
+    "información al personal",
+    "soy nuevo"
+   ],
+   "respuesta": "Sí. Se debe informar y formar al personal sobre el contenido del plan. Si no lo conoces, pídelo a PRL."
+  },
+  {
+   "n": 763,
+   "pregunta": "Veo una anomalía que puede causar una emergencia, ¿qué hago?",
+   "variantes": [
+    "avisar de un fallo",
+    "cable que echa chispas",
+    "puerta de emergencia rota",
+    "incidencia",
+    "olor raro"
+   ],
+   "respuesta": "Comunícala enseguida a tu responsable o a PRL: forma parte de la prevención de emergencias. Si hay peligro inmediato, da la alarma."
+  },
+  {
+   "n": 764,
+   "pregunta": "Somos una contrata dentro del centro, ¿entramos en el plan de autoprotección?",
+   "variantes": [
+    "empresa externa y emergencias",
+    "taller externo",
+    "subcontrata",
+    "el plan y los externos",
+    "ETT y plan"
+   ],
+   "respuesta": "Sí. Las actividades de contratas que están dentro de un centro con plan deben integrarse en él. Conoce las salidas, el punto de reunión y cómo dar la alarma antes de empezar."
+  }
+ ]
+}

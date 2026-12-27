@@ -1,0 +1,1252 @@
+{
+ "preguntas": [
+  {
+   "n": 433,
+   "pregunta": "¿Qué riesgos tiene la electricidad?",
+   "variantes": [
+    "peligros eléctricos",
+    "riesgo eléctrico",
+    "qué puede pasar con la corriente",
+    "daños de la electricidad",
+    "arco eléctrico"
+   ],
+   "respuesta": "Descarga por contacto directo o por tocar algo que se ha puesto en tensión, quemaduras por descarga o arco eléctrico, caídas y golpes a consecuencia del calambrazo, e incendios o explosiones."
+  },
+  {
+   "n": 434,
+   "pregunta": "¿Quién puede hacer trabajos eléctricos?",
+   "variantes": [
+    "puedo arreglar un enchufe",
+    "quién toca la electricidad",
+    "puedo reparar un cable",
+    "lo arreglo yo",
+    "electricista autorizado"
+   ],
+   "respuesta": "Solo personas autorizadas por la empresa y, para muchas tareas, cualificadas. También puede actuar un taller externo, pero siempre con el permiso de trabajo correctamente cumplimentado. Si no estás autorizado, no abras cuadros ni repares nada: avisa a mantenimiento."
+  },
+  {
+   "n": 435,
+   "pregunta": "¿Qué es un trabajador autorizado?",
+   "variantes": [
+    "autorización eléctrica",
+    "quién está autorizado",
+    "necesito permiso de la empresa",
+    "autorizado para maniobras",
+    "designación eléctrica"
+   ],
+   "respuesta": "La persona a la que la empresa autoriza a hacer determinados trabajos con riesgo eléctrico porque tiene capacidad para hacerlos correctamente siguiendo los procedimientos."
+  },
+  {
+   "n": 436,
+   "pregunta": "¿Qué es un trabajador cualificado?",
+   "variantes": [
+    "diferencia entre autorizado y cualificado",
+    "soy electricista",
+    "requisitos de cualificado",
+    "experiencia eléctrica",
+    "titulación eléctrica"
+   ],
+   "respuesta": "Un trabajador autorizado con conocimientos especializados en instalaciones eléctricas, por formación profesional o universitaria acreditada, o por experiencia certificada de dos años o más."
+  },
+  {
+   "n": 437,
+   "pregunta": "¿Se puede trabajar en una instalación eléctrica con corriente?",
+   "variantes": [
+    "trabajar en tensión",
+    "arreglar sin cortar la luz",
+    "tocar el cuadro con corriente",
+    "no puedo cortar la luz",
+    "reparación en caliente eléctrica"
+   ],
+   "respuesta": "La regla es trabajar siempre sin tensión. Con tensión solo en casos concretos previstos, por personal cualificado y con un procedimiento estudiado. Operaciones sencillas como enchufar o encender en baja tensión sí están permitidas."
+  },
+  {
+   "n": 438,
+   "pregunta": "¿Cuáles son las cinco reglas de oro?",
+   "variantes": [
+    "5 reglas de oro",
+    "pasos para quitar la tensión",
+    "cómo dejar sin corriente",
+    "procedimiento de corte",
+    "antes de trabajar en electricidad"
+   ],
+   "respuesta": "1) Desconectar. 2) Impedir que se vuelva a conectar (bloquear y señalizar). 3) Comprobar que no hay tensión. 4) Poner a tierra y en cortocircuito cuando corresponda. 5) Proteger de partes cercanas en tensión y señalizar la zona. Hasta terminarlas se considera que hay tensión."
+  },
+  {
+   "n": 439,
+   "pregunta": "He bajado el automático, ¿ya puedo trabajar?",
+   "variantes": [
+    "ya corté la luz",
+    "bajé el diferencial",
+    "basta con apagar",
+    "desconectado y listo",
+    "interruptor bajado"
+   ],
+   "respuesta": "No. Además hay que asegurar que nadie lo conecte, comprobar que no hay tensión y proteger y señalizar lo que siga activo. Solo debe hacerlo personal autorizado."
+  },
+  {
+   "n": 440,
+   "pregunta": "¿Qué se hace para que nadie dé la corriente mientras trabajan?",
+   "variantes": [
+    "candado en el cuadro",
+    "hay un cartel de no conectar",
+    "puedo quitar el bloqueo",
+    "etiqueta en el interruptor",
+    "consignación"
+   ],
+   "respuesta": "Se bloquea el dispositivo de corte, preferentemente con candado, y se señaliza la prohibición de maniobrar. Si ves un candado o un cartel, no lo quites ni conectes nada."
+  },
+  {
+   "n": 441,
+   "pregunta": "¿Quién puede volver a dar la tensión al terminar?",
+   "variantes": [
+    "restablecer la corriente",
+    "conectar al acabar",
+    "reposición de tensión",
+    "quién sube el automático",
+    "terminar el trabajo eléctrico"
+   ],
+   "respuesta": "Un trabajador autorizado (cualificado si es alta tensión), cuando todos los que no sean necesarios se hayan retirado, se hayan recogido las herramientas y se hayan quitado las protecciones, tierras y bloqueos."
+  },
+  {
+   "n": 442,
+   "pregunta": "¿Puedo abrir un cuadro o armario eléctrico?",
+   "variantes": [
+    "abrir el cuadro de luces",
+    "rearmar un térmico",
+    "el cuadro está abierto",
+    "armario eléctrico",
+    "meter la mano en el cuadro"
+   ],
+   "respuesta": "Solo si eres un trabajador autorizado. Si no lo eres, mantenlo cerrado y avisa si lo ves abierto o dañado."
+  },
+  {
+   "n": 443,
+   "pregunta": "¿Puedo entrar en el centro de transformación o sala eléctrica?",
+   "variantes": [
+    "sala de cuadros",
+    "cuarto eléctrico",
+    "transformador",
+    "guardar cosas en la sala eléctrica",
+    "puerta abierta del cuarto de luz"
+   ],
+   "respuesta": "Solo personal autorizado, o personas informadas y bajo su vigilancia continua. Las puertas deben estar señalizadas y cerradas cuando no hay nadie de servicio."
+  },
+  {
+   "n": 444,
+   "pregunta": "Se ha fundido un fusible, ¿lo puedo cambiar?",
+   "variantes": [
+    "cambiar un fusible",
+    "se ha saltado el fusible",
+    "reponer fusibles",
+    "fusible quemado",
+    "puedo cambiarlo yo"
+   ],
+   "respuesta": "No por tu cuenta. En baja tensión solo lo puede hacer un trabajador autorizado si el portafusible protege por completo del contacto y del arco; en otros casos, personal cualificado. Avisa a mantenimiento."
+  },
+  {
+   "n": 445,
+   "pregunta": "El diferencial salta una y otra vez, ¿qué hago?",
+   "variantes": [
+    "salta la luz",
+    "se va la corriente",
+    "el automático no aguanta",
+    "salta al enchufar una máquina",
+    "rearmar varias veces"
+   ],
+   "respuesta": "No insistas en rearmarlo: está detectando un fallo. Desconecta el equipo si puedes hacerlo con seguridad, no lo uses y avisa a mantenimiento."
+  },
+  {
+   "n": 446,
+   "pregunta": "Un cable está pelado o un enchufe roto, ¿qué hago?",
+   "variantes": [
+    "cable en mal estado",
+    "enchufe quemado",
+    "clavija rota",
+    "cable con cinta",
+    "chispas en el enchufe"
+   ],
+   "respuesta": "No lo toques ni lo uses, y no lo repares con cinta. Desconecta desde el cuadro solo si estás autorizado, señaliza o aleja a la gente y avisa a mantenimiento y a tu supervisor."
+  },
+  {
+   "n": 447,
+   "pregunta": "¿Puedo usar aparatos eléctricos en zonas mojadas?",
+   "variantes": [
+    "agua y electricidad",
+    "manguera cerca de enchufes",
+    "limpiar con agua un cuadro",
+    "manos mojadas",
+    "herramienta en suelo mojado"
+   ],
+   "respuesta": "Solo equipos preparados para esas condiciones y con la instalación adecuada. El agua y la humedad aumentan mucho el riesgo. No manipules enchufes con las manos mojadas."
+  },
+  {
+   "n": 448,
+   "pregunta": "Antes de limpiar una máquina con agua, ¿qué hago con la electricidad?",
+   "variantes": [
+    "baldeo de máquinas",
+    "limpiar la sierra enchufada",
+    "hidrolimpiadora y cuadros",
+    "mojar el motor",
+    "higienización y corriente"
+   ],
+   "respuesta": "Párala y desconéctala según el procedimiento, bloquéala si corresponde y no dirijas el chorro a motores, cuadros, pulsadores o enchufes."
+  },
+  {
+   "n": 449,
+   "pregunta": "¿Puedo traer mi propio aparato o usar un ladrón o alargador?",
+   "variantes": [
+    "enchufar un calefactor",
+    "regleta en la sala",
+    "cargar el móvil",
+    "alargadera",
+    "traer cafetera de casa"
+   ],
+   "respuesta": "Solo equipos compatibles con la instalación y con las condiciones del lugar. No uses aparatos personales, ladrones ni alargadores improvisados sin autorización; consulta a mantenimiento."
+  },
+  {
+   "n": 450,
+   "pregunta": "¿Cada cuánto se revisa la instalación eléctrica?",
+   "variantes": [
+    "revisión eléctrica",
+    "inspección de la instalación",
+    "quién revisa los diferenciales",
+    "mantenimiento eléctrico",
+    "OCA eléctrica"
+   ],
+   "respuesta": "Debe mantenerse y sus protecciones controlarse periódicamente según fabricantes, instaladores, experiencia y la normativa electrotécnica. Las fechas concretas las lleva mantenimiento."
+  },
+  {
+   "n": 452,
+   "pregunta": "¿Qué se considera trabajar cerca de tensión?",
+   "variantes": [
+    "trabajo en proximidad",
+    "pintar cerca de cables",
+    "trabajar al lado del cuadro",
+    "distancia de seguridad",
+    "cerca de líneas"
+   ],
+   "respuesta": "Cuando tú, o las herramientas y materiales que manejas, podéis entrar en el espacio próximo a partes en tensión. Antes hay que estudiarlo, poner barreras, delimitar y que intervenga personal autorizado."
+  },
+  {
+   "n": 453,
+   "pregunta": "Vamos a mover una grúa o carretilla cerca de cables eléctricos, ¿qué hay que hacer?",
+   "variantes": [
+    "líneas aéreas",
+    "plataforma elevadora cerca de cables",
+    "descargar bajo un cable",
+    "grúa y tendido",
+    "cable subterráneo"
+   ],
+   "respuesta": "Antes de empezar se identifican las líneas. Si hay riesgo, se desvían o se dejan sin tensión; si no es posible, se delimitan las distancias y se vigila. No te acerques ni con cargas elevadas."
+  },
+  {
+   "n": 454,
+   "pregunta": "¿Puedo llevar pulseras, reloj o cadenas en un trabajo eléctrico?",
+   "variantes": [
+    "anillo y electricidad",
+    "reloj en el cuadro",
+    "joyas electricista",
+    "cadena al cuello",
+    "objetos metálicos"
+   ],
+   "respuesta": "No en trabajos en tensión: no se llevan objetos conductores como pulseras, relojes, cadenas o cremalleras metálicas que puedan tocar partes activas."
+  },
+  {
+   "n": 455,
+   "pregunta": "¿Qué EPIs y medios se usan en trabajos eléctricos?",
+   "variantes": [
+    "guantes dieléctricos",
+    "herramientas aisladas",
+    "protección para electricista",
+    "pantalla contra arco",
+    "alfombra aislante"
+   ],
+   "respuesta": "Según el trabajo: guantes aislantes, gafas o pantalla, casco, herramientas aisladas, banquetas o alfombras aislantes, pértigas y cubiertas. Deben ser específicos para la tensión y revisarse antes de usarlos."
+  },
+  {
+   "n": 456,
+   "pregunta": "¿Pueden trabajar solos en electricidad?",
+   "variantes": [
+    "electricista solo",
+    "trabajo eléctrico en solitario",
+    "hacen falta dos",
+    "acompañante",
+    "guardia eléctrica sola"
+   ],
+   "respuesta": "En trabajos en tensión en lugares donde la comunicación sea difícil, por aislamiento o confinamiento, debe haber al menos dos trabajadores formados en primeros auxilios. En los demás casos, sigue el procedimiento de la empresa."
+  },
+  {
+   "n": 457,
+   "pregunta": "¿Se puede trabajar en la instalación exterior con tormenta?",
+   "variantes": [
+    "llueve y hay que reparar",
+    "tormenta y electricidad",
+    "viento fuerte",
+    "trabajo en cubierta con cables",
+    "mal tiempo"
+   ],
+   "respuesta": "Los trabajos en tensión al aire libre se prohíben o suspenden con tormenta, lluvia o viento fuerte u otras condiciones adversas; y en interiores conectados a líneas aéreas se interrumpen en caso de tormenta."
+  },
+  {
+   "n": 458,
+   "pregunta": "¿Quién puede hacer mediciones o maniobras eléctricas?",
+   "variantes": [
+    "medir tensión",
+    "usar el polímetro",
+    "maniobrar un seccionador",
+    "comprobar el cuadro",
+    "hacer pruebas eléctricas"
+   ],
+   "respuesta": "Las maniobras locales y las mediciones, ensayos y verificaciones solo las hacen trabajadores autorizados; en alta tensión, las mediciones y ensayos requieren personal cualificado."
+  },
+  {
+   "n": 459,
+   "pregunta": "¿Qué pasa si no cumplo las normas trabajando con electricidad?",
+   "variantes": [
+    "me retiran la autorización",
+    "me salté el procedimiento",
+    "sanción eléctrica",
+    "perder la habilitación",
+    "no seguí las reglas"
+   ],
+   "respuesta": "La autorización para trabajos en alta tensión debe retirarse si se incumplen las normas o si la vigilancia de la salud indica que no estás en condiciones. Además puede haber consecuencias disciplinarias. Ante dudas, para y pregunta."
+  },
+  {
+   "n": 460,
+   "pregunta": "Hay un fuego en un equipo eléctrico, ¿qué hago?",
+   "variantes": [
+    "arde un cuadro",
+    "humo en un motor",
+    "incendio eléctrico",
+    "puedo echar agua",
+    "huele a quemado en el cuadro"
+   ],
+   "respuesta": "Avisa y activa la emergencia. Corta la corriente si puedes hacerlo con seguridad. No uses agua: usa un extintor apto para equipos eléctricos solo si sabes y el fuego es pequeño; si no, evacúa."
+  },
+  {
+   "n": 461,
+   "pregunta": "Alguien está recibiendo una descarga, ¿qué hago?",
+   "variantes": [
+    "compañero electrocutado",
+    "está pegado a la corriente",
+    "le está dando calambre",
+    "rescate eléctrico",
+    "primeros auxilios por descarga"
+   ],
+   "respuesta": "No lo toques mientras siga en contacto. Corta la corriente si puedes hacerlo con seguridad, llama al 112 y avisa. Si no respira y sabes hacerlo, inicia la reanimación cuando ya no haya tensión y usa el desfibrilador si lo hay."
+  },
+  {
+   "n": 462,
+   "pregunta": "¿Qué es la electricidad estática y cuándo es peligrosa?",
+   "variantes": [
+    "chispazos al tocar",
+    "me da calambre el carro",
+    "estática al trasvasar",
+    "carga electrostática",
+    "chispas y gases"
+   ],
+   "respuesta": "Es la carga que se acumula por rozamiento o trasvase de líquidos y polvos. Es peligrosa sobre todo donde puede haber incendio o explosión, porque una chispa puede iniciarlo; ahí se toman medidas específicas."
+  },
+  {
+   "n": 463,
+   "pregunta": "Me he quedado encerrado en una cámara, ¿qué hago?",
+   "variantes": [
+    "no puedo salir de la cámara",
+    "la puerta del congelador no abre",
+    "atrapado en frío",
+    "encerrado en el congelador",
+    "se ha cerrado la puerta"
+   ],
+   "respuesta": "Mantén la calma. Las puertas de las cámaras deben poder abrirse desde dentro sin llave, aunque estén cerradas por fuera: acciona la apertura interior. Si falla, activa la alarma de hombre encerrado; en cámaras bajo cero debe haber un hacha junto a la puerta. Muévete para no enfriarte y pide ayuda."
+  },
+  {
+   "n": 464,
+   "pregunta": "¿Las puertas de las cámaras se pueden abrir desde dentro?",
+   "variantes": [
+    "cerrar la cámara con llave",
+    "apertura interior",
+    "candado en la cámara",
+    "puerta sin manilla dentro",
+    "seguridad de puertas frigoríficas"
+   ],
+   "respuesta": "Sí. Todas las puertas isotermas deben poder abrirse a mano desde dentro sin llave, aunque desde fuera se puedan cerrar con llave. Si una no lo permite, no entres y avisa."
+  },
+  {
+   "n": 465,
+   "pregunta": "¿Para qué está el hacha dentro de la cámara?",
+   "variantes": [
+    "hacha en el congelador",
+    "falta el hacha",
+    "herramienta de emergencia",
+    "hacha de bombero en cámara",
+    "dónde está el hacha"
+   ],
+   "respuesta": "Es para poder salir en una emergencia si la puerta no abre. Debe estar junto a cada puerta en el interior de las cámaras que puedan funcionar bajo cero. No la quites ni la uses para otra cosa; si falta, avisa."
+  },
+  {
+   "n": 466,
+   "pregunta": "La puerta de la cámara se congela o se atasca, ¿qué hago?",
+   "variantes": [
+    "puerta con hielo",
+    "cuesta abrir la cámara",
+    "resistencia de la puerta rota",
+    "marco congelado",
+    "puerta bloqueada por escarcha"
+   ],
+   "respuesta": "No la fuerces ni la dejes así: avisa a mantenimiento. En cámaras por debajo de -5 ºC las puertas deben llevar calefacción que no se pueda desconectar mientras la cámara funcione."
+  },
+  {
+   "n": 467,
+   "pregunta": "Antes de cerrar al final del turno, ¿qué hay que comprobar?",
+   "variantes": [
+    "revisar cámaras al cerrar",
+    "puede quedar alguien dentro",
+    "último en salir",
+    "ronda de cierre",
+    "comprobar antes de irme"
+   ],
+   "respuesta": "Que nadie se ha quedado dentro de ninguna cámara. Hay que hacer una inspección completa de la instalación al terminar la jornada o el turno."
+  },
+  {
+   "n": 469,
+   "pregunta": "¿Quién puede reparar o manipular la instalación de frío?",
+   "variantes": [
+    "arreglar el compresor",
+    "puedo cargar gas",
+    "reparar la cámara",
+    "tocar válvulas",
+    "quién hace el mantenimiento del frío"
+   ],
+   "respuesta": "Solo empresas frigoristas habilitadas y sus profesionales. Nadie más debe tocar circuitos ni refrigerantes."
+  },
+  {
+   "n": 471,
+   "pregunta": "Suena la alarma del detector de gas, ¿qué significa?",
+   "variantes": [
+    "pita el detector",
+    "luz parpadeando en la cámara",
+    "alarma de amoníaco",
+    "sirena en sala de máquinas",
+    "detector de fugas sonando"
+   ],
+   "respuesta": "Que la concentración de refrigerante ha superado el nivel fijado. Sal, avisa al encargado de la instalación y no entres. Con la alarma de segundo nivel solo entra personal preparado y con equipo de respiración."
+  },
+  {
+   "n": 472,
+   "pregunta": "¿Puedo entrar en la sala de máquinas de frío?",
+   "variantes": [
+    "sala de compresores",
+    "entrar a mirar",
+    "acceso sala de máquinas",
+    "guardar cosas allí",
+    "cuarto del frío"
+   ],
+   "respuesta": "Solo personal autorizado e instruido. Si suena la alarma o notas olor fuerte, no entres y avisa."
+  },
+  {
+   "n": 473,
+   "pregunta": "¿Puedo guardar material en la sala de máquinas?",
+   "variantes": [
+    "usar la sala de máquinas de trastero",
+    "almacenar productos",
+    "dejar cajas en el cuarto de compresores",
+    "guardar químicos ahí",
+    "qué se puede almacenar"
+   ],
+   "respuesta": "No. Solo se permite lo previsto para la propia instalación; no la uses como almacén."
+  },
+  {
+   "n": 474,
+   "pregunta": "¿Quién es el encargado de la instalación frigorífica?",
+   "variantes": [
+    "responsable del frío",
+    "a quién aviso de la cámara",
+    "encargado de la instalación",
+    "quién controla el frío",
+    "persona designada"
+   ],
+   "respuesta": "La instalación debe tener una persona expresamente encargada, instruida en su funcionamiento y en prevención por la empresa frigorista. Pregunta a mantenimiento quién es en tu centro."
+  },
+  {
+   "n": 475,
+   "pregunta": "Soy el encargado de la instalación, ¿tengo que tener formación?",
+   "variantes": [
+    "formación del encargado de frío",
+    "curso de instalación frigorífica",
+    "quién me forma",
+    "acreditación encargado",
+    "documentar la formación"
+   ],
+   "respuesta": "Sí: instrucción y adiestramiento en el funcionamiento y en prevención de riesgos, facilitada por la empresa frigorista y documentada."
+  },
+  {
+   "n": 476,
+   "pregunta": "¿Qué EPIs se usan con refrigerantes?",
+   "variantes": [
+    "equipo para trabajar con gas",
+    "protección contra refrigerante",
+    "guantes para refrigerante",
+    "gafas en sala de máquinas",
+    "EPI del frigorista"
+   ],
+   "respuesta": "Según el refrigerante y la tarea: ropa de protección y protección de ojos, cara, manos y pies. Quien mantiene o manipula la instalación debe usarlos siempre."
+  },
+  {
+   "n": 477,
+   "pregunta": "¿Tiene que haber equipos de respiración autónomos?",
+   "variantes": [
+    "máscaras de amoníaco",
+    "dónde están las máscaras",
+    "ERA",
+    "equipo de aire",
+    "careta para fuga"
+   ],
+   "respuesta": "En las instalaciones a las que se aplica la norma por su carga de refrigerante, al menos dos equipos autónomos, fuera de la sala de máquinas y junto a la entrada. Con amoníaco, además, equipos con filtro para cada persona que trabaje allí. Solo los usa personal entrenado."
+  },
+  {
+   "n": 478,
+   "pregunta": "¿Cada cuánto se revisan las máscaras y equipos de respiración?",
+   "variantes": [
+    "revisión de caretas",
+    "caducidad de filtros",
+    "comprobar botellas de aire",
+    "revisión mensual",
+    "mantenimiento de máscaras"
+   ],
+   "respuesta": "Al menos una vez al mes, y más a menudo en condiciones especialmente peligrosas. Cada revisión queda registrada en el libro de la instalación."
+  },
+  {
+   "n": 479,
+   "pregunta": "¿Tiene que haber lavaojos y ducha de emergencia?",
+   "variantes": [
+    "lavaojos amoníaco",
+    "ducha de emergencia",
+    "botella lavaojos",
+    "dónde me lavo si salpica",
+    "ducha de seguridad"
+   ],
+   "respuesta": "Con amoníaco debe haber medios para lavar los ojos. Si la instalación supera los 1.000 kg de carga, además una ducha de emergencia fuera de la sala de máquinas."
+  },
+  {
+   "n": 480,
+   "pregunta": "Me ha salpicado refrigerante líquido en la piel o los ojos, ¿qué hago?",
+   "variantes": [
+    "quemadura por gas frío",
+    "salpicadura de amoníaco",
+    "líquido refrigerante en la mano",
+    "me ha saltado gas",
+    "quemadura por congelación"
+   ],
+   "respuesta": "Aclara con agua abundante al menos 15 minutos, sin frotar; puede quemar por frío o por efecto químico. Llama al 112 y avisa. No quites ropa pegada a la piel. Después sigue los pasos de accidente."
+  },
+  {
+   "n": 481,
+   "pregunta": "¿Qué es el libro de registro de la instalación?",
+   "variantes": [
+    "libro de la instalación frigorífica",
+    "historial de averías",
+    "registro de revisiones",
+    "dónde se apunta una reparación",
+    "documentación del frío"
+   ],
+   "respuesta": "Es donde se anotan los equipos, la empresa que instaló, las inspecciones, revisiones y reparaciones. El titular debe mantenerlo al día."
+  },
+  {
+   "n": 482,
+   "pregunta": "¿Cada cuánto se revisa la instalación de frío?",
+   "variantes": [
+    "revisión de cámaras",
+    "inspección periódica",
+    "mantenimiento preventivo frío",
+    "control de fugas",
+    "quién inspecciona"
+   ],
+   "respuesta": "Debe tener mantenimiento preventivo según su manual, además de revisiones e inspecciones periódicas obligatorias hechas por empresa habilitada. Las fechas dependen de la instalación: pregunta a mantenimiento."
+  },
+  {
+   "n": 483,
+   "pregunta": "¿Qué se revisa de la seguridad de las cámaras?",
+   "variantes": [
+    "revisión de la alarma de encerrado",
+    "comprobar puertas frigoríficas",
+    "alumbrado en cámara",
+    "revisión de seguridad",
+    "checklist de cámara"
+   ],
+   "respuesta": "Entre otras cosas: la alarma de hombre encerrado, que las puertas abran y cierren bien, la calefacción de los marcos, el alumbrado de emergencia, la instalación eléctrica y los detectores de fugas."
+  },
+  {
+   "n": 484,
+   "pregunta": "La alarma de hombre encerrado no funciona, ¿qué hago?",
+   "variantes": [
+    "pulsador de emergencia roto",
+    "no suena la alarma de la cámara",
+    "botón del congelador",
+    "alarma averiada",
+    "timbre de la cámara"
+   ],
+   "respuesta": "Es un elemento de seguridad: avisa ya a tu supervisor y a mantenimiento y no entres solo en esa cámara hasta que esté reparada."
+  },
+  {
+   "n": 485,
+   "pregunta": "Se ha producido un accidente en la instalación de frío, ¿hay que comunicarlo?",
+   "variantes": [
+    "avisar a industria",
+    "accidente con amoníaco",
+    "plazo de comunicación",
+    "informe de accidente frigorífico",
+    "quién notifica la fuga"
+   ],
+   "respuesta": "Sí, además del procedimiento de accidente: si requiere asistencia médica, o hay daños ambientales o parada de más de una semana, el titular avisa a Industria en 24 horas como máximo y envía un informe en un mes. Avisa enseguida a tu responsable y a PRL."
+  },
+  {
+   "n": 486,
+   "pregunta": "¿Se puede usar agua para apagar un fuego en la sala de máquinas?",
+   "variantes": [
+    "incendio en sala de máquinas",
+    "extintor para compresores",
+    "rociadores y amoníaco",
+    "fuego en el frío",
+    "qué extintor uso"
+   ],
+   "respuesta": "En salas con amoníaco no se permiten rociadores de agua salvo condiciones muy concretas. Activa la emergencia y deja actuar a quien está preparado; los extintores deben ser compatibles con el refrigerante y aptos para electricidad y aceite."
+  },
+  {
+   "n": 487,
+   "pregunta": "¿Qué información de seguridad debe haber junto a la instalación?",
+   "variantes": [
+    "cartel de la sala de máquinas",
+    "instrucciones de emergencia del frío",
+    "manual de servicio",
+    "dónde consulto el procedimiento",
+    "teléfono de la frigorista"
+   ],
+   "respuesta": "Un cartel de seguridad actualizado y el manual de servicio en lugar visible de la sala de máquinas, para consultarlo en cualquier momento."
+  },
+  {
+   "n": 488,
+   "pregunta": "¿Es obligatorio contratar el mantenimiento del frío?",
+   "variantes": [
+    "empresa de mantenimiento de cámaras",
+    "lo puede hacer nuestro mantenimiento",
+    "automantenedor",
+    "contrato frigorista",
+    "quién puede mantener"
+   ],
+   "respuesta": "El titular debe contratar mantenimiento y revisiones con empresa frigorista, salvo que esté constituido como empresa automantenedora."
+  },
+  {
+   "n": 489,
+   "pregunta": "Voy a meter mucho peso o colgar algo del techo de la cámara, ¿puedo?",
+   "variantes": [
+    "colgar cosas del techo",
+    "subir al techo de la cámara",
+    "apoyar carga en paneles",
+    "poner un soporte en la cámara",
+    "caminar sobre la cámara"
+   ],
+   "respuesta": "No sin una justificación técnica: en techos autoportantes no se deben añadir sobrepesos, y los paneles no están pensados para pisarlos o cargarlos."
+  },
+  {
+   "n": 490,
+   "pregunta": "He golpeado un panel o una tubería de la cámara, ¿qué hago?",
+   "variantes": [
+    "golpe con la carretilla a un tubo",
+    "panel roto",
+    "he dañado el evaporador",
+    "choqué contra la tubería",
+    "abolladura en la cámara"
+   ],
+   "respuesta": "Avisa enseguida aunque parezca poca cosa: puede afectar al aislamiento, a la electricidad o provocar una fuga. Si escapa gas, sal de la zona."
+  },
+  {
+   "n": 491,
+   "pregunta": "¿Qué es el sistema que equilibra la presión de las cámaras?",
+   "variantes": [
+    "válvula de equilibrio",
+    "la puerta se queda pegada",
+    "hace vacío al cerrar",
+    "válvula helada",
+    "presión en la cámara"
+   ],
+   "respuesta": "Son válvulas que evitan que la diferencia de presión dañe paredes, techos y puertas. No las tapes; si están heladas u obstruidas, avisa."
+  },
+  {
+   "n": 492,
+   "pregunta": "Un taller externo viene a reparar el frío, ¿qué se necesita?",
+   "variantes": [
+    "viene el frigorista",
+    "contrata de frío",
+    "qué le pido a la empresa de cámaras",
+    "permiso para el frigorista",
+    "soldar tuberías de frío"
+   ],
+   "respuesta": "Debe ser empresa frigorista habilitada, tener la coordinación de actividades (CAE) en regla y subida a CTAIMA, y los permisos de trabajo que correspondan antes de empezar (por ejemplo caliente, altura, tensión o espacio confinado)."
+  },
+  {
+   "n": 603,
+   "pregunta": "¿Qué es un equipo de trabajo?",
+   "variantes": [
+    "qué se considera máquina",
+    "un cuchillo es un equipo",
+    "herramientas",
+    "definición de equipo",
+    "instalación de trabajo"
+   ],
+   "respuesta": "Cualquier máquina, aparato, herramienta o instalación que usas trabajando. Usarlo incluye ponerlo en marcha, pararlo, transportarlo, repararlo, mantenerlo y limpiarlo."
+  },
+  {
+   "n": 604,
+   "pregunta": "Antes de usar una máquina, ¿qué tengo que comprobar?",
+   "variantes": [
+    "revisión antes de empezar",
+    "comprobar la máquina",
+    "checklist de arranque",
+    "inicio de turno",
+    "antes de encender"
+   ],
+   "respuesta": "Que están puestas las protecciones, que funcionan las paradas, que no hay daños y que arrancarla no pone en peligro a nadie. Si algo falla, no la uses y avisa."
+  },
+  {
+   "n": 605,
+   "pregunta": "La máquina hace algo raro o tiene una avería, ¿puedo seguir?",
+   "variantes": [
+    "funciona a tirones",
+    "se para sola",
+    "hace un ruido",
+    "pieza rota",
+    "sigo aunque falle"
+   ],
+   "respuesta": "No: un equipo con deterioros o averías que afecten a la seguridad deja de usarse. Páralo y avisa a tu supervisor y a mantenimiento."
+  },
+  {
+   "n": 606,
+   "pregunta": "¿Dónde está la parada de emergencia y cuándo la uso?",
+   "variantes": [
+    "seta roja",
+    "botón de paro",
+    "cómo paro la línea",
+    "emergencia en la máquina",
+    "rearmar la seta"
+   ],
+   "respuesta": "Localízala antes de empezar en las máquinas que la tengan. Úsala ante un peligro inmediato; después no vuelvas a arrancar hasta saber qué ha pasado."
+  },
+  {
+   "n": 607,
+   "pregunta": "¿Puedo anular un sensor o una protección para ir más rápido o limpiar?",
+   "variantes": [
+    "puentear un sensor",
+    "quitar el resguardo",
+    "trampear un microinterruptor",
+    "la tapa estorba",
+    "trabajar sin protección"
+   ],
+   "respuesta": "No. Los resguardos y dispositivos de protección no se anulan ni se puentean. Si impiden trabajar, avisa para buscar una solución segura."
+  },
+  {
+   "n": 608,
+   "pregunta": "Se ha atascado la máquina, ¿puedo meter la mano?",
+   "variantes": [
+    "desatascar la picadora",
+    "producto atrapado",
+    "quitar un atasco",
+    "meter la mano",
+    "se ha trabado la cinta"
+   ],
+   "respuesta": "Nunca en marcha. Para, desconecta, comprueba que no queda energía acumulada y bloquea antes de desatascar. Si no sabes hacerlo, avisa."
+  },
+  {
+   "n": 609,
+   "pregunta": "¿Quién puede reparar o ajustar una máquina?",
+   "variantes": [
+    "arreglar la máquina",
+    "ajustar una cuchilla",
+    "cambiar una correa",
+    "puedo repararlo yo",
+    "tocar el motor"
+   ],
+   "respuesta": "Las reparaciones y mantenimientos con riesgo específico solo los hace personal especialmente capacitado. Si no es tu tarea, avisa a mantenimiento."
+  },
+  {
+   "n": 610,
+   "pregunta": "¿Puedo usar cualquier máquina del centro?",
+   "variantes": [
+    "usar la máquina de otro",
+    "máquina que no conozco",
+    "me piden usar un equipo nuevo",
+    "autorización de máquina",
+    "quién puede usarla"
+   ],
+   "respuesta": "Solo aquellas para las que estés formado y autorizado. Las que requieren conocimiento especial quedan reservadas a personas designadas."
+  },
+  {
+   "n": 611,
+   "pregunta": "¿Dónde están las instrucciones de la máquina?",
+   "variantes": [
+    "manual de la máquina",
+    "instrucciones de uso",
+    "ficha de la máquina",
+    "cómo se usa",
+    "documentación del fabricante"
+   ],
+   "respuesta": "La empresa debe darte información comprensible sobre su uso correcto y sus situaciones peligrosas, y la documentación del fabricante debe estar a tu disposición. Pídela a tu supervisor, mantenimiento o PRL."
+  },
+  {
+   "n": 612,
+   "pregunta": "¿Puedo usar una herramienta para algo para lo que no está pensada?",
+   "variantes": [
+    "cuchillo como palanca",
+    "uso indebido",
+    "improvisar herramienta",
+    "adaptar una máquina",
+    "modificar un equipo"
+   ],
+   "respuesta": "No. Cada equipo se usa como indica el fabricante; cualquier uso distinto exige evaluarlo antes."
+  },
+  {
+   "n": 613,
+   "pregunta": "¿Puedo llevar el pelo suelto, ropa holgada o colgantes en las máquinas?",
+   "variantes": [
+    "pelo largo",
+    "cordones colgando",
+    "mangas anchas",
+    "atrapamiento",
+    "cinta de la capucha"
+   ],
+   "respuesta": "No. Hay que evitar el atrapamiento: pelo recogido, ropa ajustada y sin colgantes, cordones ni joyas."
+  },
+  {
+   "n": 614,
+   "pregunta": "¿Cómo retiro restos o recortes cerca de una cuchilla o rodillo?",
+   "variantes": [
+    "quitar recortes de la sierra",
+    "empujar carne con la mano",
+    "residuos en la máquina",
+    "usar el empujador",
+    "limpiar la cinta en marcha"
+   ],
+   "respuesta": "Con la máquina parada si hay contacto posible, o con útiles que mantengan las manos a distancia segura. Nunca con la mano junto a la parte en movimiento."
+  },
+  {
+   "n": 615,
+   "pregunta": "¿Cómo debo guardar y transportar cuchillos y herramientas manuales?",
+   "variantes": [
+    "llevar el cuchillo en la mano",
+    "cuchillo en el bolsillo",
+    "dejar herramientas",
+    "portacuchillos",
+    "mango roto"
+   ],
+   "respuesta": "En su funda o soporte, sin llevarlos en los bolsillos ni dejarlos sueltos en mesas, cajas o suelo. Que sean adecuados a la tarea y en buen estado."
+  },
+  {
+   "n": 616,
+   "pregunta": "¿Quién puede conducir carretillas y transpaletas eléctricas?",
+   "variantes": [
+    "mover la carretilla un momento",
+    "transpaleta eléctrica sin curso",
+    "apiladora",
+    "puedo conducir",
+    "autorización de carretillero"
+   ],
+   "respuesta": "Solo trabajadores con formación específica y autorizados. Sin eso, no las muevas ni un momento."
+  },
+  {
+   "n": 617,
+   "pregunta": "¿Puedo subir a alguien en la carretilla o transpaleta?",
+   "variantes": [
+    "llevar a un compañero",
+    "subirse a las horquillas",
+    "montar en la transpaleta",
+    "dos en la carretilla",
+    "ir de paquete"
+   ],
+   "respuesta": "No. Solo se transportan acompañantes en equipos preparados para ello."
+  },
+  {
+   "n": 618,
+   "pregunta": "¿Puedo elevar a una persona con la carretilla?",
+   "variantes": [
+    "subir con el toro",
+    "jaula en la carretilla",
+    "alcanzar algo alto con horquillas",
+    "elevar a un compañero",
+    "plataforma"
+   ],
+   "respuesta": "No con las horquillas ni sobre un palé. Para subir personas se usan equipos previstos para ello, como plataformas elevadoras."
+  },
+  {
+   "n": 619,
+   "pregunta": "¿Puedo pasar por debajo de una carga suspendida o levantada?",
+   "variantes": [
+    "bajo las horquillas",
+    "canales colgadas",
+    "debajo del polipasto",
+    "carga en alto",
+    "pasar bajo el palé"
+   ],
+   "respuesta": "No. No te sitúes ni pases bajo cargas elevadas, ni de horquillas, polipastos o raíles aéreos."
+  },
+  {
+   "n": 620,
+   "pregunta": "¿Puedo cargar más de lo que indica el equipo?",
+   "variantes": [
+    "sobrecargar la transpaleta",
+    "capacidad máxima",
+    "placa de carga",
+    "demasiado peso en la carretilla",
+    "cadena o eslinga"
+   ],
+   "respuesta": "No. Respeta la carga máxima marcada en la máquina y en los accesorios; la sobrecarga puede volcarla o romperla."
+  },
+  {
+   "n": 621,
+   "pregunta": "¿Se puede usar un vehículo de gasoil o gas dentro de una nave?",
+   "variantes": [
+    "carretilla de combustión dentro",
+    "humos en el almacén",
+    "monóxido",
+    "motor encendido en la nave",
+    "grupo electrógeno"
+   ],
+   "respuesta": "Solo si se garantiza suficiente ventilación para que no haya riesgo. Si notas humos, mareo o dolor de cabeza, sal y avisa."
+  },
+  {
+   "n": 622,
+   "pregunta": "¿Puedo usar una escalera improvisada, de madera pintada o una caja para subir?",
+   "variantes": [
+    "subir a un palé",
+    "usar una silla",
+    "escalera casera",
+    "subirse a una caja",
+    "escalera pintada"
+   ],
+   "respuesta": "No. Están prohibidas las escaleras improvisadas y las de madera pintadas. No te subas a cajas, palés o sillas."
+  },
+  {
+   "n": 623,
+   "pregunta": "¿Puedo cargar peso subiendo una escalera?",
+   "variantes": [
+    "subir cajas por la escalera",
+    "manos ocupadas",
+    "llevar herramientas arriba",
+    "cargar en altura",
+    "subir material"
+   ],
+   "respuesta": "Solo si puedes seguir sujetándote con seguridad. No se transportan cargas que por peso o tamaño te desequilibren."
+  },
+  {
+   "n": 624,
+   "pregunta": "¿Quién puede montar un andamio?",
+   "variantes": [
+    "montar andamio",
+    "andamio sin barandilla",
+    "torre móvil",
+    "subir al andamio",
+    "andamio de la contrata"
+   ],
+   "respuesta": "No lo improvises: debe montarse según su plan o instrucciones, por personas formadas. Si ves un andamio incompleto o inestable, no subas."
+  },
+  {
+   "n": 625,
+   "pregunta": "¿Cada cuánto se revisan las máquinas y equipos?",
+   "variantes": [
+    "revisión de máquinas",
+    "inspección de equipos",
+    "quién comprueba",
+    "después de una reforma",
+    "registro de mantenimiento"
+   ],
+   "respuesta": "Tienen comprobaciones al instalarse, periódicas y tras averías graves, cambios o accidentes, hechas por personal competente y documentadas. Las fechas las lleva mantenimiento."
+  },
+  {
+   "n": 626,
+   "pregunta": "Hay una máquina averiada o retirada, ¿qué se hace?",
+   "variantes": [
+    "máquina fuera de servicio",
+    "equipo parado sin cartel",
+    "la siguen usando",
+    "retirar una máquina",
+    "etiqueta de avería"
+   ],
+   "respuesta": "Debe quedar imposibilitado su uso o mantener sus protecciones: desconectada, bloqueada y señalizada como fuera de servicio."
+  },
+  {
+   "n": 689,
+   "pregunta": "¿Qué es una atmósfera explosiva o ATEX?",
+   "variantes": [
+    "qué es ATEX",
+    "riesgo de explosión",
+    "ambiente explosivo",
+    "gas en el aire",
+    "polvo que explota"
+   ],
+   "respuesta": "Una mezcla de aire con gases, vapores, nieblas o polvo inflamable que, si algo la enciende, arde de golpe en toda la mezcla."
+  },
+  {
+   "n": 690,
+   "pregunta": "¿Cómo sé si una zona tiene riesgo de explosión?",
+   "variantes": [
+    "señal EX",
+    "triángulo amarillo con EX",
+    "cartel de explosión",
+    "zona ATEX señalizada",
+    "dónde hay riesgo"
+   ],
+   "respuesta": "Debe estar señalizada en los accesos cuando proceda, con un triángulo amarillo con las letras EX. Si no lo tienes claro, pregunta antes de entrar."
+  },
+  {
+   "n": 691,
+   "pregunta": "¿Qué significan las zonas 0, 1, 2 o 20, 21 y 22?",
+   "variantes": [
+    "clasificación de zonas",
+    "zona 1",
+    "zona 2",
+    "zona 22",
+    "tipos de zona ATEX"
+   ],
+   "respuesta": "Indican la frecuencia con que puede haber atmósfera explosiva: 0, 1 y 2 para gases o vapores; 20, 21 y 22 para polvo. La 0 y la 20 son las de mayor riesgo."
+  },
+  {
+   "n": 692,
+   "pregunta": "¿Qué no puedo hacer en una zona con riesgo de explosión?",
+   "variantes": [
+    "puedo fumar",
+    "usar el móvil",
+    "encender un mechero",
+    "enchufar algo",
+    "usar la radial"
+   ],
+   "respuesta": "No fumes, no hagas llamas ni chispas y no metas equipos que no estén autorizados para esa zona."
+  },
+  {
+   "n": 693,
+   "pregunta": "¿Necesito permiso para soldar o hacer trabajos en una zona ATEX?",
+   "variantes": [
+    "trabajo en caliente ATEX",
+    "soldar cerca de gas",
+    "permiso de trabajo explosivo",
+    "taller externo en zona EX",
+    "radial en zona de riesgo"
+   ],
+   "respuesta": "Sí, cuando así lo fije el documento de protección contra explosiones: hacen falta instrucciones por escrito y un permiso firmado antes de empezar por una persona autorizada. No empieces sin él."
+  },
+  {
+   "n": 694,
+   "pregunta": "¿Qué ropa y calzado se usan en zonas con riesgo de explosión?",
+   "variantes": [
+    "ropa antiestática",
+    "calzado ESD",
+    "electricidad estática",
+    "forro polar en zona ATEX",
+    "chispa por la ropa"
+   ],
+   "respuesta": "Calzado antiestático y ropa que no genere electricidad estática, proporcionados por la empresa."
+  },
+  {
+   "n": 695,
+   "pregunta": "¿Me tienen que formar si trabajo en una zona ATEX?",
+   "variantes": [
+    "curso ATEX",
+    "formación de explosiones",
+    "nadie me explicó la zona EX",
+    "soy nuevo",
+    "instrucciones ATEX"
+   ],
+   "respuesta": "Sí, debes recibir formación e información suficiente sobre la protección frente a explosiones antes de trabajar allí."
+  },
+  {
+   "n": 696,
+   "pregunta": "Noto una fuga o acumulación de gas inflamable, ¿qué hago?",
+   "variantes": [
+    "fuga de propano",
+    "huele a gas",
+    "vapor inflamable",
+    "bombona que pierde",
+    "olor fuerte a combustible"
+   ],
+   "respuesta": "Sal sin accionar interruptores ni equipos que puedan hacer chispa, avisa, da la alarma y llama al 112 desde un lugar seguro."
+  },
+  {
+   "n": 697,
+   "pregunta": "¿El polvo acumulado puede explotar?",
+   "variantes": [
+    "polvo de cartón",
+    "polvo de especias o harina",
+    "polvo en las vigas",
+    "soplar con aire comprimido",
+    "acumulación de polvo"
+   ],
+   "respuesta": "Sí, las capas y acumulaciones de polvo combustible pueden formar una atmósfera explosiva. No lo levantes soplando y avisa para que se limpie."
+  },
+  {
+   "n": 698,
+   "pregunta": "¿Qué es el documento de protección contra explosiones?",
+   "variantes": [
+    "DPCE",
+    "evaluación ATEX",
+    "plano de zonas",
+    "dónde consulto las zonas",
+    "documento ATEX"
+   ],
+   "respuesta": "El documento donde se evalúan los riesgos de explosión, se marcan las zonas y se fijan las medidas. Debe estar hecho antes de empezar a trabajar y actualizarse."
+  },
+  {
+   "n": 699,
+   "pregunta": "Va a entrar una empresa externa en una zona de riesgo de explosión, ¿qué se hace?",
+   "variantes": [
+    "contrata en zona ATEX",
+    "mantenimiento externo de gas",
+    "coordinación ATEX",
+    "proveedor de gas",
+    "frigorista externo"
+   ],
+   "respuesta": "Hay que coordinarse antes: informar de las zonas, las medidas y el permiso necesario. Avisa a PRL y no dejes que empiece sin ello."
+  },
+  {
+   "n": 700,
+   "pregunta": "¿Cargar baterías de carretillas tiene riesgo de explosión?",
+   "variantes": [
+    "cargador de transpaleta",
+    "sala de baterías",
+    "hidrógeno",
+    "cargar la carretilla",
+    "chispa al desconectar"
+   ],
+   "respuesta": "Puede tenerlo, porque algunas baterías desprenden hidrógeno al cargar. Carga solo en la zona prevista y ventilada, sin fumar ni hacer chispas."
+  },
+  {
+   "n": 705,
+   "pregunta": "¿Cómo tiene que ser una barandilla?",
+   "variantes": [
+    "altura de la barandilla",
+    "rodapié",
+    "barandilla floja",
+    "protección en una plataforma",
+    "borde sin proteger"
+   ],
+   "respuesta": "Resistente y de al menos 90 cm. Cuando haga falta, con barra intermedia para que nadie pase por debajo y rodapié para que no caigan objetos."
+  },
+  {
+   "n": 706,
+   "pregunta": "¿Es mejor el arnés o la barandilla?",
+   "variantes": [
+    "prioridad en altura",
+    "solo con arnés",
+    "protección colectiva",
+    "no hay barandilla y me dan arnés",
+    "qué se pone primero"
+   ],
+   "respuesta": "Primero la protección colectiva, como barandillas o plataformas. El arnés se usa cuando no es posible o no es suficiente."
+  },
+  {
+   "n": 707,
+   "pregunta": "¿Puedo quitar una barandilla para meter o sacar material?",
+   "variantes": [
+    "retirar la barandilla",
+    "abrir la protección",
+    "cargar por el borde",
+    "quitar la cadena",
+    "dejé la barandilla sin poner"
+   ],
+   "respuesta": "Solo con medidas alternativas de seguridad previstas antes y por quien esté autorizado. Al terminar se vuelve a colocar enseguida."
+  },
+  {
+   "n": 708,
+   "pregunta": "¿Puedo trabajar en altura con viento o lluvia?",
+   "variantes": [
+    "mucho viento en la cubierta",
+    "lluvia",
+    "calima",
+    "tormenta",
+    "trabajar en el exterior en altura"
+   ],
+   "respuesta": "No si el tiempo pone en peligro tu seguridad. Para, baja de forma segura y avisa."
+  },
+  {
+   "n": 709,
+   "pregunta": "¿Qué tiene que tener una escalera de tijera?",
+   "variantes": [
+    "escalera de tijera abierta",
+    "tirante roto",
+    "usarla cerrada apoyada",
+    "escalera plegable",
+    "seguridad de la tijera"
+   ],
+   "respuesta": "Un sistema que impida que se abra mientras la usas, y estar en buen estado. Ábrela del todo antes de subir."
+  },
+  {
+   "n": 710,
+   "pregunta": "¿Cómo uso una escalera extensible o con ruedas?",
+   "variantes": [
+    "escalera telescópica",
+    "escalera corredera",
+    "frenos de la escalera",
+    "tramos sueltos",
+    "escalera móvil"
+   ],
+   "respuesta": "Con los tramos bien bloqueados entre sí y las ruedas inmovilizadas antes de subir."
+  },
+  {
+   "n": 711,
+   "pregunta": "La escalera está rota o en mal estado, ¿qué hago?",
+   "variantes": [
+    "peldaño roto",
+    "le falta un taco",
+    "escalera doblada",
+    "revisión de escaleras",
+    "quién revisa las escaleras"
+   ],
+   "respuesta": "No la uses. Apártala o señalízala para que nadie la coja y avisa para que la revisen o la cambien. Las escaleras se revisan periódicamente."
+  },
+  {
+   "n": 712,
+   "pregunta": "¿Cuándo se revisa un andamio?",
+   "variantes": [
+    "inspección de andamio",
+    "andamio montado hace días",
+    "quién lo revisa",
+    "han movido el andamio",
+    "después de viento"
+   ],
+   "respuesta": "Antes de usarlo, después periódicamente y tras cualquier cambio, parada, mal tiempo o golpe que le haya podido afectar. Lo hace una persona capacitada."
+  },
+  {
+   "n": 713,
+   "pregunta": "¿Puedo mover una torre o andamio con ruedas conmigo encima?",
+   "variantes": [
+    "mover andamio con persona",
+    "frenos del andamio",
+    "torre móvil",
+    "empujadme el andamio",
+    "ruedas sin freno"
+   ],
+   "respuesta": "No. Baja antes de moverlo y bloquea las ruedas antes de volver a subir."
+  },
+  {
+   "n": 714,
+   "pregunta": "Un andamio está a medio montar, ¿puedo subir?",
+   "variantes": [
+    "andamio incompleto",
+    "en montaje",
+    "sin terminar",
+    "le faltan tablas",
+    "andamio señalizado"
+   ],
+   "respuesta": "No. Las partes sin terminar deben estar señalizadas y con el acceso cerrado. No pases ni subas."
+  },
+  {
+   "n": 715,
+   "pregunta": "¿Se puede trabajar colgado con cuerdas?",
+   "variantes": [
+    "trabajos verticales",
+    "descolgarse",
+    "limpiar fachada con cuerdas",
+    "técnicas de cuerda",
+    "empresa de trabajos verticales"
+   ],
+   "respuesta": "Solo si la evaluación lo justifica porque no hay un medio más seguro, y por personal formado para ello. No lo improvises."
+  }
+ ]
+}

@@ -1,0 +1,1144 @@
+{
+ "preguntas": [
+  {
+   "n": 508,
+   "pregunta": "¿Qué es un agente químico?",
+   "variantes": [
+    "qué son los químicos",
+    "productos químicos en el trabajo",
+    "la lejía es un químico",
+    "los gases cuentan",
+    "humos y vapores"
+   ],
+   "respuesta": "Cualquier sustancia o mezcla presente en el trabajo: productos de limpieza y desinfección, gases, aerosoles, polvos, humos o residuos, se compren o se generen durante la tarea."
+  },
+  {
+   "n": 509,
+   "pregunta": "¿Cuándo un producto químico es peligroso?",
+   "variantes": [
+    "producto peligroso",
+    "cómo sé si es tóxico",
+    "es dañino este producto",
+    "químico de riesgo",
+    "puede hacerme daño"
+   ],
+   "respuesta": "Cuando por sus propiedades o por cómo se usa puede dañar la salud o causar un incendio o explosión. Míralo en la etiqueta y en la ficha de datos de seguridad."
+  },
+  {
+   "n": 510,
+   "pregunta": "¿Qué riesgos tienen los productos de limpieza y desinfección?",
+   "variantes": [
+    "riesgos de los detergentes",
+    "peligro del desengrasante",
+    "qué me puede pasar limpiando",
+    "higienización riesgos",
+    "desinfectantes"
+   ],
+   "respuesta": "Irritación o quemaduras en piel y ojos, problemas al respirar vapores o nieblas, alergias, intoxicación si se ingieren y gases peligrosos si se mezclan."
+  },
+  {
+   "n": 511,
+   "pregunta": "¿Qué significan los pictogramas de la etiqueta?",
+   "variantes": [
+    "símbolos del envase",
+    "rombo rojo",
+    "qué significa la calavera",
+    "el signo de exclamación",
+    "etiqueta de peligro"
+   ],
+   "respuesta": "Son los rombos rojos que avisan del peligro: corrosivo, tóxico, irritante, inflamable, comburente, explosivo, gas a presión, daño grave a la salud y peligro para el medio ambiente. Lee también las frases de peligro y de precaución."
+  },
+  {
+   "n": 512,
+   "pregunta": "¿Qué es la ficha de datos de seguridad?",
+   "variantes": [
+    "FDS",
+    "hoja de seguridad",
+    "para qué sirve la ficha",
+    "puedo ver la ficha",
+    "información del fabricante"
+   ],
+   "respuesta": "Es el documento del fabricante que explica los peligros del producto, qué EPI usar, cómo almacenarlo y qué hacer en caso de salpicadura, derrame o incendio. Tienes derecho a consultarla."
+  },
+  {
+   "n": 513,
+   "pregunta": "¿Tengo que recibir formación antes de usar un producto químico?",
+   "variantes": [
+    "no sé usar este producto",
+    "curso de químicos",
+    "nadie me ha explicado",
+    "formación en limpieza química",
+    "soy nuevo en higienización"
+   ],
+   "respuesta": "Sí: debes saber qué productos usas, sus riesgos y cómo protegerte. Si nadie te lo ha explicado, no lo uses y pregunta a tu supervisor."
+  },
+  {
+   "n": 514,
+   "pregunta": "Hay un bote sin etiqueta, ¿qué hago?",
+   "variantes": [
+    "garrafa sin nombre",
+    "envase sin identificar",
+    "no sé qué es este líquido",
+    "etiqueta rota",
+    "botella desconocida"
+   ],
+   "respuesta": "No lo uses, no lo huelas ni lo pruebes. Sepáralo si puedes hacerlo sin riesgo y avisa a tu supervisor para identificarlo y retirarlo."
+  },
+  {
+   "n": 515,
+   "pregunta": "¿Puedo pasar un producto a otra botella o pulverizador?",
+   "variantes": [
+    "trasvasar lejía",
+    "rellenar un spray",
+    "usar una botella de agua",
+    "cambiar de envase",
+    "dosificar a mano"
+   ],
+   "respuesta": "Solo a envases previstos para ello y con su identificación y peligros bien visibles. Nunca en botellas de agua o refresco ni en envases de alimentos."
+  },
+  {
+   "n": 516,
+   "pregunta": "¿Cómo deben guardarse los productos químicos?",
+   "variantes": [
+    "almacén de químicos",
+    "guardar garrafas",
+    "separar ácidos y bases",
+    "puedo dejarlo junto a la comida",
+    "productos incompatibles"
+   ],
+   "respuesta": "En su sitio previsto, cerrados, etiquetados, ventilados y separando los incompatibles (por ejemplo ácidos y lejía). Lejos de alimentos, calor y llamas."
+  },
+  {
+   "n": 517,
+   "pregunta": "¿Cuánto producto puedo tener en el puesto?",
+   "variantes": [
+    "acumular garrafas",
+    "tener reserva en la sala",
+    "dejar el bidón en la línea",
+    "stock de químicos",
+    "cuántas garrafas"
+   ],
+   "respuesta": "Solo la cantidad mínima necesaria para el trabajo. El resto, en el almacén previsto."
+  },
+  {
+   "n": 518,
+   "pregunta": "¿Qué EPI uso para manipular productos químicos?",
+   "variantes": [
+    "qué guantes para químicos",
+    "necesito gafas",
+    "protección al limpiar",
+    "mascarilla para productos",
+    "equipo para desinfectar"
+   ],
+   "respuesta": "El que indiquen la ficha de seguridad y la evaluación de tu puesto: normalmente guantes resistentes a ese producto, gafas o pantalla, ropa o delantal, botas y, si hace falta, protección respiratoria."
+  },
+  {
+   "n": 519,
+   "pregunta": "¿Basta con el EPI para estar protegido?",
+   "variantes": [
+    "con guantes vale",
+    "prioridad de medidas",
+    "antes que el EPI",
+    "protección colectiva",
+    "cambiar el producto"
+   ],
+   "respuesta": "No. Primero se intenta sustituir el producto o evitar la exposición, después ventilar y organizar el trabajo, y el EPI se añade cuando eso no es suficiente."
+  },
+  {
+   "n": 520,
+   "pregunta": "Huele muy fuerte al usar un producto, ¿qué hago?",
+   "variantes": [
+    "me mareo con el olor",
+    "vapores fuertes",
+    "me pica la garganta limpiando",
+    "no se puede respirar",
+    "olor a químico"
+   ],
+   "respuesta": "Para, sal a un sitio ventilado y avisa. Comprueba después la ventilación y la dosificación. Si hay mareo, tos o falta de aire, pide ayuda y llama al 112 si es grave."
+  },
+  {
+   "n": 521,
+   "pregunta": "¿Puedo usar un producto a más concentración para que limpie mejor?",
+   "variantes": [
+    "echar más producto",
+    "no respetar la dosis",
+    "más cantidad de cloro",
+    "dosificación",
+    "preparar la mezcla"
+   ],
+   "respuesta": "No. Respeta la dosis indicada: más concentración aumenta el riesgo para ti y puede dejar residuos en superficies de alimentos."
+  },
+  {
+   "n": 522,
+   "pregunta": "¿Puedo usar agua muy caliente con los productos?",
+   "variantes": [
+    "mezclar con agua caliente",
+    "cloro y agua caliente",
+    "limpiar a presión en caliente",
+    "vapor con producto",
+    "temperatura de uso"
+   ],
+   "respuesta": "Solo si la ficha o las instrucciones lo permiten: el calor puede aumentar los vapores y el riesgo de salpicaduras y quemaduras."
+  },
+  {
+   "n": 523,
+   "pregunta": "Se ha derramado un producto químico, ¿qué hago?",
+   "variantes": [
+    "se ha roto una garrafa",
+    "vertido en el suelo",
+    "cayó un bidón",
+    "charco de producto",
+    "cómo recojo un derrame"
+   ],
+   "respuesta": "Avisa y aleja a la gente. Recógelo solo si sabes qué es, tienes los EPI y los medios que indica su ficha y es una cantidad pequeña. Si no, ventila si es seguro, sal y deja actuar a quien esté preparado."
+  },
+  {
+   "n": 524,
+   "pregunta": "Me ha caído producto en la piel o la ropa, ¿qué hago?",
+   "variantes": [
+    "salpicadura en el brazo",
+    "quemadura química",
+    "se me ha empapado el pantalón",
+    "me pica la piel",
+    "cayó desinfectante encima"
+   ],
+   "respuesta": "Quita la ropa mojada y aclara con agua abundante al menos 15 minutos. Ten a mano la etiqueta o ficha, avisa y busca atención médica; 112 si es grave."
+  },
+  {
+   "n": 525,
+   "pregunta": "Me salen rojeces o eczema en las manos con los productos, ¿qué hago?",
+   "variantes": [
+    "manos irritadas",
+    "alergia a un producto",
+    "alergia a los guantes",
+    "piel agrietada",
+    "dermatitis"
+   ],
+   "respuesta": "No lo dejes pasar: avisa a PRL y consulta. Pueden ser irritación o alergia y hay que revisar el producto, los guantes y la tarea."
+  },
+  {
+   "n": 526,
+   "pregunta": "¿Me tienen que hacer reconocimiento por trabajar con químicos?",
+   "variantes": [
+    "análisis por químicos",
+    "control biológico",
+    "reconocimiento específico",
+    "es obligatorio por el producto",
+    "vigilancia por exposición"
+   ],
+   "respuesta": "Cuando la evaluación detecta riesgo para la salud, hay vigilancia específica. Con algunos agentes es obligatoria, y deben informarte de ello antes de asignarte la tarea."
+  },
+  {
+   "n": 527,
+   "pregunta": "¿Se miden los químicos que hay en el aire?",
+   "variantes": [
+    "mediciones higiénicas",
+    "control del ambiente",
+    "hay mucho vapor quién lo mide",
+    "valores límite",
+    "VLA"
+   ],
+   "respuesta": "Cuando la evaluación lo requiere se miden en la zona donde respiras y se comparan con los valores límite. Puedes pedir información de los resultados a PRL o a tus delegados."
+  },
+  {
+   "n": 528,
+   "pregunta": "¿Qué pasa con los productos inflamables?",
+   "variantes": [
+    "alcohol cerca del fuego",
+    "disolventes",
+    "aerosoles y soldadura",
+    "riesgo de incendio químico",
+    "puede arder"
+   ],
+   "respuesta": "Mantenlos lejos de llamas, chispas, calor y trabajos en caliente, con los envases cerrados y solo en la cantidad necesaria."
+  },
+  {
+   "n": 529,
+   "pregunta": "¿Puedo soldar o cortar cerca de productos químicos o envases vacíos?",
+   "variantes": [
+    "radial cerca de garrafas",
+    "soldar un bidón vacío",
+    "chispas y disolvente",
+    "trabajo en caliente con químicos",
+    "cortar un depósito"
+   ],
+   "respuesta": "No sin permiso de trabajo en caliente y sin retirar o proteger los productos. Los envases vacíos pueden conservar vapores inflamables."
+  },
+  {
+   "n": 533,
+   "pregunta": "¿Qué hago con los envases vacíos o restos de producto?",
+   "variantes": [
+    "tirar garrafas vacías",
+    "residuos químicos",
+    "echar por el sumidero",
+    "reutilizar un bidón",
+    "sobrante de producto"
+   ],
+   "respuesta": "Deposítalos en el contenedor previsto, cerrados e identificados. No los reutilices ni los tires a la basura común ni al desagüe."
+  },
+  {
+   "n": 534,
+   "pregunta": "Vamos a hacer mantenimiento en una zona con químicos, ¿qué se necesita?",
+   "variantes": [
+    "reparar una bomba de químicos",
+    "entrar en un depósito",
+    "limpiar un tanque",
+    "mantenimiento del dosificador",
+    "abrir una tubería de producto"
+   ],
+   "respuesta": "Identificar antes qué productos o restos hay, evaluar esa tarea, proteger o retirar lo necesario y usar los EPI. Si es un depósito o espacio cerrado, hace falta permiso de espacio confinado."
+  },
+  {
+   "n": 535,
+   "pregunta": "¿Puedo traer un producto de limpieza de casa o comprar uno nuevo?",
+   "variantes": [
+    "traer amoniaco de casa",
+    "probar un producto nuevo",
+    "muestra de un comercial",
+    "usar otro desengrasante",
+    "producto no autorizado"
+   ],
+   "respuesta": "No. Solo se usan productos autorizados por la empresa, con su etiqueta, ficha de seguridad y evaluación previa."
+  },
+  {
+   "n": 536,
+   "pregunta": "¿Dónde me lavo los ojos si me salpica un químico?",
+   "variantes": [
+    "dónde está el lavaojos",
+    "lavaojos roto",
+    "ducha de emergencia",
+    "no hay lavaojos",
+    "antes de manipular químicos"
+   ],
+   "respuesta": "En el lavaojos o ducha de emergencia más cercano; localízalo antes de empezar. Si falta o no funciona, avisa antes de usar el producto."
+  },
+  {
+   "n": 537,
+   "pregunta": "¿Qué hago si hay una emergencia con productos químicos?",
+   "variantes": [
+    "nube de gas",
+    "reacción de productos",
+    "incendio de químicos",
+    "evacuación por vapores",
+    "escape tóxico"
+   ],
+   "respuesta": "Avisa, activa la emergencia y aléjate de la zona. Solo entra personal preparado y con protección. Ten a mano la ficha de seguridad para los servicios de emergencia."
+  },
+  {
+   "n": 538,
+   "pregunta": "¿Qué riesgos tiene el ruido?",
+   "variantes": [
+    "daños del ruido",
+    "el ruido es malo",
+    "qué me puede pasar",
+    "ruido en la sala",
+    "efectos en el oído"
+   ],
+   "respuesta": "Pérdida de audición que no se recupera, pitidos, cansancio, estrés, dificultad para concentrarse y más accidentes al no oír avisos o alarmas."
+  },
+  {
+   "n": 539,
+   "pregunta": "¿Cómo sé si hay demasiado ruido en mi puesto?",
+   "variantes": [
+    "hay mucho ruido",
+    "cuántos decibelios hay",
+    "mi zona es ruidosa",
+    "no nos oímos",
+    "quiero saber el nivel"
+   ],
+   "respuesta": "Se sabe con la medición de la evaluación de riesgos. Como pista, si tienes que gritar para hablar con alguien a un metro, probablemente sea alto. Pregunta a PRL por el resultado de tu puesto."
+  },
+  {
+   "n": 540,
+   "pregunta": "¿A partir de cuántos decibelios hay obligación de usar protección?",
+   "variantes": [
+    "límite de ruido",
+    "85 decibelios",
+    "cuándo es obligatorio el tapón",
+    "desde qué nivel",
+    "80 dB"
+   ],
+   "respuesta": "A partir de 85 dB(A) de media diaria (o picos de 137 dB) el protector auditivo es obligatorio. Entre 80 y 85 la empresa debe ponerlo a tu disposición. Úsalo también donde esté señalizado."
+  },
+  {
+   "n": 541,
+   "pregunta": "¿Cuál es el máximo de ruido permitido?",
+   "variantes": [
+    "valor límite",
+    "87 decibelios",
+    "ruido máximo legal",
+    "cuánto ruido se permite",
+    "tope de ruido"
+   ],
+   "respuesta": "87 dB(A) de exposición diaria y 140 dB de pico, contando ya lo que reduce tu protector. No se puede superar."
+  },
+  {
+   "n": 542,
+   "pregunta": "¿La empresa tiene que darme tapones u orejeras?",
+   "variantes": [
+    "me tienen que dar protectores",
+    "pago los tapones",
+    "pedir orejeras",
+    "no tengo tapones",
+    "entrega de protección auditiva"
+   ],
+   "respuesta": "Sí, cuando el ruido supera 80 dB(A) debe ponerlos a tu disposición, apropiados y bien ajustados, sin coste para ti."
+  },
+  {
+   "n": 544,
+   "pregunta": "¿Tapones u orejeras, cuál uso?",
+   "variantes": [
+    "cuál protege más",
+    "puedo elegir protector",
+    "prefiero orejeras",
+    "me molestan los tapones",
+    "otro modelo"
+   ],
+   "respuesta": "El que esté previsto para tu puesto y te quede bien. Los tapones son cómodos con casco o gafas; las orejeras son fáciles de poner y quitar. Si te molestan, pide probar otro modelo."
+  },
+  {
+   "n": 545,
+   "pregunta": "¿Cómo me pongo bien los tapones?",
+   "variantes": [
+    "colocar tapones de espuma",
+    "se me salen",
+    "ajuste correcto",
+    "cómo se usan",
+    "oigo igual con tapones"
+   ],
+   "respuesta": "Con las manos limpias, enrolla el tapón, tira un poco de la oreja hacia arriba y atrás, introdúcelo y sujétalo unos segundos hasta que se expanda. Si se sale o se ve casi entero, está mal puesto."
+  },
+  {
+   "n": 546,
+   "pregunta": "¿Cómo cuido y guardo el protector auditivo?",
+   "variantes": [
+    "limpiar orejeras",
+    "reutilizar tapones",
+    "dónde guardo los cascos",
+    "puedo prestar las orejeras",
+    "mantenimiento del protector"
+   ],
+   "respuesta": "Guárdalo limpio en su caja o funda. Desecha los tapones de un solo uso, limpia los reutilizables y revisa las almohadillas de las orejeras. No los compartas sin higienizarlos."
+  },
+  {
+   "n": 547,
+   "pregunta": "¿Puedo quitarme los tapones un momento para hablar?",
+   "variantes": [
+    "quitar un tapón",
+    "llevar solo uno",
+    "me los quito para oír",
+    "hablar con el compañero",
+    "a ratos sin protección"
+   ],
+   "respuesta": "Mejor no dentro de la zona ruidosa: unos pocos minutos sin protección reducen mucho la eficacia de todo el día. Sal a una zona tranquila para hablar."
+  },
+  {
+   "n": 548,
+   "pregunta": "¿Puedo escuchar música con auriculares mientras trabajo?",
+   "variantes": [
+    "cascos con música",
+    "auriculares bluetooth",
+    "la radio",
+    "airpods en la línea",
+    "música bajo las orejeras"
+   ],
+   "respuesta": "No uses auriculares de música: no protegen, suman ruido y te impiden oír avisos, carretillas o alarmas."
+  },
+  {
+   "n": 549,
+   "pregunta": "Con los tapones no oigo las alarmas, ¿qué hago?",
+   "variantes": [
+    "no oigo la sirena",
+    "no oigo la carretilla",
+    "protege demasiado",
+    "aviso de evacuación",
+    "alarma y ruido"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL: hay que comprobar que las alarmas y señales se perciben y, si hace falta, cambiar de protector o reforzar con avisos luminosos."
+  },
+  {
+   "n": 550,
+   "pregunta": "¿Cada cuánto se mide el ruido?",
+   "variantes": [
+    "medición de ruido",
+    "sonometría",
+    "cuándo vuelven a medir",
+    "dosímetro",
+    "revisión del ruido"
+   ],
+   "respuesta": "Como mínimo cada año en puestos que superan 85 dB(A) y cada tres años si superan 80. También cuando cambien las condiciones."
+  },
+  {
+   "n": 551,
+   "pregunta": "¿Me tienen que hacer una audiometría?",
+   "variantes": [
+    "prueba de oído",
+    "revisión auditiva",
+    "cada cuánto la audiometría",
+    "control de audición",
+    "reconocimiento por ruido"
+   ],
+   "respuesta": "Si tu exposición supera 85 dB(A), tienes derecho a control de audición como mínimo cada tres años; si supera 80 y hay riesgo, como mínimo cada cinco."
+  },
+  {
+   "n": 552,
+   "pregunta": "¿Es obligatorio el reconocimiento por ruido?",
+   "variantes": [
+    "puedo negarme a la audiometría",
+    "obligatorio por ruido",
+    "no quiero hacerme la prueba",
+    "tengo que ir",
+    "vigilancia auditiva"
+   ],
+   "respuesta": "Cuando la evaluación muestra riesgo para tu salud por ruido, la empresa debe hacer la vigilancia y el trabajador debe someterse a ella."
+  },
+  {
+   "n": 553,
+   "pregunta": "Me pitan los oídos o oigo peor después del turno, ¿qué hago?",
+   "variantes": [
+    "zumbido",
+    "acúfenos",
+    "oigo tapado",
+    "he perdido oído",
+    "subo mucho la tele"
+   ],
+   "respuesta": "Es un aviso: no lo dejes pasar. Comunícalo a PRL y consulta al médico del trabajo, y revisa que usas bien el protector. Una pérdida brusca de audición requiere atención médica urgente."
+  },
+  {
+   "n": 554,
+   "pregunta": "La audiometría dice que he perdido audición, ¿qué pasa?",
+   "variantes": [
+    "pérdida auditiva",
+    "sordera por el trabajo",
+    "resultado alterado",
+    "hipoacusia",
+    "me cambian de puesto"
+   ],
+   "respuesta": "El médico te explica el resultado y valora si puede deberse al trabajo. Si es así, la empresa debe revisar la evaluación y las medidas, y puede adaptar o cambiar tu puesto."
+  },
+  {
+   "n": 555,
+   "pregunta": "Ya tengo problemas de oído o uso audífono, ¿qué hago?",
+   "variantes": [
+    "audífono en sala de ruido",
+    "operado del oído",
+    "sordo de un oído",
+    "tímpano perforado",
+    "especialmente sensible"
+   ],
+   "respuesta": "Díselo al médico de vigilancia de la salud: debe valorar qué protección necesitas y si tu puesto requiere adaptación."
+  },
+  {
+   "n": 557,
+   "pregunta": "¿Qué hace la empresa para reducir el ruido?",
+   "variantes": [
+    "medidas contra el ruido",
+    "aislar la máquina",
+    "rotación por ruido",
+    "no solo tapones",
+    "programa de reducción"
+   ],
+   "respuesta": "Primero actuar sobre el origen (equipos, mantenimiento, cerramientos, materiales que absorben) y organizar el trabajo para reducir el tiempo de exposición; el protector es el último recurso."
+  },
+  {
+   "n": 558,
+   "pregunta": "Una máquina hace más ruido que antes, ¿qué hago?",
+   "variantes": [
+    "ruido raro",
+    "chirrido",
+    "máquina muy ruidosa",
+    "rodamiento",
+    "vibra y suena más"
+   ],
+   "respuesta": "Avisa a tu supervisor y a mantenimiento: puede haber una avería o una pieza suelta. Sigue usando la protección."
+  },
+  {
+   "n": 559,
+   "pregunta": "¿Qué significa la señal azul de unos cascos?",
+   "variantes": [
+    "cartel de protección auditiva",
+    "señal redonda azul",
+    "obligatorio cascos",
+    "zona señalizada",
+    "entro solo un minuto"
+   ],
+   "respuesta": "Que el uso de protector auditivo es obligatorio en esa zona. Póntelo antes de entrar, aunque vayas a estar poco tiempo."
+  },
+  {
+   "n": 560,
+   "pregunta": "¿Las visitas y contratas también usan protección auditiva?",
+   "variantes": [
+    "visitante sin tapones",
+    "técnico externo",
+    "auditor en la sala",
+    "camionero en zona ruidosa",
+    "dar tapones a visitas"
+   ],
+   "respuesta": "Sí, en las zonas donde es obligatoria la usa todo el que entre, también visitas y empresas externas."
+  },
+  {
+   "n": 561,
+   "pregunta": "¿El ruido de picos o golpes también cuenta?",
+   "variantes": [
+    "golpes metálicos",
+    "ruido de impacto",
+    "aire a presión",
+    "pico de ruido",
+    "ruido instantáneo"
+   ],
+   "respuesta": "Sí, además de la media diaria se mide el nivel de pico: los golpes e impactos muy fuertes pueden dañar el oído aunque duren poco."
+  },
+  {
+   "n": 562,
+   "pregunta": "¿Puedo soplar la ropa o la máquina con aire comprimido?",
+   "variantes": [
+    "pistola de aire",
+    "soplar con aire",
+    "limpiar con presión",
+    "aire comprimido en el cuerpo",
+    "ruido del soplado"
+   ],
+   "respuesta": "No lo uses para limpiarte: el aire a presión puede lesionarte y hace mucho ruido. Para equipos, solo como indique el procedimiento y con los EPI."
+  },
+  {
+   "n": 563,
+   "pregunta": "¿Los productos químicos o la vibración influyen en el oído?",
+   "variantes": [
+    "ototóxicos",
+    "ruido y vibraciones",
+    "disolventes y oído",
+    "combinación de riesgos",
+    "daño mayor"
+   ],
+   "respuesta": "Pueden aumentar el daño combinados con el ruido. La evaluación debe tenerlo en cuenta; comenta al médico si trabajas con ambos."
+  },
+  {
+   "n": 564,
+   "pregunta": "¿Tienen que informarme de los resultados del ruido?",
+   "variantes": [
+    "quiero ver las mediciones",
+    "formación en ruido",
+    "me tienen que explicar",
+    "resultados del sonómetro",
+    "derecho a información"
+   ],
+   "respuesta": "Sí. Si estás expuesto a 80 dB(A) o más deben informarte y formarte sobre los resultados, los riesgos, el uso del protector y el control auditivo."
+  },
+  {
+   "n": 565,
+   "pregunta": "¿Cómo es la zona de descanso respecto al ruido?",
+   "variantes": [
+    "ruido en el comedor",
+    "sala de descanso ruidosa",
+    "no se puede descansar",
+    "vestuario con ruido",
+    "pausa sin ruido"
+   ],
+   "respuesta": "En los locales de descanso el ruido debe reducirse a un nivel compatible con descansar. Si no es así, comunícalo a PRL."
+  },
+  {
+   "n": 566,
+   "pregunta": "¿Puedo participar en la elección de los protectores?",
+   "variantes": [
+    "proponer otro tapón",
+    "consulta de protectores",
+    "delegados y ruido",
+    "probar modelos",
+    "opinar sobre EPI"
+   ],
+   "respuesta": "La empresa debe consultar a los trabajadores o a sus delegados sobre la elección de protectores y las medidas contra el ruido. Traslada tus sugerencias a PRL."
+  },
+  {
+   "n": 567,
+   "pregunta": "¿Y el ruido fuera del trabajo?",
+   "variantes": [
+    "auriculares en casa",
+    "discotecas",
+    "bricolaje",
+    "moto",
+    "cuidar la audición"
+   ],
+   "respuesta": "También daña: música alta con auriculares, conciertos o herramientas en casa. Dale descanso al oído y protégete."
+  },
+  {
+   "n": 568,
+   "pregunta": "¿Tengo tiempo para asearme antes de comer y de salir?",
+   "variantes": [
+    "diez minutos de aseo",
+    "tiempo para lavarme",
+    "puedo salir antes a ducharme",
+    "aseo en horario",
+    "antes del bocadillo"
+   ],
+   "respuesta": "Sí: donde hay riesgo biológico dispones, dentro de la jornada, de 10 minutos antes de la comida y otros 10 antes de dejar el trabajo para tu aseo."
+  },
+  {
+   "n": 571,
+   "pregunta": "¿Puedo salir a fumar o al coche con la ropa de trabajo?",
+   "variantes": [
+    "salir con las botas",
+    "ir al parking con el uniforme",
+    "comer con el delantal",
+    "fumar con la bata",
+    "ropa fuera de planta"
+   ],
+   "respuesta": "No: la ropa y los EPI que puedan estar contaminados no deben salir de las zonas de trabajo."
+  },
+  {
+   "n": 572,
+   "pregunta": "¿Qué debe haber en los aseos cuando hay riesgo biológico?",
+   "variantes": [
+    "no hay jabón",
+    "falta desinfectante",
+    "lavaojos en el aseo",
+    "antiséptico para heridas",
+    "aseos sucios"
+   ],
+   "respuesta": "Aseos adecuados con productos para lavar los ojos y antisépticos para la piel. Si falta jabón, papel o antiséptico, avisa."
+  },
+  {
+   "n": 573,
+   "pregunta": "¿Qué significa la señal de peligro biológico?",
+   "variantes": [
+    "símbolo biológico",
+    "triángulo amarillo con tres círculos",
+    "contenedor señalizado",
+    "cartel de biopeligro",
+    "zona de riesgo"
+   ],
+   "respuesta": "Avisa de que puede haber microorganismos que causen infección. Entra solo si tu trabajo lo requiere y sigue las normas de higiene y EPI."
+  },
+  {
+   "n": 574,
+   "pregunta": "¿Qué son los grupos 1 a 4 de agentes biológicos?",
+   "variantes": [
+    "clasificación de microorganismos",
+    "qué grupo es la brucela",
+    "niveles de riesgo biológico",
+    "grupo 3",
+    "agentes peligrosos"
+   ],
+   "respuesta": "Una clasificación según su peligro: el grupo 1 es poco probable que cause enfermedad; el 2 puede causarla; el 3 puede ser grave; y el 4 es grave y sin tratamiento habitual. A mayor grupo, más medidas."
+  },
+  {
+   "n": 575,
+   "pregunta": "He tenido un incidente con posible contagio, ¿a quién aviso?",
+   "variantes": [
+    "pinchazo con hueso",
+    "contacto con un absceso",
+    "a quién aviso",
+    "incidente biológico",
+    "me he expuesto"
+   ],
+   "respuesta": "Comunícalo de inmediato a tu superior directo y a PRL, aunque creas que no es nada. Después sigue los pasos de accidente."
+  },
+  {
+   "n": 576,
+   "pregunta": "Encuentro un absceso o una pieza con mal aspecto, ¿qué hago?",
+   "variantes": [
+    "bulto en la carne",
+    "pus en una canal",
+    "pieza infectada",
+    "cuchillo contaminado",
+    "carne con quiste"
+   ],
+   "respuesta": "No lo cortes ni lo toques más de lo necesario. Para, avisa a tu supervisor y a calidad o veterinario, y limpia y desinfecta cuchillo, superficie y guantes según el procedimiento antes de seguir."
+  },
+  {
+   "n": 577,
+   "pregunta": "¿La vacuna tiene que quedar por escrito?",
+   "variantes": [
+    "firmar la vacunación",
+    "documento de vacunas",
+    "consentimiento",
+    "registro de vacuna",
+    "firmar que la quiero"
+   ],
+   "respuesta": "Sí: tanto el ofrecimiento de la vacuna como su aceptación deben constar por escrito."
+  },
+  {
+   "n": 578,
+   "pregunta": "¿Me pueden revisar la salud antes de empezar en un puesto con riesgo biológico?",
+   "variantes": [
+    "reconocimiento inicial",
+    "antes de entrar en matadero",
+    "revisión si un compañero enferma",
+    "pedir revisar resultados",
+    "control periódico"
+   ],
+   "respuesta": "La vigilancia de la salud debe ofrecerse antes de la exposición, después periódicamente y cuando se detecte una infección en alguien con exposición parecida. Puedes pedir la revisión de tus resultados."
+  },
+  {
+   "n": 581,
+   "pregunta": "¿Tienen que decirme cuánto pesa la carga?",
+   "variantes": [
+    "las cajas no ponen el peso",
+    "cuánto pesa este contenedor",
+    "peso en la etiqueta",
+    "lado más pesado",
+    "centro de gravedad"
+   ],
+   "respuesta": "Deben darte indicaciones sobre el peso y, si el contenido está descentrado, sobre el lado más pesado. Si no lo sabes, tantéala antes de levantarla."
+  },
+  {
+   "n": 582,
+   "pregunta": "La caja pesa más de un lado, ¿cómo la cojo?",
+   "variantes": [
+    "carga descompensada",
+    "contenido que se desplaza",
+    "caja desequilibrada",
+    "pieza que se mueve",
+    "agarre difícil"
+   ],
+   "respuesta": "Acerca a tu cuerpo el lado más pesado, agarra firme y levanta sin tirones. Si el contenido se mueve o no la controlas, pide ayuda o usa un medio mecánico."
+  },
+  {
+   "n": 583,
+   "pregunta": "¿La empresa tiene que poner medios para no cargar a mano?",
+   "variantes": [
+    "quiero una transpaleta",
+    "no hay carros",
+    "mesa elevadora",
+    "ayudas mecánicas",
+    "todo a pulso"
+   ],
+   "respuesta": "Debe evitar la manipulación manual cuando sea posible, sobre todo con medios mecánicos, y si no, reducir el riesgo. Si falta un carro o transpaleta, pídelo."
+  },
+  {
+   "n": 650,
+   "pregunta": "¿Cuándo se considera que trabajo con pantallas de visualización?",
+   "variantes": [
+    "soy usuario de PVD",
+    "trabajo con ordenador",
+    "cuántas horas cuentan",
+    "uso la pantalla a ratos",
+    "me aplica lo de pantallas"
+   ],
+   "respuesta": "Cuando usas un equipo con pantalla de forma habitual y durante una parte relevante de tu jornada."
+  },
+  {
+   "n": 651,
+   "pregunta": "¿Las pantallas de máquinas, cajas o básculas cuentan?",
+   "variantes": [
+    "pantalla de la báscula",
+    "panel de la máquina",
+    "pantalla de la carretilla",
+    "terminal de pesaje",
+    "caja registradora"
+   ],
+   "respuesta": "No cuentan las pequeñas pantallas de datos o medidas necesarias para usar un equipo, ni los puestos de conducción de vehículos o máquinas."
+  },
+  {
+   "n": 652,
+   "pregunta": "Uso portátil, ¿me aplica también?",
+   "variantes": [
+    "trabajo con portátil",
+    "portátil todo el día",
+    "soporte para portátil",
+    "teclado externo",
+    "pantalla pequeña"
+   ],
+   "respuesta": "Sí, si lo utilizas de forma continuada en tu puesto. En ese caso conviene usar soporte, teclado y ratón independientes."
+  },
+  {
+   "n": 653,
+   "pregunta": "¿Tengo derecho a hacer pausas si estoy con el ordenador?",
+   "variantes": [
+    "descansos de pantalla",
+    "cada cuánto paro",
+    "pausas visuales",
+    "muchas horas seguidas",
+    "puedo levantarme"
+   ],
+   "respuesta": "Si hay riesgo, hay que limitar el tiempo seguido frente a la pantalla: alternando tareas o, si no se puede, con pausas. Organízalo con tu responsable."
+  },
+  {
+   "n": 654,
+   "pregunta": "Se me cansan o me pican los ojos con la pantalla, ¿qué hago?",
+   "variantes": [
+    "vista cansada",
+    "ojos secos",
+    "visión borrosa",
+    "dolor de cabeza con el ordenador",
+    "escozor"
+   ],
+   "respuesta": "Aparta la vista a lo lejos de vez en cuando, parpadea y revisa brillo y reflejos. Si sigue, pide reconocimiento a PRL o DyGP."
+  },
+  {
+   "n": 655,
+   "pregunta": "¿Me tienen que hacer una revisión de la vista por usar pantallas?",
+   "variantes": [
+    "revisión ocular",
+    "oftalmólogo",
+    "reconocimiento por ordenador",
+    "me miran la vista",
+    "examen visual"
+   ],
+   "respuesta": "Deben ofrecerte vigilancia de la salud antes de empezar, después de forma periódica y cuando aparezcan molestias. Si hace falta, incluye un reconocimiento oftalmológico."
+  },
+  {
+   "n": 656,
+   "pregunta": "¿La empresa me paga las gafas para trabajar con pantalla?",
+   "variantes": [
+    "gafas de ordenador",
+    "lentes especiales",
+    "me pagan las gafas",
+    "progresivas",
+    "cristales con filtro"
+   ],
+   "respuesta": "Solo si la vigilancia de la salud demuestra que necesitas una corrección especial para ese trabajo y las gafas normales no sirven. En ese caso es gratis para ti."
+  },
+  {
+   "n": 657,
+   "pregunta": "Tengo reflejos en la pantalla, ¿qué hago?",
+   "variantes": [
+    "brillos en el monitor",
+    "la ventana de frente",
+    "luz en la pantalla",
+    "deslumbramiento",
+    "fluorescente reflejado"
+   ],
+   "respuesta": "Coloca la pantalla de lado respecto a la ventana, ajusta persianas o cortinas y su inclinación. Si no se corrige, avisa a PRL."
+  },
+  {
+   "n": 658,
+   "pregunta": "¿Cómo debe ser la silla de oficina?",
+   "variantes": [
+    "silla rota",
+    "la silla no sube",
+    "respaldo suelto",
+    "pedir silla",
+    "silla incómoda"
+   ],
+   "respuesta": "Estable, regulable en altura y con respaldo reclinable y ajustable. Si la tuya está rota o no se regula, avisa."
+  },
+  {
+   "n": 659,
+   "pregunta": "¿Puedo pedir un reposapiés?",
+   "variantes": [
+    "no llego al suelo",
+    "reposapiés",
+    "pies colgando",
+    "mesa alta",
+    "apoyo para los pies"
+   ],
+   "respuesta": "Sí, se debe poner a disposición de quien lo desee. Pídelo a PRL o a tu responsable."
+  },
+  {
+   "n": 660,
+   "pregunta": "¿Cómo coloco el teclado y el ratón?",
+   "variantes": [
+    "dolor de muñeca con el ratón",
+    "teclado muy al borde",
+    "apoyar las manos",
+    "reposamuñecas",
+    "posición del ratón"
+   ],
+   "respuesta": "El teclado separado de la pantalla y con sitio delante para apoyar manos y antebrazos; el ratón junto a él, sin estirar el brazo."
+  },
+  {
+   "n": 661,
+   "pregunta": "Copio datos de papeles, ¿dónde pongo los documentos?",
+   "variantes": [
+    "atril",
+    "portadocumentos",
+    "albaranes en la mesa",
+    "dolor de cuello al copiar",
+    "papeles y pantalla"
+   ],
+   "respuesta": "En un soporte estable y regulable, cerca de la pantalla, para evitar girar el cuello y cambiar mucho la vista."
+  },
+  {
+   "n": 662,
+   "pregunta": "¿Me tienen que formar para trabajar con pantallas?",
+   "variantes": [
+    "curso de PVD",
+    "formación de oficina",
+    "programa nuevo",
+    "cambio de mesa o equipo",
+    "nadie me explicó cómo sentarme"
+   ],
+   "respuesta": "Sí, antes de empezar y cada vez que tu puesto cambie de forma apreciable."
+  },
+  {
+   "n": 663,
+   "pregunta": "¿Qué pasa si el programa informático va mal o me estresa?",
+   "variantes": [
+    "programa lento",
+    "carga mental",
+    "ritmo que marca el ordenador",
+    "estrés con el sistema",
+    "aplicación complicada"
+   ],
+   "respuesta": "El programa debe adaptarse a la tarea y ser fácil de usar. Si te genera sobrecarga, coméntalo con tu responsable y PRL para que se valore."
+  },
+  {
+   "n": 664,
+   "pregunta": "¿Pueden controlar mi trabajo con el ordenador sin decírmelo?",
+   "variantes": [
+    "monitorizan el ordenador",
+    "control de pulsaciones",
+    "miden mi productividad",
+    "programa espía",
+    "me vigilan la pantalla"
+   ],
+   "respuesta": "No se debe usar ningún sistema de control de tu actividad sin informarte antes y sin consultar a los representantes de los trabajadores."
+  },
+  {
+   "n": 716,
+   "pregunta": "¿Qué tipos de vibraciones hay en el trabajo?",
+   "variantes": [
+    "vibración mano brazo",
+    "cuerpo entero",
+    "qué es la exposición a vibraciones",
+    "vibra el suelo",
+    "vibra la herramienta"
+   ],
+   "respuesta": "Las de mano y brazo, al usar herramientas o máquinas que vibran, y las de cuerpo entero, por ejemplo al conducir carretillas o estar sobre plataformas que vibran."
+  },
+  {
+   "n": 717,
+   "pregunta": "¿Qué daños pueden causar las vibraciones?",
+   "variantes": [
+    "efectos de vibrar",
+    "lumbalgia por carretilla",
+    "daño en las manos",
+    "problemas de circulación",
+    "lesiones por vibración"
+   ],
+   "respuesta": "En manos y brazos, problemas de circulación, nervios, huesos y articulaciones. En todo el cuerpo, sobre todo dolor lumbar y lesiones de columna."
+  },
+  {
+   "n": 718,
+   "pregunta": "Se me duermen o se me ponen blancos los dedos, ¿qué hago?",
+   "variantes": [
+    "hormigueo en las manos",
+    "dedos sin sensibilidad",
+    "dedos blancos con el frío",
+    "manos dormidas por la máquina",
+    "pérdida de fuerza"
+   ],
+   "respuesta": "Avisa pronto a PRL o DyGP y pide valoración médica; di qué herramientas usas. No esperes a que vaya a más."
+  },
+  {
+   "n": 719,
+   "pregunta": "¿Hay un límite de vibraciones permitido?",
+   "variantes": [
+    "valores límite",
+    "cuánto puedo vibrar",
+    "nivel de acción",
+    "m/s2",
+    "máximo de vibración"
+   ],
+   "respuesta": "Sí. Mano y brazo: 2,5 m/s² obliga a actuar y 5 m/s² no se puede superar. Cuerpo entero: 0,5 y 1,15 m/s². Se calcula para una jornada de 8 horas."
+  },
+  {
+   "n": 720,
+   "pregunta": "¿Cómo sé cuánta vibración tiene mi máquina?",
+   "variantes": [
+    "medir vibraciones",
+    "evaluación de vibraciones",
+    "dato del fabricante",
+    "han medido mi carretilla",
+    "informe de vibraciones"
+   ],
+   "respuesta": "La empresa debe evaluarlo y, si hace falta, medirlo, usando también los datos del fabricante. Pregunta a PRL por la evaluación de tu puesto."
+  },
+  {
+   "n": 721,
+   "pregunta": "¿Cómo puedo reducir las vibraciones?",
+   "variantes": [
+    "prevenir vibraciones",
+    "sujetar la herramienta",
+    "descansos",
+    "alternar tareas",
+    "vibrar menos"
+   ],
+   "respuesta": "Usa la herramienta adecuada y bien mantenida, no aprietes más de lo necesario, respeta pausas y rotaciones y mantén las manos calientes y secas."
+  },
+  {
+   "n": 722,
+   "pregunta": "La herramienta o la carretilla vibra más de lo normal, ¿qué hago?",
+   "variantes": [
+    "máquina que tiembla",
+    "asiento roto",
+    "rueda dañada",
+    "sierra desequilibrada",
+    "vibra mucho desde ayer"
+   ],
+   "respuesta": "Deja de usarla si afecta a la seguridad y avisa a mantenimiento. El mantenimiento es una de las medidas para reducir la vibración."
+  },
+  {
+   "n": 723,
+   "pregunta": "¿Los guantes antivibración lo solucionan?",
+   "variantes": [
+    "guantes para vibración",
+    "pedir guantes antivibratorios",
+    "muñequera",
+    "EPI de vibraciones",
+    "con guantes basta"
+   ],
+   "respuesta": "No por sí solos. Lo primero es reducir la vibración en el equipo y el tiempo de uso; los guantes ayudan a mantener las manos secas y calientes, según la evaluación."
+  },
+  {
+   "n": 724,
+   "pregunta": "¿El frío empeora el efecto de las vibraciones?",
+   "variantes": [
+    "cámaras y vibraciones",
+    "manos frías con herramienta",
+    "humedad",
+    "trabajar en frío con sierra",
+    "frío en las manos"
+   ],
+   "respuesta": "Sí. El frío y la humedad agravan el riesgo, así que usa la ropa y guantes adecuados y haz las pausas previstas."
+  },
+  {
+   "n": 725,
+   "pregunta": "La carretilla pega botes en el suelo, ¿puede afectarme?",
+   "variantes": [
+    "baches en el muelle",
+    "dolor de espalda al conducir",
+    "asiento sin amortiguar",
+    "suelo irregular",
+    "transpaleta eléctrica con plataforma"
+   ],
+   "respuesta": "Sí, son vibraciones de cuerpo entero. Ajusta el asiento, baja la velocidad en irregularidades y avisa del estado del suelo o del equipo."
+  },
+  {
+   "n": 726,
+   "pregunta": "¿Me tienen que hacer reconocimiento por vibraciones?",
+   "variantes": [
+    "revisión por vibraciones",
+    "médico y herramientas",
+    "reconocimiento de manos por vibrar",
+    "me corresponde revisión",
+    "vigilancia de la salud vibración"
+   ],
+   "respuesta": "Si la evaluación muestra riesgo o superas los valores de acción, tienes derecho a una vigilancia de la salud adecuada."
+  },
+  {
+   "n": 727,
+   "pregunta": "¿Me tienen que formar sobre vibraciones?",
+   "variantes": [
+    "curso de vibraciones",
+    "información del riesgo",
+    "nadie me explicó",
+    "uso correcto de la herramienta",
+    "formación con carretilla"
+   ],
+   "respuesta": "Sí, si estás expuesto: resultados de la evaluación, riesgos, medidas, forma segura de trabajar y cómo detectar y avisar síntomas."
+  },
+  {
+   "n": 728,
+   "pregunta": "Estoy embarazada y mi puesto tiene vibraciones, ¿qué hago?",
+   "variantes": [
+    "embarazo y vibraciones",
+    "embarazada en la carretilla",
+    "herramientas que vibran embarazada",
+    "puedo conducir embarazada",
+    "riesgo para el embarazo"
+   ],
+   "respuesta": "Comunícalo por escrito a PRL o DyGP cuanto antes para revisar tu puesto."
+  }
+ ]
+}

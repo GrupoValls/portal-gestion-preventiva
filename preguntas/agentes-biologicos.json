@@ -68,9 +68,12 @@
     "beber agua en producción",
     "fumar en el puesto",
     "chicle en el trabajo",
-    "dónde puedo comer"
+    "dónde puedo comer",
+    "comer en el almacén de químicos",
+    "fumar limpiando",
+    "lavarse las manos"
    ],
-   "respuesta": "No, en las zonas con riesgo biológico está prohibido comer, beber y fumar. Hazlo en las zonas habilitadas."
+   "respuesta": "No, en las zonas con riesgo biológico está prohibido comer, beber y fumar; hazlo en las zonas habilitadas. Si usas químicos, lávate las manos antes de comer, beber, fumar o ir al aseo y no guardes comida junto a los productos."
   },
   {
    "n": 195,
@@ -80,9 +83,11 @@
     "ropa sucia del trabajo",
     "quién lava la ropa",
     "llevar la bata a casa",
-    "dónde dejo la ropa de trabajo"
+    "dónde dejo la ropa de trabajo",
+    "me cobran la lavandería",
+    "quién limpia el EPI"
    ],
-   "respuesta": "No. La ropa de trabajo y los EPIs que puedan estar contaminados no se llevan a casa; se dejan separados de la ropa de calle y la empresa se ocupa de lavarlos."
+   "respuesta": "No. La ropa de trabajo y los EPIs que puedan estar contaminados no se llevan a casa; se dejan separados de la ropa de calle y la empresa se ocupa de lavarlos, sin coste para ti."
   },
   {
    "n": 196,
@@ -130,7 +135,7 @@
     "salpicón en la cara",
     "fluidos en los ojos"
    ],
-   "respuesta": "Lava enseguida con agua abundante. Avisa a tu supervisor y a PRL, valorad ir a la mutua o urgencias y rellena el Reporte de accidente."
+   "respuesta": "Lava enseguida con agua abundante. Avisa a tu supervisor y a PRL y valorad ir a la mutua o urgencias. Rellena el Reporte de accidente antes de acudir; si es urgente, hazlo después."
   },
   {
    "n": 201,
@@ -296,9 +301,15 @@
     "Qué revisión me hacen por movimientos repetidos",
     "reconocimiento de manos",
     "revisión de muñecas",
-    "examen de brazos"
+    "examen de brazos",
+    "chequeo completo",
+    "no me miran el colesterol",
+    "por qué esa prueba",
+    "reconocimiento obligatorio",
+    "protocolos médicos",
+    "control por peso"
    ],
-   "respuesta": "Un reconocimiento según los riesgos de tu puesto: historia laboral y clínica y exploración de las zonas afectadas (espalda, brazos, manos, piernas) o control de vacunas si hay riesgo biológico. El médico decide las pruebas."
+   "respuesta": "Un reconocimiento según los riesgos de tu puesto: historia laboral y clínica y exploración de las zonas afectadas (espalda, brazos, manos, piernas) o control de vacunas si hay riesgo biológico. El médico decide las pruebas e indica a qué riesgo responde cada una. En algunos puestos puede ser obligatorio; acude cuando te citen."
   },
   {
    "n": 216,

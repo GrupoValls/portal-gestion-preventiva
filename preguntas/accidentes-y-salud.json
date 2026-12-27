@@ -1,0 +1,1567 @@
+{
+ "preguntas": [
+  {
+   "n": 309,
+   "pregunta": "¿Qué es la incapacidad temporal?",
+   "variantes": [
+    "qué es estar de baja",
+    "qué significa IT",
+    "qué es una baja médica",
+    "incapacidad temporal",
+    "en qué consiste la baja"
+   ],
+   "respuesta": "Es lo que se conoce como estar de baja: recibes asistencia sanitaria y no puedes hacer tu trabajo habitual. La puede causar una enfermedad común, un accidente (de trabajo o no) o una enfermedad profesional."
+  },
+  {
+   "n": 310,
+   "pregunta": "¿Quién me da la baja?",
+   "variantes": [
+    "quién firma la baja",
+    "dónde pido la baja",
+    "la baja me la da la mutua o el médico",
+    "a dónde voy para la baja",
+    "quién puede darme de baja"
+   ],
+   "respuesta": "Si es enfermedad común o accidente fuera del trabajo, tu médico del Servicio Canario de la Salud. Si es accidente de trabajo o enfermedad profesional, el médico de la mutua. Siempre tiene que haber antes un reconocimiento médico."
+  },
+  {
+   "n": 311,
+   "pregunta": "Estoy enfermo, no es del trabajo, ¿qué hago?",
+   "variantes": [
+    "me he puesto malo en casa",
+    "tengo gripe",
+    "no puedo ir a trabajar",
+    "estoy enfermo",
+    "tengo fiebre y no voy"
+   ],
+   "respuesta": "Ve a tu médico de cabecera, que valorará si te da la baja. Avisa cuanto antes a tu responsable de que no puedes ir. Si no es del trabajo, no va por la mutua como accidente."
+  },
+  {
+   "n": 312,
+   "pregunta": "¿Tengo que llevar el parte de baja a la empresa?",
+   "variantes": [
+    "entregar el parte de baja",
+    "dónde llevo la baja",
+    "tengo que mandar el justificante",
+    "el papel de la baja",
+    "presentar la baja"
+   ],
+   "respuesta": "No hace falta entregarlo: el médico te da tu copia y la Seguridad Social comunica a la empresa los datos administrativos. Aun así, avisa enseguida a tu responsable para que pueda organizar el trabajo."
+  },
+  {
+   "n": 313,
+   "pregunta": "¿La empresa sabe qué enfermedad tengo?",
+   "variantes": [
+    "mi jefe ve el diagnóstico",
+    "se enteran de lo que tengo",
+    "privacidad de la baja",
+    "la empresa ve mi enfermedad",
+    "confidencialidad de la baja"
+   ],
+   "respuesta": "No. A la empresa le llegan los datos administrativos de la baja, la confirmación y el alta, no tu diagnóstico. Los datos médicos son confidenciales y solo se usan para controlar el proceso."
+  },
+  {
+   "n": 314,
+   "pregunta": "Creo que voy a estar muy pocos días de baja, ¿cómo va?",
+   "variantes": [
+    "baja de dos o tres días",
+    "baja corta",
+    "baja y alta a la vez",
+    "llega el alta y sigo mal",
+    "baja de menos de cinco días"
+   ],
+   "respuesta": "Si el médico prevé menos de 5 días, te da la baja y el alta en el mismo momento; el alta puede ser el mismo día o hasta 3 días después. Si ese día sigues sin poder trabajar, pide que te reconozcan y podrá confirmar la baja."
+  },
+  {
+   "n": 315,
+   "pregunta": "¿Cada cuánto tengo que ir a revisión si estoy de baja?",
+   "variantes": [
+    "partes de confirmación",
+    "cuándo vuelvo al médico",
+    "cada cuánto renuevo la baja",
+    "revisiones de la baja",
+    "partes semanales"
+   ],
+   "respuesta": "Depende de lo que se prevea que dure. De 5 a 30 días: primera revisión en 7 días como mucho y luego cada 14. De 31 a 60: en 7 días y luego cada 28. Más de 60: en 14 días y luego cada 35. El médico puede citarte antes."
+  },
+  {
+   "n": 316,
+   "pregunta": "¿Quién me da el alta?",
+   "variantes": [
+    "quién me da el alta médica",
+    "el alta la da la mutua",
+    "quién decide que vuelva",
+    "me pueden dar el alta",
+    "alta de la baja"
+   ],
+   "respuesta": "Si es por causa común, el médico del servicio público de salud (también puede hacerlo un inspector médico). Si es por accidente de trabajo o enfermedad profesional, el médico de la mutua."
+  },
+  {
+   "n": 317,
+   "pregunta": "Me han dado el alta, ¿cuándo me incorporo?",
+   "variantes": [
+    "tengo el alta qué hago",
+    "cuándo vuelvo a trabajar",
+    "me han dado el alta hoy",
+    "incorporación después de la baja",
+    "día de vuelta"
+   ],
+   "respuesta": "El alta tiene efectos laborales al día siguiente de que se emite, y ese día debes incorporarte a tu puesto. Avisa a tu responsable en cuanto la tengas."
+  },
+  {
+   "n": 318,
+   "pregunta": "Me dan el alta y creo que no estoy bien, ¿qué puedo hacer?",
+   "variantes": [
+    "no estoy de acuerdo con el alta",
+    "impugnar el alta",
+    "me dieron el alta con dolor",
+    "reclamar el alta médica",
+    "sigo lesionado y me dan el alta"
+   ],
+   "respuesta": "Díselo al médico y pide que quede constancia. El alta se puede reclamar, pero los plazos son muy cortos (unos pocos días), así que infórmate enseguida en tu centro de salud o en la Seguridad Social. Mientras no haya otra decisión, no faltes sin avisar."
+  },
+  {
+   "n": 319,
+   "pregunta": "La mutua dice que mi dolencia no es del trabajo, ¿qué hago?",
+   "variantes": [
+    "la mutua me rechaza",
+    "me mandan al médico de cabecera",
+    "no lo consideran accidente",
+    "reclamar contingencia",
+    "la mutua dice que es enfermedad común"
+   ],
+   "respuesta": "Debe darte un informe explicando el motivo, y te atiende si hay urgencia. Con él vas a tu médico del servicio público. Si no estás de acuerdo, puedes reclamar ante la Seguridad Social (INSS), que decide si es profesional o común. Comunícalo a PRL."
+  },
+  {
+   "n": 320,
+   "pregunta": "¿Qué es la determinación de contingencia?",
+   "variantes": [
+    "cambio de contingencia",
+    "que la baja pase a accidente de trabajo",
+    "contingencia común o profesional",
+    "cómo se decide si es laboral",
+    "reclamar al INSS"
+   ],
+   "respuesta": "Es decidir si una baja viene del trabajo (accidente o enfermedad profesional) o es común. Cambia quién te atiende, quién paga y cuánto cobras. La resuelve el INSS cuando hay desacuerdo."
+  },
+  {
+   "n": 321,
+   "pregunta": "Si tengo un accidente de trabajo, ¿desde cuándo cobro la baja?",
+   "variantes": [
+    "cobro baja por accidente",
+    "quién paga el primer día",
+    "pago por accidente laboral",
+    "me descuentan si me accidento",
+    "prestación por accidente"
+   ],
+   "respuesta": "El día de la baja te lo paga la empresa como salario completo, y desde el día siguiente cobras la prestación. No se te exige haber cotizado antes."
+  },
+  {
+   "n": 322,
+   "pregunta": "Si la baja es por enfermedad común, ¿desde cuándo cobro?",
+   "variantes": [
+    "cobro los tres primeros días",
+    "baja por gripe cuánto cobro",
+    "desde qué día pagan",
+    "me descuentan por estar malo",
+    "pago de enfermedad común"
+   ],
+   "respuesta": "La prestación empieza el cuarto día de baja; del cuarto al decimoquinto la paga la empresa. Los tres primeros días la ley no da prestación: mira lo que diga tu convenio o pregunta a DyGP."
+  },
+  {
+   "n": 323,
+   "pregunta": "¿Cuánto voy a cobrar estando de baja?",
+   "variantes": [
+    "cuánto se cobra de baja",
+    "porcentaje de la baja",
+    "me pagan el 100",
+    "cobro lo mismo de baja",
+    "sueldo estando de baja"
+   ],
+   "respuesta": "Un porcentaje de tu base reguladora, que sale de tu cotización y es distinta si la baja es común o profesional. El importe exacto y los posibles complementos de convenio te los puede confirmar DyGP."
+  },
+  {
+   "n": 324,
+   "pregunta": "¿Necesito haber cotizado un tiempo para cobrar la baja?",
+   "variantes": [
+    "llevo poco trabajando y me pongo malo",
+    "requisitos para cobrar la baja",
+    "soy nuevo y tengo una baja",
+    "mínimo de cotización",
+    "recién contratado de baja"
+   ],
+   "respuesta": "Para enfermedad común se piden 180 días cotizados en los últimos 5 años. Para accidente, sea o no de trabajo, y para enfermedad profesional no se pide ningún periodo previo."
+  },
+  {
+   "n": 325,
+   "pregunta": "¿Cuánto puede durar una baja?",
+   "variantes": [
+    "duración máxima de la baja",
+    "más de un año de baja",
+    "18 meses de baja",
+    "cuánto tiempo puedo estar de baja",
+    "límite de la baja"
+   ],
+   "respuesta": "Hasta 365 días, que se pueden prorrogar otros 180 si se espera que en ese tiempo te cures. El máximo del subsidio son 545 días; después se valora si hay incapacidad permanente."
+  },
+  {
+   "n": 326,
+   "pregunta": "¿Qué pasa cuando llevo un año de baja?",
+   "variantes": [
+    "cumplo 365 días de baja",
+    "prórroga de la baja",
+    "tribunal médico",
+    "el INSS me llama al año",
+    "pasado un año de baja"
+   ],
+   "respuesta": "El control pasa al INSS. Es el único que puede darte el alta, mantener la prórroga o proponer una incapacidad permanente. El médico que te lleva deja de emitir los partes de confirmación."
+  },
+  {
+   "n": 327,
+   "pregunta": "¿Qué es una recaída?",
+   "variantes": [
+    "he vuelto a caer",
+    "otra baja por lo mismo",
+    "me dan de baja otra vez",
+    "recaída de una lesión",
+    "el mismo dolor después del alta"
+   ],
+   "respuesta": "Es una nueva baja por la misma o parecida dolencia dentro de los 180 días siguientes al alta. Cuenta como el mismo proceso, así que los días se suman. Díselo al médico para que la marque como recaída."
+  },
+  {
+   "n": 328,
+   "pregunta": "La mutua me cita a un reconocimiento estando de baja, ¿tengo que ir?",
+   "variantes": [
+    "me llama la mutua de baja",
+    "no puedo ir a la revisión",
+    "cita médica estando de baja",
+    "falté al reconocimiento de la mutua",
+    "me han citado"
+   ],
+   "respuesta": "Sí. Te deben avisar con al menos 4 días hábiles. Si no vas, se suspende el pago de la prestación; tienes 10 días hábiles para justificar la ausencia y, si no lo haces, pierdes el derecho al cobro."
+  },
+  {
+   "n": 329,
+   "pregunta": "Me cita la mutua pero mi baja es por enfermedad común, ¿puede?",
+   "variantes": [
+    "la mutua controla bajas comunes",
+    "por qué me llama Umivale si es gripe",
+    "la mutua puede darme el alta si es común",
+    "control de la baja",
+    "propuesta de alta"
+   ],
+   "respuesta": "Sí. La mutua gestiona también el pago de muchas bajas comunes y puede reconocerte, pedir pruebas y proponer el alta. El alta en ese caso la decide el médico del servicio público. Debe respetar tu intimidad."
+  },
+  {
+   "n": 330,
+   "pregunta": "No puedo ir al reconocimiento al que me han citado, ¿qué hago?",
+   "variantes": [
+    "cambiar la cita de la mutua",
+    "justificar ausencia",
+    "no puedo desplazarme",
+    "me citan con poco tiempo",
+    "aplazar reconocimiento"
+   ],
+   "respuesta": "Justifícalo antes o ese mismo día para que te den otra fecha. Sirve, por ejemplo, un informe de tu médico que desaconseje desplazarte, que te hayan avisado con menos de 4 días hábiles u otra causa suficiente."
+  },
+  {
+   "n": 331,
+   "pregunta": "¿Puedo trabajar en otra cosa mientras estoy de baja?",
+   "variantes": [
+    "hacer chapuzas de baja",
+    "trabajar estando de baja",
+    "ayudar en el bar de un familiar",
+    "segundo trabajo de baja",
+    "autónomo de baja"
+   ],
+   "respuesta": "No. Trabajar por cuenta propia o ajena estando de baja puede hacer que te quiten o anulen la prestación, además de otras consecuencias."
+  },
+  {
+   "n": 332,
+   "pregunta": "¿Qué pasa si no sigo el tratamiento?",
+   "variantes": [
+    "no quiero hacer rehabilitación",
+    "dejo el tratamiento",
+    "falto a rehabilitación",
+    "no quiero operarme",
+    "abandonar la rehabilitación"
+   ],
+   "respuesta": "Si rechazas o abandonas el tratamiento sin una causa razonable, te pueden suspender la prestación. Si tienes dudas o no puedes seguirlo, háblalo con tu médico."
+  },
+  {
+   "n": 333,
+   "pregunta": "¿Puedo perder el cobro de la baja?",
+   "variantes": [
+    "cuándo me quitan la baja",
+    "motivos para no pagar la baja",
+    "suspensión de la prestación",
+    "perder el subsidio",
+    "me pueden retirar el pago"
+   ],
+   "respuesta": "Sí: si la obtienes o mantienes con engaño, si trabajas estando de baja, si abandonas el tratamiento sin motivo o si no acudes a los reconocimientos sin justificarlo. Tampoco se cobra durante huelga o cierre patronal."
+  },
+  {
+   "n": 334,
+   "pregunta": "¿La mutua o el INSS pueden ver mis informes médicos?",
+   "variantes": [
+    "quién ve mi historial",
+    "acceso a mis informes",
+    "protección de datos de la baja",
+    "la mutua ve mi historia clínica",
+    "secreto médico"
+   ],
+   "respuesta": "Los médicos de la mutua, del INSS y de la inspección pueden acceder a los informes y pruebas relacionados con la baja para controlarla. Están obligados a guardar secreto y no pueden usarlos en tu perjuicio."
+  },
+  {
+   "n": 335,
+   "pregunta": "¿Puede el médico de la mutua mandarme al médico de cabecera?",
+   "variantes": [
+    "la mutua me deriva al centro de salud",
+    "no me atienden en la mutua",
+    "me dicen que no es laboral",
+    "informe de la mutua",
+    "me rebotan"
+   ],
+   "respuesta": "Sí, si tras reconocerte y hacer las pruebas necesarias considera que no es del trabajo. Debe entregarte un informe con el diagnóstico y los motivos. En urgencia o riesgo vital te atiende igual."
+  },
+  {
+   "n": 336,
+   "pregunta": "Me dio el alta el INSS y vuelvo a estar mal por lo mismo, ¿quién me da la baja?",
+   "variantes": [
+    "nueva baja después del alta del INSS",
+    "el médico no me quiere dar la baja",
+    "recaída tras tribunal médico",
+    "alta del INSS y sigo mal",
+    "volver a darme de baja"
+   ],
+   "respuesta": "Durante los 180 días siguientes a un alta del INSS, solo su inspección médica puede darte una nueva baja por la misma o parecida dolencia. Acude al INSS con tus informes."
+  },
+  {
+   "n": 337,
+   "pregunta": "Al volver de una baja larga, ¿tengo que hacer algo?",
+   "variantes": [
+    "reconocimiento tras la baja",
+    "vuelvo después de meses",
+    "reincorporación",
+    "vuelvo con limitaciones",
+    "revisión médica al volver",
+    "reconocimiento de retorno",
+    "baja de meses",
+    "después de una operación"
+   ],
+   "respuesta": "Avisa antes de incorporarte: tras una ausencia larga por salud corresponde valorar un reconocimiento de reincorporación, para detectar un posible origen laboral y protegerte, sobre todo si tienes alguna limitación. No retomes tareas que te duelan sin comentarlo."
+  },
+  {
+   "n": 338,
+   "pregunta": "Estoy embarazada, ¿puedo estar de baja al final del embarazo?",
+   "variantes": [
+    "baja semana 39",
+    "baja al final del embarazo",
+    "embarazada a punto de dar a luz",
+    "baja antes del parto",
+    "semana 39 de gestación"
+   ],
+   "respuesta": "Desde la primera jornada de la semana 39 hay una situación especial de incapacidad temporal. Si antes el puesto tiene riesgo, se tramita como riesgo durante el embarazo: comunícalo por escrito a PRL o DyGP cuanto antes."
+  },
+  {
+   "n": 339,
+   "pregunta": "¿Qué es una mutua?",
+   "variantes": [
+    "qué es Umivale",
+    "para qué sirve la mutua",
+    "mutua colaboradora",
+    "qué es la mutua de trabajo",
+    "es un seguro"
+   ],
+   "respuesta": "Es una asociación privada de empresas, sin ánimo de lucro y controlada por el Ministerio, que colabora con la Seguridad Social. Atiende los accidentes de trabajo y enfermedades profesionales, y gestiona sus pagos. La nuestra es Umivale (quien venga por ETT tiene la de su ETT)."
+  },
+  {
+   "n": 340,
+   "pregunta": "¿De qué se encarga la mutua?",
+   "variantes": [
+    "funciones de la mutua",
+    "qué cubre la mutua",
+    "qué hace Umivale",
+    "la mutua paga las bajas",
+    "servicios de la mutua"
+   ],
+   "respuesta": "De la asistencia sanitaria y rehabilitación por accidentes de trabajo y enfermedades profesionales, de sus prestaciones, del pago de muchas bajas por causa común, de las prestaciones por riesgo en el embarazo y la lactancia, y de actividades para prevenir esos daños."
+  },
+  {
+   "n": 341,
+   "pregunta": "¿Qué se considera accidente de trabajo?",
+   "variantes": [
+    "qué es accidente laboral",
+    "cuándo es accidente de trabajo",
+    "definición de accidente",
+    "esto cuenta como accidente",
+    "lesión en el trabajo"
+   ],
+   "respuesta": "Toda lesión corporal que sufras por tu trabajo o mientras lo haces. Muy importante el horario de trabajo: lo que ocurre en el lugar de trabajo y dentro de tu horario se presume laboral, salvo que se demuestre lo contrario. Comunícalo en el momento, dentro de tu horario."
+  },
+  {
+   "n": 342,
+   "pregunta": "Me ha dado un infarto o un mareo fuerte trabajando, ¿es accidente?",
+   "variantes": [
+    "infarto en el trabajo",
+    "ictus trabajando",
+    "me desmayé en el puesto",
+    "enfermedad repentina en el trabajo",
+    "dolor en el pecho trabajando"
+   ],
+   "respuesta": "Lo primero, 112. Las lesiones que aparecen en el lugar y tiempo de trabajo se presumen accidente de trabajo, también algunas como un infarto, salvo que se pruebe lo contrario. Comunícalo para que se valore."
+  },
+  {
+   "n": 343,
+   "pregunta": "Me accidenté haciendo una tarea que no es la mía, ¿cuenta?",
+   "variantes": [
+    "ayudando en otra sección",
+    "hacía el trabajo de otro",
+    "no era mi puesto",
+    "me mandaron a otra cosa",
+    "me lesioné fuera de mis funciones"
+   ],
+   "respuesta": "Sí, si la hacías por orden de la empresa o por iniciativa tuya en interés del buen funcionamiento. Aun así, no hagas tareas para las que no estés formado o autorizado."
+  },
+  {
+   "n": 344,
+   "pregunta": "Me he lesionado ayudando o rescatando a un compañero, ¿es accidente?",
+   "variantes": [
+    "salvando a un compañero",
+    "me hice daño socorriendo",
+    "ayudando en una emergencia",
+    "herido al rescatar",
+    "auxiliando a alguien"
+   ],
+   "respuesta": "Sí, los actos de salvamento relacionados con el trabajo se consideran accidente de trabajo. Antes de ayudar, protégete tú y avisa al 112."
+  },
+  {
+   "n": 345,
+   "pregunta": "Si el accidente fue culpa mía por un despiste, ¿sigue siendo de trabajo?",
+   "variantes": [
+    "fue por mi culpa",
+    "me despisté",
+    "no hice bien la tarea",
+    "pierdo la cobertura si fue culpa mía",
+    "imprudencia del trabajador"
+   ],
+   "respuesta": "Sí. La imprudencia profesional, la que viene de la costumbre y la confianza al trabajar, no quita el carácter laboral. Solo quedan fuera el daño provocado a propósito y la imprudencia temeraria."
+  },
+  {
+   "n": 346,
+   "pregunta": "Me hizo daño un compañero o una persona de fuera, ¿es accidente de trabajo?",
+   "variantes": [
+    "un compañero me golpeó sin querer",
+    "me atropelló otro con la transpaleta",
+    "culpa de un tercero",
+    "me lesionó alguien de fuera",
+    "accidente causado por otro"
+   ],
+   "respuesta": "Puede serlo: que la culpa sea del empresario, de un compañero o de un tercero no impide que sea accidente de trabajo, siempre que tenga relación con el trabajo. Avisa a tu supervisor y rellena el reporte."
+  },
+  {
+   "n": 347,
+   "pregunta": "Ya tenía una lesión y se ha agravado por un accidente, ¿cuenta?",
+   "variantes": [
+    "lesión antigua que empeora",
+    "ya estaba operado y me golpeo",
+    "se me ha agravado",
+    "recaída por golpe en el trabajo",
+    "dolencia previa"
+   ],
+   "respuesta": "Sí. Las dolencias anteriores que empeoran a consecuencia de un accidente de trabajo se consideran parte del accidente. Cuenta al médico lo que ya tenías."
+  },
+  {
+   "n": 348,
+   "pregunta": "¿Qué diferencia hay entre accidente de trabajo y enfermedad profesional?",
+   "variantes": [
+    "accidente o enfermedad profesional",
+    "en qué se distinguen",
+    "es accidente o enfermedad",
+    "tendinitis es accidente",
+    "diferencia entre los dos"
+   ],
+   "respuesta": "El accidente suele ser algo puntual (un corte, un golpe, una caída). La enfermedad profesional aparece por la exposición en el trabajo y debe estar en el cuadro oficial, por la actividad y el agente que se indican."
+  },
+  {
+   "n": 349,
+   "pregunta": "Tengo una enfermedad causada por el trabajo pero no está en la lista, ¿qué pasa?",
+   "variantes": [
+    "enfermedad no incluida en el cuadro",
+    "enfermedad por el trabajo no reconocida",
+    "no aparece como enfermedad profesional",
+    "cómo demuestro que es del trabajo",
+    "enfermedad del trabajo"
+   ],
+   "respuesta": "Puede reconocerse como accidente de trabajo si se demuestra que la causa fue exclusivamente el trabajo. Lleva tus informes médicos y comunícalo a PRL."
+  },
+  {
+   "n": 350,
+   "pregunta": "¿Qué es una enfermedad común?",
+   "variantes": [
+    "qué es contingencia común",
+    "enfermedad normal",
+    "gripe es enfermedad común",
+    "qué no es del trabajo",
+    "accidente no laboral"
+   ],
+   "respuesta": "Cualquier alteración de la salud que no sea accidente de trabajo ni enfermedad profesional. De ella se ocupa el servicio público de salud."
+  },
+  {
+   "n": 351,
+   "pregunta": "Una insolación o un golpe de calor trabajando, ¿es accidente?",
+   "variantes": [
+    "golpe de calor",
+    "insolación descargando",
+    "me cayó un rayo",
+    "mareo por calor",
+    "calor en el exterior"
+   ],
+   "respuesta": "Sí puede serlo: la insolación, el rayo y fenómenos parecidos no se consideran ajenos al trabajo. Si hay confusión, piel muy caliente o desmayo, llama al 112."
+  },
+  {
+   "n": 352,
+   "pregunta": "¿Tengo que pagar algo por la atención de la mutua?",
+   "variantes": [
+    "cuánto cuesta la mutua",
+    "pago la rehabilitación",
+    "la mutua es gratis",
+    "me cobran en Umivale",
+    "quién paga las pruebas"
+   ],
+   "respuesta": "No. La asistencia por accidente de trabajo o enfermedad profesional, incluida la rehabilitación, está dentro de la cobertura de la Seguridad Social que gestiona la mutua."
+  },
+  {
+   "n": 353,
+   "pregunta": "¿Qué es el recargo de prestaciones?",
+   "variantes": [
+    "recargo por falta de medidas",
+    "qué pasa si la empresa no puso seguridad",
+    "recargo del 30 al 50",
+    "sanción a la empresa por accidente",
+    "indemnización extra"
+   ],
+   "respuesta": "Si un accidente o enfermedad profesional se produce porque faltaban o fallaban medidas de seguridad, las prestaciones económicas suben entre un 30 y un 50 por ciento. Lo paga la empresa infractora y no lo puede cubrir un seguro."
+  },
+  {
+   "n": 354,
+   "pregunta": "¿Qué es la incapacidad permanente?",
+   "variantes": [
+    "qué es una invalidez",
+    "quedo con secuelas",
+    "no voy a poder trabajar más",
+    "incapacidad definitiva",
+    "tribunal médico"
+   ],
+   "respuesta": "Es cuando, después del tratamiento, quedan lesiones o limitaciones graves, comprobables y previsiblemente definitivas que reducen o anulan tu capacidad de trabajar. La valora y decide el INSS."
+  },
+  {
+   "n": 355,
+   "pregunta": "¿Qué grados de incapacidad permanente hay?",
+   "variantes": [
+    "tipos de invalidez",
+    "incapacidad total o absoluta",
+    "qué es la gran incapacidad",
+    "grados de incapacidad",
+    "incapacidad parcial"
+   ],
+   "respuesta": "Parcial, total (no puedes hacer tu profesión habitual pero sí otra), absoluta (ningún trabajo) y gran incapacidad (además necesitas ayuda de otra persona)."
+  },
+  {
+   "n": 356,
+   "pregunta": "¿Qué se cobra por una incapacidad permanente?",
+   "variantes": [
+    "cuánto se cobra por invalidez",
+    "pensión por incapacidad",
+    "indemnización por incapacidad parcial",
+    "pensión vitalicia",
+    "paga por secuelas"
+   ],
+   "respuesta": "Depende del grado: en la parcial, un pago único; en la total, una pensión vitalicia; en la absoluta, también vitalicia; y en la gran incapacidad, la pensión más un complemento para quien te atienda. La cuantía la calcula el INSS."
+  },
+  {
+   "n": 357,
+   "pregunta": "Me ha quedado una secuela pero puedo trabajar, ¿me corresponde algo?",
+   "variantes": [
+    "cicatriz por accidente",
+    "perdí un trozo de dedo",
+    "lesiones no invalidantes",
+    "indemnización por baremo",
+    "secuela leve"
+   ],
+   "respuesta": "Las lesiones o deformidades definitivas por accidente de trabajo o enfermedad profesional que no llegan a incapacidad pueden indemnizarse una sola vez según un baremo oficial. Consulta a la mutua."
+  },
+  {
+   "n": 358,
+   "pregunta": "Si me reconocen una incapacidad total, ¿pierdo el trabajo?",
+   "variantes": [
+    "me echan por incapacidad",
+    "puedo seguir trabajando con invalidez",
+    "adaptación del puesto por incapacidad",
+    "cambio de puesto por incapacidad",
+    "incapacidad y empleo"
+   ],
+   "respuesta": "No siempre. La empresa puede adaptar tu puesto o destinarte a otro; en ese caso la pensión se suspende mientras desempeñes un puesto incompatible con ella. Habla con DyGP y PRL."
+  },
+  {
+   "n": 359,
+   "pregunta": "Se me ha acabado el plazo máximo de baja, ¿qué ocurre?",
+   "variantes": [
+    "llevo 545 días de baja",
+    "18 meses de baja y ahora qué",
+    "fin del subsidio",
+    "prolongación de efectos",
+    "calificación de incapacidad"
+   ],
+   "respuesta": "A los 545 días se revisa tu estado para decidir si hay incapacidad permanente, en un plazo máximo de 90 días, que puede alargarse si todavía se espera recuperación. Mientras tanto se prolongan los efectos económicos."
+  },
+  {
+   "n": 360,
+   "pregunta": "¿Hay que haber cotizado para que me cubra un accidente de trabajo?",
+   "variantes": [
+    "me accidento el primer día",
+    "soy nuevo y me lesiono",
+    "cobertura desde el primer día",
+    "llevo una semana y me accidento",
+    "cotización mínima accidente"
+   ],
+   "respuesta": "No se exige ningún periodo previo para las prestaciones por accidente o enfermedad profesional. Te cubre desde el primer día si estás dado de alta."
+  },
+  {
+   "n": 362,
+   "pregunta": "¿Qué es la prestación por riesgo durante el embarazo o la lactancia?",
+   "variantes": [
+    "riesgo en el embarazo quién paga",
+    "suspensión por embarazo",
+    "lactancia y puesto con riesgo",
+    "la mutua y el embarazo",
+    "baja por riesgo"
+   ],
+   "respuesta": "Es la que se cobra cuando tu puesto supone un riesgo para el embarazo o la lactancia y no se puede adaptar ni cambiar. La gestiona la mutua. Primero comunícalo por escrito a PRL o DyGP."
+  },
+  {
+   "n": 363,
+   "pregunta": "¿La mutua puede hacer prevención en la empresa?",
+   "variantes": [
+    "la mutua es el servicio de prevención",
+    "diferencia entre Umivale y Quirón",
+    "la mutua da cursos",
+    "quién lleva la prevención",
+    "mutua y servicio de prevención"
+   ],
+   "respuesta": "Sí, puede desarrollar actividades para prevenir accidentes de trabajo y enfermedades profesionales. No sustituye al servicio de prevención (en nuestro caso, Quirón) ni las obligaciones de la empresa."
+  },
+  {
+   "n": 364,
+   "pregunta": "¿Puedo elegir yo la mutua?",
+   "variantes": [
+    "cambiar de mutua",
+    "no quiero ir a Umivale",
+    "quién elige la mutua",
+    "reclamar a la mutua",
+    "queja de la mutua"
+   ],
+   "respuesta": "No. La mutua la elige la empresa y cubre a toda su plantilla. Si tienes una queja sobre la atención, puedes presentar una reclamación a la mutua y comentarlo a PRL."
+  },
+  {
+   "n": 365,
+   "pregunta": "¿Puede la empresa mandarme a la mutua sin que sea del trabajo?",
+   "variantes": [
+    "ir a la mutua por una gripe",
+    "la mutua atiende cualquier cosa",
+    "dolor de muelas a la mutua",
+    "me atienden si no es laboral",
+    "para qué voy a la mutua"
+   ],
+   "respuesta": "La mutua atiende lo que viene del trabajo y controla el pago de bajas comunes. Si no es laboral, tu tratamiento es con el servicio público de salud. En urgencia o duda sobre el origen, te valoran igualmente."
+  },
+  {
+   "n": 366,
+   "pregunta": "Si la empresa incumple la seguridad, ¿solo hay recargo?",
+   "variantes": [
+    "responsabilidad de la empresa por accidente",
+    "puedo reclamar además",
+    "consecuencias penales",
+    "la empresa responde",
+    "indemnización civil"
+   ],
+   "respuesta": "No. El recargo es independiente y compatible con otras responsabilidades, incluidas sanciones, indemnizaciones y, en casos graves, responsabilidad penal."
+  },
+  {
+   "n": 367,
+   "pregunta": "¿Las enfermedades que aparecen como complicación de un accidente cuentan?",
+   "variantes": [
+    "infección de una herida del trabajo",
+    "complicación de la operación",
+    "infección en el hospital",
+    "empeora la herida",
+    "secuelas del accidente"
+   ],
+   "respuesta": "Sí. Las complicaciones derivadas del propio accidente, o contraídas en el lugar donde te curan, forman parte del accidente de trabajo. Comunícalo al médico de la mutua."
+  },
+  {
+   "n": 368,
+   "pregunta": "Sufrí un accidente yendo a una gestión sindical, ¿cuenta?",
+   "variantes": [
+    "delegado sindical accidente",
+    "horas sindicales",
+    "accidente del comité de empresa",
+    "delegado de personal",
+    "yendo a reunión sindical"
+   ],
+   "respuesta": "Los accidentes que se sufren al desempeñar cargos electivos sindicales, y al ir o volver del lugar donde se ejercen, se consideran de trabajo."
+  },
+  {
+   "n": 369,
+   "pregunta": "¿Qué es el cuadro de enfermedades profesionales?",
+   "variantes": [
+    "lista de enfermedades profesionales",
+    "dónde sale qué es enfermedad profesional",
+    "cuadro oficial",
+    "qué enfermedades reconocen",
+    "lista del trabajo"
+   ],
+   "respuesta": "Es la lista oficial del RD 1299/2006 con las enfermedades que se reconocen como profesionales, el agente que las causa y las actividades en las que pueden producirse. Tiene además una lista complementaria de enfermedades que se sospechan de origen laboral."
+  },
+  {
+   "n": 370,
+   "pregunta": "¿Qué tipos de enfermedades profesionales hay?",
+   "variantes": [
+    "grupos de enfermedades profesionales",
+    "clasificación",
+    "cuántos tipos hay",
+    "categorías de enfermedades",
+    "grupos del cuadro"
+   ],
+   "respuesta": "Según el RD 1299/2006 hay seis grupos: por agentes químicos; por agentes físicos (ruido, vibraciones, posturas, movimientos repetidos); por agentes biológicos; por inhalación de otras sustancias; de la piel; y por agentes cancerígenos."
+  },
+  {
+   "n": 371,
+   "pregunta": "¿Quién decide si mi enfermedad es profesional?",
+   "variantes": [
+    "quién reconoce la enfermedad profesional",
+    "la mutua decide",
+    "la empresa puede reconocerla",
+    "quién la califica",
+    "quién certifica que es del trabajo"
+   ],
+   "respuesta": "La califica la entidad que cubre las contingencias profesionales: el INSS o la mutua, según el caso. No lo decide la empresa ni basta con que lo opine tu médico."
+  },
+  {
+   "n": 372,
+   "pregunta": "El médico sospecha que mi enfermedad es del trabajo, ¿qué pasa?",
+   "variantes": [
+    "sospecha de enfermedad profesional",
+    "mi médico dice que es laboral",
+    "comunicación de sospecha",
+    "cómo se inicia el estudio",
+    "el médico del reconocimiento lo ve"
+   ],
+   "respuesta": "Los médicos del sistema público y del servicio de prevención deben comunicar la sospecha para que se estudie y se califique. Lleva tus informes y explica qué tareas haces."
+  },
+  {
+   "n": 373,
+   "pregunta": "El ruido de la sala, ¿puede dejarme sordo?",
+   "variantes": [
+    "pérdida de audición",
+    "hipoacusia",
+    "pitido en los oídos",
+    "me quedo sordo con las máquinas",
+    "el ruido daña"
+   ],
+   "respuesta": "La sordera por ruido es enfermedad profesional en trabajos con un nivel diario de 80 decibelios o más. Usa el protector auditivo donde esté señalizado, no te lo quites a ratos y haz tus audiometrías."
+  },
+  {
+   "n": 374,
+   "pregunta": "¿El túnel carpiano es enfermedad profesional?",
+   "variantes": [
+    "me reconocen el túnel carpiano",
+    "carpiano por el cuchillo",
+    "es del trabajo el carpiano",
+    "muñeca de carnicero",
+    "operación de carpiano y trabajo"
+   ],
+   "respuesta": "Sí, está en el cuadro por movimientos repetidos o mantenidos de muñeca y agarre, y cita expresamente a carniceros y matarifes. Si notas hormigueo o manos dormidas, avisa: el reconocimiento lo tiene que confirmar."
+  },
+  {
+   "n": 375,
+   "pregunta": "¿La epicondilitis o codo de tenista es enfermedad profesional?",
+   "variantes": [
+    "codo de carnicero",
+    "dolor de codo reconocido",
+    "epitrocleitis",
+    "tendinitis de codo del trabajo",
+    "codo de golfista"
+   ],
+   "respuesta": "Sí, cuando hay giros repetidos del antebrazo contra resistencia o flexión y extensión forzada de muñeca. El cuadro pone como ejemplo a los carniceros."
+  },
+  {
+   "n": 376,
+   "pregunta": "¿La tendinitis del hombro puede ser enfermedad profesional?",
+   "variantes": [
+    "manguito rotador reconocido",
+    "hombro del trabajo",
+    "dolor de hombro enfermedad profesional",
+    "rotura de supraespinoso",
+    "brazos en alto"
+   ],
+   "respuesta": "Sí, la del manguito de los rotadores en trabajos con los codos elevados, levantando y alcanzando, o con el brazo mucho tiempo abierto o hacia delante."
+  },
+  {
+   "n": 377,
+   "pregunta": "¿El dedo en resorte o la tendinitis del pulgar se reconocen?",
+   "variantes": [
+    "dedo en gatillo enfermedad profesional",
+    "De Quervain",
+    "tendinitis del pulgar del trabajo",
+    "tenosinovitis reconocida",
+    "dedo enganchado"
+   ],
+   "respuesta": "Sí: la tendinitis de De Quervain (pulgar) y el dedo en resorte están en el cuadro, ligados a agarrar fuerte con giros repetidos de la mano o a la muñeca forzada."
+  },
+  {
+   "n": 378,
+   "pregunta": "¿La lesión de rodilla puede ser enfermedad profesional?",
+   "variantes": [
+    "menisco del trabajo",
+    "bursitis de rodilla",
+    "rodilla por agacharme",
+    "rotura de menisco enfermedad profesional",
+    "cuclillas"
+   ],
+   "respuesta": "Algunas sí: la bursitis por estar habitualmente de rodillas y las lesiones de menisco por estar mucho tiempo en cuclillas. Depende de que tu trabajo tenga esa exposición."
+  },
+  {
+   "n": 379,
+   "pregunta": "¿El dolor de espalda o la hernia discal es enfermedad profesional?",
+   "variantes": [
+    "hernia por cargar",
+    "lumbalgia enfermedad profesional",
+    "la espalda se reconoce",
+    "hernia discal del trabajo",
+    "lumbago"
+   ],
+   "respuesta": "No figuran como tal en el cuadro principal. La lista complementaria sospecha las lesiones de disco por vibración de todo el cuerpo. Si aparece por un esfuerzo concreto en el trabajo, puede ser accidente de trabajo: avisa el mismo día."
+  },
+  {
+   "n": 380,
+   "pregunta": "¿Las enfermedades por herramientas que vibran se reconocen?",
+   "variantes": [
+    "vibraciones de la sierra",
+    "dedos blancos",
+    "taladro y manos",
+    "radial y dolor",
+    "enfermedad por vibración"
+   ],
+   "respuesta": "Sí. Las vibraciones de mano y brazo pueden causar daños en la circulación, los huesos y las articulaciones, por ejemplo con taladros, pulidoras, esmeriles o sierras mecánicas."
+  },
+  {
+   "n": 381,
+   "pregunta": "¿Las infecciones que transmiten los animales son enfermedad profesional?",
+   "variantes": [
+    "zoonosis reconocida",
+    "infección por la carne",
+    "enfermedad por animales",
+    "me contagié de la carne",
+    "infección de matadero"
+   ],
+   "respuesta": "Sí. Las infecciosas transmitidas por animales, sus productos o cadáveres se reconocen, entre otros, en mataderos, carnicerías, matarifes y manipulación de despojos."
+  },
+  {
+   "n": 382,
+   "pregunta": "Me salió una infección por un corte con un cuchillo de carne, ¿cómo se trata a efectos legales?",
+   "variantes": [
+    "herida infectada",
+    "panadizo por pinchazo",
+    "corte que se pone rojo",
+    "infección tras cortarme",
+    "mano hinchada después de un corte"
+   ],
+   "respuesta": "Comunica el corte en el momento y rellena el reporte: así queda ligado al trabajo como accidente. Si aparece fiebre, hinchazón o enrojecimiento, ve a la mutua o a urgencias y di que manipulas carne."
+  },
+  {
+   "n": 383,
+   "pregunta": "¿El amoníaco de las instalaciones de frío puede causar enfermedad profesional?",
+   "variantes": [
+    "respirar amoníaco",
+    "intoxicación por amoníaco",
+    "enfermedad por refrigerante",
+    "amoniaco en cámaras",
+    "efectos del amoníaco"
+   ],
+   "respuesta": "Sí, el amoníaco está en el cuadro, incluido el uso como refrigerante en la fabricación de hielo. Ante olor fuerte o una fuga, sal, avisa y sigue las instrucciones de emergencia."
+  },
+  {
+   "n": 384,
+   "pregunta": "¿El asma por el trabajo se reconoce?",
+   "variantes": [
+    "asma profesional",
+    "alergia respiratoria del trabajo",
+    "me ahogo trabajando",
+    "tos en el trabajo",
+    "neumonitis"
+   ],
+   "respuesta": "Sí, hay asma y alveolitis alérgica profesionales según el agente al que te expongas. Si la tos, los pitos o el ahogo empeoran en el trabajo y mejoran los días libres, coméntalo en el reconocimiento."
+  },
+  {
+   "n": 385,
+   "pregunta": "Se me irritan las manos con los productos o los guantes, ¿puede ser profesional?",
+   "variantes": [
+    "dermatitis por guantes",
+    "alergia al látex",
+    "eccema en las manos",
+    "manos agrietadas por el detergente",
+    "alergia a productos de limpieza"
+   ],
+   "respuesta": "Las enfermedades de la piel por sustancias del trabajo tienen su propio grupo. Avisa a PRL, no cambies de producto o guante por tu cuenta y pide que lo valoren."
+  },
+  {
+   "n": 386,
+   "pregunta": "¿El frío de las cámaras causa enfermedades profesionales?",
+   "variantes": [
+    "enfermedad por trabajar en frío",
+    "congelación",
+    "bronquitis por las cámaras",
+    "frío reconocido",
+    "sabañones"
+   ],
+   "respuesta": "Las enfermedades por frío están en la lista complementaria de sospecha, no en el cuadro principal. Usa la ropa de frío, haz las pausas y avisa si notas dedos blancos, entumecimiento o dolor."
+  },
+  {
+   "n": 387,
+   "pregunta": "¿Qué es la lista complementaria de enfermedades?",
+   "variantes": [
+    "anexo 2",
+    "enfermedades sospechosas",
+    "enfermedades que no están pero pueden entrar",
+    "lista de sospecha",
+    "futuras enfermedades profesionales"
+   ],
+   "respuesta": "Es el anexo de enfermedades cuyo origen profesional se sospecha y que podrían incluirse en el cuadro más adelante. Los médicos deben comunicar los casos para estudiarlos."
+  },
+  {
+   "n": 388,
+   "pregunta": "¿Quién hace el parte de enfermedad profesional?",
+   "variantes": [
+    "quién tramita la enfermedad profesional",
+    "tengo que rellenar yo el parte",
+    "el parte lo hace la empresa",
+    "quién lo declara",
+    "papeles de enfermedad profesional"
+   ],
+   "respuesta": "La mutua o la entidad que cubra las contingencias profesionales. La empresa tiene que facilitar la información que le pidan. Tú no tienes que rellenarlo."
+  },
+  {
+   "n": 389,
+   "pregunta": "Si tengo síntomas pero aún no está claro, ¿me pueden dar baja para estudiarlo?",
+   "variantes": [
+    "periodo de observación",
+    "baja mientras me estudian",
+    "baja por sospecha",
+    "diagnóstico pendiente",
+    "observación por enfermedad"
+   ],
+   "respuesta": "Sí, existe el periodo de observación por enfermedad profesional: si el médico prescribe la baja mientras estudia el caso, dura hasta 180 días, prorrogables otros 180."
+  },
+  {
+   "n": 390,
+   "pregunta": "¿Las enfermedades por cancerígenos están incluidas?",
+   "variantes": [
+    "cáncer profesional",
+    "productos cancerígenos",
+    "amianto",
+    "cáncer por el trabajo",
+    "sustancias peligrosas a largo plazo"
+   ],
+   "respuesta": "Sí, tienen un grupo propio con los agentes y las actividades. Si trabajas o has trabajado con un producto marcado como cancerígeno, consulta su ficha de seguridad y a PRL."
+  },
+  {
+   "n": 391,
+   "pregunta": "¿Me pueden reconocer una enfermedad de un trabajo anterior?",
+   "variantes": [
+    "enfermedad de otra empresa",
+    "lo cogí en mi trabajo anterior",
+    "antes trabajaba en otra cosa",
+    "enfermedad que aparece años después",
+    "historial laboral"
+   ],
+   "respuesta": "Puede ocurrir: en la declaración se recogen la ocupación anterior y el tiempo en ella cuando se cree que la enfermedad empezó ahí. Informa de tus trabajos previos."
+  },
+  {
+   "n": 392,
+   "pregunta": "¿Que mi trabajo salga en la lista significa que me la reconocen seguro?",
+   "variantes": [
+    "se reconoce automáticamente",
+    "por ser carnicero me la dan",
+    "basta con el diagnóstico",
+    "requisitos para el reconocimiento",
+    "qué tienen que comprobar"
+   ],
+   "respuesta": "No automáticamente. Hay que tener el diagnóstico y que tu trabajo exponga de verdad al agente indicado; lo comprueba la mutua o el INSS con la evaluación de riesgos y el estudio del caso."
+  },
+  {
+   "n": 393,
+   "pregunta": "¿Cómo puedo prevenir las enfermedades profesionales?",
+   "variantes": [
+    "evitar enfermedades del trabajo",
+    "cómo cuidarme",
+    "prevención de lesiones crónicas",
+    "qué hago para no enfermar",
+    "protegerme a largo plazo"
+   ],
+   "respuesta": "Usa los EPIs, respeta pausas y rotaciones, usa las ayudas mecánicas, mantén afiladas las herramientas, acude a los reconocimientos y avisa de las primeras molestias sin esperar a que vayan a más."
+  },
+  {
+   "n": 394,
+   "pregunta": "¿Puedo consultar si mi puesto tiene riesgo de enfermedad profesional?",
+   "variantes": [
+    "riesgos de mi puesto a largo plazo",
+    "qué enfermedades puedo coger",
+    "mi puesto es peligroso para la salud",
+    "protocolos médicos",
+    "a qué estoy expuesto"
+   ],
+   "respuesta": "Sí. Pide a PRL la información y la evaluación de riesgos de tu puesto: ahí están los agentes a los que te expones y los protocolos de vigilancia de la salud que te tocan."
+  },
+  {
+   "n": 395,
+   "pregunta": "¿La lista de enfermedades profesionales puede cambiar?",
+   "variantes": [
+    "se actualiza el cuadro",
+    "pueden añadir enfermedades",
+    "cambios en la lista",
+    "nuevas enfermedades profesionales",
+    "lista europea"
+   ],
+   "respuesta": "Sí, el Ministerio puede actualizarla, con informes técnicos previos y también para recoger las que se incorporen a la lista europea. Si hoy una dolencia no está, conviene dejar constancia médica de ella."
+  },
+  {
+   "n": 397,
+   "pregunta": "¿Las malas posturas o la presión mantenida en el codo pueden dar una enfermedad reconocida?",
+   "variantes": [
+    "apoyar el codo",
+    "bulto en el codo",
+    "dedos meñiques dormidos",
+    "nervio cubital",
+    "apoyar en el borde de la mesa"
+   ],
+   "respuesta": "Sí: apoyar mucho tiempo el codo puede causar higroma del codo o compresión del nervio cubital, y ambos están en el cuadro. Evita apoyar codos y muñecas en bordes duros y avisa si se te duermen los dedos."
+  },
+  {
+   "n": 398,
+   "pregunta": "¿Hay enfermedades profesionales por levantar y alcanzar repetidamente?",
+   "variantes": [
+    "colgar piezas en ganchos",
+    "subir cajas arriba",
+    "hombro por alcanzar",
+    "trabajo por encima de la cabeza",
+    "paletizar alto"
+   ],
+   "respuesta": "Sí, la tendinitis crónica del hombro se relaciona con levantar y alcanzar con los codos elevados. Coloca el producto entre la cintura y el hombro, usa plataformas y alterna tareas."
+  },
+  {
+   "n": 399,
+   "pregunta": "¿Qué es el parte de enfermedad profesional?",
+   "variantes": [
+    "qué es CEPROSS",
+    "declaración de enfermedad profesional",
+    "comunicación oficial",
+    "el papel de la enfermedad profesional",
+    "parte EP"
+   ],
+   "respuesta": "Es la comunicación oficial, electrónica, de que a una persona se le ha diagnosticado una enfermedad profesional. Lo elabora la mutua (o la entidad gestora) y queda registrado en el sistema CEPROSS."
+  },
+  {
+   "n": 400,
+   "pregunta": "¿En qué plazo se comunica una enfermedad profesional?",
+   "variantes": [
+    "plazo del parte de enfermedad",
+    "cuánto tardan en declararla",
+    "en cuántos días se notifica",
+    "plazo de la mutua",
+    "cuándo se registra"
+   ],
+   "respuesta": "La comunicación inicial se hace dentro de los 10 días hábiles siguientes al diagnóstico, y el resto de datos en los 5 días hábiles siguientes a esa primera comunicación."
+  },
+  {
+   "n": 401,
+   "pregunta": "¿Qué datos míos aparecen en el parte de enfermedad profesional?",
+   "variantes": [
+    "qué pone el parte",
+    "qué información envían",
+    "datos personales del parte",
+    "qué saben de mí",
+    "contenido del parte"
+   ],
+   "respuesta": "Datos de identificación, contrato y puesto, tiempo en el trabajo, datos de la empresa, datos médicos del diagnóstico y, si hay baja, datos económicos. Son datos protegidos con acceso limitado."
+  },
+  {
+   "n": 402,
+   "pregunta": "¿Quién puede ver la información del parte?",
+   "variantes": [
+    "quién accede al parte",
+    "la inspección lo ve",
+    "confidencialidad del parte",
+    "protección de datos enfermedad",
+    "quién se entera"
+   ],
+   "respuesta": "La Seguridad Social, la autoridad laboral y la Inspección de Trabajo, dentro de sus competencias. Otras entidades solo reciben datos estadísticos."
+  },
+  {
+   "n": 403,
+   "pregunta": "¿Puedo pedir una copia del parte de enfermedad profesional?",
+   "variantes": [
+    "quiero una copia del parte",
+    "me dan el parte en papel",
+    "pedir mi expediente",
+    "dónde consigo el parte",
+    "justificante de enfermedad profesional"
+   ],
+   "respuesta": "Sí. Aunque es electrónico, se puede imprimir en papel cuando lo solicite el trabajador. Pídelo a la mutua que lo ha tramitado."
+  },
+  {
+   "n": 404,
+   "pregunta": "¿Qué tiene que aportar la empresa para el parte?",
+   "variantes": [
+    "qué manda la empresa",
+    "documentación que pide la mutua",
+    "la empresa tiene que colaborar",
+    "datos que da la empresa",
+    "quién envía los datos"
+   ],
+   "respuesta": "La información que tenga y le pida la mutua: puesto, tiempo en él, si hay evaluación de riesgos, información dada al trabajador, reconocimientos médicos y el estudio de las causas. En nuestro caso, DyGP y PRL."
+  },
+  {
+   "n": 405,
+   "pregunta": "¿Qué pasa si la empresa no envía los datos a tiempo?",
+   "variantes": [
+    "la empresa no contesta",
+    "la empresa retrasa el parte",
+    "pueden bloquear mi enfermedad",
+    "no mandan la información",
+    "incumplimiento de la empresa"
+   ],
+   "respuesta": "El parte se tramita igualmente y el incumplimiento se pone en conocimiento de la autoridad competente."
+  },
+  {
+   "n": 406,
+   "pregunta": "¿El parte de enfermedad profesional es lo mismo que la baja?",
+   "variantes": [
+    "declarar sin estar de baja",
+    "enfermedad profesional sin baja",
+    "parte y baja",
+    "si no me dan la baja se declara",
+    "diferencia entre parte y baja"
+   ],
+   "respuesta": "No. Se puede declarar una enfermedad profesional con baja o sin ella. El parte registra la enfermedad; la baja es la que dice que no puedes trabajar."
+  },
+  {
+   "n": 407,
+   "pregunta": "¿Se comunica si vuelvo a recaer de una enfermedad profesional?",
+   "variantes": [
+    "recaída de enfermedad profesional",
+    "vuelve el carpiano",
+    "me vuelve a doler",
+    "segunda baja por lo mismo",
+    "reabrir el caso"
+   ],
+   "respuesta": "Sí. El sistema recoge comunicaciones nuevas, recaídas, cambios y el cierre del proceso. Si vuelven los síntomas, dilo al médico de la mutua."
+  },
+  {
+   "n": 408,
+   "pregunta": "¿Cuándo se cierra el proceso de una enfermedad profesional?",
+   "variantes": [
+    "cierre del parte",
+    "cuándo termina el expediente",
+    "finalización del proceso",
+    "alta de enfermedad profesional",
+    "cierre del caso"
+   ],
+   "respuesta": "Cuando se da la causa de finalización (por ejemplo, el alta), se comunica el cierre en los 5 días hábiles siguientes."
+  },
+  {
+   "n": 409,
+   "pregunta": "Soy de ETT, ¿cómo se declara mi enfermedad profesional?",
+   "variantes": [
+    "enfermedad profesional ETT",
+    "parte si soy temporal",
+    "quién declara si soy de ETT",
+    "subcontratado con enfermedad",
+    "cedido por ETT"
+   ],
+   "respuesta": "La tramita la mutua de tu ETT, y en el parte se indica que trabajas cedido y los datos de la empresa donde prestas servicio. Avisa a tu ETT y también a PRL del centro."
+  },
+  {
+   "n": 410,
+   "pregunta": "Creo que tengo una enfermedad profesional, ¿a quién se lo digo en la empresa?",
+   "variantes": [
+    "cómo inicio el proceso",
+    "qué hago para que me la reconozcan",
+    "a quién aviso",
+    "creo que es del trabajo",
+    "pasos para declararla"
+   ],
+   "respuesta": "Comunícalo a PRL y a tu supervisor, aporta los informes que tengas y pide cita con la mutua para que la valoren. No esperes a que empeore."
+  },
+  {
+   "n": 411,
+   "pregunta": "¿Se investiga por qué he enfermado?",
+   "variantes": [
+    "investigación de la enfermedad",
+    "revisan mi puesto",
+    "me van a preguntar",
+    "estudio de las causas",
+    "cambian algo en el puesto"
+   ],
+   "respuesta": "Sí. Cuando hay un daño a la salud, la empresa debe investigar las causas y revisar las medidas del puesto. PRL te preguntará por tus tareas; tu información ayuda a protegerte a ti y a tus compañeros."
+  },
+  {
+   "n": 412,
+   "pregunta": "¿Me pueden cambiar de puesto por una enfermedad profesional?",
+   "variantes": [
+    "cambio de puesto por enfermedad",
+    "adaptación",
+    "no puedo hacer mi tarea",
+    "restricciones por enfermedad del trabajo",
+    "reubicación"
+   ],
+   "respuesta": "Si el reconocimiento indica que la tarea no es compatible con tu salud, hay que adaptar el puesto o valorar un cambio. Habla con PRL y DyGP y entrega las restricciones del médico."
+  },
+  {
+   "n": 493,
+   "pregunta": "¿Qué es el servicio sanitario de prevención?",
+   "variantes": [
+    "médico del trabajo",
+    "quién hace los reconocimientos",
+    "qué es vigilancia de la salud",
+    "servicio médico de la empresa",
+    "el médico de Quirón"
+   ],
+   "respuesta": "Es la parte del servicio de prevención que vigila la salud de los trabajadores, dirigida por un especialista en Medicina del Trabajo. En nuestro caso, forma parte de Quirón, nuestro servicio de prevención."
+  },
+  {
+   "n": 494,
+   "pregunta": "¿Para qué sirve el médico del trabajo?",
+   "variantes": [
+    "funciones del médico de empresa",
+    "qué hace el servicio médico",
+    "para qué me reconocen",
+    "ayuda del médico del trabajo",
+    "en qué me puede ayudar"
+   ],
+   "respuesta": "Para vigilar tu salud según los riesgos de tu puesto, estudiar si una enfermedad puede tener relación con el trabajo, promover la salud, formar e informar y dar primeros auxilios cuando está presente."
+  },
+  {
+   "n": 495,
+   "pregunta": "¿El médico del trabajo me da la baja o me receta?",
+   "variantes": [
+    "me da la baja el médico de la empresa",
+    "me receta el médico de Quirón",
+    "pedir pastillas al médico del reconocimiento",
+    "diferencia con la mutua",
+    "ir al médico de empresa por gripe"
+   ],
+   "respuesta": "Su función es preventiva: vigilar la salud en relación con el trabajo. La baja por enfermedad común te la da tu médico del servicio público y, por accidente o enfermedad profesional, la mutua."
+  },
+  {
+   "n": 497,
+   "pregunta": "¿El médico del trabajo sabe cuando falto por enfermedad?",
+   "variantes": [
+    "saben mis bajas",
+    "el médico ve por qué falto",
+    "absentismo y médico",
+    "privacidad de mis bajas",
+    "para qué quieren saberlo"
+   ],
+   "respuesta": "El personal sanitario del servicio de prevención debe conocer las enfermedades y las ausencias por salud solo para identificar si tienen relación con los riesgos del trabajo. Están sujetos a confidencialidad."
+  },
+  {
+   "n": 499,
+   "pregunta": "¿Tengo derecho a ver mi historial o resultados?",
+   "variantes": [
+    "pedir mis resultados",
+    "copia del reconocimiento",
+    "no me han mandado la analítica",
+    "historial médico laboral",
+    "dónde pido el informe"
+   ],
+   "respuesta": "Sí, los resultados del reconocimiento son tuyos y puedes pedirlos al servicio sanitario de prevención, que en nuestro caso es Quirón."
+  },
+  {
+   "n": 500,
+   "pregunta": "Creo que mi dolencia viene del trabajo, ¿puedo consultar al médico del trabajo?",
+   "variantes": [
+    "hablar con el médico de prevención",
+    "pedir cita con el médico del trabajo",
+    "creo que es laboral",
+    "estudio de mi caso",
+    "el médico puede comunicarlo"
+   ],
+   "respuesta": "Sí. Coméntaselo y explica tus tareas: debe estudiar la posible relación y, si podría ser enfermedad profesional, comunicarlo. Pide la consulta a través de PRL."
+  },
+  {
+   "n": 501,
+   "pregunta": "¿Cómo pido hablar con el médico fuera del reconocimiento anual?",
+   "variantes": [
+    "cita con medicina del trabajo",
+    "quiero ver al médico",
+    "consulta por un problema de salud",
+    "adelantar el reconocimiento",
+    "solicitar revisión"
+   ],
+   "respuesta": "Pídelo a PRL, explicando que quieres una consulta de vigilancia de la salud. No hace falta que cuentes el motivo médico a tu supervisor."
+  },
+  {
+   "n": 502,
+   "pregunta": "¿El servicio médico puede atenderme si me pasa algo en el trabajo?",
+   "variantes": [
+    "hay enfermería en el centro",
+    "médico en la fábrica",
+    "a quién voy si me mareo",
+    "botiquín o médico",
+    "urgencia en el trabajo"
+   ],
+   "respuesta": "Da primeros auxilios y atención urgente cuando el personal sanitario está presente en el centro. Si no está, avisa a tu supervisor o al personal de primeros auxilios y, si es grave, llama al 112."
+  },
+  {
+   "n": 503,
+   "pregunta": "¿Me pueden hacer pruebas que no tengan que ver con mi trabajo?",
+   "variantes": [
+    "me quieren hacer una prueba rara",
+    "puedo negarme a una prueba",
+    "campaña de salud",
+    "pruebas voluntarias",
+    "analítica de otras cosas"
+   ],
+   "respuesta": "Con carácter general no se incluyen pruebas ajenas a los riesgos de tus tareas, salvo programas preventivos acordados en la negociación colectiva o criterio médico justificado. Puedes preguntar para qué es cada prueba."
+  },
+  {
+   "n": 504,
+   "pregunta": "¿Las campañas de salud del servicio médico son obligatorias?",
+   "variantes": [
+    "campaña de vacunación",
+    "charla de salud",
+    "dejar de fumar",
+    "promoción de la salud",
+    "tengo que ir"
+   ],
+   "respuesta": "Los programas de promoción de la salud, como hábitos saludables o vacunación, buscan cuidarte y en general son voluntarios. Si algo es obligatorio por tu puesto, te lo indicarán."
+  },
+  {
+   "n": 505,
+   "pregunta": "¿Dónde se hacen los reconocimientos?",
+   "variantes": [
+    "lugar del reconocimiento",
+    "unidad móvil",
+    "dónde me citan",
+    "centro de Quirón",
+    "reconocimiento en la empresa"
+   ],
+   "respuesta": "En los centros sanitarios autorizados del servicio de prevención o en unidades móviles autorizadas. PRL o DyGP te comunican lugar y hora."
+  },
+  {
+   "n": 506,
+   "pregunta": "¿Qué hago si tengo una queja sobre el reconocimiento médico?",
+   "variantes": [
+    "reclamar el reconocimiento",
+    "no estoy conforme con el apto",
+    "me trataron mal",
+    "queja del médico",
+    "revisar el resultado"
+   ],
+   "respuesta": "Comunícalo a PRL para trasladarlo al servicio de prevención. Si es por tus datos o tu trato, también puedes hablar con los delegados de prevención."
+  },
+  {
+   "n": 507,
+   "pregunta": "¿El reconocimiento me cuesta dinero?",
+   "variantes": [
+    "pago el reconocimiento",
+    "quién paga la revisión",
+    "me descuentan el chequeo",
+    "gastos del reconocimiento",
+    "es gratis"
+   ],
+   "respuesta": "No. Las medidas de vigilancia de la salud no pueden suponer ningún coste para ti."
+  },
+  {
+   "n": 665,
+   "pregunta": "¿Qué es el parte de accidente de trabajo?",
+   "variantes": [
+    "parte oficial",
+    "Delt@",
+    "quién hace el parte",
+    "documento del accidente",
+    "declarar el accidente"
+   ],
+   "respuesta": "Es la comunicación oficial y electrónica de un accidente laboral que causa baja. Lo gestiona PRL; no tienes que rellenarlo tú."
+  },
+  {
+   "n": 666,
+   "pregunta": "¿Cuándo se tiene que hacer el parte de accidente?",
+   "variantes": [
+    "accidente con baja",
+    "falté un día",
+    "si solo falto el mismo día",
+    "hace falta parte",
+    "recaída con baja"
+   ],
+   "respuesta": "Cuando el accidente o la recaída supone faltar al trabajo al menos un día, sin contar el día en que ocurrió."
+  },
+  {
+   "n": 667,
+   "pregunta": "¿Qué plazo tiene la empresa para enviar el parte?",
+   "variantes": [
+    "plazo del parte",
+    "cuántos días hay",
+    "se ha pasado el plazo",
+    "avisé tarde",
+    "cuándo se manda"
+   ],
+   "respuesta": "Cinco días hábiles desde el accidente o desde la fecha de la baja. Por eso es importante que avises en el momento."
+  },
+  {
+   "n": 668,
+   "pregunta": "Si el accidente no me da la baja, ¿queda registrado?",
+   "variantes": [
+    "accidente sin baja",
+    "golpe leve",
+    "corte pequeño",
+    "para qué avisar si sigo trabajando",
+    "queda constancia"
+   ],
+   "respuesta": "Sí. Los accidentes sin baja se recogen en una relación mensual que se envía a la mutua al principio del mes siguiente. Avisa siempre, aunque sea leve."
+  },
+  {
+   "n": 669,
+   "pregunta": "¿Qué datos necesitan de mí para el parte?",
+   "variantes": [
+    "qué me van a preguntar",
+    "información del accidente",
+    "datos del parte",
+    "qué apunto",
+    "declaración del accidentado"
+   ],
+   "respuesta": "Tus datos personales y de contrato, tu puesto, fecha y hora, lugar, qué hacías, qué falló, qué te lesionaste y si hubo testigos."
+  },
+  {
+   "n": 670,
+   "pregunta": "¿Cómo describo bien lo que ha pasado?",
+   "variantes": [
+    "contar el accidente",
+    "redactar lo ocurrido",
+    "descripción",
+    "qué pongo",
+    "explicar cómo me corté"
+   ],
+   "respuesta": "Cuenta en orden dónde estabas, qué estabas haciendo, cómo ocurrió, con qué máquina u objeto y qué daño te hizo."
+  },
+  {
+   "n": 671,
+   "pregunta": "¿Tengo que dar testigos?",
+   "variantes": [
+    "compañero que lo vio",
+    "no hubo testigos",
+    "nombre de testigos",
+    "nadie me vio",
+    "testigo del accidente"
+   ],
+   "respuesta": "Si alguien lo vio, indícalo: se anota en el parte y ayuda a investigar lo ocurrido."
+  },
+  {
+   "n": 672,
+   "pregunta": "¿Qué es una recaída de un accidente de trabajo?",
+   "variantes": [
+    "vuelve a doler la lesión",
+    "segunda baja por accidente",
+    "recaída laboral",
+    "me han dado baja otra vez",
+    "lesión antigua"
+   ],
+   "respuesta": "Una nueva baja como consecuencia directa de un accidente anterior. Se comunica con parte, indicando la fecha del accidente original."
+  },
+  {
+   "n": 673,
+   "pregunta": "¿El accidente de camino al trabajo también lleva parte?",
+   "variantes": [
+    "in itinere",
+    "accidente con el coche al venir",
+    "caída en la calle",
+    "accidente de moto",
+    "de camino a casa"
+   ],
+   "respuesta": "Sí, el accidente al ir o volver del trabajo se declara indicando que es in itinere. Avisa cuanto antes y guarda los justificantes que tengas."
+  },
+  {
+   "n": 674,
+   "pregunta": "¿Hay accidentes que se comunican con urgencia?",
+   "variantes": [
+    "accidente grave",
+    "comunicación en 24 horas",
+    "varios heridos",
+    "amputación",
+    "fallecimiento"
+   ],
+   "respuesta": "Sí: los graves, muy graves, mortales o que afecten a más de cuatro personas se comunican a la autoridad laboral en 24 horas. Avisa a PRL o DyGP de inmediato."
+  },
+  {
+   "n": 675,
+   "pregunta": "Si soy de ETT o de una contrata, ¿quién hace el parte?",
+   "variantes": [
+    "parte de externo",
+    "accidente de subcontrata",
+    "lo hace Frimancha o mi empresa",
+    "trabajador de fuera",
+    "parte en ETT"
+   ],
+   "respuesta": "La empresa en la que estás dado de alta, indicando el centro donde ocurrió. Avisa al momento a tu supervisor y a tu empresa."
+  },
+  {
+   "n": 676,
+   "pregunta": "¿Puedo pedir una copia de mi parte de accidente?",
+   "variantes": [
+    "copia del parte",
+    "quiero ver lo que han puesto",
+    "justificante del accidente",
+    "el parte está mal",
+    "corregir el parte"
+   ],
+   "respuesta": "Sí, pídela a DyGP o PRL. Revisa que la descripción coincida con lo que ocurrió."
+  },
+  {
+   "n": 702,
+   "pregunta": "¿Qué diferencia hay entre el parte de accidente y el reporte de accidente?",
+   "variantes": [
+    "parte o reporte",
+    "es lo mismo el parte que el reporte",
+    "quién hace el parte y quién el reporte",
+    "si relleno el reporte ya está el parte",
+    "para qué sirve el reporte"
+   ],
+   "respuesta": "El Reporte de accidente es el aviso interno que está en este portal: se rellena con tu responsable antes de acudir a la atención sanitaria. El parte de accidente es la comunicación oficial posterior y lo gestiona PRL; tú no tienes que hacerlo."
+  },
+  {
+   "n": 703,
+   "pregunta": "¿Tengo que rellenar el reporte antes de ir a la mutua?",
+   "variantes": [
+    "puedo ir a la mutua sin reporte",
+    "primero el reporte o la mutua",
+    "cuándo se rellena el reporte",
+    "voy a urgencias antes o después",
+    "es obligatorio el reporte"
+   ],
+   "respuesta": "Sí. Avisa a tu supervisor y rellenad el Reporte de accidente del portal antes de acudir a la atención sanitaria. Solo en caso de urgencia se puede ir sin rellenarlo."
+  },
+  {
+   "n": 704,
+   "pregunta": "Fue una urgencia y me atendieron sin rellenar el reporte, ¿qué hago?",
+   "variantes": [
+    "no rellené el reporte",
+    "fui directo a urgencias",
+    "reporte a posteriori",
+    "reporte fuera de plazo",
+    "me llevaron sin papeles"
+   ],
+   "respuesta": "Hay que rellenarlo igualmente después. Avisa a tu supervisor y completad el Reporte de accidente en cuanto sea posible."
+  }
+ ]
+}

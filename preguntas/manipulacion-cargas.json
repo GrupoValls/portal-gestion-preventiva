@@ -235,9 +235,12 @@
     "cuándo me toca",
     "Cada cuánto son los reconocimientos por movimientos repetidos",
     "periodicidad de la revisión",
-    "cada cuánto me miran las manos"
+    "cada cuánto me miran las manos",
+    "reconocimiento inicial",
+    "soy nuevo, me revisan",
+    "cambio de puesto y revisión"
    ],
-   "respuesta": "Depende de los riesgos de tu puesto y de tu situación; lo decide el médico del trabajo. Con restricciones puede ser más frecuente."
+   "respuesta": "Al incorporarte, al asignarte tareas con riesgos nuevos, tras una ausencia larga por salud y de forma periódica. La frecuencia depende de los riesgos de tu puesto y de tu situación y la decide el médico del trabajo. Con restricciones puede ser más frecuente."
   },
   {
    "n": 243,

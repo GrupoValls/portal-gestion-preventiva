@@ -8,6 +8,11 @@
   "agentes-biologicos.json",
   "manipulacion-cargas.json",
   "posturas-forzadas.json",
-  "movimientos-repetidos.json"
+  "movimientos-repetidos.json",
+  "accidentes-y-salud.json",
+  "instalaciones-y-equipos.json",
+  "higiene-y-ergonomia.json",
+  "emergencias-e-incendios.json",
+  "organizacion-y-normas.json"
  ]
 }

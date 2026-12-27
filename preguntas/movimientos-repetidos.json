@@ -72,7 +72,8 @@
     "nervio mediano",
     "operación de muñeca",
     "dolor de muñeca y dedos",
-    "dolor de muñeca por el ratón"
+    "dolor de muñeca por el ratón",
+    "carpiano por el trabajo"
    ],
    "respuesta": "La compresión de un nervio en la muñeca. Da dolor, hormigueo y adormecimiento en pulgar y dedos. Se asocia a movimientos repetidos, fuerza y posturas mantenidas. También puede aparecer en trabajo de oficina por el uso del ratón."
   },
@@ -302,7 +303,7 @@
     "sobreesfuerzo en el brazo",
     "me ha crujido el codo"
    ],
-   "respuesta": "Trátalo como accidente: avisa a tu supervisor, valorad ir a la mutua o urgencias ese día y rellena el Reporte de accidente."
+   "respuesta": "Trátalo como accidente: avisa a tu supervisor y valorad ir a la mutua o urgencias ese día. Rellena el Reporte de accidente antes de acudir; si es urgente, hazlo después."
   }
  ]
 }

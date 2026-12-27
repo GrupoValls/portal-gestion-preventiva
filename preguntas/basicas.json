@@ -1,5 +1,5 @@
 {
- "procedimiento": "\n\nQué hacer ahora:\n1. Avisa a tu superior. Si no lo encuentras, avisa a otro: siempre hay algún supervisor en el centro.\n2. Valorad si hay que acudir a la mutua (Umivale) o a urgencias.\n3. Rellena el Reporte de accidente en este portal.\n4. Espera a que PRL o DyGP avisen a la mutua.\n\nAcude el mismo día, en horario laboral y con autorización, no por tu cuenta ni después al médico de cabecera. Un accidente o incidente no notificado durante la jornada podría no ser reconocido por la empresa.\n\nSi es grave, llama al 112 o ve a urgencias sin esperar.",
+ "procedimiento": "\n\nQué hacer ahora:\n1. Avisa a tu superior. Si no lo encuentras, avisa a otro: siempre hay algún supervisor en el centro.\n2. Valorad si hay que acudir a la mutua (Umivale) o a urgencias.\n3. Antes de acudir, rellena el Reporte de accidente en este portal.\n4. Espera a que PRL o DyGP avisen a la mutua.\n\nAcude el mismo día, en horario laboral y con autorización, no por tu cuenta ni después al médico de cabecera. Un accidente o incidente no notificado durante la jornada podría no ser reconocido por la empresa.\n\nSi es urgente, llama al 112 o ve a urgencias sin esperar, y rellena el reporte después.",
  "preguntas": [
   {
    "n": 1,
@@ -150,7 +150,7 @@
     "cómo relleno el parte",
     "dónde notifico un accidente"
    ],
-   "respuesta": "En este portal, en Reporte de accidente. Antes avisa a tu supervisor."
+   "respuesta": "En este portal, en Reporte de accidente. Avisa a tu supervisor y rellénalo antes de acudir a la atención sanitaria; solo en una urgencia se hace después."
   },
   {
    "n": 15,
@@ -173,7 +173,7 @@
     "se ha cortado uno de ETT",
     "a quién aviso si se accidenta un ETT"
    ],
-   "respuesta": "Atención primero (112 si es grave) y aviso al supervisor y a PRL durante la jornada, con reporte de accidente. Si es de ETT, avisa a la ETT y acude a la mutua que indique, no a Umivale; PRL le informa por escrito y el centro investiga. Si es de empresa externa, avisa también a su empresa."
+   "respuesta": "Atención primero (112 si es grave) y aviso al supervisor y a PRL durante la jornada. Rellenad el Reporte de accidente antes de acudir a la atención sanitaria; en una urgencia, después. Si es de ETT, avisa a la ETT y acude a la mutua que indique, no a Umivale; PRL le informa por escrito y el centro investiga. Si es de empresa externa, avisa también a su empresa."
   },
   {
    "n": 17,
@@ -229,9 +229,12 @@
    "variantes": [
     "fuga de amoníaco",
     "olor a gas",
-    "fuga de refrigerante"
+    "fuga de refrigerante",
+    "escape de refrigerante",
+    "sale gas de una tubería",
+    "huele raro en la sala de máquinas"
    ],
-   "respuesta": "Aléjate y avisa a los demás, da la alarma y llama al 112. No entres a comprobarlo."
+   "respuesta": "Aléjate y avisa a los demás, da la alarma y llama al 112. No entres a comprobarlo. Si es una fuga de refrigerante, no intentes pararla si no estás preparado y no vuelvas sin autorización; la repara la empresa frigorista."
   },
   {
    "n": 23,
@@ -267,9 +270,13 @@
    "variantes": [
     "guante de malla roto",
     "botas gastadas",
-    "he perdido las gafas"
+    "he perdido las gafas",
+    "he perdido los tapones",
+    "orejeras rotas",
+    "me he olvidado los cascos",
+    "puedo usar algodón"
    ],
-   "respuesta": "No trabajes sin él. Avisa a tu supervisor y pide la reposición en Solicitud de EPIs."
+   "respuesta": "No trabajes sin él. Avisa a tu supervisor y pide la reposición en Solicitud de EPIs. No lo sustituyas por otra cosa (por ejemplo, algodón o auriculares en lugar de tapones)."
   },
   {
    "n": 28,
@@ -304,7 +311,7 @@
     "tapones",
     "cascos para el ruido"
    ],
-   "respuesta": "Según la evaluación de ruido del centro. Además, es obligatorio al usar la sierra sinfín y algunas máquinas manuales de mantenimiento."
+   "respuesta": "Es obligatorio a partir de 85 dB(A) de ruido y en las zonas señalizadas, según la evaluación de ruido del centro. Además, es obligatorio al usar la sierra sinfín y algunas máquinas manuales de mantenimiento."
   },
   {
    "n": 32,
@@ -386,9 +393,14 @@
    "pregunta": "¿Puedo usar la escalera de mano?",
    "variantes": [
     "escalera",
-    "subir a por algo alto"
+    "subir a por algo alto",
+    "cómo colocar la escalera",
+    "inclinación de la escalera",
+    "subir bien a una escalera",
+    "escalera apoyada",
+    "dos en la escalera"
    ],
-   "respuesta": "Sí. Pero si tus pies van a superar los 2 metros de altura, tienes que firmar el permiso de trabajo y tener recurso preventivo."
+   "respuesta": "Sí. Colócala estable, a unos 75 grados y, si es para acceder, que sobresalga 1 metro; sube y baja de frente y sujeto. Si tus pies van a superar los 2 metros de altura, tienes que firmar el permiso de trabajo y tener recurso preventivo. Por encima de 3,5 m, si el trabajo exige esfuerzos o movimientos peligrosos, hace falta protección anticaídas."
   },
   {
    "n": 41,
@@ -398,7 +410,7 @@
     "LOTO",
     "candado"
    ],
-   "respuesta": "Parar la máquina, cortar la energía y bloquearla antes de intervenir."
+   "respuesta": "Parar la máquina, cortar la energía, comprobar que no queda energía acumulada y bloquearla antes de intervenir."
   },
   {
    "n": 42,
@@ -432,9 +444,12 @@
     "El embarazo influye en estas lesiones",
     "embarazada y movimientos repetidos",
     "muñecas en el embarazo",
-    "manos hinchadas embarazada"
+    "manos hinchadas embarazada",
+    "químicos y embarazo",
+    "ruido y embarazo",
+    "puedo limpiar embarazada"
    ],
-   "respuesta": "Comunícalo por escrito a PRL o DyGP cuanto antes para revisar los riesgos de tu puesto. Si eres de ETT, avisa también a tu ETT: tienes la misma protección que la plantilla."
+   "respuesta": "Comunícalo por escrito a PRL o DyGP cuanto antes para revisar los riesgos de tu puesto (químicos, ruido, riesgo biológico, cargas, posturas), también en la lactancia. Si eres de ETT, avisa también a tu ETT: tienes la misma protección que la plantilla."
   },
   {
    "n": 45,
@@ -477,9 +492,13 @@
     "Me tienen que informar sobre el riesgo de las posturas",
     "curso de ergonomía",
     "formación de posturas",
-    "no me han explicado cómo ponerme"
+    "no me han explicado cómo ponerme",
+    "curso biológico",
+    "curso de riesgo eléctrico",
+    "no soy electricista",
+    "soy nuevo en despiece"
    ],
-   "respuesta": "La de tu puesto (cargas, posturas y demás riesgos), antes de empezar y cuando cambien tus tareas. Debes aplicarla."
+   "respuesta": "La de los riesgos de tu puesto (cargas, posturas, químicos, riesgo biológico, eléctrico y demás), antes de empezar y cuando cambien tus tareas. Debes aplicarla; si no la has recibido, pídela a PRL."
   },
   {
    "n": 49,
@@ -647,7 +666,7 @@
     "voy al médico al salir del trabajo",
     "puedo ir a la mutua por mi cuenta"
    ],
-   "respuesta": "No es lo correcto. Avisa a un supervisor y acude a la mutua o a urgencias en horario laboral y con autorización, no al médico de cabecera. Un accidente o incidente no notificado durante la jornada podría no ser reconocido por la empresa. Si es grave, llama al 112 o ve a urgencias sin esperar."
+   "respuesta": "No es lo correcto. Avisa a un supervisor, rellena el Reporte de accidente y acude a la mutua o a urgencias en horario laboral y con autorización, no al médico de cabecera. Un accidente o incidente no notificado durante la jornada podría no ser reconocido por la empresa. Si es urgente, llama al 112 o ve a urgencias sin esperar y rellena el reporte después."
   }
  ]
 }

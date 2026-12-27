@@ -1,0 +1,684 @@
+{
+ "preguntas": [
+  {
+   "n": 413,
+   "pregunta": "¿Cuánto tiempo puedo estar trabajando en una cámara de frío?",
+   "variantes": [
+    "horas máximas en cámara",
+    "límite de tiempo en congelación",
+    "puedo estar 8 horas en la cámara",
+    "jornada en frío",
+    "tiempo dentro de la cámara"
+   ],
+   "respuesta": "Depende de la temperatura. De 0 a -5 ºC: jornada normal. Más frío que -5 y hasta -18 ºC: máximo 6 horas dentro. De -18 ºC o más frío: máximo 6 horas dentro, con descansos más frecuentes. El convenio puede mejorar estos límites."
+  },
+  {
+   "n": 414,
+   "pregunta": "¿Qué descansos tengo en una cámara de 0 a -5 grados?",
+   "variantes": [
+    "pausa en cámara de conservación",
+    "descanso en cámara fría",
+    "cada cuánto salgo de la cámara",
+    "descanso a -2 grados",
+    "pausas en refrigerado"
+   ],
+   "respuesta": "10 minutos de recuperación por cada 3 horas de trabajo seguido dentro de la cámara."
+  },
+  {
+   "n": 415,
+   "pregunta": "¿Qué descansos tengo en una cámara de entre -5 y -18 grados?",
+   "variantes": [
+    "descanso a -10 grados",
+    "pausas a -15",
+    "salir cada hora de la cámara",
+    "descanso en congelados",
+    "cámara bajo cero pausas"
+   ],
+   "respuesta": "15 minutos de recuperación por cada hora de trabajo seguido dentro, con un máximo de 6 horas de permanencia en la cámara."
+  },
+  {
+   "n": 416,
+   "pregunta": "¿Y en un túnel o cámara de congelación a -18 grados o menos?",
+   "variantes": [
+    "descanso a -20 grados",
+    "congelador pausas",
+    "cámara de -25",
+    "cada 45 minutos salir",
+    "túnel de congelación descanso"
+   ],
+   "respuesta": "15 minutos de recuperación por cada 45 minutos de trabajo seguido dentro, y como máximo 6 horas de permanencia. Se aplica a cámaras de -18 ºC (con 3 grados arriba o abajo) o más frías."
+  },
+  {
+   "n": 417,
+   "pregunta": "Si solo puedo estar 6 horas en la cámara, ¿trabajo menos horas?",
+   "variantes": [
+    "qué hago las otras dos horas",
+    "me reducen la jornada por el frío",
+    "completar jornada fuera",
+    "salgo antes si trabajo en congelación",
+    "cobro menos"
+   ],
+   "respuesta": "No necesariamente: el resto de la jornada se puede completar con trabajo fuera de las cámaras."
+  },
+  {
+   "n": 418,
+   "pregunta": "¿Las salas de despiece refrigeradas tienen los mismos descansos que las cámaras?",
+   "variantes": [
+    "sala a 4 grados descanso",
+    "despiece tiene pausa por frío",
+    "sala fría por encima de cero",
+    "descansos en sala refrigerada",
+    "me toca pausa en despiece"
+   ],
+   "respuesta": "Estos límites son para cámaras de cero grados o menos. En salas por encima de 0 ºC no se aplican por esta norma; mira lo que diga el convenio y la evaluación de riesgos de tu puesto, y consulta a PRL."
+  },
+  {
+   "n": 419,
+   "pregunta": "¿Puede reducirse la jornada por un riesgo especial?",
+   "variantes": [
+    "reducir horas por ruido",
+    "limitación de exposición",
+    "trabajo penoso",
+    "me pueden bajar las horas sin bajar sueldo",
+    "exposición a tóxicos"
+   ],
+   "respuesta": "Sí. Si aun cumpliendo las medidas la jornada normal supone un riesgo especial para la salud (penosidad, peligro, insalubridad o toxicidad) y no se puede evitar de otra forma, se limita el tiempo de exposición, sin bajar el salario."
+  },
+  {
+   "n": 420,
+   "pregunta": "¿Cuánto descanso tiene que haber entre una jornada y otra?",
+   "variantes": [
+    "horas entre turnos",
+    "salgo tarde y entro temprano",
+    "descanso mínimo",
+    "las 12 horas",
+    "puedo entrar a las 6 si salí a las 22"
+   ],
+   "respuesta": "Como regla general, 12 horas entre el final de una jornada y el comienzo de la siguiente. Hay excepciones reguladas que se compensan con descanso."
+  },
+  {
+   "n": 421,
+   "pregunta": "Al cambiar de turno no descanso 12 horas, ¿es legal?",
+   "variantes": [
+    "cambio de turno poco descanso",
+    "de noche a mañana",
+    "solo descanso 8 horas",
+    "rotación de turnos",
+    "descanso al rotar"
+   ],
+   "respuesta": "En trabajo a turnos, el día del cambio puede reducirse hasta un mínimo de 7 horas, y la diferencia hasta las 12 se compensa en los días inmediatamente siguientes."
+  },
+  {
+   "n": 422,
+   "pregunta": "¿Se puede juntar el descanso semanal en el trabajo a turnos?",
+   "variantes": [
+    "acumular el medio día",
+    "descanso cada cuatro semanas",
+    "libranzas a turnos",
+    "separar el descanso semanal",
+    "días libres en turnos"
+   ],
+   "respuesta": "Sí, cuando la organización lo requiera, el medio día de descanso semanal puede acumularse en periodos de hasta cuatro semanas o separarse del día completo."
+  },
+  {
+   "n": 423,
+   "pregunta": "Soy quien abre o cierra la línea, ¿puedo hacer más horas?",
+   "variantes": [
+    "entro antes para arrancar máquinas",
+    "me quedo a cerrar",
+    "arranque de línea",
+    "tiempo de puesta en marcha",
+    "horas de apertura"
+   ],
+   "respuesta": "La jornada de quien pone en marcha o cierra el trabajo de los demás puede ampliarse el tiempo estrictamente necesario, con la compensación pactada y respetando los descansos."
+  },
+  {
+   "n": 424,
+   "pregunta": "¿Los descansos que me deben se pueden pagar en dinero?",
+   "variantes": [
+    "me pagan el descanso",
+    "cambiar descanso por dinero",
+    "descansos pendientes",
+    "me deben días",
+    "cobrar en vez de librar"
+   ],
+   "respuesta": "En los casos de este real decreto, el descanso compensatorio no se cambia por dinero, salvo que termine la relación laboral por causas distintas a la duración del contrato u otro supuesto muy concreto."
+  },
+  {
+   "n": 425,
+   "pregunta": "¿Cuántas horas puede trabajar de noche una persona?",
+   "variantes": [
+    "jornada nocturna máxima",
+    "turno de noche horas",
+    "puedo hacer 10 horas de noche",
+    "límite nocturno",
+    "horas extra de noche"
+   ],
+   "respuesta": "El trabajo nocturno tiene límites: como regla, 8 horas diarias de media. Si el trabajo tiene riesgos especiales o mucha tensión física o mental, el máximo es de 8 horas en cada periodo de 24, salvo urgencias o fallos en el relevo."
+  },
+  {
+   "n": 426,
+   "pregunta": "No llega mi relevo, ¿tengo que quedarme?",
+   "variantes": [
+    "el del turno siguiente no viene",
+    "doblar turno",
+    "me obligan a quedarme",
+    "falta el relevo",
+    "puedo irme a mi hora"
+   ],
+   "respuesta": "Avisa a tu responsable en cuanto veas que no llega; no abandones un puesto que pueda quedar en situación insegura sin comunicarlo. Las irregularidades en el relevo permiten ampliar la jornada dentro de ciertos límites y compensándolo."
+  },
+  {
+   "n": 427,
+   "pregunta": "¿Puedo hacer más horas si hay una avería o un siniestro?",
+   "variantes": [
+    "horas por emergencia",
+    "avería urgente",
+    "quedarme por un incendio",
+    "ampliar jornada por urgencia",
+    "fallo de la cámara de noche"
+   ],
+   "respuesta": "Para prevenir y reparar siniestros u otros daños extraordinarios y urgentes se admiten excepciones a los límites, incluso en trabajo nocturno, respetando las medias y compensaciones previstas."
+  },
+  {
+   "n": 428,
+   "pregunta": "Si mi convenio es mejor que esta norma, ¿cuál vale?",
+   "variantes": [
+    "el convenio dice otra cosa",
+    "más descanso en convenio",
+    "condiciones más beneficiosas",
+    "qué se aplica",
+    "acuerdo de empresa"
+   ],
+   "respuesta": "Se mantienen las condiciones más favorables de leyes, convenios, contratos o usos locales y profesionales."
+  },
+  {
+   "n": 429,
+   "pregunta": "¿Estas excepciones de jornada se aplican a menores de 18 años?",
+   "variantes": [
+    "menores en cámaras",
+    "aprendiz menor de edad",
+    "chico de 17 horas extra",
+    "menores turno de noche",
+    "jornada de menores"
+   ],
+   "respuesta": "No: las ampliaciones, limitaciones especiales y reglas de nocturnidad de estos capítulos son solo para mayores de 18."
+  },
+  {
+   "n": 430,
+   "pregunta": "Soy conductor, ¿qué límites de conducción tengo?",
+   "variantes": [
+    "horas al volante",
+    "descansos del repartidor",
+    "tacógrafo",
+    "máximo de conducción",
+    "ruta demasiado larga"
+   ],
+   "respuesta": "En transporte interurbano, los tiempos máximos de conducción diarios y semanales y los descansos son los del reglamento europeo del tacógrafo (CE 561/2006). Respétalos y avisa a tu responsable si una ruta no permite cumplirlos."
+  },
+  {
+   "n": 431,
+   "pregunta": "¿El tiempo de carga y espera del conductor cuenta como trabajo?",
+   "variantes": [
+    "tiempo de espera en el muelle",
+    "horas de presencia",
+    "esperando descarga",
+    "cuenta como jornada",
+    "repartidor esperando"
+   ],
+   "respuesta": "En el transporte se distingue entre tiempo de trabajo efectivo y de presencia. Cuenta como efectivo el periodo en que no puedes disponer libremente de tu tiempo y debes estar en tu puesto dispuesto a trabajar. Los detalles los confirma DyGP."
+  },
+  {
+   "n": 432,
+   "pregunta": "Tengo mucho frío aunque respeto los descansos, ¿qué hago?",
+   "variantes": [
+    "me congelo en la cámara",
+    "no aguanto el frío",
+    "dedos dormidos por frío",
+    "frío excesivo",
+    "tiritando"
+   ],
+   "respuesta": "Usa la ropa de frío completa, cámbiate si está húmeda, haz la pausa en zona templada y avisa a tu supervisor y a PRL. Si hay temblores intensos, torpeza, confusión o dedos blancos, sal y pide ayuda; llama al 112 si es grave."
+  },
+  {
+   "n": 627,
+   "pregunta": "¿Qué es la coordinación de actividades empresariales?",
+   "variantes": [
+    "qué es la CAE",
+    "para qué sirve la coordinación",
+    "varias empresas a la vez",
+    "contratas y prevención",
+    "significado de CAE"
+   ],
+   "respuesta": "Es la forma de organizar la prevención cuando en un centro trabajan personas de varias empresas, para que los riesgos de unos no dañen a otros."
+  },
+  {
+   "n": 628,
+   "pregunta": "¿Qué empresas están obligadas a coordinarse?",
+   "variantes": [
+    "un autónomo también",
+    "empresa de vending",
+    "transportistas",
+    "repartidor",
+    "mantenimiento externo puntual"
+   ],
+   "respuesta": "Todas las que coincidan en el centro, incluidos los autónomos, tengan o no contrato entre ellas."
+  },
+  {
+   "n": 629,
+   "pregunta": "¿Qué información tiene que recibir una empresa externa antes de empezar?",
+   "variantes": [
+    "qué le damos a la contrata",
+    "información a externos",
+    "riesgos del centro para visitantes de obra",
+    "instrucciones a contratas",
+    "antes de entrar a trabajar"
+   ],
+   "respuesta": "Los riesgos del centro que puedan afectarle, las medidas preventivas y las medidas de emergencia, y las instrucciones a seguir. Si hay riesgos graves, por escrito."
+  },
+  {
+   "n": 630,
+   "pregunta": "Soy de una empresa externa, ¿tengo que cumplir las normas del centro?",
+   "variantes": [
+    "normas para contratas",
+    "EPI del centro",
+    "soy externo",
+    "tengo que hacer caso",
+    "normas de la planta"
+   ],
+   "respuesta": "Sí. Las instrucciones del titular del centro son obligatorias, y tu empresa debe explicártelas."
+  },
+  {
+   "n": 631,
+   "pregunta": "¿Quién vigila que las contratas cumplan la prevención?",
+   "variantes": [
+    "control de contratas",
+    "documentación de la contrata",
+    "quién revisa a los externos",
+    "empresa principal",
+    "subcontratas"
+   ],
+   "respuesta": "Cuando hacen trabajos de la propia actividad en nuestro centro, la empresa principal debe vigilar que cumplan y pedirles por escrito su evaluación, planificación y la formación e información de sus trabajadores."
+  },
+  {
+   "n": 632,
+   "pregunta": "La contrata va a subcontratar a otra, ¿qué pasa?",
+   "variantes": [
+    "subcontrata",
+    "vienen otros distintos",
+    "la empresa manda a un tercero",
+    "personal no registrado",
+    "cadena de contratas"
+   ],
+   "respuesta": "La subcontrata también entra en la coordinación: debe acreditar lo mismo, a través de la contratista, antes de empezar. Avisa a PRL."
+  },
+  {
+   "n": 633,
+   "pregunta": "Viene alguien externo y no sé si tiene la documentación, ¿qué hago?",
+   "variantes": [
+    "ha llegado un técnico",
+    "sin CTAIMA",
+    "contrata sin papeles",
+    "puede entrar a trabajar",
+    "urgencia con externo"
+   ],
+   "respuesta": "No dejes que empiece: confirma con PRL que está dado de alta y con la documentación validada en CTAIMA."
+  },
+  {
+   "n": 634,
+   "pregunta": "Veo a una empresa externa trabajando de forma insegura, ¿qué hago?",
+   "variantes": [
+    "contrata sin arnés",
+    "externo sin EPI",
+    "soldando sin permiso",
+    "riesgo de la contrata",
+    "a quién denuncio a un externo"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL. Si hay un peligro inminente, adviértelo, aléjate y pide que paren."
+  },
+  {
+   "n": 635,
+   "pregunta": "Si una contrata tiene un accidente en nuestro centro, ¿hay que informar?",
+   "variantes": [
+    "accidente de un externo",
+    "se ha caído el técnico",
+    "informar a otras empresas",
+    "quién comunica",
+    "accidente de contrata"
+   ],
+   "respuesta": "Atiende primero y avisa. Si el accidente se debe a la concurrencia de actividades, hay que informar a las demás empresas presentes. PRL lo gestiona con la empresa del accidentado."
+  },
+  {
+   "n": 636,
+   "pregunta": "Hay una emergencia y en el centro hay empresas externas, ¿qué se hace?",
+   "variantes": [
+    "evacuar contratas",
+    "avisar a externos",
+    "recuento",
+    "visitantes en emergencia",
+    "simulacro con externos"
+   ],
+   "respuesta": "Se les avisa de inmediato y siguen el plan de emergencia del centro. Quien les recibe debe saber dónde están."
+  },
+  {
+   "n": 637,
+   "pregunta": "¿Qué es el coordinador de actividades preventivas?",
+   "variantes": [
+    "quién coordina la CAE",
+    "persona de coordinación",
+    "a quién acuden las contratas",
+    "funciones del coordinador",
+    "responsable de coordinación"
+   ],
+   "respuesta": "La persona designada para organizar el intercambio de información y dar instrucciones entre empresas. Puede entrar en cualquier zona y tiene que tener formación preventiva. Deben informarte de quién es."
+  },
+  {
+   "n": 638,
+   "pregunta": "¿Cómo se coordinan las empresas?",
+   "variantes": [
+    "medios de coordinación",
+    "reunión CAE",
+    "acta con la contrata",
+    "cómo se hace la coordinación",
+    "protocolos conjuntos"
+   ],
+   "respuesta": "Con intercambio de información, instrucciones, reuniones, medidas o procedimientos conjuntos, presencia de recursos preventivos o una persona coordinadora, según el riesgo."
+  },
+  {
+   "n": 639,
+   "pregunta": "¿Los delegados de prevención participan en la coordinación?",
+   "variantes": [
+    "delegados y contratas",
+    "comité de empresa y externos",
+    "me pueden informar",
+    "participación en CAE",
+    "quejas sobre contratas"
+   ],
+   "respuesta": "Tienen derecho a ser informados cuando se contrata una obra o servicio y sobre la coordinación. Puedes trasladarles tus preocupaciones."
+  },
+  {
+   "n": 640,
+   "pregunta": "¿Mi empresa tiene que informarme de los riesgos de las contratas?",
+   "variantes": [
+    "riesgos por obras",
+    "están soldando al lado",
+    "trabajan encima de mi puesto",
+    "no me avisaron de la obra",
+    "obra en mi zona"
+   ],
+   "respuesta": "Sí, de los riesgos que surjan por coincidir con otras empresas y de las medidas de coordinación que te afecten."
+  },
+  {
+   "n": 641,
+   "pregunta": "Van a hacer obras o trabajos junto a mi puesto, ¿qué debo saber?",
+   "variantes": [
+    "obra en la línea",
+    "chispas cerca",
+    "polvo de obra",
+    "andamio junto a mi puesto",
+    "puedo pasar"
+   ],
+   "respuesta": "Qué riesgos generan, qué zona queda restringida y qué medidas y EPI necesitas. No entres en la zona delimitada; si nadie te ha informado, pregunta."
+  },
+  {
+   "n": 642,
+   "pregunta": "¿Las visitas también entran en la coordinación?",
+   "variantes": [
+    "visitante",
+    "auditor",
+    "cliente en planta",
+    "comercial",
+    "alumno de prácticas de visita"
+   ],
+   "respuesta": "Las visitas deben estar acompañadas, informadas de las normas y emergencias y usar los EPI de la zona. Si van a trabajar, se aplica la coordinación completa."
+  },
+  {
+   "n": 643,
+   "pregunta": "¿La prevención es cosa solo de PRL?",
+   "variantes": [
+    "quién es responsable de la seguridad",
+    "es cosa del técnico",
+    "obligaciones de los mandos",
+    "integración de la prevención",
+    "yo también tengo que hacer prevención"
+   ],
+   "respuesta": "No. La prevención se integra en todos los niveles: dirección, mandos y trabajadores tienen que aplicarla en lo que hacen y deciden."
+  },
+  {
+   "n": 644,
+   "pregunta": "¿Qué es la planificación preventiva?",
+   "variantes": [
+    "plan de acciones",
+    "cuándo lo van a arreglar",
+    "calendario de medidas",
+    "programa anual",
+    "medidas pendientes"
+   ],
+   "respuesta": "El programa que dice qué medidas se van a tomar, con qué medios, quién y en qué plazo, según la prioridad de cada riesgo."
+  },
+  {
+   "n": 645,
+   "pregunta": "¿Cómo organiza la empresa la prevención?",
+   "variantes": [
+    "servicio de prevención ajeno",
+    "quién hace la prevención",
+    "empresa de prevención",
+    "Quirón",
+    "departamento de PRL"
+   ],
+   "respuesta": "A través de alguna de las modalidades legales, como servicio de prevención propio o ajeno y personas designadas. Aquí contamos con Quirón junto con nuestros técnicos."
+  },
+  {
+   "n": 646,
+   "pregunta": "¿Puedo aportar información a la evaluación de riesgos de mi puesto?",
+   "variantes": [
+    "la evaluación no refleja mi puesto",
+    "quiero explicar cómo trabajo",
+    "participar en la evaluación",
+    "falta un riesgo",
+    "sugerir cambios"
+   ],
+   "respuesta": "Sí, y conviene: la evaluación debe tener en cuenta lo que informan los trabajadores. Cuenta a PRL los problemas reales de tu tarea."
+  },
+  {
+   "n": 647,
+   "pregunta": "Han cambiado mi puesto, ¿se vuelve a evaluar?",
+   "variantes": [
+    "máquina nueva",
+    "producto nuevo",
+    "han reformado la sala",
+    "cambio de línea",
+    "actualizar evaluación"
+   ],
+   "respuesta": "Debe revisarse cuando cambian equipos, productos, tecnología, el acondicionamiento o las condiciones de trabajo, cuando entra una persona especialmente sensible o si ha habido daños. Si no se ha hecho, avisa a PRL."
+  },
+  {
+   "n": 648,
+   "pregunta": "Soy recurso preventivo, ¿qué tengo que hacer?",
+   "variantes": [
+    "funciones del recurso preventivo",
+    "me han nombrado",
+    "puedo hacer otra cosa a la vez",
+    "puedo irme",
+    "qué vigilo"
+   ],
+   "respuesta": "Estar presente mientras dure el riesgo, en un lugar seguro, vigilando que se cumplen las medidas. Si no se cumplen o no bastan, advierte, haz parar la tarea si hay peligro y comunícalo."
+  },
+  {
+   "n": 649,
+   "pregunta": "¿Puedo consultar la evaluación y la documentación de prevención?",
+   "variantes": [
+    "ver el plan de prevención",
+    "copia de la evaluación",
+    "documentación PRL",
+    "derecho de acceso",
+    "informe de mi puesto"
+   ],
+   "respuesta": "Los trabajadores y sus representantes participan y tienen acceso a la documentación en los términos de la ley. Pide a PRL la información de tu puesto."
+  },
+  {
+   "n": 677,
+   "pregunta": "¿Pueden multar a la empresa por no cumplir en prevención?",
+   "variantes": [
+    "sanciones a la empresa",
+    "qué pasa si no cumplen",
+    "multa de Inspección",
+    "consecuencias para la empresa",
+    "incumplimiento"
+   ],
+   "respuesta": "Sí. Las infracciones de prevención pueden ser leves, graves o muy graves, con multas según su gravedad."
+  },
+  {
+   "n": 678,
+   "pregunta": "¿De cuánto son las multas en prevención de riesgos?",
+   "variantes": [
+    "cuantía de las sanciones",
+    "multa máxima",
+    "cuánto cuesta una infracción grave",
+    "importes",
+    "multa muy grave"
+   ],
+   "respuesta": "Leves: de 45 a 2.450 euros. Graves: de 2.451 a 49.180 euros. Muy graves: de 49.181 a 983.736 euros."
+  },
+  {
+   "n": 679,
+   "pregunta": "¿Qué se tiene en cuenta para fijar la multa?",
+   "variantes": [
+    "graduación de sanciones",
+    "multa mínima o máxima",
+    "agravantes",
+    "atenuantes",
+    "por qué más alta"
+   ],
+   "respuesta": "La peligrosidad de la actividad, la gravedad del daño posible, cuántas personas afecta, las medidas tomadas y si se ignoraron advertencias o propuestas de prevención."
+  },
+  {
+   "n": 680,
+   "pregunta": "¿Es infracción no dar formación o información de riesgos?",
+   "variantes": [
+    "no me han formado",
+    "sin curso",
+    "no me explicaron los riesgos",
+    "me ponen a trabajar sin formación",
+    "falta de información"
+   ],
+   "respuesta": "Sí, es como mínimo una infracción grave de la empresa."
+  },
+  {
+   "n": 681,
+   "pregunta": "¿Es infracción no hacer los reconocimientos médicos o no dar el resultado?",
+   "variantes": [
+    "no me hacen reconocimiento",
+    "no me dan los resultados",
+    "revisión pendiente",
+    "vigilancia de la salud",
+    "sanción por reconocimientos"
+   ],
+   "respuesta": "Sí, es una infracción grave no hacer la vigilancia de la salud que corresponda o no comunicar el resultado a la persona afectada."
+  },
+  {
+   "n": 682,
+   "pregunta": "¿Qué pasa si la empresa no investiga un accidente?",
+   "variantes": [
+    "nadie investiga",
+    "accidente sin investigación",
+    "no han mirado qué pasó",
+    "se repite el accidente",
+    "obligación de investigar"
+   ],
+   "respuesta": "Es una infracción grave no investigar cuando hay daños a la salud o indicios de que las medidas no bastan."
+  },
+  {
+   "n": 683,
+   "pregunta": "¿Pueden ponerme en un puesto que no es compatible con mi salud?",
+   "variantes": [
+    "puesto no apto",
+    "restricciones médicas y me ponen igual",
+    "no puedo con ese puesto",
+    "limitación",
+    "cambio de puesto"
+   ],
+   "respuesta": "No. Asignar un puesto incompatible con tus características o tu estado es infracción grave, y muy grave si hay riesgo grave e inminente. Comunícalo a PRL o DyGP."
+  },
+  {
+   "n": 684,
+   "pregunta": "¿Qué infracciones se consideran muy graves?",
+   "variantes": [
+    "las peores infracciones",
+    "muy grave ejemplos",
+    "impedir paralizar",
+    "datos médicos filtrados",
+    "incumplir paralización"
+   ],
+   "respuesta": "Por ejemplo, incumplir la protección de embarazadas, lactantes o menores, romper la confidencialidad médica, impedir parar ante un riesgo grave e inminente o ignorar una paralización de Inspección."
+  },
+  {
+   "n": 685,
+   "pregunta": "Si no hay recurso preventivo cuando toca, ¿es sancionable?",
+   "variantes": [
+    "sin vigilante",
+    "trabajo en altura sin recurso",
+    "espacio confinado sin nadie",
+    "recurso preventivo ausente",
+    "multa por recurso"
+   ],
+   "respuesta": "Sí, es infracción grave, y muy grave en actividades peligrosas o con riesgos especiales. No empieces el trabajo y avisa."
+  },
+  {
+   "n": 686,
+   "pregunta": "¿Es sancionable que falte limpieza en el centro?",
+   "variantes": [
+    "suelos sucios",
+    "vestuarios sucios",
+    "falta de limpieza",
+    "grasa todos los días",
+    "multa por suciedad"
+   ],
+   "respuesta": "Sí. Puede ser leve, o grave si es habitual o genera riesgos para la salud o la integridad de las personas."
+  },
+  {
+   "n": 687,
+   "pregunta": "Si el accidente lo tiene alguien de una contrata, ¿responde la empresa principal?",
+   "variantes": [
+    "responsabilidad solidaria",
+    "culpa de la contrata",
+    "quién paga la multa",
+    "subcontrata sin cumplir",
+    "empresa principal"
+   ],
+   "respuesta": "Puede responder solidariamente cuando se trata de contratas de la propia actividad y la infracción ocurre en su centro."
+  },
+  {
+   "n": 688,
+   "pregunta": "Soy de ETT, ¿quién responde de mi seguridad?",
+   "variantes": [
+    "responsabilidad con ETT",
+    "a quién reclamo",
+    "quién me protege",
+    "Frimancha o la ETT",
+    "recargo en ETT"
+   ],
+   "respuesta": "La empresa usuaria responde de las condiciones de trabajo y de tu seguridad en su centro, además de las obligaciones propias de tu ETT."
+  },
+  {
+   "n": 701,
+   "pregunta": "¿La empresa tiene personal propio designado para la prevención?",
+   "variantes": [
+    "hay técnico de prevención en la empresa",
+    "quién lleva la prevención aquí",
+    "trabajador designado",
+    "quién es el responsable de PRL",
+    "responsable regional",
+    "quién es el técnico PRL",
+    "correo de prevención",
+    "teléfono de PRL",
+    "a quién escribo por un tema de prevención",
+    "cómo contacto con PRL",
+    "quién es Silvia",
+    "quién es Javier",
+    "tenemos departamento de prevención"
+   ],
+   "respuesta": "Sí. Silvia Navarro García es la responsable regional de prevención (silvianavarro@frimanchacanarias.es, 620 776 267) y Javier Schwartz Maqueda es el técnico de PRL designado (javierschwartz@frimanchacanarias.es, 628 984 149). En Montesano contacta con Silvia y en el resto de centros con Javier. Además, contamos con Quirón como servicio de prevención."
+  }
+ ]
+}

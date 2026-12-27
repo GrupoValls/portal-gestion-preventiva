@@ -8,9 +8,13 @@
     "suelo resbaladizo",
     "agua en el pasillo",
     "casi me resbalo",
-    "riesgo de caída"
+    "riesgo de caída",
+    "suelo helado",
+    "hielo en el pasillo",
+    "resbalo en la cámara",
+    "goteo del evaporador"
    ],
-   "respuesta": "Señaliza o avisa para que nadie pase y que se limpie cuanto antes. Las manchas de grasa y los residuos deben eliminarse con rapidez. Avisa a tu supervisor. Si alguien se ha caído, avisad al superior y seguid los pasos de accidente."
+   "respuesta": "Señaliza o avisa para que nadie pase y que se limpie cuanto antes. Las manchas de grasa y los residuos deben eliminarse con rapidez. Si es hielo, escarcha o goteo en cámaras, camina despacio y avisa para que lo revise mantenimiento. Avisa a tu supervisor. Si alguien se ha caído, avisad al superior y seguid los pasos de accidente."
   },
   {
    "n": 100,
@@ -139,9 +143,12 @@
    "pregunta": "¿Puedo guardar la ropa de trabajo con la de calle?",
    "variantes": [
     "taquilla doble",
-    "mezclar ropa"
+    "mezclar ropa",
+    "dónde dejo la ropa al salir",
+    "ir al comedor con la bata",
+    "salir a la calle con el uniforme"
    ],
-   "respuesta": "La empresa da al personal de producción taquillas con espacios separados. Guarda la ropa de trabajo aparte de la de calle."
+   "respuesta": "La empresa da al personal de producción taquillas con espacios separados. Quítate la ropa de trabajo al salir de la zona, déjala en el lugar previsto y guárdala aparte de la de calle."
   },
   {
    "n": 114,
