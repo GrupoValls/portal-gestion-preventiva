@@ -34,7 +34,7 @@
     "me pueden amonestar por no usar el EPI",
     "qué pasa si me salto una norma"
    ],
-   "respuesta": "Sí. No cumplir tus obligaciones de prevención se considera un incumplimiento laboral y puede tener consecuencias disciplinarias. Consulta tu convenio colectivo para saber más."
+   "respuesta": "Sí. En Frimancha PRL investiga los hechos y, si hay infracción laboral, propone la medida a DyGP, que la tramita según tu convenio. Puedes alegar y aportar pruebas."
   },
   {
    "n": 73,
@@ -106,7 +106,7 @@
     "quién mide el peso",
     "han cambiado las cajas"
    ],
-   "respuesta": "El análisis de los riesgos de cada puesto, incluidos biológicos y manejo de cargas, para decidir las medidas. La elabora nuestro servicio de prevención, Quirón, con nuestros técnicos. Se actualiza cuando cambia el trabajo y se revisa si hay daños a la salud. Puedes pedir la de tu puesto a PRL."
+   "respuesta": "Es el análisis de los riesgos de cada puesto para decidir las medidas. En Frimancha la hace Quirón y se actualiza con cambios, equipos nuevos o accidentes graves o repetidos. Puedes pedir la de tu puesto a PRL."
   },
   {
    "n": 80,
@@ -115,7 +115,7 @@
     "investigación de accidentes",
     "para qué me preguntan cómo pasó"
    ],
-   "respuesta": "Para encontrar las causas y evitar que se repita. La empresa debe investigar cuando hay un daño a la salud. Para poder investigarlo se necesita antes el Reporte de accidente cumplimentado."
+   "respuesta": "Para encontrar las causas y evitar que se repita. En Frimancha se investigan los accidentes y los incidentes, y de ahí salen acciones correctivas con seguimiento. Para ello hace falta el Reporte cumplimentado y tu colaboración."
   },
   {
    "n": 81,
@@ -137,7 +137,7 @@
     "tengo una idea para evitar golpes",
     "sugerencias de seguridad"
    ],
-   "respuesta": "Sí, tienes derecho a hacer propuestas. Puedes decírselo a tu supervisor, a PRL, a los delegados de prevención o usar el proyecto Participa (código QR de los tablones)."
+   "respuesta": "Sí. En Frimancha puedes decírselo a tu responsable, a PRL o a los delegados, o usar Participa (QR de los centros). Las propuestas pueden acabar en acciones de mejora."
   },
   {
    "n": 83,
@@ -159,7 +159,7 @@
     "nuevo puesto sin explicación",
     "máquina nueva"
    ],
-   "respuesta": "Sí. Debes recibir formación al entrar, al cambiar de funciones y cuando cambian los equipos o la tecnología."
+   "respuesta": "Sí. En Frimancha se forma antes de asignar funciones con riesgos distintos o cuando cambian equipos, instalaciones o procesos, y te entregan la información de riesgos del nuevo puesto."
   },
   {
    "n": 85,
@@ -168,7 +168,7 @@
     "quién es el equipo de emergencia",
     "quién sabe primeros auxilios"
    ],
-   "respuesta": "La empresa designa personas formadas para primeros auxilios, incendios y evacuación. Si no sabes quiénes son en tu centro, pregunta a tu supervisor o a PRL."
+   "respuesta": "En Frimancha hay en cada turno un Jefe de Emergencia, un Jefe de Intervención y equipos de primera intervención, de alarma y evacuación y de primeros auxilios, formados antes de incorporarse. Si no sabes quiénes son en tu centro, pregunta a tu supervisor o a PRL."
   },
   {
    "n": 86,
@@ -180,7 +180,7 @@
     "confidencialidad del reconocimiento",
     "la empresa ve mi analítica"
    ],
-   "respuesta": "No los datos médicos, salvo que des tu consentimiento. Tu historial se guarda con secreto y la empresa solo recibe las conclusiones sobre tu aptitud para el puesto o las medidas que hagan falta."
+   "respuesta": "No los datos clínicos. En Frimancha la información médica solo la conoce el personal sanitario; la empresa recibe la aptitud y las medidas necesarias."
   },
   {
    "n": 87,
@@ -199,7 +199,7 @@
     "autónomo en el centro",
     "coordinación de actividades"
    ],
-   "respuesta": "Hay que hacer la coordinación de actividades empresariales (CAE) antes de empezar: informarles de los riesgos, las medidas y las emergencias del centro, y subir su documentación a CTAIMA. Avisa a PRL."
+   "respuesta": "En Frimancha hay que comunicarlo antes a PRL, con antelación. Se intercambia la información de riesgos y la empresa sube su documentación a CTAIMA. No puede empezar ningún trabajo hasta que PRL lo confirme."
   },
   {
    "n": 89,
@@ -211,7 +211,7 @@
     "alergia al cloro",
     "me afecta más que a otros"
    ],
-   "respuesta": "Comunícalo a PRL o DyGP, o díselo al médico de vigilancia de la salud (por ejemplo, si tienes asma o alergia). La empresa debe tenerlo en cuenta al evaluar tu puesto y protegerte de forma específica. No hace falta que des detalles médicos a tu supervisor."
+   "respuesta": "En Frimancha comunícalo a PRL o DyGP con el modelo de comunicación, o díselo al médico de vigilancia de la salud. Se tendrá en cuenta para evaluar y adaptar tu puesto. No tienes que dar detalles médicos a tu responsable."
   },
   {
    "n": 90,
@@ -263,7 +263,7 @@
     "en qué trabajos hay recurso preventivo",
     "quién tiene que vigilar"
    ],
-   "respuesta": "Una persona con formación y capacidad que vigila en el lugar que se cumplan las medidas. Hace falta cuando varias tareas a la vez agravan el riesgo, en trabajos con riesgo grave de caída, sepultamiento o ahogamiento, en espacios confinados, con ciertas máquinas antiguas o si lo exige Inspección."
+   "respuesta": "Una persona con formación que vigila en el lugar que se cumplan las medidas. En Frimancha se asigna en los trabajos de riesgo que lo exigen, como altura o espacios confinados; pregunta a PRL."
   },
   {
    "n": 95,
@@ -290,7 +290,7 @@
     "cambian la organización sin preguntar",
     "participación de los trabajadores"
    ],
-   "respuesta": "Sí. La empresa debe consultar a los trabajadores, a través de sus representantes si los hay, sobre organización, tecnologías nuevas, formación y prevención."
+   "respuesta": "Sí. En Frimancha se consulta a los trabajadores y a sus representantes sobre cambios de organización, técnicos o productivos, equipos e instalaciones."
   },
   {
    "n": 98,

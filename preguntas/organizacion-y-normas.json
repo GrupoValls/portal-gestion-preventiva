@@ -10,7 +10,7 @@
     "jornada en frío",
     "tiempo dentro de la cámara"
    ],
-   "respuesta": "Depende de la temperatura. De 0 a -5 ºC: jornada normal. Más frío que -5 y hasta -18 ºC: máximo 6 horas dentro. De -18 ºC o más frío: máximo 6 horas dentro, con descansos más frecuentes. El convenio puede mejorar estos límites."
+   "respuesta": "En Frimancha depende de la temperatura. De 0 a -5 ºC: jornada normal. Más frío que -5 y hasta -18 ºC: máximo 6 horas dentro. De -18 ºC o más frío: máximo 6 horas dentro, con descansos más frecuentes. El convenio puede mejorar estos límites."
   },
   {
    "n": 414,
@@ -22,7 +22,7 @@
     "descanso a -2 grados",
     "pausas en refrigerado"
    ],
-   "respuesta": "10 minutos de recuperación por cada 3 horas de trabajo seguido dentro de la cámara."
+   "respuesta": "En Frimancha, 10 minutos de recuperación por cada 3 horas de trabajo seguido dentro de la cámara. Cuentan como tiempo de trabajo."
   },
   {
    "n": 415,
@@ -34,7 +34,7 @@
     "descanso en congelados",
     "cámara bajo cero pausas"
    ],
-   "respuesta": "15 minutos de recuperación por cada hora de trabajo seguido dentro, con un máximo de 6 horas de permanencia en la cámara."
+   "respuesta": "En Frimancha, 15 minutos de recuperación por cada hora de trabajo seguido dentro, con un máximo de 6 horas de permanencia. El descanso cuenta como trabajo."
   },
   {
    "n": 416,
@@ -46,7 +46,7 @@
     "cada 45 minutos salir",
     "túnel de congelación descanso"
    ],
-   "respuesta": "15 minutos de recuperación por cada 45 minutos de trabajo seguido dentro, y como máximo 6 horas de permanencia. Se aplica a cámaras de -18 ºC (con 3 grados arriba o abajo) o más frías."
+   "respuesta": "En Frimancha, 15 minutos de recuperación por cada 45 minutos de trabajo seguido dentro, y como máximo 6 horas de permanencia (cámaras a -18 ºC, con 3 grados arriba o abajo, o más frías). El descanso cuenta como trabajo."
   },
   {
    "n": 417,
@@ -274,7 +274,7 @@
     "instrucciones a contratas",
     "antes de entrar a trabajar"
    ],
-   "respuesta": "Los riesgos del centro que puedan afectarle, las medidas preventivas y las medidas de emergencia, y las instrucciones a seguir. Si hay riesgos graves, por escrito."
+   "respuesta": "En Frimancha: riesgos del centro y de la zona, medidas preventivas, normas internas, emergencias y procedimientos que le afecten. La empresa debe trasladarla a sus trabajadores."
   },
   {
    "n": 630,
@@ -286,7 +286,7 @@
     "tengo que hacer caso",
     "normas de la planta"
    ],
-   "respuesta": "Sí. Las instrucciones del titular del centro son obligatorias, y tu empresa debe explicártelas."
+   "respuesta": "Sí. Debes cumplir las normas de seguridad de Frimancha; si no, se pueden paralizar los trabajos o retirar el acceso."
   },
   {
    "n": 631,
@@ -298,7 +298,7 @@
     "empresa principal",
     "subcontratas"
    ],
-   "respuesta": "Cuando hacen trabajos de la propia actividad en nuestro centro, la empresa principal debe vigilar que cumplan y pedirles por escrito su evaluación, planificación y la formación e información de sus trabajadores."
+   "respuesta": "En Frimancha PRL revisa la documentación en CTAIMA y hace seguimiento, y se comprueba en el trabajo el uso de EPIs, permisos y medidas."
   },
   {
    "n": 632,
@@ -322,7 +322,7 @@
     "puede entrar a trabajar",
     "urgencia con externo"
    ],
-   "respuesta": "No dejes que empiece: confirma con PRL que está dado de alta y con la documentación validada en CTAIMA."
+   "respuesta": "No dejes que empiece. En Frimancha solo accede a trabajar quien está registrado en el control de accesos, con la documentación validada en CTAIMA y con sus EPIs, y con la conformidad de PRL."
   },
   {
    "n": 634,
@@ -334,7 +334,7 @@
     "riesgo de la contrata",
     "a quién denuncio a un externo"
    ],
-   "respuesta": "Avisa a tu supervisor y a PRL. Si hay un peligro inminente, adviértelo, aléjate y pide que paren."
+   "respuesta": "Avisa a tu responsable y a PRL. En Frimancha se pueden paralizar de inmediato los trabajos ante riesgo inminente o incumplimientos graves."
   },
   {
    "n": 635,
@@ -346,7 +346,7 @@
     "quién comunica",
     "accidente de contrata"
    ],
-   "respuesta": "Atiende primero y avisa. Si el accidente se debe a la concurrencia de actividades, hay que informar a las demás empresas presentes. PRL lo gestiona con la empresa del accidentado."
+   "respuesta": "Sí. En Frimancha se comunica de inmediato al responsable de Frimancha y se investiga, además de la atención al accidentado."
   },
   {
    "n": 636,
@@ -442,7 +442,7 @@
     "integración de la prevención",
     "yo también tengo que hacer prevención"
    ],
-   "respuesta": "No. La prevención se integra en todos los niveles: dirección, mandos y trabajadores tienen que aplicarla en lo que hacen y deciden."
+   "respuesta": "No. En Frimancha cada área integra la prevención en su actividad y los mandos la supervisan; PRL coordina y asesora."
   },
   {
    "n": 644,
@@ -466,7 +466,7 @@
     "Quirón",
     "departamento de PRL"
    ],
-   "respuesta": "A través de alguna de las modalidades legales, como servicio de prevención propio o ajeno y personas designadas. Aquí contamos con Quirón junto con nuestros técnicos."
+   "respuesta": "En Frimancha con la prevención integrada en la línea jerárquica, el departamento de PRL, Quirón como servicio de prevención ajeno, delegados, Comité y equipos de emergencia."
   },
   {
    "n": 646,
@@ -514,7 +514,7 @@
     "derecho de acceso",
     "informe de mi puesto"
    ],
-   "respuesta": "Los trabajadores y sus representantes participan y tienen acceso a la documentación en los términos de la ley. Pide a PRL la información de tu puesto."
+   "respuesta": "Sí, en los términos de la ley. En Frimancha pide a PRL la información de tu puesto."
   },
   {
    "n": 677,

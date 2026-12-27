@@ -349,7 +349,7 @@
     "baja de meses",
     "después de una operación"
    ],
-   "respuesta": "Avisa antes de incorporarte: tras una ausencia larga por salud corresponde valorar un reconocimiento de reincorporación, para detectar un posible origen laboral y protegerte, sobre todo si tienes alguna limitación. No retomes tareas que te duelan sin comentarlo."
+   "respuesta": "Avisa a PRL o DyGP antes de incorporarte. En Frimancha, si la ausencia por salud ha sido de más de 2 meses, se puede pedir un reconocimiento de reincorporación. No retomes tareas que te duelan sin comentarlo."
   },
   {
    "n": 338,
@@ -1357,7 +1357,7 @@
     "centro de Quirón",
     "reconocimiento en la empresa"
    ],
-   "respuesta": "En los centros sanitarios autorizados del servicio de prevención o en unidades móviles autorizadas. PRL o DyGP te comunican lugar y hora."
+   "respuesta": "En Frimancha normalmente en unidad móvil de Quirón en el propio centro, o en sus centros sanitarios. PRL te comunica lugar y hora."
   },
   {
    "n": 506,
@@ -1429,7 +1429,7 @@
     "para qué avisar si sigo trabajando",
     "queda constancia"
    ],
-   "respuesta": "Sí. Los accidentes sin baja se recogen en una relación mensual que se envía a la mutua al principio del mes siguiente. Avisa siempre, aunque sea leve."
+   "respuesta": "En Frimancha la mutua es Umivale (urgencias 24 h: 900 365 012). El centro al que acudir depende de tu isla; PRL o DyGP te lo confirman. Si eres de ETT, acude a la mutua que indique tu ETT, no a Umivale."
   },
   {
    "n": 669,

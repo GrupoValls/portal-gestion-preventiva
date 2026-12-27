@@ -1,0 +1,2921 @@
+{
+ "preguntas": [
+  {
+   "n": 765,
+   "pregunta": "¿A qué centro de la mutua voy en Tenerife?",
+   "variantes": [
+    "mutua en Santa Cruz",
+    "dónde voy en Tenerife",
+    "accidente fuera de horario en Tenerife"
+   ],
+   "respuesta": "Umivale Activa, Av. Tres de Mayo 24, Santa Cruz (922 595 453), lunes a viernes de 8 a 15 h. Fuera de ese horario, Hospital Quirónsalud Tenerife, C/ Poeta Rodríguez Herrera 1 (922 270 700), 24 h. Antes avisa a tu superior y rellena el Reporte."
+  },
+  {
+   "n": 766,
+   "pregunta": "¿A qué centro de la mutua voy en Gran Canaria?",
+   "variantes": [
+    "mutua en Las Palmas",
+    "dónde voy en Gran Canaria"
+   ],
+   "respuesta": "Clínica Umivale Activa, C/ Albareda 27, Las Palmas (928 297 541), lunes a viernes de 8 a 15 h. Fuera de ese horario, Clínica Perpetuo Socorro, León y Castillo 407 (928 499 900), 24 h. Antes avisa a tu superior y rellena el Reporte."
+  },
+  {
+   "n": 767,
+   "pregunta": "¿A qué centro de la mutua voy en Lanzarote?",
+   "variantes": [
+    "mutua en Arrecife",
+    "dónde voy en Lanzarote"
+   ],
+   "respuesta": "Mutua Fraternidad en Arrecife, C/ Guenia esquina C/ Tofio (928 814 548), lunes a viernes de 8 a 15:30 h. Fuera de ese horario llama a Umivale (900 365 012, 24 h) y, si es urgente, al 112. Antes avisa a tu superior y rellena el Reporte."
+  },
+  {
+   "n": 768,
+   "pregunta": "¿Cuáles son los teléfonos de emergencia?",
+   "variantes": [
+    "teléfono de urgencias",
+    "número de la mutua",
+    "a quién llamo"
+   ],
+   "respuesta": "Emergencias 112, Guardia Civil 062, Policía Nacional 091, Umivale 24 h 900 365 012 e Información Toxicológica 915 620 420 o 922 653 536. En Frimancha Montesano, además: Policía Local de La Laguna 922 601 175 y Bomberos de La Laguna 922 533 487."
+  },
+  {
+   "n": 769,
+   "pregunta": "¿Puedo usar el móvil personal en el trabajo?",
+   "variantes": [
+    "móvil",
+    "teléfono en la nave",
+    "puedo hacer fotos"
+   ],
+   "respuesta": "No. En Frimancha está prohibido usar móviles personales y equipos de música en las instalaciones; solo el móvil de empresa quien lo tenga. No se pueden hacer fotos sin autorización."
+  },
+  {
+   "n": 770,
+   "pregunta": "¿Qué hay que hacer al entrar y salir de producción?",
+   "variantes": [
+    "vado sanitario",
+    "lavabotas",
+    "torno de producción"
+   ],
+   "respuesta": "Al entrar, lava las botas, desinféctate las manos y pasa por el torno (vado sanitario). Al salir, pasa al menos por el lavabotas. También lo hacen las visitas."
+  },
+  {
+   "n": 771,
+   "pregunta": "¿Dónde dejo los cuchillos al terminar la jornada?",
+   "variantes": [
+    "armario de ozono",
+    "limpiar cuchillos"
+   ],
+   "respuesta": "En Frimancha cada uno limpia sus utensilios y los coloca en el armario desinfectador de ozono; en Montesano, en los cajones de esterilización. Revisa que estén en buen estado y avisa de cualquier deterioro."
+  },
+  {
+   "n": 772,
+   "pregunta": "¿A qué velocidad se puede circular en el recinto?",
+   "variantes": [
+    "límite de velocidad",
+    "velocidad en muelles"
+   ],
+   "respuesta": "En Frimancha, 20 km/h como máximo en todo el recinto y 5 km/h en los accesos a las zonas de carga y descarga. Cuidado al dar marcha atrás."
+  },
+  {
+   "n": 773,
+   "pregunta": "¿Cómo se entregan los EPIs el primer día?",
+   "variantes": [
+    "EPIs al incorporarme",
+    "quién me da las botas"
+   ],
+   "respuesta": "En Frimancha te los entrega el técnico de PRL antes de que empieces y firmas la entrega."
+  },
+  {
+   "n": 774,
+   "pregunta": "¿Puedo pedir otra marca o modelo de EPI?",
+   "variantes": [
+    "quiero otras botas",
+    "otro guante",
+    "botas especiales"
+   ],
+   "respuesta": "En Frimancha no se cambia por gusto o marca. Solo por prescripción médica, restricción de vigilancia de la salud, necesidad ergonómica o requisito validado por PRL."
+  },
+  {
+   "n": 775,
+   "pregunta": "¿Tengo que firmar cuando me entregan un EPI?",
+   "variantes": [
+    "firmar EPIs",
+    "me niego a firmar"
+   ],
+   "respuesta": "Sí, la entrega se registra y la firmas. No usar los EPIs o negarse a firmar puede impedir el acceso al puesto y tener consecuencias disciplinarias."
+  },
+  {
+   "n": 776,
+   "pregunta": "¿Necesito ser apto médico antes de hacer algunas tareas?",
+   "variantes": [
+    "apto para carretilla",
+    "reconocimiento antes de subir en altura"
+   ],
+   "respuesta": "Sí. En Frimancha hace falta aptitud previa para cámaras de congelación, carretillas, vehículos de empresa, equipos móviles y plataformas, corte y deshuese, altura, trabajos eléctricos y equipos de emergencia."
+  },
+  {
+   "n": 777,
+   "pregunta": "Mi aptitud dice que tengo limitaciones, ¿se tienen que cumplir?",
+   "variantes": [
+    "apto con limitaciones",
+    "no respetan mis restricciones"
+   ],
+   "respuesta": "Sí. En Frimancha las limitaciones son de obligado cumplimiento, para ti y para tu responsable. Si no se pueden cumplir, avisa a PRL o DyGP para adaptar o reubicar."
+  },
+  {
+   "n": 778,
+   "pregunta": "¿Cuándo me informan de los riesgos de mi puesto?",
+   "variantes": [
+    "información de riesgos",
+    "IRL"
+   ],
+   "respuesta": "En Frimancha al incorporarte, al cambiar de puesto y cuando los riesgos cambian de forma importante. Queda documentado con tu firma."
+  },
+  {
+   "n": 779,
+   "pregunta": "¿Quién autoriza comprar o modificar una máquina?",
+   "variantes": [
+    "máquina nueva",
+    "reformar una máquina"
+   ],
+   "respuesta": "En Frimancha hay que avisar a PRL desde el principio. La máquina debe tener marcado CE, declaración de conformidad y manual, y antes de usarla la revisan Mantenimiento, PRL y el área."
+  },
+  {
+   "n": 780,
+   "pregunta": "¿Quién puede quitar un resguardo para reparar una máquina?",
+   "variantes": [
+    "desmontar protecciones",
+    "puentear sensor"
+   ],
+   "respuesta": "Solo personal autorizado y con la máquina bloqueada. En Frimancha está prohibido quitar o puentear protecciones para trabajar."
+  },
+  {
+   "n": 781,
+   "pregunta": "¿Qué trabajos de una empresa externa necesitan un procedimiento seguro de trabajo?",
+   "variantes": [
+    "PST",
+    "contrata con trabajo peligroso"
+   ],
+   "respuesta": "En Frimancha, los de riesgo especial: la contrata presenta su procedimiento, PRL lo revisa, el responsable del área da la autorización final y se firman los permisos que correspondan."
+  },
+  {
+   "n": 782,
+   "pregunta": "¿Puede PRL parar el trabajo de una empresa externa?",
+   "variantes": [
+    "parar una contrata",
+    "contrata sin EPIs"
+   ],
+   "respuesta": "Sí. En Frimancha se pueden detener los trabajos y retirar el acceso si no se cumplen las condiciones de seguridad."
+  },
+  {
+   "n": 783,
+   "pregunta": "¿Cómo se gestiona la prevención en Frimancha?",
+   "variantes": [
+    "política de prevención",
+    "quién hace qué en PRL"
+   ],
+   "respuesta": "La prevención está integrada: cada responsable aplica la prevención en su área y PRL coordina y asesora. Contamos con Quirón como servicio de prevención y con la política corporativa del Grupo Vall Companys."
+  },
+  {
+   "n": 784,
+   "pregunta": "¿Cada cuánto se revisan las acciones pendientes de la evaluación de riesgos?",
+   "variantes": [
+    "seguimiento de medidas",
+    "acciones correctivas"
+   ],
+   "respuesta": "En Frimancha las acciones tienen prioridad alta, media o baja y PRL las revisa al menos cada trimestre, además de la revisión anual."
+  },
+  {
+   "n": 785,
+   "pregunta": "¿Dónde aparco en El Ortigal?",
+   "variantes": [
+    "parking Ortigal",
+    "dónde dejo la moto",
+    "aparcamiento de visitas"
+   ],
+   "respuesta": "La zona asfaltada es solo para trabajadores de Frimancha Canarias y Logística Montesano, incluida la ETT. La zona de grava es para trabajadores de SADA, visitas y contratas. Una plaza por vehículo y las de moto solo para motos."
+  },
+  {
+   "n": 786,
+   "pregunta": "¿Por dónde camino en el parking de El Ortigal?",
+   "variantes": [
+    "paso de peatones parking",
+    "cruzar el aparcamiento"
+   ],
+   "respuesta": "Usa siempre el paso peatonal seguro que bordea el parking; está prohibido cruzar por el centro. Los vehículos deben ir despacio y no aparcar en viales, accesos ni pasos."
+  },
+  {
+   "n": 787,
+   "pregunta": "Me han dañado o robado algo en el parking, ¿responde la empresa?",
+   "variantes": [
+    "robo en el coche",
+    "golpe en el parking"
+   ],
+   "respuesta": "La empresa no se hace responsable de robos o daños en los vehículos u objetos personales, salvo en los casos que exija la ley."
+  },
+  {
+   "n": 788,
+   "pregunta": "¿Hay cámaras de videovigilancia?",
+   "variantes": [
+    "cámaras",
+    "me graban"
+   ],
+   "respuesta": "Sí. En Frimancha hay videovigilancia por seguridad de las personas y las instalaciones, control de accesos, seguridad alimentaria y cumplimiento de las obligaciones laborales. Para tus derechos de protección de datos: dpd@vallcompanys.es."
+  },
+  {
+   "n": 789,
+   "pregunta": "¿Tengo que fichar con la huella?",
+   "variantes": [
+    "fichaje",
+    "fichar con huella",
+    "guardan mi huella"
+   ],
+   "respuesta": "Sí. En Frimancha se ficha con la huella. El sistema no guarda la huella entera ni su imagen, solo unos puntos de referencia (minucias) convertidos en un código."
+  },
+  {
+   "n": 790,
+   "pregunta": "¿Qué política de prevención tiene Frimancha?",
+   "variantes": [
+    "política de prevención",
+    "compromiso de la empresa en seguridad"
+   ],
+   "respuesta": "En Frimancha seguimos la Política de Bienestar y Prevención Laboral del Grupo Vall Companys: condiciones seguras y saludables, eliminar peligros, integrar la prevención en todos los niveles, formar, consultar a los trabajadores y mejorar de forma continua."
+  },
+  {
+   "n": 791,
+   "pregunta": "¿Qué es el sistema de gestión de seguridad y salud?",
+   "variantes": [
+    "sistema de gestión",
+    "ISO 45001"
+   ],
+   "respuesta": "En Frimancha es la forma organizada de trabajar en prevención: organización, identificación y control de riesgos, procedimientos, seguimiento, participación y mejora continua, tomando como referencia la norma ISO 45001."
+  },
+  {
+   "n": 792,
+   "pregunta": "¿Quiénes forman la organización preventiva?",
+   "variantes": [
+    "organigrama de prevención",
+    "quién participa en PRL"
+   ],
+   "respuesta": "En Frimancha: Dirección, Prevención (PRL), Desarrollo y Gestión de Personas, mandos, trabajadores, equipos de emergencia, Comité de Seguridad y Salud, delegados de prevención y Quirón como servicio de prevención."
+  },
+  {
+   "n": 793,
+   "pregunta": "¿Qué hace el departamento de PRL?",
+   "variantes": [
+    "funciones de PRL",
+    "para qué está prevención"
+   ],
+   "respuesta": "En Frimancha PRL coordina y asesora: evalúa riesgos con Quirón, planifica, informa y forma, inspecciona, investiga accidentes y hace seguimiento de las medidas. No sustituye la responsabilidad de cada área."
+  },
+  {
+   "n": 794,
+   "pregunta": "¿Qué tiene que hacer un responsable o encargado en prevención?",
+   "variantes": [
+    "funciones del mando",
+    "responsabilidades del encargado"
+   ],
+   "respuesta": "En Frimancha integra la prevención en el día a día: supervisa que se cumplan las medidas y se usen los EPIs, comunica deficiencias y accidentes, facilita la formación y aplica las acciones que le asignen."
+  },
+  {
+   "n": 795,
+   "pregunta": "¿Qué hace el responsable del centro en prevención?",
+   "variantes": [
+    "jefe de centro y PRL"
+   ],
+   "respuesta": "En Frimancha integra la prevención en la gestión del centro, supervisa a los responsables de área, facilita recursos, coordina ante accidentes o emergencias e impulsa la corrección de deficiencias."
+  },
+  {
+   "n": 796,
+   "pregunta": "¿Qué hace DyGP en prevención?",
+   "variantes": [
+    "recursos humanos y prevención"
+   ],
+   "respuesta": "En Frimancha DyGP coordina con PRL las incorporaciones, cambios de puesto, la formación, la documentación de accidentes, la vigilancia de la salud y las situaciones especiales."
+  },
+  {
+   "n": 797,
+   "pregunta": "¿Qué hace mantenimiento en prevención?",
+   "variantes": [
+    "responsable de mantenimiento y seguridad"
+   ],
+   "respuesta": "En Frimancha mantenimiento garantiza la seguridad de equipos e instalaciones, el bloqueo y consignación antes de intervenir, los permisos de trabajos especiales y la corrección de deficiencias."
+  },
+  {
+   "n": 798,
+   "pregunta": "Trabajo en producción, ¿qué obligaciones preventivas tengo?",
+   "variantes": [
+    "normas en despiece",
+    "sala de corte"
+   ],
+   "respuesta": "En Frimancha: usa bien cuchillos, sierras y máquinas, ponte los EPIs de cada tarea, no retires protecciones, mantén el puesto limpio y sin derrames y comunica al momento accidentes, averías y riesgos."
+  },
+  {
+   "n": 799,
+   "pregunta": "Trabajo en el almacén, ¿qué normas debo seguir?",
+   "variantes": [
+    "normas de almacén",
+    "logística"
+   ],
+   "respuesta": "En Frimancha: usa carretillas y transpaletas solo si estás autorizado, respeta las zonas de circulación y a los peatones, manipula y apila de forma segura, usa los EPIs y comunica averías y peligros."
+  },
+  {
+   "n": 800,
+   "pregunta": "Trabajo en la tienda, ¿qué normas de prevención tengo?",
+   "variantes": [
+    "charcutería",
+    "cajeros",
+    "reponedores"
+   ],
+   "respuesta": "En Frimancha: usa bien cuchillos y cortadoras, repón y manipula de forma segura, ponte los EPIs de cada tarea, mantén ordenadas la venta y el almacén y comunica accidentes y peligros."
+  },
+  {
+   "n": 801,
+   "pregunta": "Trabajo en la oficina, ¿qué normas de prevención tengo?",
+   "variantes": [
+    "administración",
+    "personal técnico"
+   ],
+   "respuesta": "En Frimancha: mantén el puesto ordenado y ergonómico, usa correctamente los equipos, comunica accidentes y condiciones inseguras y participa en la formación."
+  },
+  {
+   "n": 802,
+   "pregunta": "Soy comercial, ¿qué normas de prevención tengo?",
+   "variantes": [
+    "comerciales",
+    "visitas a clientes"
+   ],
+   "respuesta": "En Frimancha: haz los desplazamientos y visitas siguiendo las normas de seguridad, usa bien los medios asignados, comunica accidentes y condiciones inseguras y participa en la formación."
+  },
+  {
+   "n": 803,
+   "pregunta": "Soy de higienización, ¿qué debo tener en cuenta?",
+   "variantes": [
+    "limpieza industrial"
+   ],
+   "respuesta": "En Frimancha: usa los productos químicos según las instrucciones, con sus EPIs, cuida las cargas, posturas y movimientos repetidos, mantén el orden y comunica cualquier accidente o peligro."
+  },
+  {
+   "n": 804,
+   "pregunta": "¿Qué herramientas informáticas usa Frimancha para la prevención?",
+   "variantes": [
+    "qué es Nealia",
+    "programas de PRL"
+   ],
+   "respuesta": "Nealia Prevent para accidentes, acciones, auditorías y registros; CTAIMA para las empresas externas; Nealia Log para el control de accesos, y SharePoint para la documentación."
+  },
+  {
+   "n": 805,
+   "pregunta": "¿Qué es Nealia Prevent?",
+   "variantes": [
+    "Nealia"
+   ],
+   "respuesta": "Es la herramienta que usa Frimancha para registrar e investigar accidentes e incidentes, seguir las acciones correctivas, las auditorías, las entregas de EPIs y la formación."
+  },
+  {
+   "n": 806,
+   "pregunta": "¿Qué es el proyecto Participa?",
+   "variantes": [
+    "Participa",
+    "buzón de sugerencias"
+   ],
+   "respuesta": "Es el canal de Frimancha para comunicar condiciones inseguras, propuestas de mejora y sugerencias, con formularios por código QR en los centros. PRL las revisa. No sirve para avisar de accidentes."
+  },
+  {
+   "n": 807,
+   "pregunta": "¿Qué pasa con lo que envío en Participa?",
+   "variantes": [
+    "sirve de algo proponer mejoras"
+   ],
+   "respuesta": "En Frimancha PRL y los responsables lo analizan y puede acabar en acciones correctivas o preventivas, mejoras de instalaciones o equipos, o formación."
+  },
+  {
+   "n": 808,
+   "pregunta": "¿Cómo puedo participar en la prevención?",
+   "variantes": [
+    "consulta y participación"
+   ],
+   "respuesta": "En Frimancha a través del Comité de Seguridad y Salud, los delegados, las reuniones, Participa, las investigaciones de accidentes, los simulacros y las consultas sobre cambios."
+  },
+  {
+   "n": 809,
+   "pregunta": "¿Cuántos tipos de formación hay?",
+   "variantes": [
+    "niveles de formación"
+   ],
+   "respuesta": "En Frimancha cuatro: acogida, formación exigible para el puesto, formación de los riesgos del puesto (artículo 19 de la Ley de Prevención) y complementaria o de mejora."
+  },
+  {
+   "n": 810,
+   "pregunta": "¿Qué incluye la formación de acogida?",
+   "variantes": [
+    "curso de bienvenida",
+    "primer día"
+   ],
+   "respuesta": "En Frimancha, al incorporarte: riesgos del centro y del puesto, normas de seguridad, emergencias, uso de EPIs y procedimientos de trabajo."
+  },
+  {
+   "n": 811,
+   "pregunta": "¿Puedo hacer una tarea sola si aún no tengo la formación específica?",
+   "variantes": [
+    "sin curso de carretilla",
+    "formación caducada"
+   ],
+   "respuesta": "No. En Frimancha la formación exigible (carretillas, plataformas, altura, confinados, electricidad, bloqueo, químicos, equipos) debe estar hecha y vigente antes de hacer la tarea de forma autónoma."
+  },
+  {
+   "n": 812,
+   "pregunta": "¿Qué pasa si no asisto a una formación obligatoria?",
+   "variantes": [
+    "faltar al curso de PRL"
+   ],
+   "respuesta": "En Frimancha negarse sin justificación a la formación obligatoria, o falsear registros, puede tener consecuencias disciplinarias."
+  },
+  {
+   "n": 813,
+   "pregunta": "¿Qué es la IRL?",
+   "variantes": [
+    "información de riesgos del puesto"
+   ],
+   "respuesta": "Es la Información de Riesgos Laborales de tu puesto, elaborada por Quirón, con los riesgos y medidas. En Frimancha te la entregan y queda documentado que la has entendido."
+  },
+  {
+   "n": 814,
+   "pregunta": "¿Quién hace la evaluación de riesgos en Frimancha?",
+   "variantes": [
+    "quién evalúa mi puesto"
+   ],
+   "respuesta": "La hace Quirón Prevención. PRL revisa las medidas propuestas, les pone responsable y plazo y sigue su cumplimiento en Nealia."
+  },
+  {
+   "n": 815,
+   "pregunta": "¿Cómo se detectan los peligros en la empresa?",
+   "variantes": [
+    "identificación de peligros"
+   ],
+   "respuesta": "En Frimancha con las evaluaciones de Quirón, accidentes e incidentes, inspecciones, auditorías, observaciones de los trabajadores, cambios de equipos o instalaciones y Participa."
+  },
+  {
+   "n": 816,
+   "pregunta": "¿Cuándo se hace una nueva evaluación de riesgos?",
+   "variantes": [
+    "actualizar la evaluación"
+   ],
+   "respuesta": "En Frimancha al inicio, cuando cambian procesos o instalaciones, tras accidentes graves o repetidos, con equipos nuevos y cuando lo exige la normativa o un criterio técnico."
+  },
+  {
+   "n": 817,
+   "pregunta": "¿Cómo se sabe si una medida preventiva se ha cumplido?",
+   "variantes": [
+    "seguimiento de medidas"
+   ],
+   "respuesta": "En Frimancha se comprueba que se ha hecho, que funciona y que no crea riesgos nuevos, con inspecciones, fotos o registros, y se deja constancia en Nealia."
+  },
+  {
+   "n": 818,
+   "pregunta": "¿Qué pasa si no se cumple una medida en plazo?",
+   "variantes": [
+    "medida vencida",
+    "retraso en acciones"
+   ],
+   "respuesta": "En Frimancha hay que justificarlo en Nealia y fijar nueva fecha. No cumplir sin justificación puede tener consecuencias disciplinarias."
+  },
+  {
+   "n": 819,
+   "pregunta": "¿Qué es una no conformidad o una acción correctiva?",
+   "variantes": [
+    "acción correctiva"
+   ],
+   "respuesta": "Una no conformidad es algo que no cumple lo establecido. La acción correctiva es lo que se hace para eliminar la causa. En Frimancha se registran en Nealia con responsable y fecha."
+  },
+  {
+   "n": 820,
+   "pregunta": "¿Qué es un incidente?",
+   "variantes": [
+    "cuasi accidente",
+    "casi accidente"
+   ],
+   "respuesta": "Es un suceso que podía haber causado daño y no lo causó, también llamado casi accidente. En Frimancha se comunica, registra e investiga igual que un accidente."
+  },
+  {
+   "n": 821,
+   "pregunta": "¿Qué datos se recogen cuando tengo un accidente?",
+   "variantes": [
+    "qué me van a preguntar en el accidente"
+   ],
+   "respuesta": "En Frimancha: tus datos, fecha y hora, centro y lugar, qué pasó, lesión, tipo de accidente, consecuencias y pruebas disponibles."
+  },
+  {
+   "n": 822,
+   "pregunta": "¿En qué plazo se registra un accidente?",
+   "variantes": [
+    "plazo de accidente"
+   ],
+   "respuesta": "En Frimancha, con baja: en un máximo de 5 días desde que ocurre. Sin baja: como tarde el día 5 del mes siguiente. Tú avisa de inmediato."
+  },
+  {
+   "n": 823,
+   "pregunta": "¿Qué pasa si voy al médico sin avisar tras un accidente?",
+   "variantes": [
+    "fui a urgencias sin decir nada"
+   ],
+   "respuesta": "En Frimancha puede emitirse una comunicación interna de incumplimiento. Avisa siempre primero; si es una urgencia, atiéndete y avisa en cuanto puedas."
+  },
+  {
+   "n": 824,
+   "pregunta": "¿Qué pasa si no comunico un accidente u oculto información?",
+   "variantes": [
+    "ocultar un accidente"
+   ],
+   "respuesta": "En Frimancha puede tener medidas disciplinarias y el accidente podría no ser reconocido. Comunícalo de inmediato y colabora en la investigación."
+  },
+  {
+   "n": 825,
+   "pregunta": "¿Tengo que colaborar en la investigación de un accidente?",
+   "variantes": [
+    "entrevista de investigación"
+   ],
+   "respuesta": "Sí. En Frimancha trabajadores y responsables facilitan la información necesaria y colaboran en la investigación."
+  },
+  {
+   "n": 826,
+   "pregunta": "¿Qué emergencias están previstas en Frimancha?",
+   "variantes": [
+    "tipos de emergencia"
+   ],
+   "respuesta": "Incendios, explosiones, fugas de refrigerante, accidentes graves, urgencias médicas, evacuaciones, confinamientos, rescates, cortes de luz, derrames químicos y fenómenos meteorológicos."
+  },
+  {
+   "n": 827,
+   "pregunta": "¿Qué hago si detecto una emergencia?",
+   "variantes": [
+    "he visto una emergencia"
+   ],
+   "respuesta": "En Frimancha valora sin ponerte en riesgo, avisa al responsable más cercano o a un equipo de emergencia y activa la alarma. Sigue sus instrucciones."
+  },
+  {
+   "n": 828,
+   "pregunta": "¿Qué tengo que decir al avisar de una emergencia?",
+   "variantes": [
+    "cómo dar el aviso"
+   ],
+   "respuesta": "Tipo de emergencia, lugar exacto, personas afectadas, riesgos que ves y si hace falta ayuda externa."
+  },
+  {
+   "n": 829,
+   "pregunta": "¿Qué hace el Jefe de Emergencia?",
+   "variantes": [
+    "JE"
+   ],
+   "respuesta": "En Frimancha es la máxima autoridad hasta que llega la ayuda externa: coordina, activa el plan y decide la evacuación, el confinamiento y el aviso a servicios externos."
+  },
+  {
+   "n": 830,
+   "pregunta": "¿Qué hace el Jefe de Intervención?",
+   "variantes": [
+    "JI"
+   ],
+   "respuesta": "Dirige las actuaciones en el lugar del incidente e informa continuamente al Jefe de Emergencia."
+  },
+  {
+   "n": 831,
+   "pregunta": "¿Qué hacen los equipos de emergencia?",
+   "variantes": [
+    "equipo de evacuación",
+    "primeros auxilios"
+   ],
+   "respuesta": "En Frimancha: primera intervención controla la emergencia si es seguro, alarma y evacuación dirige la salida o el confinamiento, y primeros auxilios atiende hasta que llegan los sanitarios."
+  },
+  {
+   "n": 832,
+   "pregunta": "¿Puedo ser del equipo de emergencia?",
+   "variantes": [
+    "apuntarme a primeros auxilios"
+   ],
+   "respuesta": "En Frimancha los responsables de área proponen personas y la empresa las designa. Antes de entrar en el equipo reciben formación."
+  },
+  {
+   "n": 833,
+   "pregunta": "¿Qué es un confinamiento?",
+   "variantes": [
+    "cuándo no se evacúa"
+   ],
+   "respuesta": "Es quedarse en una zona segura en lugar de salir. En Frimancha lo decide el Jefe de Emergencia o la persona responsable."
+  },
+  {
+   "n": 834,
+   "pregunta": "¿Qué hago en el punto de reunión?",
+   "variantes": [
+    "recuento",
+    "puedo irme a casa"
+   ],
+   "respuesta": "Quédate allí, informa al personal de recuento y no vuelvas hasta que den nuevas instrucciones."
+  },
+  {
+   "n": 835,
+   "pregunta": "¿Qué hago si quedo atrapado por el humo?",
+   "variantes": [
+    "humo en el pasillo"
+   ],
+   "respuesta": "Agáchate y gatea hacia la salida. Si no puedes salir, quédate en un cuarto con ventana, moja la puerta y la rendija, hazte ver y llama al 112."
+  },
+  {
+   "n": 836,
+   "pregunta": "¿Qué pasa después de una emergencia?",
+   "variantes": [
+    "fin de la emergencia"
+   ],
+   "respuesta": "En Frimancha se comprueba que no queda riesgo, se autoriza la vuelta, se registra y PRL analiza las causas y mejoras."
+  },
+  {
+   "n": 837,
+   "pregunta": "¿Qué medios de emergencia hay en los centros?",
+   "variantes": [
+    "equipos contra emergencias"
+   ],
+   "respuesta": "Extintores, bocas de incendio, detección y alarma, alumbrado de emergencia, señalización, botiquines, equipos de rescate y duchas y lavaojos cuando hacen falta."
+  },
+  {
+   "n": 838,
+   "pregunta": "¿Qué puestos o trabajos se consideran de especial riesgo?",
+   "variantes": [
+    "trabajos especiales"
+   ],
+   "respuesta": "En Frimancha: altura, caliente, electricidad, instalaciones frigoríficas, espacios confinados, bloqueo de energías, químicos peligrosos, atmósferas peligrosas, cubiertas y quitar resguardos."
+  },
+  {
+   "n": 839,
+   "pregunta": "Voy a contratar una empresa, ¿qué datos tengo que dar a PRL?",
+   "variantes": [
+    "avisar de una contrata"
+   ],
+   "respuesta": "Empresa, trabajos, centro, fechas de inicio y fin, responsable, número de trabajadores, subcontratas y si hay trabajos especiales. Hazlo con antelación."
+  },
+  {
+   "n": 840,
+   "pregunta": "¿Qué documentos tiene que subir una contrata?",
+   "variantes": [
+    "documentación CAE",
+    "CTAIMA"
+   ],
+   "respuesta": "En CTAIMA se le puede pedir: evaluación y planificación, formación, aptitud médica si procede, entrega de EPIs, seguros, certificados de equipos, acreditaciones y relación de trabajadores."
+  },
+  {
+   "n": 841,
+   "pregunta": "¿Qué es CTAIMA?",
+   "variantes": [
+    "plataforma CAE"
+   ],
+   "respuesta": "Es la plataforma que usa Frimancha para la coordinación con empresas externas: ahí suben y se validan sus documentos."
+  },
+  {
+   "n": 842,
+   "pregunta": "Soy de una contrata, ¿qué necesito para entrar a trabajar?",
+   "variantes": [
+    "acceso de externos"
+   ],
+   "respuesta": "Estar registrado en el control de accesos, tener la documentación validada en CTAIMA, la coordinación hecha, tus EPIs y cumplir los requisitos del trabajo."
+  },
+  {
+   "n": 843,
+   "pregunta": "Soy una visita, ¿qué tengo que hacer?",
+   "variantes": [
+    "visitantes",
+    "proveedor"
+   ],
+   "respuesta": "Regístrate en el control de accesos, ve solo por las zonas autorizadas, respeta la señalización y, si hay emergencia, sigue las instrucciones y ve al punto de reunión."
+  },
+  {
+   "n": 844,
+   "pregunta": "¿Una contrata puede usar las máquinas o escaleras de Frimancha?",
+   "variantes": [
+    "contrata quiere usar la carretilla"
+   ],
+   "respuesta": "No sin autorización expresa; las carretillas requieren autorización por escrito. Sus equipos deben estar en buen estado y ser usados por personal capacitado."
+  },
+  {
+   "n": 845,
+   "pregunta": "¿Qué hace el responsable que pide el trabajo a una contrata?",
+   "variantes": [
+    "responsable solicitante"
+   ],
+   "respuesta": "En Frimancha comunica la contratación a PRL con antelación, facilita la información y no deja empezar hasta tener la conformidad."
+  },
+  {
+   "n": 846,
+   "pregunta": "¿Qué le pasa a una contrata que incumple la seguridad?",
+   "variantes": [
+    "sanción a contratas"
+   ],
+   "respuesta": "En Frimancha se pueden paralizar los trabajos, retirar el acceso, excluirla de futuras contrataciones y aplicar las medidas del contrato y la ley."
+  },
+  {
+   "n": 847,
+   "pregunta": "¿Para cuándo tiene que enviar la ETT la documentación?",
+   "variantes": [
+    "plazo ETT"
+   ],
+   "respuesta": "En Frimancha antes de las 13:00 del día laborable anterior a la incorporación, por la plataforma CAE."
+  },
+  {
+   "n": 848,
+   "pregunta": "¿Puede Frimancha denegar la entrada a un trabajador de ETT?",
+   "variantes": [
+    "rechazar ETT"
+   ],
+   "respuesta": "Sí, si no están acreditados los requisitos documentales o preventivos, o si faltan los EPIs exigidos o se usan mal."
+  },
+  {
+   "n": 849,
+   "pregunta": "¿Frimancha informa a la ETT si cambia mi puesto?",
+   "variantes": [
+    "cambio de puesto ETT"
+   ],
+   "respuesta": "Sí. En Frimancha se comunica a la ETT cualquier cambio relevante de funciones, condiciones o riesgos."
+  },
+  {
+   "n": 850,
+   "pregunta": "¿Qué pasa si hay que comprar una máquina o equipo?",
+   "variantes": [
+    "requisitos de compra de equipos"
+   ],
+   "respuesta": "En Frimancha antes de comprar se analizan riesgos, compatibilidad, formación, mantenimiento y protecciones. No se compra un equipo que no cumpla."
+  },
+  {
+   "n": 851,
+   "pregunta": "¿Qué se comprueba antes de poner en marcha una máquina nueva?",
+   "variantes": [
+    "puesta en servicio"
+   ],
+   "respuesta": "En Frimancha instalación y funcionamiento, resguardos, dispositivos de seguridad, señalización, instrucciones, formación y evaluación. Si algo afecta a la seguridad, no se arranca."
+  },
+  {
+   "n": 852,
+   "pregunta": "¿Qué está prohibido con los equipos de trabajo?",
+   "variantes": [
+    "mal uso de máquinas"
+   ],
+   "respuesta": "En Frimancha: usarlos para otra cosa, usarlos averiados, manipularlos sin autorización, usarlos sin EPIs y anular o puentear protecciones."
+  },
+  {
+   "n": 853,
+   "pregunta": "La máquina está averiada, ¿qué hago?",
+   "variantes": [
+    "avería",
+    "equipo defectuoso"
+   ],
+   "respuesta": "En Frimancha: para, identifica el equipo, impide que se use y avisa a Mantenimiento y al responsable del área."
+  },
+  {
+   "n": 854,
+   "pregunta": "¿Qué protecciones puede tener una máquina?",
+   "variantes": [
+    "resguardos"
+   ],
+   "respuesta": "Resguardos fijos y móviles con enclavamiento, paradas de emergencia, sensores, detectores, barreras fotoeléctricas y bloqueos. En Frimancha no se anulan ni se modifican."
+  },
+  {
+   "n": 855,
+   "pregunta": "¿Qué me pueden sancionar por usar mal una máquina?",
+   "variantes": [
+    "sanción por máquinas"
+   ],
+   "respuesta": "En Frimancha usarla sin autorización o formación, para otro uso, averiada, sin EPIs, anular protecciones o no comunicar averías puede tener consecuencias disciplinarias."
+  },
+  {
+   "n": 856,
+   "pregunta": "¿Quién elige los EPIs en Frimancha?",
+   "variantes": [
+    "quién decide mi EPI"
+   ],
+   "respuesta": "PRL, según la evaluación de riesgos y la información de cada puesto. Son iguales para puestos equivalentes con los mismos riesgos."
+  },
+  {
+   "n": 857,
+   "pregunta": "¿Cuándo pueden darme un EPI extra?",
+   "variantes": [
+    "segundo par de botas"
+   ],
+   "respuesta": "En Frimancha si está justificado: desgaste prematuro, más exposición, cambio de puesto o de riesgos, o prescripción médica. No por preferencia personal."
+  },
+  {
+   "n": 858,
+   "pregunta": "¿Qué hago si mi EPI está defectuoso o caducado?",
+   "variantes": [
+    "guante roto",
+    "casco caducado"
+   ],
+   "respuesta": "Comunícalo y pide la reposición en la Solicitud de EPIs. No lo uses ni lo modifiques."
+  },
+  {
+   "n": 859,
+   "pregunta": "¿Puedo modificar un EPI para estar más cómodo?",
+   "variantes": [
+    "cortar el guante",
+    "recortar tapones"
+   ],
+   "respuesta": "No. En Frimancha está prohibido modificar o manipular los EPIs y puede tener consecuencias disciplinarias."
+  },
+  {
+   "n": 860,
+   "pregunta": "¿Qué formación me dan sobre los EPIs?",
+   "variantes": [
+    "cómo usar el EPI"
+   ],
+   "respuesta": "Por qué se usan, cómo ponértelos y ajustarlos, cómo cuidarlos, sus limitaciones y cuándo cambiarlos."
+  },
+  {
+   "n": 861,
+   "pregunta": "¿Qué calzado necesito según la zona?",
+   "variantes": [
+    "puedo ir en zapatillas"
+   ],
+   "respuesta": "En Frimancha calzado de seguridad antideslizante en almacén, muelles, cocheras y carga y descarga; en oficinas, calzado cerrado antideslizante. Respeta la señalización de cada zona."
+  },
+  {
+   "n": 862,
+   "pregunta": "¿Quién organiza los reconocimientos médicos?",
+   "variantes": [
+    "campaña médica"
+   ],
+   "respuesta": "En Frimancha los planifica PRL con DyGP y Quirón, que hace los reconocimientos y emite la aptitud."
+  },
+  {
+   "n": 863,
+   "pregunta": "¿Qué tipos de reconocimiento médico hay?",
+   "variantes": [
+    "tipos de revisión"
+   ],
+   "respuesta": "Inicial, periódico, por cambio de puesto, tras ausencia prolongada y específicos (especial sensibilidad, embarazo o lactancia)."
+  },
+  {
+   "n": 864,
+   "pregunta": "¿Qué resultados puede tener el reconocimiento?",
+   "variantes": [
+    "aptitud médica"
+   ],
+   "respuesta": "En Frimancha: apto, apto con limitaciones o no apto."
+  },
+  {
+   "n": 865,
+   "pregunta": "Me han dado no apto, ¿qué pasa?",
+   "variantes": [
+    "no apto",
+    "me despiden"
+   ],
+   "respuesta": "En Frimancha se valora adaptar el puesto o reubicarte en uno compatible con tu salud. PRL o DyGP te informan."
+  },
+  {
+   "n": 866,
+   "pregunta": "¿Me ofrecen vacunas u otras pruebas de salud?",
+   "variantes": [
+    "marcadores tumorales",
+    "campaña de vacunas"
+   ],
+   "respuesta": "En Frimancha puede haber programas de vacunación, pruebas específicas, hábitos saludables y marcadores tumorales cuando proceda, con tu consentimiento."
+  },
+  {
+   "n": 867,
+   "pregunta": "¿Qué pasa si no voy a un reconocimiento obligatorio?",
+   "variantes": [
+    "no quiero hacerme el reconocimiento"
+   ],
+   "respuesta": "En Frimancha negarse sin justificación a un reconocimiento obligatorio puede tener medidas organizativas o disciplinarias, y sin aptitud puede que no puedas hacer la tarea."
+  },
+  {
+   "n": 868,
+   "pregunta": "¿Puedo entregar informes médicos a la empresa?",
+   "variantes": [
+    "entregar informe confidencial"
+   ],
+   "respuesta": "Los informes médicos van en sobre cerrado marcado como confidencial, para vigilancia de la salud. Tu responsable no necesita datos médicos."
+  },
+  {
+   "n": 869,
+   "pregunta": "¿Quién puede saber que estoy embarazada?",
+   "variantes": [
+    "confidencialidad embarazo"
+   ],
+   "respuesta": "En Frimancha solo se traslada a los responsables afectados lo imprescindible para aplicar las medidas, respetando la confidencialidad."
+  },
+  {
+   "n": 870,
+   "pregunta": "¿Cómo se revisa que la prevención funciona?",
+   "variantes": [
+    "auditorías de PRL"
+   ],
+   "respuesta": "En Frimancha con auditorías, inspecciones, investigación de accidentes, simulacros, indicadores, cumplimiento legal y revisión periódica por la Dirección."
+  },
+  {
+   "n": 871,
+   "pregunta": "¿Qué objetivos de prevención tiene la empresa?",
+   "variantes": [
+    "objetivos de seguridad"
+   ],
+   "respuesta": "En Frimancha se fijan objetivos como reducir accidentes y acciones vencidas, aumentar la formación y la participación y mejorar las auditorías."
+  },
+  {
+   "n": 872,
+   "pregunta": "Va a haber un cambio en mi área, ¿hay que avisar a PRL?",
+   "variantes": [
+    "gestión del cambio"
+   ],
+   "respuesta": "Sí. En Frimancha los cambios de instalaciones, procesos, equipos, productos químicos, organización o contratas se valoran antes de aplicarlos."
+  },
+  {
+   "n": 873,
+   "pregunta": "¿Dónde está la documentación de prevención?",
+   "variantes": [
+    "dónde están los procedimientos"
+   ],
+   "respuesta": "En Frimancha se guarda en SharePoint y en las herramientas corporativas. Si necesitas algo de tu puesto, pídelo a PRL."
+  },
+  {
+   "n": 874,
+   "pregunta": "¿Una copia impresa de un procedimiento es válida?",
+   "variantes": [
+    "versión de un procedimiento"
+   ],
+   "respuesta": "La versión válida es la vigente del sistema documental. Una copia impresa puede estar desactualizada: compruébalo con PRL."
+  },
+  {
+   "n": 875,
+   "pregunta": "¿Dónde fumo?",
+   "variantes": [
+    "puedo fumar",
+    "zona de fumadores"
+   ],
+   "respuesta": "En Frimancha solo en las zonas habilitadas, nunca en zonas de alimentos ni con la ropa de trabajo: cámbiate antes de salir."
+  },
+  {
+   "n": 876,
+   "pregunta": "¿Qué hago en los descansos con la ropa de trabajo?",
+   "variantes": [
+    "polar azul",
+    "desayuno"
+   ],
+   "respuesta": "En Frimancha para ir al comedor quítate chaquetilla, bata o suéter blancos y ponte el polar azul o tu ropa. El polar azul no vuelve a la zona de manipulación. En Montesano, para desayunar cámbiate y ponte tu ropa de calle."
+  },
+  {
+   "n": 877,
+   "pregunta": "Estoy resfriado, ¿puedo trabajar en producción?",
+   "variantes": [
+    "tengo tos",
+    "gripe"
+   ],
+   "respuesta": "Comunícalo a tu responsable, que decidirá si sigues en el puesto o pasas a otro. Usa mascarilla y lávate las manos."
+  },
+  {
+   "n": 878,
+   "pregunta": "¿Puedo almacenar o usar productos químicos que no sean de la empresa?",
+   "variantes": [
+    "traer productos"
+   ],
+   "respuesta": "Solo los autorizados, en su envase original cerrado y con su ficha de seguridad. Las contratas no introducen productos no declarados sin autorización."
+  },
+  {
+   "n": 879,
+   "pregunta": "¿Se puede trabajar solo en altura?",
+   "variantes": [
+    "subir solo"
+   ],
+   "respuesta": "No. En Frimancha los trabajos en altura se hacen como mínimo entre dos personas, para poder rescatar rápido si hace falta."
+  },
+  {
+   "n": 880,
+   "pregunta": "¿Puedo cruzar o quedarme debajo de una carga?",
+   "variantes": [
+    "carga suspendida",
+    "plataforma del camión"
+   ],
+   "respuesta": "No. Está prohibido pasar o quedarse bajo cargas suspendidas. Mantén al menos 1 metro de distancia de la plataforma elevadora en descargas."
+  },
+  {
+   "n": 881,
+   "pregunta": "¿Cómo circulo a pie por las zonas con vehículos?",
+   "variantes": [
+    "peatones en el almacén"
+   ],
+   "respuesta": "Usa los pasos de peatones; si no hay, ve pegado a paredes o cerramientos. No pases entre vehículos en maniobra y atento a puertas y cruces."
+  },
+  {
+   "n": 882,
+   "pregunta": "¿Qué tengo que hacer al descargar un camión en el muelle?",
+   "variantes": [
+    "calzos",
+    "transportista"
+   ],
+   "respuesta": "Vehículo bien estacionado, motor parado y fijado al muelle o con calzos y freno de mano. Mantén la distancia en maniobras y usa calzado de seguridad."
+  },
+  {
+   "n": 883,
+   "pregunta": "¿Quién puede consignar y bloquear una máquina?",
+   "variantes": [
+    "quién puede hacer LOTO",
+    "puedo bloquear una máquina",
+    "autorización de consignación"
+   ],
+   "respuesta": "En Frimancha solo personal formado y autorizado por escrito. El responsable de la intervención (mantenimiento) identifica las energías y autoriza el inicio y el cierre; cada persona que interviene coloca su propio candado."
+  },
+  {
+   "n": 884,
+   "pregunta": "¿Puedo prestar mi candado o mi llave de bloqueo?",
+   "variantes": [
+    "dejar la llave del candado",
+    "compartir candado",
+    "usar el candado de otro"
+   ],
+   "respuesta": "No. En Frimancha el candado es personal, identificado y con llave única. No se presta, no se comparte la llave y no se usa para otra cosa."
+  },
+  {
+   "n": 885,
+   "pregunta": "¿Basta con pulsar la seta de emergencia para intervenir en una máquina?",
+   "variantes": [
+    "paro con la seta y meto la mano",
+    "apagar con el botón",
+    "vale la parada normal"
+   ],
+   "respuesta": "No. En Frimancha la seta, el pulsador o el selector no valen como bloqueo: hay que separar las fuentes de energía, bloquearlas, etiquetarlas y comprobar que no queda energía."
+  },
+  {
+   "n": 886,
+   "pregunta": "¿Cómo compruebo que la máquina está realmente sin energía?",
+   "variantes": [
+    "prueba de arranque",
+    "verificar energía cero",
+    "cómo sé que está consignada"
+   ],
+   "respuesta": "En Frimancha, tras bloquear se revisan los puntos de aislamiento, se intenta arrancar desde los mandos con la zona despejada (dejándolos luego en paro) y se mide tensión o presión si hace falta. Si la prueba falla, no se empieza."
+  },
+  {
+   "n": 887,
+   "pregunta": "¿Qué es la energía residual de una máquina?",
+   "variantes": [
+    "presión acumulada",
+    "máquina desenchufada puede moverse",
+    "energía almacenada"
+   ],
+   "respuesta": "La que queda aunque la desconectes: presión, condensadores, inercia, muelles, calor o piezas que pueden caer. En Frimancha hay que purgarla, descargarla o sujetarla antes de intervenir."
+  },
+  {
+   "n": 888,
+   "pregunta": "¿Puedo trabajar debajo de una pieza sostenida solo por el pistón hidráulico?",
+   "variantes": [
+    "pieza levantada con hidráulico",
+    "trabajar bajo un elemento elevado",
+    "calzar la pieza"
+   ],
+   "respuesta": "No. En Frimancha los elementos elevados se apoyan o bloquean con topes, calces o soportes resistentes; nunca te fíes solo del circuito hidráulico o neumático."
+  },
+  {
+   "n": 889,
+   "pregunta": "Termina mi turno y la máquina sigue bloqueada, ¿qué hago?",
+   "variantes": [
+    "cambio de turno con LOTO",
+    "relevo de candado",
+    "dejar la máquina bloqueada"
+   ],
+   "respuesta": "En Frimancha la máquina nunca queda sin bloqueo: quien entra pone su candado antes de que tú quites el tuyo y le explicas el estado del trabajo. Si no hay relevo directo, se pone un bloqueo de continuidad que controla el responsable."
+  },
+  {
+   "n": 890,
+   "pregunta": "Hay un candado puesto y su dueño se ha ido, ¿puedo cortarlo?",
+   "variantes": [
+    "cortar un candado",
+    "el compañero se llevó la llave",
+    "quitar bloqueo ajeno"
+   ],
+   "respuesta": "No. En Frimancha solo se retira de forma excepcional, con autorización del responsable de mantenimiento, aviso a PRL, comprobando que la persona no está expuesta, revisando el equipo y dejándolo registrado."
+  },
+  {
+   "n": 891,
+   "pregunta": "¿Qué pone en la etiqueta de bloqueo?",
+   "variantes": [
+    "etiqueta LOTO",
+    "tarjeta de consignación",
+    "qué escribo en la etiqueta"
+   ],
+   "respuesta": "En Frimancha, como mínimo: nombre, empresa, fecha, equipo, motivo y la prohibición de maniobrarlo."
+  },
+  {
+   "n": 892,
+   "pregunta": "Somos varios arreglando la misma máquina, ¿basta con un candado?",
+   "variantes": [
+    "consignación en grupo",
+    "caja de bloqueo",
+    "un candado para todos"
+   ],
+   "respuesta": "No. En Frimancha cada persona pone el suyo, con pinza multicandado o caja de bloqueo, y nadie empieza hasta haberlo puesto. Las empresas externas también."
+  },
+  {
+   "n": 893,
+   "pregunta": "Hay que probar la máquina en medio de la reparación, ¿cómo se hace?",
+   "variantes": [
+    "dar corriente para probar",
+    "arrancar durante el mantenimiento",
+    "ajustar con la máquina encendida"
+   ],
+   "respuesta": "En Frimancha se retira al personal y las herramientas, se reponen las protecciones, se hace la prueba controlada y, antes de seguir trabajando, se vuelve a consignar desde el principio."
+  },
+  {
+   "n": 894,
+   "pregunta": "La máquina no tiene dónde poner el candado, ¿qué hago?",
+   "variantes": [
+    "no hay punto de bloqueo",
+    "no se puede consignar",
+    "equipo sin candado"
+   ],
+   "respuesta": "No intervengas. En Frimancha mantenimiento, PRL y el responsable del área deben definir por escrito un método alternativo; si no se puede garantizar la seguridad, el trabajo no se hace."
+  },
+  {
+   "n": 895,
+   "pregunta": "¿Hay que bloquear la máquina para limpiarla?",
+   "variantes": [
+    "LOTO en higienización",
+    "limpiar la línea",
+    "consignar para lavar"
+   ],
+   "respuesta": "En Frimancha sí, siempre que accedas a una zona peligrosa o pueda moverse, cortar, atrapar o arrancar. La limpieza sin acceso a zona peligrosa se hace con los medios e instrucciones previstos."
+  },
+  {
+   "n": 896,
+   "pregunta": "¿Qué hay que hacer antes de devolver la máquina a producción?",
+   "variantes": [
+    "quitar el bloqueo",
+    "volver a arrancar",
+    "terminar una reparación"
+   ],
+   "respuesta": "En Frimancha: retirar herramientas y restos, reponer resguardos, comprobar que todos están fuera, que cada uno quite su candado, hacer una puesta en marcha controlada y avisar a producción."
+  },
+  {
+   "n": 897,
+   "pregunta": "¿Qué productos químicos se pueden usar en Frimancha?",
+   "variantes": [
+    "inventario de químicos",
+    "productos autorizados",
+    "puedo usar este producto"
+   ],
+   "respuesta": "Solo los identificados e incluidos en el inventario de la empresa, con su etiqueta y ficha de seguridad."
+  },
+  {
+   "n": 898,
+   "pregunta": "Necesitamos un producto químico nuevo, ¿qué hay que hacer?",
+   "variantes": [
+    "comprar un producto nuevo",
+    "cambiar de detergente",
+    "alta de producto químico"
+   ],
+   "respuesta": "En Frimancha se valora antes de comprarlo (riesgos, compatibilidad, almacenamiento, formación, EPIs y alternativas menos peligrosas). Avisa a PRL y a Calidad antes de pedirlo."
+  },
+  {
+   "n": 899,
+   "pregunta": "¿Quién evalúa el riesgo de los productos químicos?",
+   "variantes": [
+    "quién estudia los químicos",
+    "evaluación higiénica de productos"
+   ],
+   "respuesta": "En Frimancha lo evalúa Quirón Prevención en coordinación con PRL, y las medidas se siguen hasta que se cumplen."
+  },
+  {
+   "n": 900,
+   "pregunta": "¿Dónde tiro los trapos o el absorbente con producto químico?",
+   "variantes": [
+    "residuos peligrosos",
+    "dónde tiro aceites usados",
+    "aerosoles vacíos"
+   ],
+   "respuesta": "En Frimancha van aparte de la basura normal, en el contenedor habilitado para ese residuo, identificados y sin mezclar con incompatibles. Igual con aerosoles, aceites, filtros y envases contaminados."
+  },
+  {
+   "n": 901,
+   "pregunta": "¿Quién revisa las duchas de emergencia y los lavaojos?",
+   "variantes": [
+    "el lavaojos no funciona",
+    "ducha de emergencia obstruida"
+   ],
+   "respuesta": "En Frimancha las revisan periódicamente mantenimiento y PRL. Si ves uno sin agua, tapado, roto o sin señalizar, avisa de inmediato."
+  },
+  {
+   "n": 902,
+   "pregunta": "¿Puedo dejar cosas delante del lavaojos o la ducha de emergencia?",
+   "variantes": [
+    "tapar la ducha de emergencia",
+    "palé delante del lavaojos"
+   ],
+   "respuesta": "No. En Frimancha deben estar siempre libres, accesibles y operativos: en una salpicadura cada segundo cuenta."
+  },
+  {
+   "n": 903,
+   "pregunta": "¿Qué es el Consejero de Seguridad?",
+   "variantes": [
+    "consejero de mercancías peligrosas",
+    "quién revisa el almacén de químicos"
+   ],
+   "respuesta": "Es un especialista en mercancías peligrosas que puede apoyar a Frimancha revisando la gestión de productos químicos. PRL analiza sus observaciones y coordina las mejoras."
+  },
+  {
+   "n": 904,
+   "pregunta": "¿Qué se consideran trabajos especiales?",
+   "variantes": [
+    "trabajos peligrosos",
+    "qué trabajos necesitan autorización especial"
+   ],
+   "respuesta": "En Frimancha: trabajos en caliente, en altura, en espacios confinados, eléctricos y en instalaciones frigoríficas, además de mantenimientos e intervenciones extraordinarias con riesgo. Necesitan planificación y autorización previa."
+  },
+  {
+   "n": 905,
+   "pregunta": "¿Quién emite los permisos de trabajo?",
+   "variantes": [
+    "quién hace el permiso",
+    "a quién pido el permiso de trabajo"
+   ],
+   "respuesta": "En Frimancha, el departamento de mantenimiento o la persona que designe para coordinar el trabajo. PRL revisa y puede validar las medidas cuando el riesgo lo pide."
+  },
+  {
+   "n": 906,
+   "pregunta": "¿Me sirve el permiso de trabajo de ayer?",
+   "variantes": [
+    "cuánto dura un permiso",
+    "usar el mismo permiso",
+    "caducidad del permiso"
+   ],
+   "respuesta": "En Frimancha el permiso vale solo para la tarea, el lugar y el periodo que indica. Si cambia algo, hay que renovarlo."
+  },
+  {
+   "n": 907,
+   "pregunta": "¿Necesito una autorización personal para hacer trabajos especiales?",
+   "variantes": [
+    "personal designado",
+    "estoy autorizado para soldar",
+    "autorización de altura"
+   ],
+   "respuesta": "Sí. En Frimancha el personal propio debe estar formado y autorizado por escrito (personal designado) para caliente, altura, confinados, eléctricos o frío industrial."
+  },
+  {
+   "n": 908,
+   "pregunta": "¿Quién puede paralizar un trabajo especial?",
+   "variantes": [
+    "parar un trabajo",
+    "suspender el permiso"
+   ],
+   "respuesta": "En Frimancha PRL, el responsable de la intervención o el recurso preventivo pueden pararlo si hay riesgo grave o no se cumplen las condiciones, y tú puedes interrumpirlo ante un riesgo grave e inminente."
+  },
+  {
+   "n": 909,
+   "pregunta": "¿Cuándo se exige recurso preventivo en un trabajo especial?",
+   "variantes": [
+    "hace falta recurso preventivo",
+    "quién decide el recurso preventivo"
+   ],
+   "respuesta": "Cuando lo exige la ley o lo marca la evaluación. En Frimancha PRL lo valora al planificar según la peligrosidad, las empresas presentes, los antecedentes y los riesgos."
+  },
+  {
+   "n": 910,
+   "pregunta": "¿Qué se considera trabajo en caliente?",
+   "variantes": [
+    "la amoladora es trabajo en caliente",
+    "usar soplete",
+    "qué incluye"
+   ],
+   "respuesta": "En Frimancha: soldadura, oxicorte, corte por plasma, radial o amoladora, esmerilado, sopletes, brasado y cualquier tarea con llama, chispas o calor capaz de prender algo."
+  },
+  {
+   "n": 911,
+   "pregunta": "¿Qué compruebo antes de soldar o cortar?",
+   "variantes": [
+    "antes de soldar",
+    "preparar trabajo en caliente",
+    "checklist de soldadura"
+   ],
+   "respuesta": "En Frimancha: permiso emitido, materiales combustibles retirados o protegidos, extintor a mano, ventilación, zona señalizada, equipos en buen estado y EPIs puestos."
+  },
+  {
+   "n": 912,
+   "pregunta": "¿Cómo se manejan las botellas de gas para soldar?",
+   "variantes": [
+    "bombonas de acetileno",
+    "botella de oxígeno",
+    "transportar botellas"
+   ],
+   "respuesta": "En Frimancha: de pie y sujetas, lejos del calor y las chispas, transportadas en carro, con mangueras y reguladores revisados y válvulas cerradas cuando no se usan."
+  },
+  {
+   "n": 913,
+   "pregunta": "¿Puedo soldar un depósito que ha tenido producto inflamable?",
+   "variantes": [
+    "soldar un bidón",
+    "cortar un depósito vacío"
+   ],
+   "respuesta": "No, salvo que antes se haya garantizado su limpieza y desgasificación."
+  },
+  {
+   "n": 914,
+   "pregunta": "¿Qué reviso antes de usar la radial?",
+   "variantes": [
+    "usar la amoladora",
+    "cambiar disco",
+    "radial sin protector"
+   ],
+   "respuesta": "En Frimancha: disco adecuado y en buen estado, protecciones puestas, gafas o pantalla, pieza sujeta y equipo desenchufado para cambiar el disco."
+  },
+  {
+   "n": 915,
+   "pregunta": "He terminado de soldar, ¿me puedo ir ya?",
+   "variantes": [
+    "al acabar trabajo en caliente",
+    "vigilar después de soldar"
+   ],
+   "respuesta": "Antes, en Frimancha comprueba que no quedan chispas ni puntos calientes, cierra válvulas, desconecta y recoge. Si puede prender más tarde, se mantiene vigilancia el tiempo que marque el permiso."
+  },
+  {
+   "n": 916,
+   "pregunta": "¿A partir de qué altura se considera trabajo en altura?",
+   "variantes": [
+    "dos metros",
+    "es trabajo en altura",
+    "desde cuántos metros"
+   ],
+   "respuesta": "En Frimancha, a más de 2 metros, o a menor altura si una caída puede hacerte daño. Requiere planificación y permiso."
+  },
+  {
+   "n": 917,
+   "pregunta": "¿Cuándo necesita una escalera protección contra caídas?",
+   "variantes": [
+    "escalera alta",
+    "arnés en escalera",
+    "trabajar subido a una escalera"
+   ],
+   "respuesta": "En Frimancha, si tiene más de 3,5 metros y hay riesgo de caída hace falta protección adicional. No se usan escaleras improvisadas, y la escalera solo vale como puesto si no hay un medio más seguro."
+  },
+  {
+   "n": 918,
+   "pregunta": "¿Cómo se coloca una escalera para subir a otro nivel?",
+   "variantes": [
+    "ángulo de la escalera",
+    "cuánto debe sobresalir"
+   ],
+   "respuesta": "Sobre suelo estable, con un ángulo de unos 75 grados, bien sujeta y sobresaliendo al menos 1 metro por encima del punto de desembarco."
+  },
+  {
+   "n": 919,
+   "pregunta": "¿Quién puede usar una plataforma elevadora?",
+   "variantes": [
+    "usar la PEMP",
+    "manejar la tijera elevadora",
+    "arnés en la plataforma"
+   ],
+   "respuesta": "En Frimancha solo personas formadas y autorizadas. Se respeta la carga máxima y se usa arnés cuando lo indique la evaluación o el fabricante."
+  },
+  {
+   "n": 920,
+   "pregunta": "¿Qué reviso del arnés antes de usarlo?",
+   "variantes": [
+    "revisar el arnés",
+    "arnés dañado",
+    "antes de subir con arnés"
+   ],
+   "respuesta": "Correas sin cortes ni desgaste, hebillas y anillas en buen estado, conectores, absorbedor y que el indicador de caída no esté activado. Si ves algún daño, no lo uses y avisa."
+  },
+  {
+   "n": 921,
+   "pregunta": "¿Cómo me pongo bien el arnés?",
+   "variantes": [
+    "colocarse el arnés",
+    "ajustar el arnés",
+    "dónde engancho"
+   ],
+   "respuesta": "Póntelo como un chaleco, ajusta piernas y cintura sin correas torcidas, cierra la del pecho a media altura y engancha a la anilla dorsal en un anclaje resistente, mejor por encima de ti."
+  },
+  {
+   "n": 922,
+   "pregunta": "¿Qué hay que hacer debajo de un trabajo en altura?",
+   "variantes": [
+    "balizar la zona",
+    "pasar por debajo de una escalera",
+    "caída de herramientas"
+   ],
+   "respuesta": "En Frimancha la zona de debajo se balizada y señaliza para que nadie pase. No cruces el balizamiento."
+  },
+  {
+   "n": 923,
+   "pregunta": "¿Hace falta un plan de rescate para trabajar en altura?",
+   "variantes": [
+    "rescate en altura",
+    "quedarse colgado del arnés"
+   ],
+   "respuesta": "Sí, cuando la actividad lo requiera: en Frimancha se definen antes de empezar las personas, los equipos y la comunicación para rescatar."
+  },
+  {
+   "n": 924,
+   "pregunta": "¿Qué es un espacio confinado?",
+   "variantes": [
+    "es un espacio confinado",
+    "arqueta",
+    "depósito"
+   ],
+   "respuesta": "Un recinto con entrada o salida limitada, mala ventilación natural y no pensado para estar trabajando de continuo: depósitos, silos, tolvas, pozos o arquetas."
+  },
+  {
+   "n": 925,
+   "pregunta": "¿Hay que medir el aire antes de entrar en un espacio confinado?",
+   "variantes": [
+    "medir gases",
+    "detector de oxígeno",
+    "entrar en un depósito"
+   ],
+   "respuesta": "Sí. En Frimancha se miden antes oxígeno, gases inflamables y tóxicos con equipos calibrados. Sin resultado seguro no se entra."
+  },
+  {
+   "n": 926,
+   "pregunta": "¿Basta con medir el aire una vez al empezar?",
+   "variantes": [
+    "repetir mediciones",
+    "medir después del descanso"
+   ],
+   "respuesta": "No. En Frimancha se repite si se para el trabajo, cambia la ventilación o la tarea o se sospecha de la atmósfera, y se controla de forma continua si puede alterarse."
+  },
+  {
+   "n": 927,
+   "pregunta": "¿Qué hace el vigilante exterior de un espacio confinado?",
+   "variantes": [
+    "vigilante de fuera",
+    "puedo irme un momento"
+   ],
+   "respuesta": "Permanece fuera, mantiene comunicación constante, impide accesos, activa la emergencia y pide ayuda. En Frimancha no puede irse mientras haya alguien dentro."
+  },
+  {
+   "n": 928,
+   "pregunta": "El compañero de dentro del depósito no responde, ¿entro a sacarlo?",
+   "variantes": [
+    "rescate en espacio confinado",
+    "compañero desmayado en una arqueta"
+   ],
+   "respuesta": "No entres sin equipo. Activa la emergencia y el 112 y rescata desde fuera con el trípode o sistema de recuperación previsto. En Frimancha no se autoriza la entrada sin medios de rescate preparados."
+  },
+  {
+   "n": 929,
+   "pregunta": "¿Cuándo tengo que salir de un espacio confinado?",
+   "variantes": [
+    "suena el detector",
+    "evacuar el depósito"
+   ],
+   "respuesta": "Enseguida si salta una alarma, falla la ventilación, se pierde la comunicación, falla un equipo o cambia la atmósfera. No se vuelve a entrar sin reevaluar."
+  },
+  {
+   "n": 930,
+   "pregunta": "¿Se puede trabajar en tensión?",
+   "variantes": [
+    "trabajar con corriente",
+    "excepción de tensión"
+   ],
+   "respuesta": "En Frimancha solo de forma excepcional, si no se puede cortar la corriente, con autorización previa, procedimiento, personal formado, herramientas aisladas y EPIs adecuados."
+  },
+  {
+   "n": 931,
+   "pregunta": "¿Qué es trabajar en proximidad eléctrica?",
+   "variantes": [
+    "cerca de un cuadro abierto",
+    "distancia de seguridad"
+   ],
+   "respuesta": "Trabajar cerca de partes en tensión sin tocarlas, pero con posibilidad de acercarse demasiado. Hay que delimitar, poner barreras o pantallas y mantener la distancia de seguridad."
+  },
+  {
+   "n": 932,
+   "pregunta": "¿Hace falta permiso para trabajar en la instalación frigorífica?",
+   "variantes": [
+    "permiso de frío",
+    "reparar el compresor",
+    "intervenir en refrigeración"
+   ],
+   "respuesta": "Sí. En Frimancha estos trabajos requieren permiso y checklist antes de empezar, emitidos por mantenimiento, y personal formado y autorizado; las empresas externas, además, la coordinación en regla."
+  },
+  {
+   "n": 933,
+   "pregunta": "¿Qué hago si sospecho una fuga de amoniaco trabajando en el frío?",
+   "variantes": [
+    "olor a amoniaco",
+    "alarma de NH3",
+    "fuga mientras reparan"
+   ],
+   "respuesta": "Para el trabajo, sal de la zona, avisa y activa la emergencia. En Frimancha en la zona solo queda personal autorizado y con la protección prevista."
+  },
+  {
+   "n": 934,
+   "pregunta": "¿Qué se comprueba antes de volver a poner en marcha la instalación de frío?",
+   "variantes": [
+    "arrancar el compresor tras reparar",
+    "puesta en servicio del frío"
+   ],
+   "respuesta": "En Frimancha: herramientas retiradas, protecciones repuestas, estanqueidad comprobada, bloqueos retirados y aviso a los afectados. Con fugas o defectos no se pone en servicio."
+  },
+  {
+   "n": 935,
+   "pregunta": "¿Qué tengo que comprobar antes de entrar en una cámara de congelación a trabajar?",
+   "variantes": [
+    "antes de entrar en el congelador",
+    "revisar la cámara"
+   ],
+   "respuesta": "En Frimancha: que funcionan las alarmas, la iluminación y la apertura desde dentro, y el estado del suelo sin hielo. Si algo falla, no trabajes dentro hasta que se arregle."
+  },
+  {
+   "n": 936,
+   "pregunta": "Hay hielo en el suelo de la cámara, ¿qué hago?",
+   "variantes": [
+    "suelo helado",
+    "resbalo en el congelador",
+    "acumulación de hielo"
+   ],
+   "respuesta": "Avisa a tu responsable, a mantenimiento o a PRL. En Frimancha las placas de hielo son una deficiencia que hay que corregir antes de seguir trabajando dentro."
+  },
+  {
+   "n": 937,
+   "pregunta": "¿Puedo trabajar solo en una cámara de congelación?",
+   "variantes": [
+    "entrar solo al congelador",
+    "trabajo en solitario en frío"
+   ],
+   "respuesta": "En Frimancha se evita siempre que se pueda. Si no hay más remedio, deben funcionar la comunicación y la alarma; si hay riesgo de quedar atrapado o no poder pedir ayuda, no se trabaja aislado."
+  },
+  {
+   "n": 938,
+   "pregunta": "¿Cómo sé que no se ha quedado nadie dentro de la cámara al terminar?",
+   "variantes": [
+    "control de ocupación",
+    "cerrar el congelador"
+   ],
+   "respuesta": "En Frimancha, al acabar las tareas se comprueba que no queda ninguna persona dentro, y en trabajos largos se supervisa a quien está en el interior."
+  },
+  {
+   "n": 939,
+   "pregunta": "¿Cada cuánto es el reconocimiento si trabajo en cámaras de congelación?",
+   "variantes": [
+    "reconocimiento semestral",
+    "médico por frío",
+    "revisión del personal de congelados"
+   ],
+   "respuesta": "En Frimancha, si pasas de forma habitual una parte importante de la jornada en cámaras de congelación, el reconocimiento es cada seis meses."
+  },
+  {
+   "n": 940,
+   "pregunta": "¿Quién tiene preferencia, el peatón o la carretilla?",
+   "variantes": [
+    "prioridad de paso",
+    "quién pasa primero",
+    "cruce con carretillas"
+   ],
+   "respuesta": "En Frimancha el peatón tiene prioridad, salvo en zonas señalizadas o reguladas de otra forma. Aun así, usa los pasos y mira en los cruces."
+  },
+  {
+   "n": 941,
+   "pregunta": "¿Puedo entrar a pie en la zona donde maniobran los camiones?",
+   "variantes": [
+    "pasar entre camiones",
+    "andar por la zona de maniobra"
+   ],
+   "respuesta": "En Frimancha no se permite, salvo que sea estrictamente necesario y haya condiciones de seguridad."
+  },
+  {
+   "n": 942,
+   "pregunta": "¿Cómo debe estar el camión mientras se carga o descarga?",
+   "variantes": [
+    "calzos",
+    "camión en el muelle",
+    "puede moverse el camión"
+   ],
+   "respuesta": "En Frimancha inmovilizado durante toda la operación, con los calzos, bloqueos o topes que tenga el muelle, y sin maniobras no autorizadas."
+  },
+  {
+   "n": 943,
+   "pregunta": "Soy conductor externo, ¿qué normas sigo en el muelle?",
+   "variantes": [
+    "transportista",
+    "chófer de fuera",
+    "dónde espero"
+   ],
+   "respuesta": "En Frimancha: inmoviliza el vehículo, sigue las indicaciones de expediciones y almacén, espera en las zonas establecidas y comunica cualquier incidencia."
+  },
+  {
+   "n": 944,
+   "pregunta": "¿Quién me autoriza para llevar la carretilla?",
+   "variantes": [
+    "autorización de carretillero",
+    "tengo carnet de carretilla"
+   ],
+   "respuesta": "En Frimancha la autorización la gestiona PRL tras comprobar que tienes la formación y cumples los requisitos, y queda registrada. Sin autorización expresa no la conduzcas."
+  },
+  {
+   "n": 945,
+   "pregunta": "¿Qué reviso de la carretilla antes de usarla?",
+   "variantes": [
+    "revisión diaria de carretilla",
+    "no suena el claxon",
+    "cinturón roto"
+   ],
+   "respuesta": "En Frimancha haz una comprobación visual: frenos, claxon, luces y avisadores, cinturón, horquillas y que no tenga daños ni fugas. Si falla un elemento de seguridad, no la uses y avisa."
+  },
+  {
+   "n": 946,
+   "pregunta": "¿Tengo que ponerme el cinturón en la carretilla?",
+   "variantes": [
+    "carretilla sin cinturón",
+    "trayectos cortos"
+   ],
+   "respuesta": "Sí. En Frimancha es obligatorio usar los sistemas de protección del equipo, como el cinturón o la retención."
+  },
+  {
+   "n": 947,
+   "pregunta": "¿Puede una empresa externa traer su propia carretilla?",
+   "variantes": [
+    "carretilla de una contrata",
+    "máquina móvil externa"
+   ],
+   "respuesta": "En Frimancha sí, si el equipo tiene su documentación, mantenimiento y elementos de seguridad en regla, que se pueden pedir en la coordinación de actividades. Si no, se puede inmovilizar o retirar."
+  },
+  {
+   "n": 948,
+   "pregunta": "Quiero cambiar un recorrido o la zona de palés, ¿puedo?",
+   "variantes": [
+    "cambiar paso de carretillas",
+    "mover el almacén"
+   ],
+   "respuesta": "En Frimancha los cambios de recorridos, almacenes o flujos se valoran antes con PRL, y se actualiza la señalización si hace falta."
+  },
+  {
+   "n": 949,
+   "pregunta": "¿Quién hace los estudios ergonómicos?",
+   "variantes": [
+    "estudio de mi puesto",
+    "evaluación ergonómica quién"
+   ],
+   "respuesta": "En Frimancha los hace Quirón Prevención cuando corresponde; PRL los coordina y sigue las medidas."
+  },
+  {
+   "n": 950,
+   "pregunta": "¿Cuándo se hace una evaluación ergonómica?",
+   "variantes": [
+    "pedir estudio ergonómico",
+    "nueva línea",
+    "muchas molestias"
+   ],
+   "respuesta": "En Frimancha cuando la evaluación detecta riesgo, hay sobreesfuerzos o molestias repetidas, cambian líneas o métodos, lo recomienda vigilancia de la salud o llegan propuestas por Participa."
+  },
+  {
+   "n": 951,
+   "pregunta": "Me molesta la espalda o el brazo pero no es un accidente, ¿lo digo?",
+   "variantes": [
+    "tengo molestias",
+    "dolor al trabajar",
+    "avisar de dolores"
+   ],
+   "respuesta": "Sí. En Frimancha comunícalo a tu responsable o a PRL cuanto antes: detectarlo pronto evita lesiones más graves. Si ha sido un dolor de golpe trabajando, trátalo como accidente."
+  },
+  {
+   "n": 952,
+   "pregunta": "¿Quién mide el ruido, la luz o la temperatura de mi puesto?",
+   "variantes": [
+    "medir ruido",
+    "medir iluminación",
+    "hace mucho frío en mi puesto"
+   ],
+   "respuesta": "En Frimancha las mediciones las hace Quirón Prevención. Pídeselo a PRL, que valora si hace falta."
+  },
+  {
+   "n": 953,
+   "pregunta": "Hay humedad, goteo o corrientes de aire en mi puesto, ¿a quién aviso?",
+   "variantes": [
+    "condensación",
+    "goteras",
+    "corriente fría"
+   ],
+   "respuesta": "En Frimancha a tu responsable o a PRL. Son riesgos de higiene que se revisan y, si hace falta, se piden mediciones."
+  },
+  {
+   "n": 954,
+   "pregunta": "¿Dónde están las normas de higiene y acceso?",
+   "variantes": [
+    "normas de acceso",
+    "normas de higiene",
+    "no me dieron las normas"
+   ],
+   "respuesta": "En Frimancha se entregan en la incorporación y la acogida, en el documento de Normas de Acceso. Si no lo tienes, pídelo."
+  },
+  {
+   "n": 955,
+   "pregunta": "¿Para qué sirven los vados sanitarios?",
+   "variantes": [
+    "pediluvio",
+    "limpiar botas al entrar"
+   ],
+   "respuesta": "Para no meter suciedad en las zonas de alimentos. En Frimancha Montesano, todo el personal y las visitas que entren por la planta principal deben usar el vado: lavar, secar y desinfectar las manos y pasar por el torno con los cepillos lavabotas."
+  },
+  {
+   "n": 956,
+   "pregunta": "¿Quién puede usar la sierra sinfín o la cortadora?",
+   "variantes": [
+    "usar la sierra",
+    "manejar la cortadora",
+    "autorización de sierra"
+   ],
+   "respuesta": "En Frimancha solo personal formado y autorizado; la autorización se puede restringir o retirar."
+  },
+  {
+   "n": 957,
+   "pregunta": "¿Qué reviso antes de usar la sierra sinfín?",
+   "variantes": [
+    "antes de encender la sierra",
+    "sierra sin empujador"
+   ],
+   "respuesta": "En Frimancha: resguardos, empujadores, parada de emergencia y protecciones puestas y funcionando. Si hay algo manipulado o falla, no la uses."
+  },
+  {
+   "n": 958,
+   "pregunta": "¿Puedo usar guantes con la sierra sinfín?",
+   "variantes": [
+    "guante de malla en la sierra",
+    "guantes y máquina de corte"
+   ],
+   "respuesta": "No. En Frimancha en la sierra sinfín no se usa guante de malla, porque puede quedar atrapado y arrastrar la mano."
+  },
+  {
+   "n": 959,
+   "pregunta": "¿Qué EPIs llevo para deshuesar o despiezar con cuchillo?",
+   "variantes": [
+    "EPI de despiece",
+    "manguito anticorte",
+    "delantal de malla"
+   ],
+   "respuesta": "En Frimancha, según tu puesto: guante de malla en la mano que no corta, manguito anticorte, delantal de malla o equivalente y calzado de seguridad."
+  },
+  {
+   "n": 960,
+   "pregunta": "El mango del cuchillo está roto o la chaira dañada, ¿lo sigo usando?",
+   "variantes": [
+    "cuchillo defectuoso",
+    "hoja doblada",
+    "chaira gastada"
+   ],
+   "respuesta": "No. En Frimancha se retira de inmediato y se avisa al responsable para repararlo o sustituirlo."
+  },
+  {
+   "n": 961,
+   "pregunta": "¿Cómo se limpia una sierra o cortadora de forma segura?",
+   "variantes": [
+    "limpiar la sierra",
+    "desmontar la cuchilla",
+    "higienizar cortadora"
+   ],
+   "respuesta": "En Frimancha parada y bloqueada, nunca en movimiento, con los EPIs de la tarea y evitando tocar directamente los filos, sobre todo al desmontar."
+  },
+  {
+   "n": 962,
+   "pregunta": "¿Puedo empezar a despiezar sin formación?",
+   "variantes": [
+    "soy nuevo en despiece",
+    "usar cuchillo el primer día"
+   ],
+   "respuesta": "No. En Frimancha nadie hace tareas de corte o despiece sin haber recibido antes la formación."
+  },
+  {
+   "n": 963,
+   "pregunta": "¿Todo incumplimiento acaba en sanción?",
+   "variantes": [
+    "me van a sancionar",
+    "aviso o sanción"
+   ],
+   "respuesta": "No. En Frimancha primero se investiga para corregir la causa; puede quedar en observación, formación o cambios. Si hay infracción laboral, PRL propone la medida y DyGP la tramita según el convenio."
+  },
+  {
+   "n": 964,
+   "pregunta": "¿Qué gravedad puede tener un incumplimiento de seguridad?",
+   "variantes": [
+    "leve o grave",
+    "incumplimiento crítico",
+    "clasificación"
+   ],
+   "respuesta": "En Frimancha PRL lo clasifica como observación, leve, significativo o crítico, según el riesgo creado. Es crítico, por ejemplo, anular una protección o trabajar sin el permiso necesario."
+  },
+  {
+   "n": 965,
+   "pregunta": "Me abren una investigación por un incumplimiento, ¿qué derechos tengo?",
+   "variantes": [
+    "defenderme",
+    "alegaciones",
+    "me han abierto un expediente"
+   ],
+   "respuesta": "En Frimancha: saber qué hechos se investigan, alegar y aportar pruebas, trato objetivo y confidencial, representación cuando corresponda y que te informen de lo que se decida."
+  },
+  {
+   "n": 966,
+   "pregunta": "¿Qué sanciones hay en el convenio de industrias cárnicas?",
+   "variantes": [
+    "sanción por no llevar EPI",
+    "suspensión de empleo",
+    "convenio cárnicas"
+   ],
+   "respuesta": "Depende de la gravedad: leves, de amonestación a un día de empleo y sueldo; graves, hasta un mes de suspensión; muy graves, hasta seis meses o despido. En Frimancha el convenio aplicable depende de tu puesto: confírmalo con DyGP."
+  },
+  {
+   "n": 967,
+   "pregunta": "¿Cuándo prescribe una falta?",
+   "variantes": [
+    "plazo para sancionar",
+    "caducan las faltas"
+   ],
+   "respuesta": "A los 10 días las leves, 20 las graves y 60 las muy graves desde que la empresa la conoce, y en todo caso a los 6 meses. En Frimancha consúltalo con DyGP según tu convenio."
+  },
+  {
+   "n": 968,
+   "pregunta": "¿Es sanción no usar los protectores de ruido?",
+   "variantes": [
+    "quitarme los tapones",
+    "sanción por no usar orejeras"
+   ],
+   "respuesta": "Puede serlo. En el convenio de industrias cárnicas es falta no usarlos de forma permanente donde son obligatorios. En Frimancha, donde esté señalizado, llévalos siempre."
+  },
+  {
+   "n": 969,
+   "pregunta": "Soy mando y veo a alguien incumpliendo, ¿qué hago?",
+   "variantes": [
+    "encargado ve un incumplimiento",
+    "trabajador sin EPI"
+   ],
+   "respuesta": "Corrígelo al momento y, si hay riesgo, para la tarea. En Frimancha comunícalo de inmediato a PRL y colabora en la investigación y las medidas."
+  },
+  {
+   "n": 970,
+   "pregunta": "¿Se hacen auditorías de prevención en Frimancha?",
+   "variantes": [
+    "auditoría interna",
+    "ISO 45001",
+    "vienen auditores"
+   ],
+   "respuesta": "Sí. En Frimancha hay auditorías internas planificadas por Grupo Vall Companys y externas, como las de certificación ISO 45001 o de clientes."
+  },
+  {
+   "n": 971,
+   "pregunta": "Si un auditor me pregunta, ¿qué hago?",
+   "variantes": [
+    "me entrevista un auditor",
+    "visita de auditoría"
+   ],
+   "respuesta": "Responde con sinceridad sobre tu trabajo. En Frimancha se colabora facilitando información, entrevistas y comprobaciones; si no sabes algo, dilo."
+  },
+  {
+   "n": 972,
+   "pregunta": "¿PRL hace inspecciones en los centros?",
+   "variantes": [
+    "visitas de PRL",
+    "inspección de seguridad interna"
+   ],
+   "respuesta": "Sí. En Frimancha PRL inspecciona periódicamente orden y limpieza, EPIs, máquinas, señalización, tráfico interno, cámaras y trabajos especiales, y sigue las correcciones."
+  },
+  {
+   "n": 973,
+   "pregunta": "¿Los responsables de área tienen que revisar la seguridad de su zona?",
+   "variantes": [
+    "revisiones del encargado",
+    "inspección de mi área"
+   ],
+   "respuesta": "Sí. En Frimancha hacen comprobaciones periódicas de condiciones, mantenimiento, señalización y conductas, y comunican a PRL lo que afecte a la seguridad."
+  },
+  {
+   "n": 974,
+   "pregunta": "Viene la Inspección de Trabajo, ¿quién la atiende?",
+   "variantes": [
+    "inspector de trabajo",
+    "requerimiento de inspección"
+   ],
+   "respuesta": "En Frimancha PRL coordina la documentación, el acompañamiento en la visita y los requerimientos. Avisa enseguida a PRL y colabora."
+  },
+  {
+   "n": 975,
+   "pregunta": "¿Qué es una no conformidad mayor o menor?",
+   "variantes": [
+    "hallazgos de auditoría",
+    "observación",
+    "oportunidad de mejora"
+   ],
+   "respuesta": "Son incumplimientos que detecta una auditoría, según su importancia. En Frimancha se analizan, se les pone responsable y plazo y se siguen hasta cerrarlos."
+  },
+  {
+   "n": 976,
+   "pregunta": "¿Cómo se entera la empresa de los cambios en las leyes de prevención?",
+   "variantes": [
+    "cambios normativos",
+    "nueva ley",
+    "requisitos legales"
+   ],
+   "respuesta": "En Frimancha PRL sigue la normativa (boletines, Quirón, asociaciones y otros), valora a qué afecta y actualiza procedimientos, formación o instalaciones."
+  },
+  {
+   "n": 977,
+   "pregunta": "¿Quién hace las revisiones reglamentarias del frío?",
+   "variantes": [
+    "inspección de la instalación frigorífica",
+    "OCA del frío"
+   ],
+   "respuesta": "Empresas frigoristas habilitadas y, cuando toca, organismos de control. En Frimancha las coordina mantenimiento y PRL sigue lo que afecte a la seguridad."
+  },
+  {
+   "n": 978,
+   "pregunta": "¿Qué es el briefing antes de un trabajo especial?",
+   "variantes": [
+    "charla antes del trabajo",
+    "reunión previa"
+   ],
+   "respuesta": "Una reunión corta antes de empezar para repasar tareas, riesgos, EPIs, medios y emergencia. En Frimancha se hace cuando la complejidad lo pide; en trabajos sencillos y conocidos basta comprobar las condiciones."
+  },
+  {
+   "n": 979,
+   "pregunta": "¿Hay que guardar el permiso de trabajo cuando termina?",
+   "variantes": [
+    "dónde va el permiso terminado",
+    "cerrar el permiso"
+   ],
+   "respuesta": "Sí. En Frimancha el permiso y su checklist se cierran, se firman y se conservan como evidencia."
+  },
+  {
+   "n": 980,
+   "pregunta": "¿Puedo dejar el cuchillo en la mesa cuando voy al descanso?",
+   "variantes": [
+    "cuchillo suelto",
+    "llevar el cuchillo en la mano",
+    "funda"
+   ],
+   "respuesta": "No. En Frimancha cuando no se usa va en su soporte o almacenamiento previsto, y si te desplazas, en funda o vaina."
+  },
+  {
+   "n": 981,
+   "pregunta": "¿Puedo pasar el equipo frigorífico a modo manual o anular una seguridad para que no pare?",
+   "variantes": [
+    "puentear presostato",
+    "anular alarma de frío"
+   ],
+   "respuesta": "No. En Frimancha no se modifican sistemas de seguridad, control o protección de la instalación sin autorización técnica."
+  },
+  {
+   "n": 982,
+   "pregunta": "¿Los trabajadores de ETT y contratas también cumplen estas normas de trabajos especiales?",
+   "variantes": [
+    "contrata que suelda",
+    "ETT en altura"
+   ],
+   "respuesta": "Sí. En Frimancha valen para personal propio, de ETT y de contratas; las empresas externas deben acreditar formación y autorización por la coordinación de actividades antes de empezar."
+  },
+  {
+   "n": 983,
+   "pregunta": "¿Dónde guardo mi comida, bebida o medicinas?",
+   "variantes": [
+    "taquilla para la comida",
+    "dónde dejo mis pastillas",
+    "guardar el desayuno"
+   ],
+   "respuesta": "En Frimancha Montesano, en las taquillas de los comedores. Las del vestuario son solo para ropa y objetos personales; si tienes un caso particular, comunícalo."
+  },
+  {
+   "n": 984,
+   "pregunta": "¿Puedo comer o beber en el vestuario?",
+   "variantes": [
+    "comer en los vestuarios",
+    "tomar café en el vestuario"
+   ],
+   "respuesta": "No. En Frimancha Montesano en los vestuarios solo se puede beber agua."
+  },
+  {
+   "n": 985,
+   "pregunta": "¿Puedo guardar las botas dentro de la taquilla?",
+   "variantes": [
+    "dónde dejo las botas",
+    "botas en la taquilla"
+   ],
+   "respuesta": "En Frimancha Montesano no: se guardan limpias en los estantes habilitados en el vestuario."
+  },
+  {
+   "n": 986,
+   "pregunta": "¿Puedo colgar la ropa de trabajo fuera de la taquilla?",
+   "variantes": [
+    "dejar la ropa colgada en el vestuario",
+    "taquilla abierta"
+   ],
+   "respuesta": "No. En Frimancha Montesano la ropa de trabajo no se cuelga fuera, y las taquillas deben estar cerradas."
+  },
+  {
+   "n": 987,
+   "pregunta": "¿Cómo se usa el vado sanitario para entrar a producción?",
+   "variantes": [
+    "cómo paso el torno",
+    "el torno no se abre",
+    "lavamanos de entrada"
+   ],
+   "respuesta": "En Frimancha Montesano:\n1. Lava las manos con agua y jabón y aclara.\n2. Sécalas en el secador de aire.\n3. Mete las dos manos en el dispensador de desinfectante y frótalas.\n4. Con la luz verde se desbloquea el torno.\nAl entrar se activan los cepillos lavabotas."
+  },
+  {
+   "n": 988,
+   "pregunta": "¿Cómo se limpian las botas de trabajo?",
+   "variantes": [
+    "lavado de botas",
+    "limpiar el calzado",
+    "cepillo de botas"
+   ],
+   "respuesta": "En Frimancha:\n1. Pisa el pedal para que salga agua por el cepillo.\n2. Frota todo el calzado, también la suela, siguiendo sus canales.\n3. Suelta el pedal y coloca el cepillo.\n4. Sécalo con papel y déjalo en la estantería del vestuario.\nHazlo cada día al terminar."
+  },
+  {
+   "n": 989,
+   "pregunta": "¿Qué hago con el calzado al salir de producción?",
+   "variantes": [
+    "salir de la zona de producción",
+    "lavabotas al salir"
+   ],
+   "respuesta": "En Frimancha Montesano es obligatorio salir por el torno y usar al menos el lavabotas."
+  },
+  {
+   "n": 990,
+   "pregunta": "¿Cuándo tengo que lavarme las manos?",
+   "variantes": [
+    "lavado de manos",
+    "higiene de manos en producción"
+   ],
+   "respuesta": "En Frimancha: al llegar al puesto, al entrar en una zona de alimentos, al cambiar de género, después del aseo, de comer, fumar, sonarte o peinarte, y cada vez que toques algo que no sea el alimento (cara, pelo, suelo, ropa o basura)."
+  },
+  {
+   "n": 991,
+   "pregunta": "¿Tengo que llevar el pelo cubierto y puedo llevar barba?",
+   "variantes": [
+    "gorro obligatorio",
+    "barba en producción",
+    "redecilla"
+   ],
+   "respuesta": "En Frimancha el pelo va totalmente cubierto con gorro o cubrecabezas. La barba, limpia y recortada; si te lo indican, cúbrela con mascarilla. No te peines con la ropa de trabajo puesta."
+  },
+  {
+   "n": 992,
+   "pregunta": "¿Puedo mascar chicle en el trabajo?",
+   "variantes": [
+    "chicle en producción",
+    "comer caramelos trabajando"
+   ],
+   "respuesta": "En Frimancha no en las zonas de manipulación de alimentos ni en la zona productiva. En los descansos sí."
+  },
+  {
+   "n": 993,
+   "pregunta": "¿Tengo que cambiarme los guantes al pasar de cerdo a otra carne?",
+   "variantes": [
+    "halal",
+    "guantes entre cerdo y pollo",
+    "contaminación cruzada con cerdo"
+   ],
+   "respuesta": "Sí. En Frimancha cambia de guantes después de manipular cerdo o productos con cerdo y antes de tocar vacuno, pollo u otros alimentos. Hay productos certificados Halal y debemos garantizarlo."
+  },
+  {
+   "n": 994,
+   "pregunta": "¿Cuáles son los alérgenos de declaración obligatoria?",
+   "variantes": [
+    "lista de alérgenos",
+    "los 14 alérgenos"
+   ],
+   "respuesta": "Son 14: cereales con gluten, crustáceos, huevos, pescado, cacahuetes, soja, leche, frutos de cáscara, apio, mostaza, sésamo, sulfitos, altramuces y moluscos. En Frimancha se deben controlar al envasar."
+  },
+  {
+   "n": 995,
+   "pregunta": "¿Cómo evito la contaminación al envasar alimentos con alérgenos?",
+   "variantes": [
+    "envasar alérgenos",
+    "mezcla de productos al envasar"
+   ],
+   "respuesta": "En Frimancha envásalos siempre en las zonas establecidas para ello y mantén todos los productos separados e identificados."
+  },
+  {
+   "n": 996,
+   "pregunta": "¿Cómo se hace la limpieza y desinfección de mi zona?",
+   "variantes": [
+    "plan de limpieza",
+    "dosis de desinfectante",
+    "registro de limpieza"
+   ],
+   "respuesta": "En Frimancha según el plan de limpieza del proveedor de productos: respeta la dosis, los EPIs y la frecuencia, y deja la limpieza registrada en la ficha de control."
+  },
+  {
+   "n": 997,
+   "pregunta": "¿A qué centro voy si tengo un accidente en el norte de Tenerife?",
+   "variantes": [
+    "mutua en La Laguna o Tacoronte",
+    "mutua Puerto de la Cruz",
+    "mutua Icod"
+   ],
+   "respuesta": "Según la lista de Frimancha: Clínica Tara en Tacoronte, Ctra. Casas Altas s/n (922 563 351, lunes a viernes de 9 a 20 h); Centro Médico Vida en Puerto de la Cruz (922 382 317, 24 h) o en Icod, Av. 25 de Abril 74 (922 812 550). Antes avisa a tu superior y rellena el Reporte; si es grave, 112."
+  },
+  {
+   "n": 998,
+   "pregunta": "¿A qué centro voy si tengo un accidente en el sur de Tenerife?",
+   "variantes": [
+    "mutua en el sur",
+    "mutua Adeje",
+    "accidente en Arona"
+   ],
+   "respuesta": "Según la lista de Frimancha: Hospital Quirónsalud Costa Adeje, edificio Garajonay, urbanización San Eugenio (922 752 626, 24 h). Antes avisa a tu superior y rellena el Reporte; si es grave, 112."
+  },
+  {
+   "n": 999,
+   "pregunta": "¿Qué papel llevo a la mutua?",
+   "variantes": [
+    "solicitud de asistencia",
+    "volante para la mutua"
+   ],
+   "respuesta": "En Frimancha lleva la Solicitud de Asistencia, cumplimentada y firmada por la empresa, y si puedes ve acompañado."
+  },
+  {
+   "n": 1000,
+   "pregunta": "¿A qué distancia me pongo de la plataforma elevadora del muelle o almacén?",
+   "variantes": [
+    "plancha elevadora",
+    "rampa del muelle"
+   ],
+   "respuesta": "En Frimancha a más de 1 metro mientras esté maniobrando la plancha elevadora del almacén."
+  },
+  {
+   "n": 1001,
+   "pregunta": "Vengo de una empresa externa, ¿puedo usar carretillas o equipos de Frimancha?",
+   "variantes": [
+    "contrata usando la transpaleta",
+    "taller externo pide herramientas"
+   ],
+   "respuesta": "No sin autorización previa por escrito del Responsable de Coordinación de Actividades Empresariales, y además necesitas la formación adecuada."
+  },
+  {
+   "n": 1002,
+   "pregunta": "Soy de una empresa externa, ¿hasta qué altura puedo usar una escalera de mano?",
+   "variantes": [
+    "escalera de contrata",
+    "altura máxima de escalera externa"
+   ],
+   "respuesta": "En Frimancha las escaleras deben cumplir la norma EN131 y el máximo son 3,5 m, con trabajadores formados. Las de más de siete peldaños necesitan autorización."
+  },
+  {
+   "n": 1003,
+   "pregunta": "¿Puedo subir a la azotea?",
+   "variantes": [
+    "acceso a la cubierta",
+    "subir al techo de la nave"
+   ],
+   "respuesta": "En Frimancha solo con autorización expresa y, si procede, acompañado por personal del centro autorizado. Para trabajar allí hace falta un plan de trabajo específico y el permiso que corresponda."
+  },
+  {
+   "n": 1004,
+   "pregunta": "¿Puedo entrar al cuarto de basura o a las salas de recirculación de agua si soy externo?",
+   "variantes": [
+    "cuarto de basuras",
+    "sala de agua"
+   ],
+   "respuesta": "En Frimancha está prohibido acceder al cuarto de basura, y a las salas o circuitos de recirculación de agua solo se entra con autorización expresa."
+  },
+  {
+   "n": 1005,
+   "pregunta": "¿Cómo dejo el camión en el muelle para descargar?",
+   "variantes": [
+    "calzos",
+    "asegurar el camión",
+    "descarga de proveedor"
+   ],
+   "respuesta": "En Frimancha deja el vehículo fijado al muelle o asegurado con calzos y freno de mano, con el motor parado y una marcha metida."
+  },
+  {
+   "n": 1006,
+   "pregunta": "¿Dónde puedo fumar en Montesano?",
+   "variantes": [
+    "zona de fumadores",
+    "fumar en la puerta"
+   ],
+   "respuesta": "En Frimancha solo en las zonas habilitadas. No en el interior del centro, ni cerca de la fábrica, ni con la ropa de trabajo."
+  },
+  {
+   "n": 1007,
+   "pregunta": "¿Dónde están los puntos de reunión de Montesano?",
+   "variantes": [
+    "punto de encuentro La Esperanza",
+    "dónde me reúno en Montesano"
+   ],
+   "respuesta": "En Frimancha Montesano son dos: en el aparcamiento de tierra de la parte superior y en la zona exterior enfrente del almacén de cartón."
+  },
+  {
+   "n": 1008,
+   "pregunta": "¿Puedo usar enchufes múltiples o regletas?",
+   "variantes": [
+    "regleta",
+    "ladrón de enchufes"
+   ],
+   "respuesta": "En Frimancha evítalos y no sobrecargues las líneas ni hagas conexiones improvisadas."
+  },
+  {
+   "n": 1009,
+   "pregunta": "Me han dado guantes térmicos o de vinilo, ¿tengo que usarlos para tocar alimentos?",
+   "variantes": [
+    "guantes obligatorios en producción",
+    "tocar carne sin guantes"
+   ],
+   "respuesta": "Sí. En Frimancha siempre se usan guantes para tocar los alimentos, sean térmicos de contacto directo o de vinilo."
+  },
+  {
+   "n": 1010,
+   "pregunta": "Creo que estoy sufriendo acoso, ¿qué hago?",
+   "variantes": [
+    "me acosan",
+    "mi jefe me hace la vida imposible",
+    "sufro bullying en el trabajo",
+    "me están acosando"
+   ],
+   "respuesta": "En Frimancha no estás solo y hay tolerancia cero. Puedes:\n1. Hablar con una persona de referencia del protocolo.\n2. Comunicarlo o denunciarlo en el canal de denuncias: https://www.etcanaldenuncias.com/canal.aspx?proyecto=VALLCOMPANYS\n3. Escribir a canalcomunicacion@vallcompanys.es.\nSe trata con confidencialidad y sin represalias. Si corres peligro ahora, llama al 112."
+  },
+  {
+   "n": 1011,
+   "pregunta": "¿Qué es el acoso laboral o mobbing?",
+   "variantes": [
+    "mobbing",
+    "acoso moral",
+    "me aíslan",
+    "me ridiculizan"
+   ],
+   "respuesta": "Es violencia psicológica de una o varias personas, de forma sistemática y durante un tiempo: por ejemplo aislarte, ridiculizarte, insultarte, difundir rumores o darte tareas inútiles o ninguna. En Frimancha no se tolera."
+  },
+  {
+   "n": 1012,
+   "pregunta": "¿Qué es el acoso sexual?",
+   "variantes": [
+    "comentarios sexuales",
+    "tocamientos",
+    "insinuaciones",
+    "me mandan fotos obscenas"
+   ],
+   "respuesta": "Cualquier conducta de tipo sexual no deseada, de palabra, gestos, mensajes o contacto físico, que atente contra la dignidad. No hace falta que se repita: un solo hecho puede bastar. En Frimancha es falta muy grave."
+  },
+  {
+   "n": 1013,
+   "pregunta": "¿Qué es el acoso por razón de sexo?",
+   "variantes": [
+    "me discriminan por ser mujer",
+    "acoso por embarazo",
+    "burlas por pedir reducción de jornada"
+   ],
+   "respuesta": "Conductas no deseadas y repetidas contra una persona por su sexo, incluido por embarazo, lactancia o cuidado de hijos o familiares, como menospreciarla o negarle medios o permisos. En Frimancha no se tolera."
+  },
+  {
+   "n": 1014,
+   "pregunta": "¿Se protege a las personas LGTBI frente al acoso?",
+   "variantes": [
+    "insultos por ser gay",
+    "acoso a persona trans",
+    "homofobia en el trabajo"
+   ],
+   "respuesta": "Sí. En Frimancha el protocolo de acoso incluye la orientación sexual, la identidad sexual, la expresión de género y las características sexuales. Insultar, ridiculizar o apartar a alguien por ello no se tolera."
+  },
+  {
+   "n": 1015,
+   "pregunta": "¿Una discusión o una broma puntual es acoso?",
+   "variantes": [
+    "diferencia entre conflicto y acoso",
+    "me han gritado una vez"
+   ],
+   "respuesta": "No siempre. Un conflicto de trabajo, una crítica constructiva o un comentario aislado no suelen ser acoso laboral o por razón de sexo, pero una sola conducta sexual grave sí puede serlo. Si tienes dudas, consulta en confianza."
+  },
+  {
+   "n": 1016,
+   "pregunta": "Me acosan por WhatsApp o redes sociales, ¿cuenta?",
+   "variantes": [
+    "ciberacoso",
+    "mensajes de un compañero",
+    "difunden fotos mías"
+   ],
+   "respuesta": "Sí. En Frimancha el protocolo incluye las comunicaciones relacionadas con el trabajo y el ciberacoso. Guarda los mensajes o capturas y comunícalo."
+  },
+  {
+   "n": 1017,
+   "pregunta": "¿El protocolo de acoso se aplica fuera del puesto de trabajo?",
+   "variantes": [
+    "acoso en la cena de empresa",
+    "acoso en el vestuario"
+   ],
+   "respuesta": "Sí. En Frimancha cubre descansos, comedor, vestuarios, viajes, formaciones, trayectos, comunicaciones de trabajo y actividades como cenas o comidas de empresa."
+  },
+  {
+   "n": 1018,
+   "pregunta": "Soy de ETT, de prácticas o de una empresa externa, ¿me protege el protocolo de acoso?",
+   "variantes": [
+    "acoso siendo temporal",
+    "un proveedor me acosa"
+   ],
+   "respuesta": "Sí. En Frimancha se aplica a personal propio, de ETT, autónomos y becarios, y las empresas auxiliares deben respetarlo. Si la otra persona es de otra empresa, se informa a esa empresa."
+  },
+  {
+   "n": 1019,
+   "pregunta": "¿Puedo denunciar acoso de forma anónima?",
+   "variantes": [
+    "denuncia sin dar el nombre",
+    "no quiero que sepan que fui yo"
+   ],
+   "respuesta": "Sí. En Frimancha la denuncia puede ser anónima y la identidad de quien informa es confidencial. Para anónimos puedes usar el canal de denuncias o un correo personal nuevo que no te identifique."
+  },
+  {
+   "n": 1020,
+   "pregunta": "¿Puedo denunciar si veo que acosan a un compañero?",
+   "variantes": [
+    "soy testigo de acoso",
+    "acosan a una compañera"
+   ],
+   "respuesta": "Sí. En Frimancha cualquiera que advierta una conducta de acoso puede comunicarlo. Para abrir la denuncia en nombre de otra persona hace falta su consentimiento."
+  },
+  {
+   "n": 1021,
+   "pregunta": "¿Qué pasa después de denunciar un caso de acoso?",
+   "variantes": [
+    "pasos de una denuncia",
+    "cuánto tarda la investigación"
+   ],
+   "respuesta": "En Frimancha:\n1. Te confirman que se ha recibido en un máximo de 7 días hábiles.\n2. Una comisión investiga de forma confidencial y escucha a las partes y testigos.\n3. Se emite un informe y la empresa decide las medidas.\nPuedes ir acompañado de una persona de confianza."
+  },
+  {
+   "n": 1022,
+   "pregunta": "¿Me pueden apartar de la persona que me acosa mientras se investiga?",
+   "variantes": [
+    "medidas cautelares",
+    "no quiero trabajar con esa persona"
+   ],
+   "respuesta": "Sí. En Frimancha se pueden tomar medidas cautelares, como cambio de puesto, reorganizar el horario, permiso retribuido o teletrabajo, con tu consentimiento y sin perjudicar tus condiciones ni tu sueldo."
+  },
+  {
+   "n": 1023,
+   "pregunta": "¿Se hace mediación en los casos de acoso sexual?",
+   "variantes": [
+    "me obligan a hablar con quien me acosa",
+    "mediación"
+   ],
+   "respuesta": "No. En Frimancha en acoso sexual o por razón de sexo no se hace mediación."
+  },
+  {
+   "n": 1024,
+   "pregunta": "¿Qué sanción tiene el acoso?",
+   "variantes": [
+    "castigo por acosar",
+    "despiden al acosador"
+   ],
+   "respuesta": "En Frimancha es falta muy grave. Según el convenio puede ir desde suspensión de empleo y sueldo hasta el despido, además de las consecuencias legales."
+  },
+  {
+   "n": 1025,
+   "pregunta": "¿Me pueden represaliar por denunciar de buena fe?",
+   "variantes": [
+    "miedo a denunciar",
+    "y si no puedo probarlo"
+   ],
+   "respuesta": "No. En Frimancha están prohibidas las represalias contra quien denuncia o colabora de buena fe. Que no se pueda demostrar un caso no significa que la denuncia sea falsa."
+  },
+  {
+   "n": 1026,
+   "pregunta": "Si sufro acoso, ¿puedo acudir fuera de la empresa?",
+   "variantes": [
+    "denunciar en inspección",
+    "denuncia en el juzgado"
+   ],
+   "respuesta": "Sí. El canal interno no te impide acudir en cualquier momento a la Inspección de Trabajo o a los juzgados. Puedes pedir además atención para tu salud."
+  },
+  {
+   "n": 1027,
+   "pregunta": "Me han denunciado por acoso, ¿qué derechos tengo?",
+   "variantes": [
+    "derechos del denunciado",
+    "acusación falsa"
+   ],
+   "respuesta": "En Frimancha se respeta la presunción de inocencia: tienes derecho a que te informen, a ser escuchado, a un trato justo y a conocer la resolución."
+  },
+  {
+   "n": 1028,
+   "pregunta": "¿Qué es el Código Ético?",
+   "variantes": [
+    "código de conducta",
+    "compliance",
+    "normas éticas"
+   ],
+   "respuesta": "Son los principios de conducta que se deben seguir en Frimancha y en el grupo Vall Companys: cumplir la ley, respeto e igualdad, seguridad, confidencialidad y buen uso de los medios de la empresa."
+  },
+  {
+   "n": 1029,
+   "pregunta": "¿Dónde denuncio una infracción o una conducta irregular?",
+   "variantes": [
+    "canal ético",
+    "denunciar corrupción",
+    "fraude",
+    "irregularidades"
+   ],
+   "respuesta": "En Frimancha en el canal de denuncias: canalcomunicacion@vallcompanys.es o https://www.etcanaldenuncias.com/canal.aspx?proyecto=VALLCOMPANYS. La identidad se trata con confidencialidad. No sirve para avisar de accidentes."
+  },
+  {
+   "n": 1030,
+   "pregunta": "¿Me pueden discriminar por sexo, edad, origen, religión u orientación sexual?",
+   "variantes": [
+    "discriminación",
+    "racismo en el trabajo",
+    "igualdad"
+   ],
+   "respuesta": "No. En Frimancha se exige igualdad de oportunidades y trato digno, sin discriminación por ninguna condición personal o social ajena al mérito y la capacidad."
+  },
+  {
+   "n": 1031,
+   "pregunta": "¿Puedo trabajar después de haber bebido alcohol o consumido drogas?",
+   "variantes": [
+    "cerveza en el descanso",
+    "venir de resaca",
+    "drogas en el trabajo"
+   ],
+   "respuesta": "No. En Frimancha no se puede acudir bajo los efectos del alcohol o sustancias tóxicas ni consumirlos durante la jornada."
+  },
+  {
+   "n": 1032,
+   "pregunta": "¿Puedo aceptar regalos de un proveedor o cliente?",
+   "variantes": [
+    "cesta de Navidad de un proveedor",
+    "invitaciones",
+    "comisiones"
+   ],
+   "respuesta": "En Frimancha no se admiten pagos, regalos ni comisiones. Solo atenciones de cortesía que no sean en metálico y sean razonables. Si dudas, consulta al Comité Ético."
+  },
+  {
+   "n": 1033,
+   "pregunta": "¿Qué hago si tengo un conflicto de intereses?",
+   "variantes": [
+    "trabajar para la competencia",
+    "mi familiar es proveedor"
+   ],
+   "respuesta": "En Frimancha comunícalo cuanto antes al Comité Ético y espera su aprobación; por ejemplo si tú o alguien cercano tiene un negocio relacionado con la actividad del grupo o que le vende o compra."
+  },
+  {
+   "n": 1034,
+   "pregunta": "¿Puedo usar el ordenador o el correo de la empresa para cosas personales?",
+   "variantes": [
+    "usar internet para lo mío",
+    "correo corporativo"
+   ],
+   "respuesta": "No. En Frimancha son para el trabajo. La empresa puede revisarlos y no se admiten correos injuriosos u ofensivos."
+  },
+  {
+   "n": 1035,
+   "pregunta": "¿Puedo instalar programas o conectar mi móvil o un USB al equipo o a la wifi de la empresa?",
+   "variantes": [
+    "conectar el móvil a la wifi",
+    "instalar una app",
+    "pendrive personal"
+   ],
+   "respuesta": "No sin permiso. En Frimancha está prohibido instalar aplicaciones o conectar dispositivos personales a las redes de la empresa sin autorización de informática."
+  },
+  {
+   "n": 1036,
+   "pregunta": "¿Qué hago con mi contraseña o si hay un problema de seguridad informática?",
+   "variantes": [
+    "he recibido un correo sospechoso",
+    "me han pedido la clave"
+   ],
+   "respuesta": "En Frimancha mantén en secreto tu usuario y contraseña y comunica enseguida cualquier riesgo o incidente a informática."
+  },
+  {
+   "n": 1037,
+   "pregunta": "¿Puedo sacar o compartir información de la empresa o de clientes?",
+   "variantes": [
+    "confidencialidad",
+    "protección de datos de clientes"
+   ],
+   "respuesta": "No sin autorización. En Frimancha la información y los datos personales se usan de forma responsable y confidencial, solo para el trabajo."
+  },
+  {
+   "n": 1038,
+   "pregunta": "¿Cómo debo actuar con el medio ambiente?",
+   "variantes": [
+    "reciclaje",
+    "vertidos",
+    "residuos"
+   ],
+   "respuesta": "En Frimancha cumple las normas ambientales, recicla todo lo que puedas, reduce residuos y avisa a tu superior de cualquier riesgo o infracción."
+  },
+  {
+   "n": 1039,
+   "pregunta": "¿Qué pasa si incumplo el Código Ético?",
+   "variantes": [
+    "sanciones por incumplir compliance"
+   ],
+   "respuesta": "En Frimancha puede haber sanciones laborales, incluido el despido, además de las consecuencias administrativas o penales."
+  },
+  {
+   "n": 1040,
+   "pregunta": "¿Tengo que contestar al móvil, correo o WhatsApp fuera de mi jornada?",
+   "variantes": [
+    "me escriben fuera de horario",
+    "desconexión digital",
+    "grupo de WhatsApp del trabajo"
+   ],
+   "respuesta": "No. En Frimancha tienes derecho a no responder hasta tu siguiente jornada, salvo urgencia grave o si cobras disponibilidad."
+  },
+  {
+   "n": 1041,
+   "pregunta": "¿Me pueden molestar en vacaciones, baja o días libres?",
+   "variantes": [
+    "llamadas en vacaciones",
+    "me llaman estando de baja"
+   ],
+   "respuesta": "En Frimancha tienes derecho a desconectar en vacaciones, descansos, libranzas, permisos, incapacidades y excedencias, salvo urgencia grave o disponibilidad."
+  },
+  {
+   "n": 1042,
+   "pregunta": "¿Cuándo sí pueden contactarme fuera de horario?",
+   "variantes": [
+    "urgencias fuera de horario",
+    "estoy de guardia"
+   ],
+   "respuesta": "En Frimancha solo ante fuerza mayor o un perjuicio grave, inminente o evidente que no pueda esperar, o si cobras disponibilidad. Ese tiempo trabajado podría considerarse hora extra."
+  },
+  {
+   "n": 1043,
+   "pregunta": "¿Qué tengo que hacer con mi correo antes de irme de vacaciones?",
+   "variantes": [
+    "respuesta automática",
+    "fuera de la oficina"
+   ],
+   "respuesta": "En Frimancha deja un aviso automático de ausente con las fechas y los datos de contacto de quien te sustituye."
+  },
+  {
+   "n": 1044,
+   "pregunta": "¿Pueden sancionarme o perjudicarme por no contestar fuera de horario?",
+   "variantes": [
+    "no contesté y se enfadaron"
+   ],
+   "respuesta": "No. En Frimancha ejercer la desconexión digital no puede sancionarse ni afectar a tu promoción o valoración, en los términos de la política."
+  },
+  {
+   "n": 1045,
+   "pregunta": "Soy responsable de equipo, ¿puedo enviar mensajes o poner reuniones fuera de horario?",
+   "variantes": [
+    "reuniones tarde",
+    "convocar fuera de jornada"
+   ],
+   "respuesta": "En Frimancha puedes escribir, pero sin exigir respuesta hasta la siguiente jornada. Procura que las reuniones y la formación obligatoria no acaben más tarde de la jornada, y ten en cuenta las reducciones por conciliación."
+  },
+  {
+   "n": 1046,
+   "pregunta": "¿A quién obliga el Código Ético?",
+   "variantes": [
+    "ámbito del código ético",
+    "a los jefes también",
+    "proveedores y código ético"
+   ],
+   "respuesta": "En Frimancha a todas las personas que trabajan en o para la empresa y el grupo: socios, administradores, dirección y plantilla. Clientes, proveedores y asesorías que se relacionan con nosotros también deben conocerlo."
+  },
+  {
+   "n": 1047,
+   "pregunta": "¿Quién forma el Comité Ético y qué hace?",
+   "variantes": [
+    "comité ético",
+    "compliance officer",
+    "quién recibe las denuncias"
+   ],
+   "respuesta": "Lo forman el Compliance Officer y la Dirección de Desarrollo y Gestión de Personas. En Frimancha recibe denuncias y consultas, investiga y vela por que se cumpla el Código Ético."
+  },
+  {
+   "n": 1048,
+   "pregunta": "Tengo una duda sobre si algo es ético o está permitido, ¿a quién consulto?",
+   "variantes": [
+    "no sé si puedo hacerlo",
+    "consulta de compliance"
+   ],
+   "respuesta": "En Frimancha consulta al Comité Ético antes de actuar. También puedes escribir a canalcomunicacion@vallcompanys.es."
+  },
+  {
+   "n": 1049,
+   "pregunta": "¿Qué garantías tengo si presento una denuncia en el canal ético?",
+   "variantes": [
+    "protección del informante",
+    "se sabrá que denuncié"
+   ],
+   "respuesta": "En Frimancha: confidencialidad de tu identidad (salvo que la ley o un juez exijan revelarla), análisis de los hechos, investigación independiente, derecho de audiencia, presunción de inocencia y sin represalias si es de buena fe."
+  },
+  {
+   "n": 1050,
+   "pregunta": "¿Existe un plan de prevención de delitos en la empresa?",
+   "variantes": [
+    "plan de compliance penal",
+    "dónde consulto los delitos"
+   ],
+   "respuesta": "Sí. En Frimancha hay un Plan de Prevención de Delitos Penales, a disposición de la plantilla en el departamento de Desarrollo y Gestión de Personas."
+  },
+  {
+   "n": 1051,
+   "pregunta": "¿Se puede pagar o regalar algo a un funcionario o a un partido para conseguir negocio?",
+   "variantes": [
+    "soborno",
+    "corrupción",
+    "comisión a un cliente"
+   ],
+   "respuesta": "No. En Frimancha está prohibido ofrecer o pagar, directa o indirectamente, dinero o beneficios a personas de entidades públicas o privadas, partidos o candidatos para obtener ventajas."
+  },
+  {
+   "n": 1052,
+   "pregunta": "¿Puedo ofrecer un regalo o invitar a un cliente?",
+   "variantes": [
+    "regalar a clientes",
+    "comida de negocios",
+    "obsequios comerciales"
+   ],
+   "respuesta": "En Frimancha no se dan pagos, regalos ni comisiones. Solo atenciones de cortesía o publicidad que no sean en metálico y sean razonables. Ante la duda, consulta al Comité Ético."
+  },
+  {
+   "n": 1053,
+   "pregunta": "¿Cómo debo tratar a los clientes?",
+   "variantes": [
+    "atención al cliente",
+    "ética con clientes"
+   ],
+   "respuesta": "En Frimancha con honradez y responsabilidad, cuidando la calidad y su seguridad, protegiendo los datos que nos confían y sin mezclar ideas políticas."
+  },
+  {
+   "n": 1054,
+   "pregunta": "¿Puedo hablar de política con clientes en nombre de la empresa?",
+   "variantes": [
+    "opiniones políticas en el trabajo",
+    "neutralidad"
+   ],
+   "respuesta": "En Frimancha se mantiene la neutralidad política en el trabajo, sean cuales sean tus ideas personales."
+  },
+  {
+   "n": 1055,
+   "pregunta": "¿Cómo se deben elegir los proveedores?",
+   "variantes": [
+    "compras",
+    "contratar a un amigo como proveedor",
+    "favoritismo"
+   ],
+   "respuesta": "En Frimancha de forma equitativa, con criterios objetivos y transparentes y sin tratos de favor, priorizando a los responsables con la sociedad y el medio ambiente."
+  },
+  {
+   "n": 1056,
+   "pregunta": "¿Puedo acordar precios o repartirme clientes con la competencia?",
+   "variantes": [
+    "competencia desleal",
+    "hablar de precios con competidores"
+   ],
+   "respuesta": "No. En Frimancha se compite de forma leal: están prohibidos los acuerdos de precios o de reparto del mercado y captar clientes con métodos no éticos."
+  },
+  {
+   "n": 1057,
+   "pregunta": "¿Puedo usar herramientas, vehículos o material de la empresa para algo personal?",
+   "variantes": [
+    "llevarme herramientas a casa",
+    "usar la furgoneta para mí"
+   ],
+   "respuesta": "En Frimancha los bienes de la empresa se usan de forma adecuada y cuidadosa para el trabajo, sin malgastarlos, dañarlos ni extraviarlos. Si necesitas otro uso, pide autorización."
+  },
+  {
+   "n": 1058,
+   "pregunta": "¿Puedo trabajar para la competencia o usar mi puesto para hacer negocios propios?",
+   "variantes": [
+    "segundo empleo",
+    "negocio propio",
+    "pluriempleo en el sector"
+   ],
+   "respuesta": "En Frimancha no puedes prestar servicios a competidoras ni usar tu puesto para obtener ventajas o negocios particulares. Ante la duda, comunícalo al Comité Ético."
+  },
+  {
+   "n": 1059,
+   "pregunta": "¿Qué se espera de mí sobre la imagen de la empresa?",
+   "variantes": [
+    "reputación",
+    "hablar mal de la empresa",
+    "publicar en redes con uniforme"
+   ],
+   "respuesta": "En Frimancha cuida la imagen y reputación de la empresa y del grupo en todas tus actuaciones profesionales y evita conductas que puedan perjudicarla, también en colaboradores y proveedores."
+  },
+  {
+   "n": 1060,
+   "pregunta": "¿La empresa integra a personas con discapacidad?",
+   "variantes": [
+    "discapacidad",
+    "inclusión",
+    "barreras"
+   ],
+   "respuesta": "Sí. En Frimancha se procura su integración laboral, eliminando barreras para su incorporación."
+  },
+  {
+   "n": 1061,
+   "pregunta": "Un compañero me ha agredido o amenazado, ¿qué hago?",
+   "variantes": [
+    "pelea en el trabajo",
+    "me han empujado",
+    "amenazas"
+   ],
+   "respuesta": "Si hay peligro, aléjate y llama al 112. En Frimancha se prohíbe toda violencia física o verbal: avisa a tu superior y comunícalo en el canal de denuncias. Si estás herido, sigue el procedimiento de accidente."
+  },
+  {
+   "n": 1062,
+   "pregunta": "¿La información que creo en los equipos de la empresa es mía?",
+   "variantes": [
+    "mis archivos del ordenador",
+    "llevarme documentos al irme"
+   ],
+   "respuesta": "No. En Frimancha todo lo creado, guardado o enviado desde los equipos y sistemas de la empresa es propiedad de la empresa."
+  },
+  {
+   "n": 1063,
+   "pregunta": "¿Las normas informáticas valen también en teletrabajo?",
+   "variantes": [
+    "trabajar desde casa",
+    "portátil de empresa en casa"
+   ],
+   "respuesta": "Sí. En Frimancha se aplican igual presencialmente y teletrabajando, con las mismas medidas de seguridad para equipos e información."
+  },
+  {
+   "n": 1064,
+   "pregunta": "El acoso, ¿solo puede venir de un jefe?",
+   "variantes": [
+    "me acosa un compañero",
+    "acoso vertical y horizontal"
+   ],
+   "respuesta": "No. En Frimancha se tiene en cuenta el acoso entre compañeros, de un superior hacia quien depende de él y de un subordinado hacia su responsable."
+  },
+  {
+   "n": 1065,
+   "pregunta": "Me acosa un cliente, proveedor o trabajador de otra empresa, ¿qué hago?",
+   "variantes": [
+    "un transportista me insulta",
+    "acoso de un cliente"
+   ],
+   "respuesta": "Comunícalo igual. En Frimancha se informa a su empresa y se exigen medidas; si no las toma, la relación comercial puede extinguirse."
+  },
+  {
+   "n": 1066,
+   "pregunta": "Si un compañero me pide salir, ¿es acoso sexual?",
+   "variantes": [
+    "me invita a quedar",
+    "insiste en salir conmigo"
+   ],
+   "respuesta": "No si lo propone con respeto, dices que no y no insiste. Si insiste, presiona o hace comentarios o gestos sexuales que no quieres, comunícalo."
+  },
+  {
+   "n": 1067,
+   "pregunta": "Alguien amenaza con difundir fotos íntimas mías, ¿qué hago?",
+   "variantes": [
+    "sextorsión",
+    "difusión de vídeos",
+    "porno venganza"
+   ],
+   "respuesta": "Es violencia digital. No cedas, guarda las pruebas y busca ayuda; si hay peligro, llama al 112 y puedes denunciar a la policía. En Frimancha, si tiene relación con el trabajo, comunícalo también en el canal de denuncias."
+  },
+  {
+   "n": 1068,
+   "pregunta": "¿Puedo pedir asesoramiento sobre acoso sin presentar denuncia?",
+   "variantes": [
+    "solo quiero hablarlo",
+    "consulta confidencial de acoso"
+   ],
+   "respuesta": "Sí. En Frimancha hay una fase previa y opcional de comunicación y asesoramiento con las personas de referencia, de hasta 7 días laborables. Tú decides si denuncias."
+  },
+  {
+   "n": 1069,
+   "pregunta": "Si lo cuento pero no quiero denunciar, ¿la empresa puede actuar?",
+   "variantes": [
+    "no quiero denunciar",
+    "se enterará mi jefe"
+   ],
+   "respuesta": "Sí. En Frimancha, si hay indicios de acoso, la persona de referencia informa a la dirección sin dar nombres, y la empresa debe tomar medidas de protección y corrección."
+  },
+  {
+   "n": 1070,
+   "pregunta": "¿Puedo denunciar acoso hablando en persona en lugar de por escrito?",
+   "variantes": [
+    "denuncia verbal",
+    "reunión para denunciar"
+   ],
+   "respuesta": "Sí. En Frimancha puedes pedir una reunión presencial, que se hace en un máximo de 7 días. Con tu consentimiento se graba o se transcribe, y puedes revisar y firmar la transcripción."
+  },
+  {
+   "n": 1071,
+   "pregunta": "¿Puedo ir acompañado en la investigación de un caso de acoso?",
+   "variantes": [
+    "ir con el delegado",
+    "llevar a un compañero"
+   ],
+   "respuesta": "Sí. En Frimancha las partes pueden ir acompañadas por una persona de confianza, sea o no representante de la plantilla, que debe guardar sigilo."
+  },
+  {
+   "n": 1072,
+   "pregunta": "Me citan como testigo en un caso de acoso, ¿qué tengo que hacer?",
+   "variantes": [
+    "declarar como testigo",
+    "no quiero meterme"
+   ],
+   "respuesta": "En Frimancha debes colaborar de buena fe y guardar confidencialidad. Se protege a los testigos frente a represalias."
+  },
+  {
+   "n": 1073,
+   "pregunta": "¿Quién investiga un caso de acoso?",
+   "variantes": [
+    "quién instruye",
+    "puede investigarlo mi jefe"
+   ],
+   "respuesta": "En Frimancha una comisión formada por el Comité Ético y una persona instructora del centro, imparcial y sin dependencia ni parentesco con las partes."
+  },
+  {
+   "n": 1074,
+   "pregunta": "¿Qué pasa si una denuncia de acoso es falsa?",
+   "variantes": [
+    "denuncia inventada",
+    "me acusan falsamente"
+   ],
+   "respuesta": "En Frimancha, si se demuestra mala fe, puede haber medidas disciplinarias. No poder probar el acoso no significa que la denuncia sea falsa."
+  },
+  {
+   "n": 1075,
+   "pregunta": "¿Qué apoyo recibe la persona que ha sufrido acoso?",
+   "variantes": [
+    "ayuda psicológica",
+    "recuperación de la víctima"
+   ],
+   "respuesta": "En Frimancha se pueden proponer apoyo psicológico y social, cambios en las condiciones con su consentimiento, medidas de protección y formación si ha estado de baja larga."
+  },
+  {
+   "n": 1076,
+   "pregunta": "El acoso me está afectando a la salud, ¿qué puedo pedir?",
+   "variantes": [
+    "ansiedad por acoso",
+    "no duermo por lo que pasa en el trabajo"
+   ],
+   "respuesta": "En Frimancha puedes pedir atención, orientación e informe médico de vigilancia de la salud. Si es urgente, llama al 112."
+  },
+  {
+   "n": 1077,
+   "pregunta": "¿Qué pasa si el acoso puede ser delito?",
+   "variantes": [
+    "agresión sexual en el trabajo",
+    "fiscalía"
+   ],
+   "respuesta": "En Frimancha se toman de inmediato medidas para proteger a la víctima y se traslada al Ministerio Fiscal."
+  },
+  {
+   "n": 1078,
+   "pregunta": "¿Hay formación sobre prevención del acoso?",
+   "variantes": [
+    "curso de acoso",
+    "charla de igualdad"
+   ],
+   "respuesta": "En Frimancha de momento no hay formaciones específicas sobre acoso; se gestionarán próximamente."
+  },
+  {
+   "n": 1079,
+   "pregunta": "¿Puedo escribir yo a un compañero fuera de horario?",
+   "variantes": [
+    "mandar correos por la noche",
+    "enviar mensajes el fin de semana"
+   ],
+   "respuesta": "En Frimancha puedes, porque la desconexión es un derecho y no una obligación, pero no esperes respuesta hasta el siguiente día laborable."
+  },
+  {
+   "n": 1080,
+   "pregunta": "¿La desconexión digital se aplica si teletrabajo o soy personal fuera de convenio?",
+   "variantes": [
+    "desconexión en teletrabajo",
+    "soy mando, ¿tengo desconexión?"
+   ],
+   "respuesta": "Sí. En Frimancha se aplica a toda la plantilla, presencial o a distancia, incluido el personal fuera de convenio."
+  },
+  {
+   "n": 1081,
+   "pregunta": "Cobro complemento de disponibilidad, ¿tengo que contestar fuera de horario?",
+   "variantes": [
+    "estoy localizable",
+    "guardia y teléfono"
+   ],
+   "respuesta": "Sí. En Frimancha, durante el tiempo de localización por el que cobras disponibilidad debes atender las comunicaciones de la empresa."
+  },
+  {
+   "n": 1082,
+   "pregunta": "¿Dónde puedo consultar la política de desconexión digital?",
+   "variantes": [
+    "dónde está la política",
+    "portal del empleado"
+   ],
+   "respuesta": "En Frimancha está disponible en el Portal del Empleado del grupo Vall Companys."
+  },
+  {
+   "n": 1083,
+   "pregunta": "¿Qué es el acoso?",
+   "variantes": [
+    "definición de acoso",
+    "tipos de acoso",
+    "qué se considera acoso"
+   ],
+   "respuesta": "En Frimancha se distingue:\n- Acoso laboral o mobbing: violencia psicológica sistemática y prolongada, como aislar, ridiculizar, insultar o dejar sin tareas.\n- Acoso sexual: conducta de tipo sexual no deseada, de palabra, gestos, mensajes o contacto físico, que atenta contra la dignidad.\n- Acoso por razón de sexo: conductas repetidas contra alguien por su sexo, embarazo, lactancia o cuidados.\n- Acoso LGTBI: conductas repetidas por orientación o identidad sexual, expresión de género o características sexuales."
+  },
+  {
+   "n": 1084,
+   "pregunta": "¿Qué tiene que darse para que sea acoso?",
+   "variantes": [
+    "requisitos del acoso",
+    "cuándo es acoso",
+    "con una sola vez es acoso"
+   ],
+   "respuesta": "En Frimancha, para que sea acoso deben darse dos circunstancias principales: que sea personalizado, dirigido contra una persona concreta, y que se repita en el tiempo. La excepción es el acoso sexual: un solo hecho grave ya puede serlo. Si tienes dudas, consulta en confianza."
+  }
+ ]
+}

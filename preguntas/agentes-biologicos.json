@@ -58,7 +58,7 @@
     "protegerme de bacterias",
     "normas de higiene en el trabajo"
    ],
-   "respuesta": "Lávate las manos a menudo, cubre las heridas, usa guantes y los EPIs del puesto, no comas ni bebas en la zona de trabajo y mantén limpios útiles y superficies."
+   "respuesta": "En Frimancha: lávate las manos a menudo, cubre las heridas, usa guantes y los EPIs del puesto, respeta las normas de acceso y los vados sanitarios, no comas ni bebas en la zona de trabajo y mantén limpios útiles y superficies."
   },
   {
    "n": 194,
@@ -87,7 +87,7 @@
     "me cobran la lavandería",
     "quién limpia el EPI"
    ],
-   "respuesta": "No. La ropa de trabajo y los EPIs que puedan estar contaminados no se llevan a casa; se dejan separados de la ropa de calle y la empresa se ocupa de lavarlos, sin coste para ti."
+   "respuesta": "No. En Frimancha de lavar la ropa de trabajo se encarga la empresa. Solo en caso necesario se lava en casa: a 40 °C como máximo, separada, con desinfectante, secada al aire y transportada en una bolsa exclusiva. Los EPIs y la ropa contaminada con riesgo biológico no se llevan a casa."
   },
   {
    "n": 196,
@@ -99,7 +99,7 @@
     "herida infectada",
     "puedo trabajar con la mano herida"
    ],
-   "respuesta": "Antes de empezar cubre la herida con un apósito impermeable y usa guante. Avisa a tu supervisor, que valorará si puedes manipular. Si se ha hecho en el trabajo, sigue el procedimiento de accidente."
+   "respuesta": "En Frimancha antes hay que desinfectarla y cubrirla con un apósito impermeable de color distinto al del producto y usar guante de un solo uso. Avisa a tu responsable, que valora si puedes manipular. Si se ha hecho en el trabajo, sigue el procedimiento de accidente."
   },
   {
    "n": 197,
@@ -111,7 +111,7 @@
     "pendientes",
     "piercing en el trabajo"
    ],
-   "respuesta": "No. Retíralos antes de trabajar: acumulan suciedad y microorganismos y además pueden engancharse."
+   "respuesta": "No. En Frimancha no se permiten joyas, piercings, relojes, uñas postizas ni maquillaje al manipular alimentos, y el pelo debe ir totalmente cubierto."
   },
   {
    "n": 198,
@@ -243,7 +243,7 @@
     "diarrea manipulando carne",
     "vengo enfermo"
    ],
-   "respuesta": "No empieces a manipular sin avisar. Comunícalo a tu supervisor y consulta al médico: puedes contaminar los alimentos o contagiar."
+   "respuesta": "No empieces sin avisar. En Frimancha comunícalo a tu superior, que decide si puedes seguir en tu puesto o pasar a otro, y consulta al médico."
   },
   {
    "n": 211,

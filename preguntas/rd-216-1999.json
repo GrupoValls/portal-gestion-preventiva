@@ -74,7 +74,7 @@
     "documentación del ETT",
     "qué revisar antes de que entre un ETT"
    ],
-   "respuesta": "Que ha recibido la información y la formación necesarias y que es apto según la vigilancia de la salud. PRL debe tenerlo antes de que empiece."
+   "respuesta": "En Frimancha la ETT sube la documentación de la empresa y del trabajador (información, formación y aptitud médica) a la plataforma CAE antes de las 13:00 del día laborable anterior a la incorporación."
   },
   {
    "n": 165,
@@ -182,7 +182,7 @@
     "causas del accidente de un ETT",
     "la ETT pide la investigación"
    ],
-   "respuesta": "Sí. La empresa usuaria debe investigarlo porque es responsable de las condiciones de trabajo, y la ETT puede pedir esa información."
+   "respuesta": "Sí. En Frimancha se comunican, registran e investigan también los de ETT, y se informa por escrito a la ETT de los daños a la salud."
   },
   {
    "n": 176,
@@ -290,7 +290,7 @@
     "sin certificado de formación",
     "puede entrar sin documentación"
    ],
-   "respuesta": "Que no empiece hasta tenerla. Reclámala a la ETT y avisa a DyGP o PRL."
+   "respuesta": "En Frimancha, si no está antes de las 13:00 del día laborable anterior, se puede rechazar la incorporación. Que no empiece; reclámala a la ETT y avisa a DyGP o PRL."
   }
  ]
 }

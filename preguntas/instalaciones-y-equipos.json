@@ -370,7 +370,7 @@
     "puerta sin manilla dentro",
     "seguridad de puertas frigoríficas"
    ],
-   "respuesta": "Sí. Todas las puertas isotermas deben poder abrirse a mano desde dentro sin llave, aunque desde fuera se puedan cerrar con llave. Si una no lo permite, no entres y avisa."
+   "respuesta": "Sí. En Frimancha las puertas deben poder abrirse desde dentro sin llave aunque fuera se cierren. Compruébalo antes de trabajar dentro; si una no lo permite, no entres y avisa."
   },
   {
    "n": 465,
@@ -406,7 +406,7 @@
     "ronda de cierre",
     "comprobar antes de irme"
    ],
-   "respuesta": "Que nadie se ha quedado dentro de ninguna cámara. Hay que hacer una inspección completa de la instalación al terminar la jornada o el turno."
+   "respuesta": "En Frimancha, que no queda ninguna persona dentro de ninguna cámara al terminar las tareas y el turno."
   },
   {
    "n": 469,
@@ -574,7 +574,7 @@
     "revisión de seguridad",
     "checklist de cámara"
    ],
-   "respuesta": "Entre otras cosas: la alarma de hombre encerrado, que las puertas abran y cierren bien, la calefacción de los marcos, el alumbrado de emergencia, la instalación eléctrica y los detectores de fugas."
+   "respuesta": "En Frimancha se inspeccionan las alarmas y dispositivos de llamada, la iluminación y la de emergencia, la señalización, puertas, cierres y resistencias, las hachas, las comunicaciones, el hielo en el suelo y las válvulas de sobrepresión."
   },
   {
    "n": 484,
@@ -586,7 +586,7 @@
     "alarma averiada",
     "timbre de la cámara"
    ],
-   "respuesta": "Es un elemento de seguridad: avisa ya a tu supervisor y a mantenimiento y no entres solo en esa cámara hasta que esté reparada."
+   "respuesta": "En Frimancha no se trabaja dentro de una cámara con un fallo de seguridad: avisa ya a tu responsable, a mantenimiento o a PRL y no entres hasta que esté reparada."
   },
   {
    "n": 485,
@@ -682,7 +682,7 @@
     "permiso para el frigorista",
     "soldar tuberías de frío"
    ],
-   "respuesta": "Debe ser empresa frigorista habilitada, tener la coordinación de actividades (CAE) en regla y subida a CTAIMA, y los permisos de trabajo que correspondan antes de empezar (por ejemplo caliente, altura, tensión o espacio confinado)."
+   "respuesta": "En Frimancha: empresa frigorista habilitada, coordinación de actividades en regla en CTAIMA, personal formado y autorizado y los permisos de trabajo (frío y, si toca, caliente, altura, tensión o confinado) antes de empezar."
   },
   {
    "n": 603,
@@ -706,7 +706,7 @@
     "inicio de turno",
     "antes de encender"
    ],
-   "respuesta": "Que están puestas las protecciones, que funcionan las paradas, que no hay daños y que arrancarla no pone en peligro a nadie. Si algo falla, no la uses y avisa."
+   "respuesta": "En Frimancha solo la usa personal autorizado, informado y formado. Comprueba que están las protecciones, que funcionan las paradas y que no hay daños. Si algo falla, no la uses: identifícala, bloquéala y avisa a Mantenimiento y al responsable del área."
   },
   {
    "n": 605,
@@ -718,7 +718,7 @@
     "pieza rota",
     "sigo aunque falle"
    ],
-   "respuesta": "No: un equipo con deterioros o averías que afecten a la seguridad deja de usarse. Páralo y avisa a tu supervisor y a mantenimiento."
+   "respuesta": "No. En Frimancha se retira, se identifica y se impide su uso, y se avisa a Mantenimiento y al responsable del área."
   },
   {
    "n": 606,
@@ -742,7 +742,7 @@
     "la tapa estorba",
     "trabajar sin protección"
    ],
-   "respuesta": "No. Los resguardos y dispositivos de protección no se anulan ni se puentean. Si impiden trabajar, avisa para buscar una solución segura."
+   "respuesta": "No. En Frimancha está prohibido anular, puentear o modificar protecciones y puede haber sanción. Para limpiar o reparar, bloquea el equipo o avisa a Mantenimiento."
   },
   {
    "n": 608,
@@ -778,7 +778,7 @@
     "autorización de máquina",
     "quién puede usarla"
    ],
-   "respuesta": "Solo aquellas para las que estés formado y autorizado. Las que requieren conocimiento especial quedan reservadas a personas designadas."
+   "respuesta": "No. En Frimancha solo las que tengas autorizadas y para las que estés informado y formado."
   },
   {
    "n": 611,
@@ -838,7 +838,7 @@
     "portacuchillos",
     "mango roto"
    ],
-   "respuesta": "En su funda o soporte, sin llevarlos en los bolsillos ni dejarlos sueltos en mesas, cajas o suelo. Que sean adecuados a la tarea y en buen estado."
+   "respuesta": "En Frimancha, en su funda, vaina o soporte; nunca en los bolsillos ni sueltos en mesas, cajas o suelo. Deben ser adecuados a la tarea y estar en buen estado."
   },
   {
    "n": 616,
@@ -850,7 +850,7 @@
     "puedo conducir",
     "autorización de carretillero"
    ],
-   "respuesta": "Solo trabajadores con formación específica y autorizados. Sin eso, no las muevas ni un momento."
+   "respuesta": "En Frimancha solo quien tiene formación específica y autorización expresa gestionada por PRL. Sin eso, no las muevas ni un momento."
   },
   {
    "n": 617,
@@ -898,7 +898,7 @@
     "demasiado peso en la carretilla",
     "cadena o eslinga"
    ],
-   "respuesta": "No. Respeta la carga máxima marcada en la máquina y en los accesorios; la sobrecarga puede volcarla o romperla."
+   "respuesta": "No. En Frimancha se respeta la carga máxima marcada en la máquina y sus accesorios; la sobrecarga puede volcarla o romperla."
   },
   {
    "n": 621,
@@ -958,7 +958,7 @@
     "después de una reforma",
     "registro de mantenimiento"
    ],
-   "respuesta": "Tienen comprobaciones al instalarse, periódicas y tras averías graves, cambios o accidentes, hechas por personal competente y documentadas. Las fechas las lleva mantenimiento."
+   "respuesta": "En Frimancha tienen inspecciones rutinarias, mantenimiento preventivo, revisiones obligatorias y comprobaciones tras reparaciones o incidencias, y quedan registradas."
   },
   {
    "n": 626,
@@ -1030,7 +1030,7 @@
     "taller externo en zona EX",
     "radial en zona de riesgo"
    ],
-   "respuesta": "Sí, cuando así lo fije el documento de protección contra explosiones: hacen falta instrucciones por escrito y un permiso firmado antes de empezar por una persona autorizada. No empieces sin él."
+   "respuesta": "Sí. En Frimancha todo trabajo en caliente necesita permiso emitido antes de empezar, y en zonas con riesgo de explosión además las medidas que fije la evaluación y, normalmente, recurso preventivo. Sin ellas no empieces."
   },
   {
    "n": 694,
@@ -1114,7 +1114,7 @@
     "cargar la carretilla",
     "chispa al desconectar"
    ],
-   "respuesta": "Puede tenerlo, porque algunas baterías desprenden hidrógeno al cargar. Carga solo en la zona prevista y ventilada, sin fumar ni hacer chispas."
+   "respuesta": "Puede tenerlo, porque algunas baterías desprenden hidrógeno. En Frimancha carga solo en la zona prevista y ventilada, sin fumar ni hacer chispas."
   },
   {
    "n": 705,
@@ -1210,7 +1210,7 @@
     "han movido el andamio",
     "después de viento"
    ],
-   "respuesta": "Antes de usarlo, después periódicamente y tras cualquier cambio, parada, mal tiempo o golpe que le haya podido afectar. Lo hace una persona capacitada."
+   "respuesta": "En Frimancha se verifica antes de usarlo, con barandillas, rodapiés, accesos, nivelación y última inspección identificada, y de nuevo tras cambios, paradas, mal tiempo o golpes."
   },
   {
    "n": 713,
@@ -1246,7 +1246,7 @@
     "técnicas de cuerda",
     "empresa de trabajos verticales"
    ],
-   "respuesta": "Solo si la evaluación lo justifica porque no hay un medio más seguro, y por personal formado para ello. No lo improvises."
+   "respuesta": "En Frimancha solo si la evaluación justifica que no hay un medio más seguro, con permiso de altura, personal formado y autorizado y plan de rescate."
   }
  ]
 }

@@ -82,7 +82,7 @@
     "etiqueta rota",
     "botella desconocida"
    ],
-   "respuesta": "No lo uses, no lo huelas ni lo pruebes. Sepáralo si puedes hacerlo sin riesgo y avisa a tu supervisor para identificarlo y retirarlo."
+   "respuesta": "En Frimancha no se usa ningún producto sin identificar: no lo huelas ni lo pruebes, sepáralo si puedes sin riesgo y avisa a tu responsable o a PRL."
   },
   {
    "n": 515,
@@ -94,7 +94,7 @@
     "cambiar de envase",
     "dosificar a mano"
    ],
-   "respuesta": "Solo a envases previstos para ello y con su identificación y peligros bien visibles. Nunca en botellas de agua o refresco ni en envases de alimentos."
+   "respuesta": "En Frimancha solo a envases previstos para ello y con su identificación y peligros bien visibles. Nunca en botellas de agua o refresco ni en envases de alimentos."
   },
   {
    "n": 516,
@@ -106,7 +106,7 @@
     "puedo dejarlo junto a la comida",
     "productos incompatibles"
    ],
-   "respuesta": "En su sitio previsto, cerrados, etiquetados, ventilados y separando los incompatibles (por ejemplo ácidos y lejía). Lejos de alimentos, calor y llamas."
+   "respuesta": "En Frimancha según su ficha: en su sitio, cerrados, etiquetados, ventilados, con los incompatibles separados, con retención de derrames y lejos de calor, llamas y alimentos."
   },
   {
    "n": 517,
@@ -190,7 +190,7 @@
     "charco de producto",
     "cómo recojo un derrame"
    ],
-   "respuesta": "Avisa y aleja a la gente. Recógelo solo si sabes qué es, tienes los EPI y los medios que indica su ficha y es una cantidad pequeña. Si no, ventila si es seguro, sal y deja actuar a quien esté preparado."
+   "respuesta": "En Frimancha comunícalo de inmediato y aleja a la gente. Recógelo solo si sabes qué es, tienes los EPIs y el kit o absorbente que indica su ficha y es poca cantidad. El absorbente usado va a residuo químico."
   },
   {
    "n": 524,
@@ -214,7 +214,7 @@
     "piel agrietada",
     "dermatitis"
    ],
-   "respuesta": "No lo dejes pasar: avisa a PRL y consulta. Pueden ser irritación o alergia y hay que revisar el producto, los guantes y la tarea."
+   "respuesta": "No lo dejes pasar: en Frimancha avisa a PRL, que lo revisa con vigilancia de la salud. Puede ser irritación o alergia y hay que mirar el producto, los guantes y la tarea."
   },
   {
    "n": 526,
@@ -274,7 +274,7 @@
     "reutilizar un bidón",
     "sobrante de producto"
    ],
-   "respuesta": "Deposítalos en el contenedor previsto, cerrados e identificados. No los reutilices ni los tires a la basura común ni al desagüe."
+   "respuesta": "En Frimancha van al contenedor de residuo químico que corresponda, cerrados, identificados y sin mezclar incompatibles. No los reutilices ni los tires a la basura común ni al desagüe."
   },
   {
    "n": 534,
@@ -286,7 +286,7 @@
     "mantenimiento del dosificador",
     "abrir una tubería de producto"
    ],
-   "respuesta": "Identificar antes qué productos o restos hay, evaluar esa tarea, proteger o retirar lo necesario y usar los EPI. Si es un depósito o espacio cerrado, hace falta permiso de espacio confinado."
+   "respuesta": "En Frimancha: identificar antes los productos o restos, proteger o retirar lo necesario, bloquear las energías y fluidos que afecten y usar los EPIs. Si es un depósito o espacio cerrado, permiso de espacio confinado."
   },
   {
    "n": 535,
@@ -310,7 +310,7 @@
     "no hay lavaojos",
     "antes de manipular químicos"
    ],
-   "respuesta": "En el lavaojos o ducha de emergencia más cercano; localízalo antes de empezar. Si falta o no funciona, avisa antes de usar el producto."
+   "respuesta": "En el lavaojos o ducha de emergencia más cercano; localízalo antes de empezar. En Frimancha los revisan mantenimiento y PRL: si falta o no funciona, avisa antes de usar el producto."
   },
   {
    "n": 537,
@@ -322,7 +322,7 @@
     "evacuación por vapores",
     "escape tóxico"
    ],
-   "respuesta": "Avisa, activa la emergencia y aléjate de la zona. Solo entra personal preparado y con protección. Ten a mano la ficha de seguridad para los servicios de emergencia."
+   "respuesta": "En Frimancha avisa de inmediato, activa la emergencia y aléjate. Solo interviene personal preparado y protegido. La ficha de seguridad debe estar a mano para los equipos de emergencia."
   },
   {
    "n": 538,
@@ -442,7 +442,7 @@
     "airpods en la línea",
     "música bajo las orejeras"
    ],
-   "respuesta": "No uses auriculares de música: no protegen, suman ruido y te impiden oír avisos, carretillas o alarmas."
+   "respuesta": "No. En Frimancha están prohibidos los equipos de música y los móviles personales en las instalaciones; además, los auriculares te impiden oír avisos, carretillas o alarmas."
   },
   {
    "n": 549,
@@ -682,7 +682,7 @@
     "fumar con la bata",
     "ropa fuera de planta"
    ],
-   "respuesta": "No: la ropa y los EPI que puedan estar contaminados no deben salir de las zonas de trabajo."
+   "respuesta": "No. En Frimancha para salir al exterior (también a fumar o desayunar) hay que cambiarse a ropa y calzado de calle. Fumar solo en las zonas habilitadas."
   },
   {
    "n": 572,
@@ -982,7 +982,7 @@
     "programa espía",
     "me vigilan la pantalla"
    ],
-   "respuesta": "No se debe usar ningún sistema de control de tu actividad sin informarte antes y sin consultar a los representantes de los trabajadores."
+   "respuesta": "En Frimancha los equipos y el correo son herramientas de trabajo y la empresa puede revisarlos para comprobar su buen uso. Si se instala una aplicación para monitorizar su uso, se comunica a sus usuarios."
   },
   {
    "n": 716,

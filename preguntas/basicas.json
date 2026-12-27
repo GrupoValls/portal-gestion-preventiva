@@ -1,5 +1,5 @@
 {
- "procedimiento": "\n\nQué hacer ahora:\n1. Avisa a tu superior. Si no lo encuentras, avisa a otro: siempre hay algún supervisor en el centro.\n2. Valorad si hay que acudir a la mutua (Umivale) o a urgencias.\n3. Antes de acudir, rellena el Reporte de accidente en este portal.\n4. Espera a que PRL o DyGP avisen a la mutua.\n\nAcude el mismo día, en horario laboral y con autorización, no por tu cuenta ni después al médico de cabecera. Un accidente o incidente no notificado durante la jornada podría no ser reconocido por la empresa.\n\nSi es urgente, llama al 112 o ve a urgencias sin esperar, y rellena el reporte después.",
+ "procedimiento": "\n\nQué hacer ahora:\n1. Avisa de inmediato a tu superior. Si no lo encuentras, avisa a otro: siempre hay algún supervisor en el centro.\n2. Si es leve, usa el botiquín. Si necesitas asistencia, ve a la mutua (Umivale), acompañado si es posible.\n3. Antes de acudir, tu responsable rellena contigo el Reporte de accidente en este portal y lo hace llegar a PRL o DyGP.\n4. Espera a que PRL o DyGP avisen a la mutua y lleva la Solicitud de Asistencia firmada por la empresa.\n\nAcude el mismo día, en horario laboral y con autorización, no por tu cuenta ni después al médico de cabecera. Un accidente o incidente no notificado durante la jornada podría no ser reconocido por la empresa.\n\nSi es grave o urgente, llama al 112 y a Umivale (900 365 012, 24 h) sin esperar, y el reporte se rellena después.",
  "preguntas": [
   {
    "n": 1,
@@ -141,7 +141,7 @@
     "casi me caigo",
     "por poco me corto"
    ],
-   "respuesta": "Avisa a tu supervisor y comunícalo para corregir la causa antes de que pase algo. Hazlo durante tu jornada."
+   "respuesta": "En Frimancha también se comunica de inmediato. Avisa a tu responsable para que rellene contigo el Reporte de incidente. Se registra e investiga para corregir la causa antes de que alguien se haga daño."
   },
   {
    "n": 14,
@@ -150,7 +150,7 @@
     "cómo relleno el parte",
     "dónde notifico un accidente"
    ],
-   "respuesta": "En este portal, en Reporte de accidente. Avisa a tu supervisor y rellénalo antes de acudir a la atención sanitaria; solo en una urgencia se hace después."
+   "respuesta": "En este portal, en Reporte de accidente. En Frimancha avisa a tu responsable, que lo rellena contigo y lo envía a PRL o DyGP. Se hace antes de acudir a la atención sanitaria; solo en una urgencia, después."
   },
   {
    "n": 15,
@@ -160,7 +160,7 @@
     "dirección de la mutua",
     "qué mutua tenemos"
    ],
-   "respuesta": "La mutua es Umivale. Para saber a qué centro de la mutua acudir, consulta con PRL o DyGP. Si eres de ETT, acude a la mutua que indique tu ETT, no a Umivale."
+   "respuesta": "En Frimancha la mutua es Umivale (urgencias 24 h: 900 365 012). El centro al que acudir depende de tu isla; PRL o DyGP te lo confirman. Si eres de ETT, acude a la mutua que indique tu ETT, no a Umivale."
   },
   {
    "n": 16,
@@ -212,7 +212,7 @@
     "huele a quemado",
     "sale humo"
    ],
-   "respuesta": "Da la alarma y avisa al 112. Usa el extintor solo si el fuego es pequeño y sabes hacerlo. Sal por las vías de evacuación, sin ascensor, y ve al punto de reunión."
+   "respuesta": "En Frimancha avisa al Jefe de Emergencias por teléfono o con los pulsadores, indicando dónde es. Intenta apagarlo solo si es pequeño, sabes hacerlo y no te pones en peligro, mejor acompañado. Si no puedes, cierra puertas y sal sin usar el ascensor hasta el punto de reunión. Si hace falta, llama al 112."
   },
   {
    "n": 21,
@@ -221,7 +221,7 @@
     "dónde nos juntamos en una evacuación",
     "salidas de emergencia"
    ],
-   "respuesta": "El punto de reunión está en el exterior, en la zona de parking."
+   "respuesta": "Depende de tu centro:\n- El Ortigal: en el palmeral, junto a la puerta de cruce con SADA.\n- Gran Canaria: fuera, en la zona de la parada de guaguas.\n- Montesano: en el aparcamiento de tierra de la parte superior y en la zona exterior enfrente del almacén de cartón.\n- Lanzarote: en el parking."
   },
   {
    "n": 22,
@@ -234,7 +234,7 @@
     "sale gas de una tubería",
     "huele raro en la sala de máquinas"
    ],
-   "respuesta": "Aléjate y avisa a los demás, da la alarma y llama al 112. No entres a comprobarlo. Si es una fuga de refrigerante, no intentes pararla si no estás preparado y no vuelvas sin autorización; la repara la empresa frigorista."
+   "respuesta": "Aléjate, avisa a los demás y al responsable o equipo de emergencia, activa la alarma y llama al 112. En Frimancha el Jefe de Emergencia decide si se evacúa o se confina. No intentes pararla si no estás preparado ni vuelvas sin autorización."
   },
   {
    "n": 23,
@@ -243,7 +243,7 @@
     "dónde hay gasas",
     "quién tiene el botiquín"
    ],
-   "respuesta": "El centro dispone de botiquines. Si no encuentras uno, avisa a tu superior o llama al departamento de PRL."
+   "respuesta": "En Frimancha hay botiquines en las zonas de trabajo; en Montesano están marcados en la Nave 1 y en la Nave 2. Si no encuentras uno, avisa a tu superior o llama a PRL."
   },
   {
    "n": 24,
@@ -253,7 +253,7 @@
     "he bebido lejía",
     "he respirado vapores"
    ],
-   "respuesta": "Llama al 112 o a Toxicología (915 620 420). No provoques el vómito. Ten a mano la ficha de seguridad. Avisa al supervisor."
+   "respuesta": "En Frimancha: saca a la persona al aire libre y llama al 112 o a Información Toxicológica (915 620 420 o 922 653 536). No le des nada de beber, no la dejes sola y túmbala de lado. Lleva al médico la etiqueta o la ficha de seguridad y avisa al supervisor."
   },
   {
    "n": 26,
@@ -262,7 +262,7 @@
     "necesito botas, guantes o casco",
     "dónde pido ropa"
    ],
-   "respuesta": "Rellena la Solicitud de EPIs en este portal."
+   "respuesta": "En Frimancha se pide con la Solicitud de EPIs de este portal, no de palabra. La entrega ordinaria es el día semanal de PRL en tu centro."
   },
   {
    "n": 27,
@@ -276,7 +276,7 @@
     "me he olvidado los cascos",
     "puedo usar algodón"
    ],
-   "respuesta": "No trabajes sin él. Avisa a tu supervisor y pide la reposición en Solicitud de EPIs. No lo sustituyas por otra cosa (por ejemplo, algodón o auriculares en lugar de tapones)."
+   "respuesta": "En Frimancha se pide con la Solicitud de EPIs de este portal, no de palabra. La entrega ordinaria es el día semanal de PRL en tu centro."
   },
   {
    "n": 28,
@@ -329,7 +329,7 @@
    "variantes": [
     "cuándo me toca ropa nueva"
    ],
-   "respuesta": "Según el convenio aplicable, el criterio técnico del departamento de PRL o si está claramente deteriorado."
+   "respuesta": "En Frimancha las cantidades y la frecuencia van según el convenio y los acuerdos con la representación de los trabajadores. Fuera de eso solo se repone si está justificado, por ejemplo por desgaste prematuro o deterioro."
   },
   {
    "n": 34,
@@ -337,7 +337,7 @@
    "variantes": [
     "qué trabajos necesitan permiso"
    ],
-   "respuesta": "Para trabajos en caliente, en altura, en espacios confinados o con riesgo eléctrico, y para trabajos de mantenimiento en cámaras de congelación. Los de caliente, altura, confinado y tensión se rellenan en este portal antes de empezar."
+   "respuesta": "En Frimancha, para trabajos en caliente, en altura, en espacios confinados, eléctricos y en instalaciones frigoríficas, además del mantenimiento en cámaras de congelación. Los de caliente, altura, confinado y tensión se rellenan en este portal antes de empezar; el de frío pídelo a mantenimiento."
   },
   {
    "n": 35,
@@ -360,7 +360,7 @@
     "pisar la cubierta",
     "subir al techo"
    ],
-   "respuesta": "Solo con autorización, Permiso de trabajo en altura y los equipos necesarios, firmado antes de empezar. Las cubiertas y falsos techos pueden no aguantar tu peso."
+   "respuesta": "En Frimancha está prohibido subir a azoteas o cubiertas sin autorización expresa y, si procede, acompañado. Además, permiso de trabajo en altura firmado y los equipos necesarios. Las cubiertas y falsos techos pueden no aguantar tu peso."
   },
   {
    "n": 37,
@@ -386,7 +386,7 @@
    "variantes": [
     "quién autoriza el trabajo"
    ],
-   "respuesta": "El formulario de cada permiso indica quién debe firmar."
+   "respuesta": "En Frimancha lo emite mantenimiento o la persona que designe. Firman el responsable del permiso, el recurso preventivo cuando lo haya, el personal autorizado y PRL; el formulario indica cada firma."
   },
   {
    "n": 40,
@@ -400,7 +400,7 @@
     "escalera apoyada",
     "dos en la escalera"
    ],
-   "respuesta": "Sí. Colócala estable, a unos 75 grados y, si es para acceder, que sobresalga 1 metro; sube y baja de frente y sujeto. Si tus pies van a superar los 2 metros de altura, tienes que firmar el permiso de trabajo y tener recurso preventivo. Por encima de 3,5 m, si el trabajo exige esfuerzos o movimientos peligrosos, hace falta protección anticaídas."
+   "respuesta": "Sí, colocándola estable y subiendo de frente y sujeto. En Frimancha necesitas autorización para escaleras de más de siete peldaños, y los trabajos en altura los hacen como mínimo dos personas. Si tus pies superan los 2 metros: permiso de trabajo y recurso preventivo. Por encima de 3,5 m con esfuerzos o movimientos peligrosos, protección anticaídas."
   },
   {
    "n": 41,
@@ -410,7 +410,7 @@
     "LOTO",
     "candado"
    ],
-   "respuesta": "Parar la máquina, cortar la energía, comprobar que no queda energía acumulada y bloquearla antes de intervenir."
+   "respuesta": "En Frimancha es parar la máquina, separar todas las fuentes de energía, bloquear con candado y etiquetar, eliminar la energía acumulada y comprobar que no arranca antes de intervenir."
   },
   {
    "n": 42,
@@ -419,7 +419,7 @@
     "tengo que ir al médico de empresa",
     "puedo renunciar"
    ],
-   "respuesta": "Con carácter general es voluntario, salvo en los casos que marca la ley. En nuestro caso, por el Real Decreto de enfermedades profesionales, es obligatorio para todo el colectivo, salvo administrativos y comerciales que no conducen como parte de sus tareas."
+   "respuesta": "En Frimancha es obligatorio para todo el personal, salvo administrativos y comerciales que no conducen como parte de sus tareas, por el Real Decreto de enfermedades profesionales (RD 1299/2006). En esos casos es voluntario y la renuncia queda registrada."
   },
   {
    "n": 43,
@@ -428,7 +428,7 @@
     "cita médica",
     "cuándo me toca"
    ],
-   "respuesta": "Pídelo al departamento de PRL."
+   "respuesta": "En Frimancha es obligatorio para todo el personal, salvo administrativos y comerciales que no conducen como parte de sus tareas, por el Real Decreto de enfermedades profesionales (RD 1299/2006). En esos casos es voluntario y la renuncia queda registrada."
   },
   {
    "n": 44,
@@ -449,7 +449,7 @@
     "ruido y embarazo",
     "puedo limpiar embarazada"
    ],
-   "respuesta": "Comunícalo por escrito a PRL o DyGP cuanto antes para revisar los riesgos de tu puesto (químicos, ruido, riesgo biológico, cargas, posturas), también en la lactancia. Si eres de ETT, avisa también a tu ETT: tienes la misma protección que la plantilla."
+   "respuesta": "En Frimancha comunícalo a PRL o DyGP en cuanto lo sepas y quieras que te protejan, rellenando el modelo de comunicación (pídeselo a ellos). Así se revisan los riesgos de tu puesto, también en la lactancia. Si eres de ETT, avisa además a tu ETT."
   },
   {
    "n": 45,
@@ -477,7 +477,7 @@
     "no puedo más",
     "acoso"
    ],
-   "respuesta": "Coméntalo con PRL o DyGP. Puedes pedir que se valoren los riesgos psicosociales."
+   "respuesta": "En Frimancha coméntalo con PRL o DyGP, o en tu reconocimiento médico; puedes pedir que se valoren los riesgos psicosociales. Si lo que sufres es acoso o violencia, hay un protocolo específico: puedes comunicarlo de forma confidencial en el canal de denuncias o en canalcomunicacion@vallcompanys.es."
   },
   {
    "n": 48,
@@ -498,7 +498,7 @@
     "no soy electricista",
     "soy nuevo en despiece"
    ],
-   "respuesta": "La de los riesgos de tu puesto (cargas, posturas, químicos, riesgo biológico, eléctrico y demás), antes de empezar y cuando cambien tus tareas. Debes aplicarla; si no la has recibido, pídela a PRL."
+   "respuesta": "En Frimancha: la de acogida, la de los riesgos de tu puesto y, antes de hacer la tarea, la específica que corresponda (carretillas, plataformas, altura, espacios confinados, electricidad, bloqueo de máquinas, químicos, primeros auxilios o emergencias)."
   },
   {
    "n": 49,
@@ -518,7 +518,7 @@
     "toro",
     "transpaleta eléctrica"
    ],
-   "respuesta": "Solo personal formado y autorizado por la empresa."
+   "respuesta": "En Frimancha solo personal autorizado y formado, con la aptitud médica previa."
   },
   {
    "n": 51,
@@ -527,7 +527,7 @@
     "primer día",
     "acogida"
    ],
-   "respuesta": "Pide la información de riesgos de tu puesto, tus EPIs y las normas de emergencia antes de empezar. Además, puedes consultar tu DPT (descripción del puesto de trabajo) al departamento de DyGP."
+   "respuesta": "En Frimancha al incorporarte recibes las normas de acceso, la información de riesgos de tu puesto y tus EPIs, y firmas su recepción. Pregunta por las emergencias de tu centro. Tu DPT (descripción del puesto) la puedes pedir a DyGP."
   },
   {
    "n": 52,
@@ -611,7 +611,7 @@
     "cable pelado",
     "quiero comunicar un riesgo"
    ],
-   "respuesta": "A tu supervisor y a PRL. Si hay riesgo inmediato, para y avisa a los demás. Para proponer mejoras o indicar cosas que arreglar, puedes usar el proyecto Participa (código QR de los tablones). No sirve para avisar de accidentes ni incidentes."
+   "respuesta": "En Frimancha a tu responsable y a PRL. Si hay riesgo inmediato, para y avisa a los demás. Las condiciones inseguras y mejoras puedes comunicarlas en Participa (QR de los centros). Participa no sirve para accidentes."
   },
   {
    "n": 63,
