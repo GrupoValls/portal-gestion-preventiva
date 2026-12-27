@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de consignación del equipo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
+  main { max-width: 600px; margin: 0 auto; padding: 20px; }
+  .logo { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
+  header { border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; margin-bottom: 40px; }
+  h1 { font-size: calc(1.5rem + 5pt); text-align: center; margin-bottom: 6px; }
+  h2 { font-size: 1.1rem; margin-top: 28px; border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; }
+  label { display: block; margin: 16px 0 6px; font-weight: bold; }
+  input, select, textarea, canvas { width: 100%; border: 1px solid #aaa; border-radius: 6px; background: #fff; }
+  input, select, textarea { padding: 9px; font: inherit; font-weight: normal; }
+  canvas { display: block; touch-action: none; }
+  .check { font-weight: normal; margin: 10px 0; }
+  input[type=checkbox] { width: auto; margin-right: 8px; }
+  details { border: 1px solid #ccd9ea; border-radius: 6px; padding: 4px 12px 12px; margin-top: 12px; }
+  summary { padding: 8px 0; font-weight: bold; cursor: pointer; }
+  .explica { background: #eef5fd; border-left: 4px solid #0b4f9c; border-radius: 6px; padding: 4px 14px 12px; margin-top: 28px; line-height: 1.5; font-size: .95rem; }
+  #borrador { background: #eef5fd; padding: 10px 12px; border-radius: 6px; font-size: .9rem; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .item span { flex: 1; }
+  .item select { width: 120px; flex: none; }
+  button { width: 100%; margin-top: 12px; padding: 12px; font: inherit; border: 1px solid #0b4f9c; border-radius: 6px; background: #fff; color: #0b4f9c; }
+  #enviar { background: #ccc; border-color: #ccc; color: #222; }
+  #enviar.listo { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
+  .nota { font-size: .75rem; color: #444; text-align: center; margin: 0; }
+  .ast { color: #c00; }
+  .bloqueado { opacity: .5; }
+  #leyenda-firmas { background: #fff6e0; border: 1px solid #e0b252; border-radius: 6px; padding: 10px 12px; font-weight: bold; }
+  .falta { border: 2px solid #c00 !important; border-radius: 6px; background: #fff0f0 !important; }
+  .resumen { background: #eef5fd; padding: 12px; border-radius: 6px; line-height: 1.6; }
+  #aviso { color: #a00; font-weight: bold; }
+  /* En el móvil, fecha y hora con el mismo tamaño que el resto */
+  input[type=date], input[type=time], input[type=datetime-local] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; height: 40px; }
+  input::-webkit-date-and-time-value { text-align: left; }
+  .bloque { border-left: 4px solid #0b4f9c; padding: 0 0 8px 12px; margin-bottom: 16px; }
+  #vistas img { max-width: 100%; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px; }
+</style>
+<script src="espera.js"></script>
+</head>
+<body>
+<main>
+  <p><a href="index.html">Volver al inicio</a></p>
+  <img class="logo" src="logo.png" alt="Frimancha Canarias">
+  <header>
+    <h1>Ficha de consignación del equipo</h1>
+    <p class="nota">Cumplimenta todos los datos obligatorios, marcados con <span class="ast">*</span>, antes de enviar la ficha.</p>
+  </header>
+  <p id="estado" role="status"></p>
+
+  <form id="f" novalidate>
+    <div id="borrador" hidden>Se ha recuperado un borrador sin enviar. Las fotos hay que volver a añadirlas.
+      <button type="button" id="descartar">Descartar y empezar de cero</button></div>
+
+    <label for="centro">Centro de trabajo <span class="ast">*</span></label>
+    <select id="centro" required>
+      <option value="">Selecciona un centro</option>
+      <option>Frimancha / Montesano La Esperanza</option>
+      <option>Frimancha La Laguna El Ortigal</option>
+      <option>Frimancha Gran Canaria</option>
+      <option>Frimancha / Roper Lanzarote</option>
+    </select>
+    <label for="cuando">Fecha y hora <span class="ast">*</span></label>
+    <input id="cuando" type="datetime-local" required>
+    <label for="equipo">Equipo / Código <span class="ast">*</span></label>
+    <input id="equipo" required>
+    <label for="modelo">Fabricante / Modelo <span class="ast">*</span></label>
+    <input id="modelo" required>
+    <label for="zona">Ubicación <span class="ast">*</span></label>
+    <input id="zona" required>
+    <label for="ot">OT / Permiso relacionado</label>
+    <input id="ot">
+    <label for="responsable">Responsable <span class="ast">*</span></label>
+    <input id="responsable" required>
+    <label for="empresa">Empresa interviniente</label>
+    <input id="empresa">
+
+    <h2>Plano o fotografías de los puntos de aislamiento</h2>
+    <input id="fotos" type="file" accept="image/*" multiple>
+    <p class="nota">Hasta 3 imágenes.</p>
+    <div id="vistas"></div>
+    <button type="button" id="quitar-fotos" hidden>Quitar fotos</button>
+
+    <h2>Puntos de aislamiento <span class="ast">*</span></h2>
+    <div id="puntos"></div>
+    <button type="button" id="otro">Añadir otro punto</button>
+
+    <h2>Control y restitución</h2>
+    <label for="residual">Energías residuales y método de control <span class="ast">*</span></label>
+    <textarea id="residual" rows="3" required></textarea>
+    <label for="restitucion">Secuencia segura de restitución <span class="ast">*</span></label>
+    <textarea id="restitucion" rows="3" required></textarea>
+    <label for="epi">EPI y medios auxiliares <span class="ast">*</span></label>
+    <textarea id="epi" rows="2" required></textarea>
+
+    <h2>Elaborada por</h2>
+    <label for="nombre">Nombre y apellidos <span class="ast">*</span></label>
+    <input id="nombre" required>
+    <label for="email">Email <span class="ast">*</span></label>
+    <input id="email" type="email" required>
+    <label for="revision">Revisión n.º <span class="ast">*</span></label>
+    <input id="revision" type="number" min="0" inputmode="numeric" value="1" required>
+    <label>Firma <span class="ast">*</span></label>
+    <canvas id="firma" width="600" height="200"></canvas>
+    <button type="button" id="borrar">Borrar firma</button>
+    <p class="explica">La revisión de BPL se firma después, desde un enlace que le llega por email.</p>
+
+    <p id="aviso" role="alert"></p>
+    <button type="submit" id="enviar">Finalizar y enviar ficha</button>
+  </form>
+
+  <footer style="margin-top:56px;padding:20px 0 40px;border-top:2px solid #0b4f9c;text-align:center;font-size:.85rem;line-height:1.6;color:#555">
+    Departamento de Bienestar y Prevención Laboral<br>
+    © 2027 Frimancha Canarias
+  </footer>
+</main>
+
+<script>
+  // La misma URL /exec que en el resto de páginas
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
+
+  const energias = ['Eléctrica', 'Mecánica / inercia', 'Neumática', 'Hidráulica', 'Térmica', 'Gravitatoria', 'Química / presión', 'Otra'];
+  const columnas = [['punto', 'Fuente / punto'], ['metodo', 'Método de separación'], ['bloqueo', 'Bloqueo requerido'], ['verificacion', 'Verificación']];
+  const CAMPOS = ['centro', 'cuando', 'equipo', 'modelo', 'zona', 'ot', 'responsable', 'empresa', 'residual', 'restitucion', 'epi', 'nombre', 'email', 'revision'];
+  const OPCIONALES = ['ot', 'empresa'];
+  const BORRADOR = 'frimancha_ficha_loto_borrador';
+  const MAXIMO = 8;
+  const $ = id => document.getElementById(id);
+  const form = $('f'), canvas = $('firma'), ctx = canvas.getContext('2d');
+  const ast = ' <span class="ast">*</span>';
+  let idEnvio = Date.now() + '-' + Math.random().toString(36).slice(2);
+  let fotos = [], firma = '', dibujando = false, intentado = false, listo = false;
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+
+  function anadirPunto(datos) {
+    const d = document.createElement('div');
+    d.className = 'bloque';
+    d.innerHTML = '<p><b></b></p><label>Tipo de energía' + ast + '</label><select class="energia"><option value="">Elegir</option>' +
+      energias.map(e => '<option>' + e + '</option>').join('') + '</select>' +
+      columnas.map(([clave, texto]) => '<label>' + texto + ast + '</label><input class="' + clave + '">').join('') +
+      '<button type="button" class="quitar">Quitar este punto</button>';
+    $('puntos').appendChild(d);
+    if (datos) d.querySelectorAll('select, input').forEach(c => c.value = datos[c.className] || '');
+    d.querySelector('.quitar').onclick = () => { d.remove(); revisar(); };
+  }
+
+  const leerPuntos = () => [...document.querySelectorAll('.bloque')].map(d =>
+    Object.fromEntries([...d.querySelectorAll('select, input')].map(c => [c.classList[0], c.value.trim()])));
+
+  function pendientes() {
+    const faltan = CAMPOS.filter(id => !OPCIONALES.includes(id) && !$(id).value.trim()).map($);
+    if ($('email').value && !$('email').checkValidity()) faltan.push($('email'));
+    document.querySelectorAll('.bloque select, .bloque input').forEach(c => { if (!c.value.trim()) faltan.push(c); });
+    if (!firma) faltan.push(canvas);
+    return faltan;
+  }
+
+  function revisar() {
+    const puntos = document.querySelectorAll('.bloque');
+    puntos.forEach((d, i) => {
+      d.querySelector('b').textContent = 'Punto ' + (i + 1);
+      d.querySelector('.quitar').hidden = puntos.length === 1;
+    });
+    $('otro').hidden = puntos.length >= MAXIMO;
+    const faltan = pendientes();
+    $('enviar').classList.toggle('listo', !faltan.length);
+    document.querySelectorAll('.falta').forEach(c => c.classList.remove('falta'));
+    if (intentado) faltan.forEach(c => c.classList.add('falta'));
+    $('aviso').textContent = intentado && faltan.length ? 'Faltan datos obligatorios: revisa lo marcado en rojo.' : '';
+    guardar();
+  }
+
+  // Borrador automático en este dispositivo (sin las fotos, que ocupan mucho)
+  function guardar() {
+    if (!listo) return;
+    const b = { id: idEnvio, campos: {}, puntos: leerPuntos(), firma: firma };
+    CAMPOS.forEach(id => b.campos[id] = $(id).value);
+    const algo = b.campos.equipo || b.campos.zona || b.firma || b.puntos.some(p => p.punto);
+    try {
+      if (algo) localStorage.setItem(BORRADOR, JSON.stringify(b)); else localStorage.removeItem(BORRADOR);
+    } catch (e) {}
+  }
+
+  function ponerFirma(imagen) {
+    firma = imagen;
+    const i = new Image();
+    i.onload = () => ctx.drawImage(i, 0, 0);
+    i.src = imagen;
+  }
+
+  function recuperar() {
+    let b;
+    try { b = JSON.parse(localStorage.getItem(BORRADOR)); } catch (e) {}
+    if (!b) return;
+    idEnvio = b.id;
+    CAMPOS.forEach(id => $(id).value = b.campos[id] || '');
+    b.puntos.forEach(anadirPunto);
+    if (b.firma) ponerFirma(b.firma);
+    $('borrador').hidden = false;
+  }
+
+  const punto = e => {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height];
+  };
+  canvas.onpointerdown = e => { dibujando = true; canvas.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...punto(e)); };
+  canvas.onpointermove = e => { if (!dibujando) return; ctx.lineTo(...punto(e)); ctx.stroke(); firma = 'si'; };
+  canvas.onpointerup = canvas.onpointercancel = () => {
+    if (!dibujando) return;
+    dibujando = false;
+    if (firma) firma = canvas.toDataURL('image/png');
+    revisar();
+  };
+  $('borrar').onclick = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); firma = ''; revisar(); };
+
+  // Las fotos se reducen antes de enviarlas
+  const reducir = archivo => new Promise((bien, mal) => {
+    const url = URL.createObjectURL(archivo), i = new Image();
+    i.onload = () => {
+      const escala = Math.min(1, 1000 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+      c.width = Math.round(i.width * escala);
+      c.height = Math.round(i.height * escala);
+      c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      bien(c.toDataURL('image/jpeg', 0.7));
+    };
+    i.onerror = () => mal(new Error('imagen no válida'));
+    i.src = url;
+  });
+  function verFotos() {
+    $('vistas').innerHTML = '';
+    fotos.forEach(f => { const i = new Image(); i.src = f; i.alt = 'Punto de aislamiento'; $('vistas').appendChild(i); });
+    $('quitar-fotos').hidden = !fotos.length;
+  }
+  $('fotos').onchange = async e => {
+    for (const archivo of [...e.target.files]) {
+      if (fotos.length >= 3) break;
+      try { fotos.push(await reducir(archivo)); } catch (error) { alert('No se ha podido leer una imagen.'); }
+    }
+    e.target.value = '';
+    verFotos();
+  };
+  $('quitar-fotos').onclick = () => { fotos = []; verFotos(); };
+
+  form.oninput = form.onchange = revisar;
+  $('otro').onclick = () => { anadirPunto(); revisar(); };
+  $('descartar').onclick = () => {
+    if (!confirm('¿Seguro que quieres borrar el borrador?')) return;
+    listo = false;
+    try { localStorage.removeItem(BORRADOR); } catch (e) {}
+    location.reload();
+  };
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const faltan = pendientes();
+    if (faltan.length) {
+      intentado = true;
+      revisar();
+      faltan.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      faltan[0].scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (!confirm('¿Seguro que quieres enviar la ficha? Después no se podrá modificar.')) return;
+    const datos = { tipo: 'ficha', id: idEnvio, puntos: leerPuntos(), fotos: fotos, firma: firma };
+    CAMPOS.forEach(id => datos[id] = $(id).value.trim());
+    $('enviar').disabled = true;
+    $('estado').textContent = 'Enviando… espera unos segundos.';
+    scrollTo(0, 0);
+    try {
+      const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(datos) })).json();
+      if (!r.ok) throw new Error(r.error);
+      listo = false;
+      try { localStorage.removeItem(BORRADOR); } catch (e) {}
+      form.hidden = true;
+      $('estado').textContent = 'Ficha enviada. Queda pendiente la revisión de BPL.';
+    } catch (err) {
+      $('estado').textContent = navigator.onLine
+        ? 'No se ha podido confirmar el envío (' + err.message + '). Revisa el correo y, si no ha llegado, vuelve a pulsar el botón.'
+        : 'Sin conexión. El borrador queda guardado: vuelve a pulsar el botón cuando tengas cobertura.';
+      $('enviar').disabled = false;
+    }
+  };
+
+  recuperar();
+  if (!document.querySelector('.bloque')) anadirPunto();
+  listo = true;
+  revisar();
+</script>
+</body>
+</html>
