@@ -1,0 +1,13 @@
+{
+ "archivos": [
+  "basicas.json",
+  "ley-31-1995.json",
+  "rd-486-1997.json",
+  "ley-14-1994-ett.json",
+  "rd-216-1999.json",
+  "agentes-biologicos.json",
+  "manipulacion-cargas.json",
+  "posturas-forzadas.json",
+  "movimientos-repetidos.json"
+ ]
+}

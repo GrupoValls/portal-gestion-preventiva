@@ -1,0 +1,296 @@
+{
+ "preguntas": [
+  {
+   "n": 159,
+   "pregunta": "¿Qué regula el Real Decreto 216/1999?",
+   "variantes": [
+    "norma de prevención en ETT",
+    "ley de seguridad de las ETT",
+    "real decreto de ETT",
+    "qué dice el RD 216",
+    "prevención de riesgos en ETT"
+   ],
+   "respuesta": "La seguridad y salud de los trabajadores de ETT: qué tienen que hacer la ETT y la empresa usuaria para que tengan la misma protección que la plantilla."
+  },
+  {
+   "n": 160,
+   "pregunta": "Antes de pedir un trabajador a la ETT, ¿qué hay que informar?",
+   "variantes": [
+    "qué mandar a la ETT",
+    "información del puesto para la ETT",
+    "pedir gente a la ETT",
+    "ficha del puesto para ETT",
+    "documentación antes de contratar por ETT",
+    "Qué riesgos del puesto se informan a la ETT",
+    "información de riesgos a la ETT",
+    "evaluación para la ETT",
+    "qué riesgos comunico"
+   ],
+   "respuesta": "El puesto y sus tareas, sus riesgos generales y específicos, la evaluación, los EPIs, la formación requerida y la vigilancia médica necesaria. Coordínalo con DyGP y PRL."
+  },
+  {
+   "n": 161,
+   "pregunta": "¿Se puede pedir un trabajador de ETT para un puesto sin evaluar?",
+   "variantes": [
+    "puesto sin evaluación de riesgos",
+    "puesto nuevo y ETT",
+    "falta la evaluación",
+    "puesto sin evaluar",
+    "puede entrar alguien sin evaluación"
+   ],
+   "respuesta": "No. El puesto tiene que tener hecha la evaluación de riesgos antes. Si falta, avisa a PRL."
+  },
+  {
+   "n": 162,
+   "pregunta": "¿Qué hace la ETT antes de mandarme al centro?",
+   "variantes": [
+    "obligaciones de la ETT",
+    "qué me debe dar la ETT",
+    "antes de empezar en ETT",
+    "preparación de la ETT",
+    "qué tiene que hacer mi ETT"
+   ],
+   "respuesta": "Te informa de las características del puesto y sus riesgos, comprueba que tienes la formación necesaria o te la da, y se ocupa de tu vigilancia de la salud."
+  },
+  {
+   "n": 163,
+   "pregunta": "¿Quién me hace el reconocimiento médico si soy de ETT?",
+   "variantes": [
+    "médico en ETT",
+    "revisión médica ETT",
+    "aptitud trabajador ETT",
+    "quién paga mi reconocimiento",
+    "el centro me hace el médico si soy ETT"
+   ],
+   "respuesta": "La ETT se encarga de la vigilancia de tu salud y de acreditar que estás apto para el puesto."
+  },
+  {
+   "n": 164,
+   "pregunta": "¿Qué documentos tiene que acreditar la ETT de su trabajador?",
+   "variantes": [
+    "papeles que pide la empresa a la ETT",
+    "certificado de formación ETT",
+    "certificado de aptitud",
+    "documentación del ETT",
+    "qué revisar antes de que entre un ETT"
+   ],
+   "respuesta": "Que ha recibido la información y la formación necesarias y que es apto según la vigilancia de la salud. PRL debe tenerlo antes de que empiece."
+  },
+  {
+   "n": 165,
+   "pregunta": "Ha llegado un trabajador de ETT, ¿puede empezar ya?",
+   "variantes": [
+    "nuevo de ETT en mi turno",
+    "puede incorporarse",
+    "llega uno de ETT sin papeles",
+    "qué compruebo con un ETT",
+    "supervisor recibe trabajador ETT",
+    "Puede un trabajador de ETT empezar y formarse después",
+    "formación después de entrar",
+    "empieza hoy y el curso la semana que viene",
+    "curso pendiente"
+   ],
+   "respuesta": "Solo si antes se ha comprobado que está informado, formado y apto, y se le han explicado los riesgos y las emergencias. No puede empezar y formarse después. Si falta algo, avisa a PRL o DyGP."
+  },
+  {
+   "n": 166,
+   "pregunta": "¿Qué tiene que explicar el centro al trabajador de ETT el primer día?",
+   "variantes": [
+    "acogida de ETT",
+    "charla primer día ETT",
+    "qué le explico a un ETT",
+    "información al trabajador cedido",
+    "bienvenida de ETT"
+   ],
+   "respuesta": "Los riesgos de la empresa y de su puesto, las medidas de prevención y qué hacer en una emergencia."
+  },
+  {
+   "n": 167,
+   "pregunta": "¿Se avisa a PRL cuando entra alguien de ETT?",
+   "variantes": [
+    "comunicar alta de ETT",
+    "avisar a prevención",
+    "informar a delegados",
+    "nuevo ETT a quién aviso",
+    "notificar incorporación"
+   ],
+   "respuesta": "Sí. La empresa usuaria debe informar de la incorporación a sus delegados de prevención y a quienes llevan la prevención. Avisa a PRL con antelación."
+  },
+  {
+   "n": 169,
+   "pregunta": "¿Quién entrega los EPIs al trabajador de ETT?",
+   "variantes": [
+    "EPIs de los ETT",
+    "quién me da las botas si soy ETT",
+    "guantes para ETT",
+    "no me han dado EPIs",
+    "la ETT o el centro dan el EPI"
+   ],
+   "respuesta": "Según el acuerdo, la ETT entrega el calzado y nosotros todo lo demás, antes de que empieces. Si te falta algo, pídelo a tu supervisor."
+  },
+  {
+   "n": 170,
+   "pregunta": "Soy de ETT y veo un riesgo, ¿a quién se lo digo?",
+   "variantes": [
+    "comunicar peligro siendo ETT",
+    "puedo hablar con PRL si soy ETT",
+    "a quién aviso siendo de ETT",
+    "queja de seguridad ETT",
+    "delegados para un ETT",
+    "Un trabajador de ETT puede pedir ir al servicio de prevención del centro",
+    "servicio de prevención para ETT",
+    "puedo consultar a Quirón siendo ETT",
+    "atención de PRL a ETT",
+    "Los delegados de prevención representan a los de ETT",
+    "delegado para ETT",
+    "quién me representa en seguridad siendo ETT",
+    "comité de seguridad y ETT"
+   ],
+   "respuesta": "A tu supervisor y a PRL del centro, como cualquier trabajador. También puedes acudir a los delegados y al servicio de prevención de la empresa, y avisar a tu ETT."
+  },
+  {
+   "n": 171,
+   "pregunta": "Me cambian de puesto y soy de ETT, ¿vale la misma formación?",
+   "variantes": [
+    "cambio de sección ETT",
+    "me mandan a otra máquina",
+    "otro puesto siendo ETT",
+    "rotación de ETT",
+    "me ponen en un puesto distinto al contratado"
+   ],
+   "respuesta": "No necesariamente. Para un puesto distinto hay que informarte de sus riesgos y comprobar que tienes la formación y la aptitud. Antes de cambiar, avisa a PRL o DyGP."
+  },
+  {
+   "n": 174,
+   "pregunta": "¿Quién comunica a la autoridad laboral el accidente de un ETT?",
+   "variantes": [
+    "quién hace el Delta del ETT",
+    "parte oficial de accidente ETT",
+    "notificar accidente de ETT",
+    "la ETT comunica",
+    "informar por escrito a la ETT"
+   ],
+   "respuesta": "La ETT, que es su empresa. La empresa usuaria debe informarle por escrito de cualquier daño a la salud del trabajador."
+  },
+  {
+   "n": 175,
+   "pregunta": "¿El centro investiga los accidentes de trabajadores de ETT?",
+   "variantes": [
+    "investigación accidente ETT",
+    "quién investiga si es de ETT",
+    "informe para la ETT",
+    "causas del accidente de un ETT",
+    "la ETT pide la investigación"
+   ],
+   "respuesta": "Sí. La empresa usuaria debe investigarlo porque es responsable de las condiciones de trabajo, y la ETT puede pedir esa información."
+  },
+  {
+   "n": 176,
+   "pregunta": "¿Se informa a la ETT de la evaluación de riesgos?",
+   "variantes": [
+    "enviar evaluación a la ETT",
+    "la ETT pide la evaluación",
+    "resultados de riesgos para ETT",
+    "actualizar información a la ETT",
+    "cambios en riesgos y ETT"
+   ],
+   "respuesta": "Sí. La empresa usuaria debe facilitar a la ETT los resultados de la evaluación de riesgos que afecten a sus trabajadores, cuando corresponda."
+  },
+  {
+   "n": 177,
+   "pregunta": "¿Quién guarda la documentación de prevención de un trabajador de ETT?",
+   "variantes": [
+    "archivo de documentos ETT",
+    "guardar certificados de ETT",
+    "dónde se guarda lo del ETT",
+    "conservar documentación",
+    "inspección pide papeles de ETT"
+   ],
+   "respuesta": "Las dos: la ETT y la empresa usuaria deben conservar la información y documentación que les corresponde sobre ese trabajador."
+  },
+  {
+   "n": 179,
+   "pregunta": "Soy de ETT y no me han formado, ¿qué hago?",
+   "variantes": [
+    "estoy sin curso",
+    "no sé usar la máquina y soy ETT",
+    "me mandan sin formación",
+    "la ETT no me dio nada",
+    "nadie me ha enseñado"
+   ],
+   "respuesta": "No hagas tareas para las que no estás formado. Avisa a tu supervisor, a PRL y a tu ETT."
+  },
+  {
+   "n": 183,
+   "pregunta": "¿Qué firma o registro se hace al informar a un trabajador de ETT?",
+   "variantes": [
+    "registro de entrega a ETT",
+    "firmar la acogida",
+    "dejar constancia",
+    "justificante de información ETT",
+    "acta de formación ETT"
+   ],
+   "respuesta": "Conviene dejar constancia firmada de la información, la formación y los EPIs entregados. Usa los registros de este portal y avisa a PRL."
+  },
+  {
+   "n": 184,
+   "pregunta": "¿El recurso preventivo vale para trabajos con personal de ETT?",
+   "variantes": [
+    "ETT en trabajo de altura",
+    "recurso preventivo y ETT",
+    "ETT en espacio confinado",
+    "vigilar a un ETT",
+    "trabajo peligroso con ETT"
+   ],
+   "respuesta": "La presencia de recurso preventivo se exige por el tipo de trabajo o los riesgos, sea quien sea quien lo haga. Consulta a PRL antes de empezar."
+  },
+  {
+   "n": 185,
+   "pregunta": "¿Un trabajador de ETT puede firmar o hacer un permiso de trabajo?",
+   "variantes": [
+    "permiso de trabajo ETT",
+    "ETT soldando",
+    "ETT en tensión",
+    "autorización para un ETT",
+    "ETT en trabajos especiales"
+   ],
+   "respuesta": "El permiso solo lo puede hacer el responsable de mantenimiento o el de un taller externo que venga a prestar servicios con la CAE y CTAIMA en regla. Un trabajador de ETT solo puede participar si está formado, informado y autorizado; consulta a PRL antes."
+  },
+  {
+   "n": 186,
+   "pregunta": "¿Qué hace la ETT si el puesto cambia sus riesgos?",
+   "variantes": [
+    "cambian los riesgos del puesto ETT",
+    "máquina nueva con ETT",
+    "actualizar formación ETT",
+    "nueva tarea para el ETT",
+    "avisar cambios a la ETT"
+   ],
+   "respuesta": "La empresa usuaria debe comunicar el cambio para que la ETT actualice la información, la formación y la vigilancia de la salud."
+  },
+  {
+   "n": 187,
+   "pregunta": "¿Un trabajador de ETT participa en los simulacros y emergencias?",
+   "variantes": [
+    "evacuación para ETT",
+    "simulacro y ETT",
+    "dónde va el ETT en un incendio",
+    "emergencias ETT",
+    "punto de reunión para ETT"
+   ],
+   "respuesta": "Sí. Debe conocer las vías de evacuación y el punto de reunión y seguir las instrucciones como todos."
+  },
+  {
+   "n": 188,
+   "pregunta": "¿Qué hago si la ETT no envía la documentación de su trabajador?",
+   "variantes": [
+    "faltan papeles de la ETT",
+    "la ETT no manda el certificado",
+    "sin aptitud médica",
+    "sin certificado de formación",
+    "puede entrar sin documentación"
+   ],
+   "respuesta": "Que no empiece hasta tenerla. Reclámala a la ETT y avisa a DyGP o PRL."
+  }
+ ]
+}

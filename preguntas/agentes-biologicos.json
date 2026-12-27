@@ -1,0 +1,340 @@
+{
+ "preguntas": [
+  {
+   "n": 189,
+   "pregunta": "¿Qué es un agente biológico?",
+   "variantes": [
+    "qué son los riesgos biológicos",
+    "microbios en el trabajo",
+    "bacterias y virus laborales",
+    "riesgo biológico definición",
+    "qué puedo coger en el trabajo"
+   ],
+   "respuesta": "Microorganismos como bacterias, virus, hongos o parásitos que pueden causar infección, alergia o intoxicación. En la industria cárnica pueden venir de animales, carne, sangre o residuos."
+  },
+  {
+   "n": 190,
+   "pregunta": "¿Qué riesgos biológicos hay en la industria cárnica?",
+   "variantes": [
+    "enfermedades de la carne",
+    "qué puedo pillar en el despiece",
+    "zoonosis en mataderos",
+    "infecciones por manipular carne",
+    "riesgo biológico en mi puesto"
+   ],
+   "respuesta": "Sobre todo infecciones que pasan de los animales a las personas, como brucelosis, tuberculosis bovina, fiebre Q, salmonelosis, leptospirosis o listeriosis. El riesgo de cada puesto lo marca la evaluación."
+  },
+  {
+   "n": 191,
+   "pregunta": "¿Qué es una zoonosis?",
+   "variantes": [
+    "enfermedad de animales",
+    "se pega de los animales",
+    "contagio animal a persona",
+    "qué significa zoonosis",
+    "enfermedades del ganado"
+   ],
+   "respuesta": "Una enfermedad que se transmite de los animales a las personas."
+  },
+  {
+   "n": 192,
+   "pregunta": "¿Cómo se contagia un agente biológico en el trabajo?",
+   "variantes": [
+    "vías de contagio",
+    "cómo me puedo infectar",
+    "por dónde entran las bacterias",
+    "transmisión en el trabajo",
+    "me puedo contagiar al manipular"
+   ],
+   "respuesta": "Por cortes, pinchazos o heridas, por salpicaduras en ojos, nariz o boca, por inhalación de aerosoles o al llevarte las manos sucias a la boca."
+  },
+  {
+   "n": 193,
+   "pregunta": "¿Cómo me protejo del riesgo biológico?",
+   "variantes": [
+    "prevención de infecciones",
+    "medidas de higiene",
+    "cómo evitar contagios",
+    "protegerme de bacterias",
+    "normas de higiene en el trabajo"
+   ],
+   "respuesta": "Lávate las manos a menudo, cubre las heridas, usa guantes y los EPIs del puesto, no comas ni bebas en la zona de trabajo y mantén limpios útiles y superficies."
+  },
+  {
+   "n": 194,
+   "pregunta": "¿Puedo comer, beber o fumar en la zona de trabajo?",
+   "variantes": [
+    "comer en la sala",
+    "beber agua en producción",
+    "fumar en el puesto",
+    "chicle en el trabajo",
+    "dónde puedo comer"
+   ],
+   "respuesta": "No, en las zonas con riesgo biológico está prohibido comer, beber y fumar. Hazlo en las zonas habilitadas."
+  },
+  {
+   "n": 195,
+   "pregunta": "¿Puedo llevarme la ropa de trabajo a casa para lavarla?",
+   "variantes": [
+    "lavar el uniforme en casa",
+    "ropa sucia del trabajo",
+    "quién lava la ropa",
+    "llevar la bata a casa",
+    "dónde dejo la ropa de trabajo"
+   ],
+   "respuesta": "No. La ropa de trabajo y los EPIs que puedan estar contaminados no se llevan a casa; se dejan separados de la ropa de calle y la empresa se ocupa de lavarlos."
+  },
+  {
+   "n": 196,
+   "pregunta": "Tengo una herida o un corte en la mano, ¿puedo manipular carne?",
+   "variantes": [
+    "trabajar con una herida",
+    "tirita y guante",
+    "llevo un corte de casa",
+    "herida infectada",
+    "puedo trabajar con la mano herida"
+   ],
+   "respuesta": "Antes de empezar cubre la herida con un apósito impermeable y usa guante. Avisa a tu supervisor, que valorará si puedes manipular. Si se ha hecho en el trabajo, sigue el procedimiento de accidente."
+  },
+  {
+   "n": 197,
+   "pregunta": "¿Puedo llevar anillos, reloj o pulseras?",
+   "variantes": [
+    "joyas en el trabajo",
+    "alianza en producción",
+    "reloj en la sala",
+    "pendientes",
+    "piercing en el trabajo"
+   ],
+   "respuesta": "No. Retíralos antes de trabajar: acumulan suciedad y microorganismos y además pueden engancharse."
+  },
+  {
+   "n": 198,
+   "pregunta": "¿Cómo hay que lavarse las manos?",
+   "variantes": [
+    "higiene de manos",
+    "cuándo lavarme las manos",
+    "con guantes me lavo las manos",
+    "cuánto tiempo lavarse",
+    "desinfectar manos"
+   ],
+   "respuesta": "Con agua y jabón, frotando bien al menos 20 segundos, y secando con papel desechable. Hazlo al empezar, al terminar, después del aseo y cuando te manches, aunque uses guantes."
+  },
+  {
+   "n": 200,
+   "pregunta": "Me ha salpicado sangre en los ojos o la boca, ¿qué hago?",
+   "variantes": [
+    "salpicadura de sangre",
+    "líquido de animal en el ojo",
+    "me ha caído en la boca",
+    "salpicón en la cara",
+    "fluidos en los ojos"
+   ],
+   "respuesta": "Lava enseguida con agua abundante. Avisa a tu supervisor y a PRL, valorad ir a la mutua o urgencias y rellena el Reporte de accidente."
+  },
+  {
+   "n": 201,
+   "pregunta": "Se ha derramado sangre u otro fluido, ¿cómo se limpia?",
+   "variantes": [
+    "limpiar sangre",
+    "vertido de sangre",
+    "charco de sangre",
+    "desinfectar superficie",
+    "derrame biológico"
+   ],
+   "respuesta": "Con guantes resistentes, desinfectante (por ejemplo lejía diluida según las instrucciones) y material desechable. Después quítate los guantes y lávate las manos. Sigue el plan de limpieza del centro y no uses chorro a presión, que salpica."
+  },
+  {
+   "n": 202,
+   "pregunta": "¿La empresa tiene que ofrecerme vacunas?",
+   "variantes": [
+    "vacunas en el trabajo",
+    "quién paga la vacuna",
+    "vacunarme por la empresa",
+    "qué vacunas me ponen",
+    "vacuna gratis"
+   ],
+   "respuesta": "Sí, cuando hay riesgo y existe una vacuna eficaz debe ofrecerla, informarte de ventajas e inconvenientes y sin coste para ti. Consulta a PRL o a vigilancia de la salud."
+  },
+  {
+   "n": 203,
+   "pregunta": "¿Puedo negarme a vacunarme?",
+   "variantes": [
+    "no quiero la vacuna",
+    "vacuna obligatoria",
+    "rechazar vacunación",
+    "firmar que no me vacuno",
+    "consecuencias de no vacunarme"
+   ],
+   "respuesta": "Sí, pero la negativa debe quedar por escrito y el médico del trabajo valorará si afecta a tu aptitud para el puesto."
+  },
+  {
+   "n": 205,
+   "pregunta": "¿Qué es la brucelosis?",
+   "variantes": [
+    "fiebre de malta",
+    "brucela",
+    "enfermedad de las cabras",
+    "vacuna brucelosis",
+    "contagio brucelosis"
+   ],
+   "respuesta": "Una infección que puede venir de ganado infectado y sus productos. Da fiebre, sudores, cansancio y dolor articular y puede repetirse. No hay vacuna para personas: la prevención es higiene, guantes y protección de cortes."
+  },
+  {
+   "n": 206,
+   "pregunta": "¿Qué es la leptospirosis?",
+   "variantes": [
+    "enfermedad de las ratas",
+    "orina de rata",
+    "he visto ratas",
+    "agua estancada infección",
+    "leptospira"
+   ],
+   "respuesta": "Una infección que transmiten sobre todo ratas y otros animales a través de su orina, aguas o suelos contaminados. Usa guantes y botas, cubre las heridas y avisa si ves roedores."
+  },
+  {
+   "n": 207,
+   "pregunta": "¿Qué es la fiebre Q?",
+   "variantes": [
+    "coxiella",
+    "fiebre del ganado",
+    "gripe por animales",
+    "contagio por polvo de animales",
+    "infección en mataderos"
+   ],
+   "respuesta": "Una infección que viene del ganado y puede contagiarse al respirar polvo o aerosoles contaminados. Se parece a una gripe fuerte. La higiene y la protección respiratoria indicada ayudan a evitarla."
+  },
+  {
+   "n": 208,
+   "pregunta": "¿Me puedo contagiar de tuberculosis en el trabajo?",
+   "variantes": [
+    "tuberculosis",
+    "TBC",
+    "compañero con tuberculosis",
+    "tos persistente",
+    "tuberculosis bovina"
+   ],
+   "respuesta": "Se transmite sobre todo por el aire entre personas y, menos, desde bovinos infectados. Si tienes tos de más de dos o tres semanas, fiebre o pérdida de peso, consulta al médico y avisa a PRL."
+  },
+  {
+   "n": 209,
+   "pregunta": "¿Qué son las vacas locas y hay riesgo al trabajar con carne?",
+   "variantes": [
+    "EEB",
+    "priones",
+    "material específico de riesgo",
+    "médula de vaca",
+    "contagio de vacas locas"
+   ],
+   "respuesta": "Es la encefalopatía espongiforme bovina. No se ha registrado contagio por el trabajo, pero no se descarta del todo: con material de riesgo usa protección de cara, guantes anticorte y lava y comunica cualquier exposición."
+  },
+  {
+   "n": 210,
+   "pregunta": "Estoy con diarrea, vómitos o fiebre, ¿puedo manipular alimentos?",
+   "variantes": [
+    "gastroenteritis y trabajo",
+    "salmonela",
+    "trabajar con vómitos",
+    "diarrea manipulando carne",
+    "vengo enfermo"
+   ],
+   "respuesta": "No empieces a manipular sin avisar. Comunícalo a tu supervisor y consulta al médico: puedes contaminar los alimentos o contagiar."
+  },
+  {
+   "n": 211,
+   "pregunta": "Creo que me he contagiado de algo en el trabajo, ¿qué hago?",
+   "variantes": [
+    "infección por el trabajo",
+    "he cogido una bacteria",
+    "fiebre y trabajo con carne",
+    "enfermedad del trabajo biológica",
+    "hongos por el trabajo"
+   ],
+   "respuesta": "Acude al médico y explícale tu trabajo y el contacto con animales o carne. Avisa a tu supervisor y a PRL o DyGP para que lo valoren con la mutua."
+  },
+  {
+   "n": 212,
+   "pregunta": "Tengo las defensas bajas, ¿debo avisar?",
+   "variantes": [
+    "inmunodepresión",
+    "trabajador sensible a infecciones",
+    "tratamiento que baja defensas",
+    "quimioterapia y trabajo",
+    "diabetes e infecciones"
+   ],
+   "respuesta": "Sí. Si tienes un problema de inmunidad o tomas tratamientos que bajan las defensas, díselo al médico de vigilancia de la salud. Él solo informa a la empresa de tu aptitud o las medidas necesarias."
+  },
+  {
+   "n": 213,
+   "pregunta": "Estoy embarazada, ¿hay riesgo biológico para el bebé?",
+   "variantes": [
+    "toxoplasmosis embarazo",
+    "embarazada tocando carne cruda",
+    "listeria embarazo",
+    "riesgo para el feto",
+    "infecciones y lactancia"
+   ],
+   "respuesta": "Algunas infecciones pueden afectar al embarazo, como la toxoplasmosis, la listeriosis o la brucelosis. Comunica tu embarazo por escrito a PRL o DyGP cuanto antes para revisar tu puesto."
+  },
+  {
+   "n": 214,
+   "pregunta": "¿Qué revisión médica me hacen en el trabajo?",
+   "variantes": [
+    "reconocimiento por riesgo biológico",
+    "analítica en el trabajo",
+    "vigilancia de la salud biológica",
+    "qué pruebas me hacen",
+    "serología del trabajo",
+    "Qué revisión médica me hacen por manipular cargas",
+    "reconocimiento por cargas",
+    "revisión de espalda",
+    "me miran la columna",
+    "Qué revisión médica me hacen por posturas forzadas",
+    "reconocimiento por posturas",
+    "examen osteomuscular",
+    "qué me miran",
+    "Qué revisión me hacen por movimientos repetidos",
+    "reconocimiento de manos",
+    "revisión de muñecas",
+    "examen de brazos"
+   ],
+   "respuesta": "Un reconocimiento según los riesgos de tu puesto: historia laboral y clínica y exploración de las zonas afectadas (espalda, brazos, manos, piernas) o control de vacunas si hay riesgo biológico. El médico decide las pruebas."
+  },
+  {
+   "n": 216,
+   "pregunta": "¿Para qué sirven los guantes si luego me lavo las manos igual?",
+   "variantes": [
+    "guantes y contagio",
+    "se me ha roto el guante",
+    "cuándo cambiar guantes",
+    "guantes de látex o nitrilo",
+    "con guantes no me lavo"
+   ],
+   "respuesta": "Los guantes reducen el contacto y protegen la piel, pero pueden romperse o contaminarse. Cámbialos si se rompen y lávate las manos al quitártelos."
+  },
+  {
+   "n": 217,
+   "pregunta": "Tengo que viajar por trabajo al extranjero, ¿necesito vacunas?",
+   "variantes": [
+    "viaje de trabajo",
+    "vacunas para viajar",
+    "sanidad exterior",
+    "paludismo",
+    "viaje a otro país por la empresa"
+   ],
+   "respuesta": "Puede que sí. Avisa a PRL al menos un mes antes para valorar la revisión médica, y consulta en Sanidad Exterior las vacunas y precauciones del destino."
+  },
+  {
+   "n": 218,
+   "pregunta": "¿La gripe puede prevenirse en el trabajo?",
+   "variantes": [
+    "vacuna de la gripe",
+    "compañero con gripe",
+    "contagio de resfriado",
+    "campaña de vacunación",
+    "trabajar con gripe"
+   ],
+   "respuesta": "Sí: vacúnate en la campaña si te la recomiendan, lávate las manos, tose en el codo o en un pañuelo y consulta si tienes fiebre."
+  }
+ ]
+}

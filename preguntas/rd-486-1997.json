@@ -1,0 +1,275 @@
+{
+ "preguntas": [
+  {
+   "n": 99,
+   "pregunta": "El suelo está mojado o con grasa, ¿qué hago?",
+   "variantes": [
+    "hay grasa en el suelo",
+    "suelo resbaladizo",
+    "agua en el pasillo",
+    "casi me resbalo",
+    "riesgo de caída"
+   ],
+   "respuesta": "Señaliza o avisa para que nadie pase y que se limpie cuanto antes. Las manchas de grasa y los residuos deben eliminarse con rapidez. Avisa a tu supervisor. Si alguien se ha caído, avisad al superior y seguid los pasos de accidente."
+  },
+  {
+   "n": 100,
+   "pregunta": "¿Puedo dejar cajas o palés en un pasillo?",
+   "variantes": [
+    "hay palés en medio",
+    "pasillo bloqueado",
+    "material estorbando"
+   ],
+   "respuesta": "No. Las zonas de paso, salidas y vías de evacuación deben estar siempre libres de obstáculos. El orden y la limpieza son fundamentales para evitar golpes y caídas."
+  },
+  {
+   "n": 101,
+   "pregunta": "¿Se puede cerrar con llave una salida de emergencia?",
+   "variantes": [
+    "puerta de emergencia cerrada",
+    "salida tapada"
+   ],
+   "respuesta": "No. Las puertas de emergencia no pueden cerrarse con llave ni bloquearse, y deben poder abrirse fácilmente. Si ves una así, avisa de inmediato a tu supervisor y a PRL."
+  },
+  {
+   "n": 102,
+   "pregunta": "¿Qué hago si no hay luz o falla la de emergencia?",
+   "variantes": [
+    "se ha ido la luz",
+    "luz de emergencia fundida"
+   ],
+   "respuesta": "Para la tarea si no ves con seguridad y avisa a tu supervisor y a mantenimiento. Las zonas donde un apagón suponga riesgo deben tener alumbrado de emergencia."
+  },
+  {
+   "n": 103,
+   "pregunta": "Hay poca luz en mi puesto, ¿qué puedo hacer?",
+   "variantes": [
+    "no veo bien",
+    "fluorescente parpadea",
+    "bombilla fundida"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL para que revisen la iluminación. Hay niveles mínimos según la exigencia visual de la tarea."
+  },
+  {
+   "n": 104,
+   "pregunta": "¿Qué temperatura debe haber en una oficina?",
+   "variantes": [
+    "hace mucho calor en la oficina",
+    "hace frío en el despacho"
+   ],
+   "respuesta": "Entre 17 y 27 ºC en trabajos sedentarios de oficina o similares."
+  },
+  {
+   "n": 105,
+   "pregunta": "¿Qué temperatura debe haber donde se hacen trabajos ligeros?",
+   "variantes": [
+    "temperatura de la sala",
+    "hace frío en despiece"
+   ],
+   "respuesta": "Con carácter general, entre 14 y 25 ºC. En las zonas de frío alimentario el proceso puede exigir menos; allí usa la ropa de protección y respeta los descansos."
+  },
+  {
+   "n": 106,
+   "pregunta": "Hace mucho calor trabajando en el exterior, ¿qué debo saber?",
+   "variantes": [
+    "ola de calor",
+    "alerta naranja",
+    "trabajar al sol"
+   ],
+   "respuesta": "La empresa debe protegerte del calor y de otros fenómenos adversos. Con aviso naranja o rojo, si las medidas no bastan, hay que adaptar o reducir el horario. Si te encuentras mal, para y avisa. Existe un procedimiento para trabajos a la intemperie con temperaturas extremas; consulta con PRL."
+  },
+  {
+   "n": 107,
+   "pregunta": "Me molesta la corriente de aire o el aire acondicionado",
+   "variantes": [
+    "me da el aire encima",
+    "corriente en el puesto"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL. Deben evitarse las corrientes molestas y los cambios bruscos de temperatura en lo posible. Ten en cuenta que a otros compañeros puede no molestarles: habladlo sin enfrentamientos."
+  },
+  {
+   "n": 108,
+   "pregunta": "Huele mal o el ambiente está muy cargado",
+   "variantes": [
+    "falta ventilación",
+    "aire viciado",
+    "mal olor"
+   ],
+   "respuesta": "Avisa a tu supervisor para que revisen la ventilación. Si el olor es de gas o amoníaco, aléjate, da la alarma y llama al 112."
+  },
+  {
+   "n": 109,
+   "pregunta": "¿Qué debe tener el botiquín?",
+   "variantes": [
+    "contenido del botiquín",
+    "qué hay en el botiquín"
+   ],
+   "respuesta": "Como mínimo: desinfectantes y antisépticos autorizados, gasas, algodón, venda, esparadrapo, apósitos, tijeras, pinzas y guantes desechables."
+  },
+  {
+   "n": 110,
+   "pregunta": "Falta material en el botiquín o está caducado",
+   "variantes": [
+    "no quedan tiritas",
+    "gasas caducadas",
+    "reponer botiquín"
+   ],
+   "respuesta": "Avisa a PRL o a tu supervisor para que lo repongan. El material debe revisarse y reponerse en cuanto se use o caduque."
+  },
+  {
+   "n": 111,
+   "pregunta": "¿Tiene que haber un local de primeros auxilios?",
+   "variantes": [
+    "sala de curas",
+    "enfermería"
+   ],
+   "respuesta": "Es obligatorio en centros de más de 50 trabajadores, y en algunos de más de 25 si lo decide la autoridad laboral."
+  },
+  {
+   "n": 112,
+   "pregunta": "¿Tengo derecho a taquilla y vestuario?",
+   "variantes": [
+    "no tengo taquilla",
+    "dónde me cambio"
+   ],
+   "respuesta": "Sí, cuando hay que usar ropa especial de trabajo: vestuarios con asientos y taquillas individuales con llave."
+  },
+  {
+   "n": 113,
+   "pregunta": "¿Puedo guardar la ropa de trabajo con la de calle?",
+   "variantes": [
+    "taquilla doble",
+    "mezclar ropa"
+   ],
+   "respuesta": "La empresa da al personal de producción taquillas con espacios separados. Guarda la ropa de trabajo aparte de la de calle."
+  },
+  {
+   "n": 114,
+   "pregunta": "¿Tiene que haber duchas y agua caliente?",
+   "variantes": [
+    "no hay agua caliente",
+    "la ducha no funciona"
+   ],
+   "respuesta": "Debe haber aseos con lavabos, jabón y secado. Cuando el trabajo es habitualmente sucio, contaminante o de mucho sudor, también duchas con agua fría y caliente."
+  },
+  {
+   "n": 115,
+   "pregunta": "¿Tiene que haber agua potable?",
+   "variantes": [
+    "agua para beber",
+    "fuente de agua"
+   ],
+   "respuesta": "Sí, en cantidad suficiente y fácil de alcanzar. Si hay dudas, la fuente debe indicar si es potable."
+  },
+  {
+   "n": 116,
+   "pregunta": "¿Tiene que haber un lugar para descansar?",
+   "variantes": [
+    "sala de descanso",
+    "dónde hago el descanso"
+   ],
+   "respuesta": "Sí, cuando la seguridad o la salud lo exijan por el tipo de actividad o el número de trabajadores."
+  },
+  {
+   "n": 117,
+   "pregunta": "Estoy embarazada o dando el pecho, ¿dónde puedo descansar?",
+   "variantes": [
+    "descanso para embarazadas",
+    "lactancia y descanso"
+   ],
+   "respuesta": "Debes tener la posibilidad de descansar tumbada en condiciones adecuadas. Coméntalo con PRL o DyGP."
+  },
+  {
+   "n": 118,
+   "pregunta": "Hay un hueco o desnivel sin barandilla",
+   "variantes": [
+    "falta una barandilla",
+    "agujero en el suelo",
+    "muelle sin protección"
+   ],
+   "respuesta": "No te acerques, avisa para que nadie pase y comunícalo a tu supervisor y a PRL. Los huecos y desniveles con riesgo de caída deben estar protegidos."
+  },
+  {
+   "n": 120,
+   "pregunta": "¿Puedo sobrecargar una estantería o plataforma?",
+   "variantes": [
+    "estantería doblada",
+    "demasiado peso arriba"
+   ],
+   "respuesta": "No. Está prohibido superar lo que pueden soportar. Si ves una estantería doblada o inestable, avisa y no la uses. Si además no está anclada o arriostrada, comunícalo también."
+  },
+  {
+   "n": 121,
+   "pregunta": "¿Qué hago si una puerta automática o un portón falla?",
+   "variantes": [
+    "portón atascado",
+    "puerta rápida rota"
+   ],
+   "respuesta": "No pases por debajo ni lo fuerces. Avisa a tu supervisor y a mantenimiento. Los portones mecánicos deben tener parada de emergencia."
+  },
+  {
+   "n": 122,
+   "pregunta": "¿Puedo pasar andando por el portón de las carretillas?",
+   "variantes": [
+    "cruzar por donde pasan los toros",
+    "puerta de vehículos"
+   ],
+   "respuesta": "Solo si está preparado para peatones sin riesgo. Si hay una puerta peatonal al lado, usa esa."
+  },
+  {
+   "n": 123,
+   "pregunta": "¿Qué precauciones hay en el muelle de carga?",
+   "variantes": [
+    "seguridad en muelles",
+    "cargar camiones"
+   ],
+   "respuesta": "Circula por las zonas señaladas, atento a vehículos y carretillas, y no saltes desde el muelle: usa sus salidas. Utiliza los EPIs que correspondan."
+  },
+  {
+   "n": 124,
+   "pregunta": "Carretillas y peatones pasan por el mismo sitio",
+   "variantes": [
+    "casi me atropella una carretilla",
+    "no hay paso peatonal"
+   ],
+   "respuesta": "Debe haber espacio suficiente para que pasen con seguridad y, si hace falta, estar señalizado. Si no es así, avisa a tu supervisor y a PRL."
+  },
+  {
+   "n": 125,
+   "pregunta": "La escalera fija resbala o no tiene pasamanos",
+   "variantes": [
+    "peldaños resbalan",
+    "falta el pasamanos"
+   ],
+   "respuesta": "Sube con cuidado, sujetándote, y avisa a tu supervisor y a PRL. Las escaleras deben ser antideslizantes y tener la protección que corresponda."
+  },
+  {
+   "n": 126,
+   "pregunta": "¿Cuándo se debe limpiar el puesto de trabajo?",
+   "variantes": [
+    "orden y limpieza",
+    "quién limpia mi zona"
+   ],
+   "respuesta": "Periódicamente y siempre que sea necesario, sin que la limpieza cree nuevos riesgos para quien la hace o para otros."
+  },
+  {
+   "n": 127,
+   "pregunta": "Hay algo roto en las instalaciones, ¿qué hago?",
+   "variantes": [
+    "avería en el local",
+    "azulejo roto",
+    "puerta rota"
+   ],
+   "respuesta": "Avisa a tu supervisor y a mantenimiento. Las deficiencias que afecten a la seguridad deben corregirse con rapidez. También puedes comunicarlo por el proyecto Participa."
+  },
+  {
+   "n": 128,
+   "pregunta": "¿Cómo tiene que estar señalizado un extintor?",
+   "variantes": [
+    "no encuentro el extintor",
+    "extintor tapado"
+   ],
+   "respuesta": "Debe estar señalizado, visible y de fácil acceso. No lo tapes ni lo cambies de sitio."
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "preguntas": [
+  {
+   "n": 219,
+   "pregunta": "¿Qué es la manipulación manual de cargas?",
+   "variantes": [
+    "qué es manipular cargas",
+    "qué se considera carga",
+    "mover cajas es manipulación",
+    "qué es MMC",
+    "empujar un carro cuenta"
+   ],
+   "respuesta": "Cualquier operación de transportar o sujetar una carga, por una o varias personas: levantar, colocar, empujar, tirar o desplazar, cuando puede suponer riesgo, sobre todo para la espalda. Buenas prácticas: usa ayudas mecánicas, pega la carga al cuerpo, flexiona las piernas, no gires el tronco y pide ayuda si pesa mucho."
+  },
+  {
+   "n": 220,
+   "pregunta": "¿Cuánto peso puedo levantar como máximo?",
+   "variantes": [
+    "peso máximo",
+    "límite de kilos",
+    "puedo cargar 30 kilos",
+    "cuántos kilos puedo coger",
+    "peso permitido por persona"
+   ],
+   "respuesta": "Como referencia, hasta 25 kg en buenas condiciones, y 15 kg si se quiere proteger a más personas. Si se coge lejos del cuerpo, desde el suelo, girando o muchas veces, el límite baja. Consulta la evaluación de tu puesto."
+  },
+  {
+   "n": 221,
+   "pregunta": "Una caja pesa demasiado, ¿qué hago?",
+   "variantes": [
+    "esta caja pesa mucho",
+    "no puedo con el peso",
+    "carga muy pesada",
+    "me piden levantar demasiado",
+    "necesito ayuda para cargar"
+   ],
+   "respuesta": "No la levantes solo. Usa una transpaleta, carro u otro medio, o pide ayuda. Si ocurre a menudo, avisa a tu supervisor y a PRL."
+  },
+  {
+   "n": 222,
+   "pregunta": "¿Qué hace que una carga sea peligrosa además del peso?",
+   "variantes": [
+    "carga voluminosa",
+    "bulto difícil de agarrar",
+    "caja inestable",
+    "carga que se mueve",
+    "riesgos de la carga"
+   ],
+   "respuesta": "Que sea grande o difícil de sujetar, inestable, que haya que cogerla lejos del cuerpo o girando, o que pueda golpearte o cortarte."
+  },
+  {
+   "n": 223,
+   "pregunta": "¿Es malo girar el tronco, con o sin carga?",
+   "variantes": [
+    "torsión con peso",
+    "pasar cajas de un lado a otro",
+    "girar la cintura cargando",
+    "mover cajas de cinta a palé",
+    "rotar el tronco",
+    "Girar el tronco muchas veces es malo",
+    "torsión de espalda",
+    "girar para coger",
+    "material detrás de mí"
+   ],
+   "respuesta": "Evítalo, sobre todo con peso o muchas veces seguidas: carga la espalda. Coloca las cosas de frente y gira moviendo los pies."
+  },
+  {
+   "n": 225,
+   "pregunta": "Tengo que colocar cajas por encima de la cabeza, ¿qué hago?",
+   "variantes": [
+    "subir peso arriba",
+    "estantería alta",
+    "colocar cajas en altura",
+    "cargar por encima de los hombros",
+    "dejar peso en alto"
+   ],
+   "respuesta": "Evítalo si puedes. Usa una escalera o plataforma adecuada, deja lo más pesado a la altura entre la cadera y el pecho y pide ayuda."
+  },
+  {
+   "n": 226,
+   "pregunta": "¿Es mejor empujar o tirar de un carro?",
+   "variantes": [
+    "empujar o arrastrar",
+    "llevar la transpaleta manual",
+    "tirar de un carro",
+    "mover carros pesados",
+    "ruedas que no giran"
+   ],
+   "respuesta": "En general, empujar. Usa el cuerpo sin forzar la espalda, comprueba que las ruedas van bien y que ves por dónde pasas."
+  },
+  {
+   "n": 227,
+   "pregunta": "Tengo que llevar cargas muy lejos, ¿es un riesgo?",
+   "variantes": [
+    "transportar cajas lejos",
+    "caminar mucho con peso",
+    "llevar peso por la nave",
+    "distancia de transporte",
+    "no hay carro"
+   ],
+   "respuesta": "Sí, las distancias largas de transporte aumentan el riesgo. Usa carro o transpaleta y, si no hay, avisa a tu supervisor."
+  },
+  {
+   "n": 228,
+   "pregunta": "El suelo está resbaladizo o irregular y tengo que cargar, ¿qué hago?",
+   "variantes": [
+    "cargar con suelo mojado",
+    "desniveles con peso",
+    "rampa y cajas",
+    "puedo resbalar cargando",
+    "escalones con carga"
+   ],
+   "respuesta": "No cargues por ahí sin corregirlo: limpia o señaliza, usa otro paso y avisa a tu supervisor. Lleva el calzado adecuado."
+  },
+  {
+   "n": 229,
+   "pregunta": "No tengo espacio para colocarme bien al cargar, ¿qué hago?",
+   "variantes": [
+    "poco sitio",
+    "pasillo estrecho",
+    "techo bajo",
+    "no me puedo poner derecho",
+    "obstáculos al levantar"
+   ],
+   "respuesta": "La falta de espacio obliga a malas posturas. Retira obstáculos si puedes y, si el puesto es así, avisa a PRL para revisarlo."
+  },
+  {
+   "n": 230,
+   "pregunta": "El ritmo de la línea no me deja parar, ¿qué hago?",
+   "variantes": [
+    "voy muy rápido cargando",
+    "sin descanso",
+    "cadena muy rápida con peso",
+    "levantar continuamente",
+    "no me da tiempo"
+   ],
+   "respuesta": "Un ritmo impuesto y sin recuperación aumenta el riesgo. Coméntalo con tu supervisor y con PRL para valorar pausas, rotaciones o cambios."
+  },
+  {
+   "n": 231,
+   "pregunta": "¿Qué lesiones produce cargar mal?",
+   "variantes": [
+    "daños por cargar peso",
+    "qué me puede pasar",
+    "hernia por peso",
+    "lesiones de espalda",
+    "riesgos para la salud"
+   ],
+   "respuesta": "Contracturas, roturas de fibras, tendinitis, esguinces, lesiones de espalda como hernias discales, golpes, fracturas y hernias abdominales."
+  },
+  {
+   "n": 233,
+   "pregunta": "¿Puedo cargar peso si estoy embarazada?",
+   "variantes": [
+    "embarazada y cajas",
+    "peso durante el embarazo",
+    "lactancia y cargas",
+    "puedo levantar embarazada",
+    "estoy de pocas semanas"
+   ],
+   "respuesta": "No sigas cargando sin valorarlo. Comunica tu embarazo por escrito a PRL o DyGP para revisar tu puesto."
+  },
+  {
+   "n": 234,
+   "pregunta": "Ya tengo problemas de espalda, ¿puedo cargar peso?",
+   "variantes": [
+    "hernia discal y cargas",
+    "operado de la espalda",
+    "lumbago crónico",
+    "restricción de peso",
+    "tengo una lesión antigua"
+   ],
+   "respuesta": "Díselo al médico de vigilancia de la salud, que valorará tu aptitud y si necesitas restricciones. Avisa a PRL para adaptar el puesto."
+  },
+  {
+   "n": 235,
+   "pregunta": "¿La edad o la forma física influyen al cargar?",
+   "variantes": [
+    "soy mayor y cargo peso",
+    "no estoy en forma",
+    "factores personales",
+    "fumar y espalda",
+    "sobrepeso"
+   ],
+   "respuesta": "Sí, también el sobrepeso, el tabaco, las lesiones previas o el embarazo. Se tienen en cuenta en la vigilancia de la salud."
+  },
+  {
+   "n": 236,
+   "pregunta": "¿La ropa y el calzado importan al levantar peso?",
+   "variantes": [
+    "calzado para cargar",
+    "ropa ancha",
+    "botas y peso",
+    "qué ponerme para cargar",
+    "guantes para cajas"
+   ],
+   "respuesta": "Sí. Usa calzado estable y antideslizante y ropa que no te impida moverte ni se enganche."
+  },
+  {
+   "n": 237,
+   "pregunta": "¿El frío o el calor afectan al manejo de cargas?",
+   "variantes": [
+    "cargar en cámara",
+    "frío y espalda",
+    "calor y peso",
+    "poca luz cargando",
+    "manos frías al agarrar"
+   ],
+   "respuesta": "Sí, la temperatura, la humedad y la mala iluminación aumentan el riesgo. En frío abrígate bien, usa guantes con buen agarre y respeta los descansos."
+  },
+  {
+   "n": 238,
+   "pregunta": "¿Sirve la faja para proteger la espalda?",
+   "variantes": [
+    "faja lumbar",
+    "cinturón de fuerza",
+    "me dan faja",
+    "faja para cargar",
+    "protege la faja"
+   ],
+   "respuesta": "La faja no sustituye a las ayudas mecánicas ni a una buena técnica. No la uses por tu cuenta sin consultarlo con el médico."
+  },
+  {
+   "n": 242,
+   "pregunta": "¿Cada cuánto es el reconocimiento médico?",
+   "variantes": [
+    "periodicidad médica",
+    "cada cuánto me revisan",
+    "reconocimiento anual",
+    "cuándo toca la revisión",
+    "revisión por cargas",
+    "Cada cuánto me revisan si tengo posturas forzadas",
+    "frecuencia del reconocimiento",
+    "revisión anual por posturas",
+    "cuándo me toca",
+    "Cada cuánto son los reconocimientos por movimientos repetidos",
+    "periodicidad de la revisión",
+    "cada cuánto me miran las manos"
+   ],
+   "respuesta": "Depende de los riesgos de tu puesto y de tu situación; lo decide el médico del trabajo. Con restricciones puede ser más frecuente."
+  },
+  {
+   "n": 243,
+   "pregunta": "¿Qué significa apto con restricciones?",
+   "variantes": [
+    "me han puesto restricciones",
+    "no puedo levantar más de X",
+    "apto limitado",
+    "adaptación del puesto",
+    "restricción médica"
+   ],
+   "respuesta": "Que puedes trabajar pero con condiciones: cuidados personales, adaptar el puesto o no hacer ciertas tareas. Respétalas y, si no puedes, avisa a PRL o DyGP."
+  },
+  {
+   "n": 244,
+   "pregunta": "¿Qué significa no apto u observación?",
+   "variantes": [
+    "me han declarado no apto",
+    "estoy en observación",
+    "resultado del reconocimiento",
+    "aptitud laboral",
+    "qué pasa si no soy apto"
+   ],
+   "respuesta": "No apto: las tareas suponen un problema serio de salud y no se pueden salvar con restricciones. En observación: se está estudiando tu caso. Consulta a DyGP o PRL."
+  },
+  {
+   "n": 245,
+   "pregunta": "No puedo hacer una tarea por las restricciones, ¿qué hago?",
+   "variantes": [
+    "mi jefe me pide cargar y no puedo",
+    "incumplir restricción",
+    "me mandan peso con restricción",
+    "tengo un informe médico",
+    "no respetan mi aptitud"
+   ],
+   "respuesta": "No la hagas. Informa a tu supervisor y a PRL o DyGP para organizar el trabajo."
+  },
+  {
+   "n": 246,
+   "pregunta": "¿Puedo pedir un cambio de puesto por dolor de espalda?",
+   "variantes": [
+    "cambiarme de puesto",
+    "no aguanto la espalda",
+    "quiero otra tarea",
+    "adaptar mi trabajo",
+    "rotar por dolor"
+   ],
+   "respuesta": "Puedes comunicarlo a PRL o DyGP. Se revisa el puesto y el médico valora; según el resultado se adapta o se cambia."
+  },
+  {
+   "n": 247,
+   "pregunta": "¿Qué medidas reducen el riesgo de cargar peso?",
+   "variantes": [
+    "cómo evitar lesiones de espalda",
+    "mejorar el puesto de cargas",
+    "ideas para no cargar tanto",
+    "prevención de sobreesfuerzos",
+    "usar transpaleta"
+   ],
+   "respuesta": "Ayudas mecánicas, cargas más pequeñas, colocarlas a buena altura, pausas, rotación de tareas y formación."
+  },
+  {
+   "n": 248,
+   "pregunta": "¿Cómo movemos una carga entre dos personas?",
+   "variantes": [
+    "cargar entre dos",
+    "levantar con un compañero",
+    "mover un bulto grande",
+    "coordinarnos al cargar",
+    "carga en equipo"
+   ],
+   "respuesta": "Poneos de acuerdo antes, que uno dirija, levantad a la vez con las piernas y mirad el recorrido antes de moveros."
+  }
+ ]
+}

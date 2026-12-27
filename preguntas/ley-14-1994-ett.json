@@ -1,0 +1,331 @@
+{
+ "preguntas": [
+  {
+   "n": 129,
+   "pregunta": "¿Qué es una ETT?",
+   "variantes": [
+    "qué es una empresa de trabajo temporal",
+    "qué significa ETT",
+    "cómo funciona una ETT",
+    "qué hace la ETT"
+   ],
+   "respuesta": "Una empresa de trabajo temporal contrata trabajadores para cederlos durante un tiempo a otra empresa, que es la empresa usuaria. Necesita autorización administrativa."
+  },
+  {
+   "n": 130,
+   "pregunta": "¿Cómo sé si una ETT está autorizada?",
+   "variantes": [
+    "ETT legal",
+    "autorización de la ETT",
+    "número de autorización",
+    "es pirata esta ETT",
+    "cómo comprobar la ETT"
+   ],
+   "respuesta": "Las ETT necesitan autorización de la autoridad laboral y deben indicar su número de autorización en sus ofertas de empleo."
+  },
+  {
+   "n": 131,
+   "pregunta": "Soy de ETT, ¿quién es mi empresa?",
+   "variantes": [
+    "para quién trabajo",
+    "quién es mi jefe si soy de ETT",
+    "mi contrato es con la ETT o con vosotros",
+    "soy de la empresa o de la ETT",
+    "a quién pertenezco"
+   ],
+   "respuesta": "Tu contrato es con la ETT, que te paga y cotiza por ti. Mientras trabajas aquí, el centro dirige y controla tu trabajo y responde de tu seguridad."
+  },
+  {
+   "n": 132,
+   "pregunta": "¿En qué casos se puede contratar a través de una ETT?",
+   "variantes": [
+    "cuándo se usa una ETT",
+    "motivos para contratar por ETT",
+    "por qué contratan por ETT",
+    "para qué se pide gente a la ETT",
+    "supuestos de puesta a disposición"
+   ],
+   "respuesta": "En los mismos casos en que la empresa podría hacer un contrato temporal o de formación, por ejemplo por circunstancias de la producción o para sustituir a alguien."
+  },
+  {
+   "n": 133,
+   "pregunta": "¿Qué es el contrato de puesta a disposición?",
+   "variantes": [
+    "contrato entre ETT y empresa",
+    "puesta a disposición",
+    "qué firman la ETT y la empresa",
+    "contrato de cesión",
+    "diferencia entre mi contrato y el de la ETT"
+   ],
+   "respuesta": "El contrato por escrito entre la ETT y la empresa usuaria para cederle un trabajador. No es tu contrato de trabajo, que lo firmas con la ETT."
+  },
+  {
+   "n": 134,
+   "pregunta": "¿Mi contrato con la ETT tiene que ser por escrito?",
+   "variantes": [
+    "no he firmado contrato con la ETT",
+    "contrato de palabra",
+    "copia de mi contrato ETT",
+    "la ETT no me da el contrato",
+    "puedo ser fijo en una ETT"
+   ],
+   "respuesta": "Sí. Puede ser indefinido o temporal, pero siempre por escrito. Pide tu copia a la ETT."
+  },
+  {
+   "n": 135,
+   "pregunta": "¿Tengo que cobrar lo mismo que un trabajador de la empresa?",
+   "variantes": [
+    "cobro menos por ser de ETT",
+    "sueldo en ETT",
+    "igual salario",
+    "pagas extra en ETT",
+    "qué convenio me pagan"
+   ],
+   "respuesta": "Sí. Te corresponde la retribución que tendrías si te hubiera contratado la empresa directamente para ese puesto, según su convenio, incluida la parte proporcional de pagas extra, festivos y vacaciones. Además, en la ETT las vacaciones no disfrutadas suelen venir incluidas y la retención puede ser del 2 %, así que la nómina puede parecer mayor."
+  },
+  {
+   "n": 136,
+   "pregunta": "¿Tengo el mismo horario y descansos que la plantilla?",
+   "variantes": [
+    "descansos siendo de ETT",
+    "jornada de los de ETT",
+    "horas extra en ETT",
+    "turno de noche siendo de ETT",
+    "festivos en ETT"
+   ],
+   "respuesta": "Sí. Jornada, horas extra, descansos, trabajo nocturno, vacaciones y festivos son los que tendrías como trabajador directo en ese puesto."
+  },
+  {
+   "n": 137,
+   "pregunta": "¿Quién me paga la nómina si soy de ETT?",
+   "variantes": [
+    "quién paga",
+    "problema con la nómina de la ETT",
+    "no me han pagado",
+    "quién cotiza por mí",
+    "me falta dinero en la nómina"
+   ],
+   "respuesta": "La ETT, que también se encarga de tu Seguridad Social. Si tienes un problema con la nómina, reclama a la ETT."
+  },
+  {
+   "n": 138,
+   "pregunta": "Si la ETT no me paga, ¿responde la empresa usuaria?",
+   "variantes": [
+    "la ETT ha cerrado",
+    "la ETT me debe dinero",
+    "responsabilidad de la empresa usuaria",
+    "impago de la ETT",
+    "quién responde si la ETT no cumple"
+   ],
+   "respuesta": "La empresa usuaria responde de forma subsidiaria de los salarios y la Seguridad Social durante la puesta a disposición; en algunos casos de forma solidaria. Reclama primero a la ETT y pide asesoramiento."
+  },
+  {
+   "n": 139,
+   "pregunta": "¿Tengo indemnización cuando acaba mi contrato con la ETT?",
+   "variantes": [
+    "finiquito ETT",
+    "me pagan algo al terminar",
+    "12 días por año",
+    "indemnización fin de contrato",
+    "indemnización prorrateada"
+   ],
+   "respuesta": "Si el contrato es temporal y se dan los casos que marca el Estatuto de los Trabajadores, te corresponde la parte proporcional de 12 días de salario por año, que puede venir ya prorrateada en la nómina."
+  },
+  {
+   "n": 140,
+   "pregunta": "¿Me puede cobrar la ETT por seleccionarme, formarme o contratarme?",
+   "variantes": [
+    "la ETT me cobra el curso",
+    "tengo que pagar para que me contraten",
+    "me descuentan la formación",
+    "pagar por entrar en la ETT",
+    "me cobran el reconocimiento o el curso"
+   ],
+   "respuesta": "No. Cualquier cláusula que te obligue a pagar por la selección, la formación o la contratación es nula."
+  },
+  {
+   "n": 141,
+   "pregunta": "¿Quién me forma en prevención si soy de ETT?",
+   "variantes": [
+    "formación PRL en ETT",
+    "curso antes de entrar",
+    "la ETT no me ha formado",
+    "quién me da el curso",
+    "puedo empezar sin curso"
+   ],
+   "respuesta": "La ETT debe asegurarse de que tienes la formación necesaria para el puesto antes de empezar. Si no la tienes, te la tiene que dar. En el centro recibirás además la información de los riesgos. Como trabajador de ETT no puedes acudir a las formaciones de la empresa principal."
+  },
+  {
+   "n": 143,
+   "pregunta": "¿Quién me da las órdenes en el centro si soy de ETT?",
+   "variantes": [
+    "a quién hago caso",
+    "quién es mi encargado",
+    "la ETT me manda o el centro",
+    "quién organiza mi trabajo",
+    "a quién pregunto dudas del puesto"
+   ],
+   "respuesta": "La empresa usuaria: tu supervisor del centro dirige y controla tu trabajo."
+  },
+  {
+   "n": 144,
+   "pregunta": "Si incumplo una norma siendo de ETT, ¿quién me sanciona?",
+   "variantes": [
+    "me puede sancionar el centro",
+    "amonestación a un trabajador de ETT",
+    "quién me despide",
+    "falta disciplinaria en ETT",
+    "no uso el EPI y soy de ETT"
+   ],
+   "respuesta": "La facultad disciplinaria es de la ETT. La empresa usuaria le comunica el incumplimiento para que la ETT actúe."
+  },
+  {
+   "n": 145,
+   "pregunta": "¿Quién es responsable de mi seguridad si soy de ETT?",
+   "variantes": [
+    "quién cuida de mi seguridad",
+    "la prevención es de la ETT o del centro",
+    "responsabilidad en accidente de ETT",
+    "quién me protege",
+    "riesgos de los de ETT",
+    "Quién responde de las condiciones de trabajo del trabajador de ETT",
+    "responsable del puesto de un ETT",
+    "si le pasa algo al ETT",
+    "obligaciones de la empresa usuaria"
+   ],
+   "respuesta": "El centro donde trabajas responde de tus condiciones de trabajo, seguridad y salud mientras estés allí. La ETT responde de tu formación y vigilancia de la salud."
+  },
+  {
+   "n": 147,
+   "pregunta": "¿Puedo usar el comedor, los vestuarios y el aparcamiento si soy de ETT?",
+   "variantes": [
+    "puedo usar el comedor",
+    "instalaciones para los de ETT",
+    "máquina de café",
+    "transporte de empresa siendo de ETT",
+    "los de ETT tienen taquilla"
+   ],
+   "respuesta": "Tienes derecho a usar las instalaciones comunes, el comedor, el transporte y la guardería de la empresa en las mismas condiciones que la plantilla."
+  },
+  {
+   "n": 148,
+   "pregunta": "Soy de ETT, ¿a quién reclamo sobre mis condiciones de trabajo?",
+   "variantes": [
+    "me representa el comité",
+    "quejas siendo de ETT",
+    "delegados para ETT",
+    "reclamación trabajador ETT",
+    "puedo ir al sindicato del centro"
+   ],
+   "respuesta": "Puedes dirigirte a tu ETT y, para las condiciones en el centro, también a través de los representantes de los trabajadores de la empresa usuaria."
+  },
+  {
+   "n": 149,
+   "pregunta": "¿Me tienen que informar de las vacantes de la empresa?",
+   "variantes": [
+    "hay puestos fijos",
+    "cómo paso a la empresa",
+    "vacantes para ETT",
+    "quiero quedarme en la empresa",
+    "optar a plaza siendo de ETT"
+   ],
+   "respuesta": "Sí. La empresa usuaria debe informar a los trabajadores cedidos de sus puestos vacantes para que puedan optar a ser contratados directamente."
+  },
+  {
+   "n": 150,
+   "pregunta": "¿La empresa puede contratarme directamente cuando acabe con la ETT?",
+   "variantes": [
+    "la ETT no me deja entrar en la empresa",
+    "puedo pasar de ETT a fijo",
+    "cláusula de no contratación",
+    "me penalizan si me contrata la empresa",
+    "dejar la ETT y entrar directo"
+   ],
+   "respuesta": "Sí. Cualquier cláusula que prohíba a la empresa usuaria contratarte al terminar es nula."
+  },
+  {
+   "n": 151,
+   "pregunta": "Se ha acabado mi puesta a disposición y sigo trabajando, ¿qué pasa?",
+   "variantes": [
+    "me han dejado seguir sin contrato",
+    "contrato caducado y sigo",
+    "terminó la ETT y sigo yendo",
+    "me hago fijo",
+    "venció la puesta a disposición"
+   ],
+   "respuesta": "Si al terminar el plazo sigues prestando servicios en la empresa usuaria, se te considera vinculado a ella con un contrato indefinido. Avisa a DyGP para revisarlo."
+  },
+  {
+   "n": 152,
+   "pregunta": "¿Se puede usar una ETT para sustituir a huelguistas?",
+   "variantes": [
+    "ETT y huelga",
+    "meter gente de ETT en huelga",
+    "sustituir en huelga",
+    "esquiroles de ETT",
+    "contratar durante una huelga"
+   ],
+   "respuesta": "No. Está prohibido ceder trabajadores para sustituir a quienes están en huelga."
+  },
+  {
+   "n": 153,
+   "pregunta": "¿Hay trabajos que un trabajador de ETT no puede hacer?",
+   "variantes": [
+    "trabajos prohibidos a ETT",
+    "los de ETT pueden hacer trabajos peligrosos",
+    "limitaciones de ETT",
+    "puede un ETT trabajar en altura",
+    "tareas vetadas para ETT"
+   ],
+   "respuesta": "Sí: trabajos con radiaciones ionizantes en zonas controladas, con agentes cancerígenos, mutágenos o tóxicos para la reproducción (categorías 1 y 2) y con agentes biológicos de los grupos 3 y 4. Aquí tampoco puedes usar carretillas ni transpaletas sin formación y autorización, ni hacer trabajos en altura, ni lo que se indique al contratarte. Si dudas, consulta a PRL antes."
+  },
+  {
+   "n": 154,
+   "pregunta": "¿Se puede contratar por ETT para cubrir puestos tras un despido?",
+   "variantes": [
+    "ETT después de un ERE",
+    "despiden y meten gente de ETT",
+    "cubrir despidos con ETT",
+    "puesto amortizado",
+    "sustituir a despedidos"
+   ],
+   "respuesta": "No, si en los 12 meses anteriores la empresa eliminó esos puestos por despido improcedente o por las causas objetivas o colectivas que marca la ley, salvo fuerza mayor."
+  },
+  {
+   "n": 155,
+   "pregunta": "¿Los representantes de los trabajadores saben que entro por ETT?",
+   "variantes": [
+    "informan al comité de los ETT",
+    "delegados y ETT",
+    "aviso a los sindicatos",
+    "copia del contrato al comité",
+    "control de las ETT"
+   ],
+   "respuesta": "Sí. La empresa usuaria debe informarles de cada contrato de puesta a disposición y su motivo en los 10 días siguientes."
+  },
+  {
+   "n": 157,
+   "pregunta": "¿Los de ETT tienen la misma igualdad de trato?",
+   "variantes": [
+    "me discriminan por ser de ETT",
+    "trato distinto",
+    "igualdad en ETT",
+    "discriminación por origen",
+    "trato entre hombres y mujeres en ETT"
+   ],
+   "respuesta": "Sí. Se aplican las mismas medidas de igualdad y contra la discriminación que a la plantilla. Si sufres un trato discriminatorio, comunícalo a DyGP."
+  },
+  {
+   "n": 158,
+   "pregunta": "¿Puede una ETT enlazar varios contratos míos en empresas distintas?",
+   "variantes": [
+    "varios contratos seguidos en ETT",
+    "fijo discontinuo en ETT",
+    "trabajar en varias empresas con un contrato",
+    "cesiones sucesivas",
+    "contrato ETT para varias empresas"
+   ],
+   "respuesta": "Sí, la ETT puede hacer un contrato para varias cesiones sucesivas ya determinadas al firmar, o un contrato fijo-discontinuo. Cada cesión debe figurar por escrito."
+  }
+ ]
+}

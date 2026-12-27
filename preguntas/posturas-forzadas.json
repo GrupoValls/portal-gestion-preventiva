@@ -1,0 +1,304 @@
+{
+ "preguntas": [
+  {
+   "n": 249,
+   "pregunta": "¿Qué es una postura forzada?",
+   "variantes": [
+    "qué es una mala postura",
+    "posturas incómodas",
+    "postura de riesgo",
+    "posición forzada",
+    "postura mantenida"
+   ],
+   "respuesta": "Cuando una parte del cuerpo deja su posición natural y cómoda: muy doblada, estirada o girada, o quieta mucho tiempo."
+  },
+  {
+   "n": 250,
+   "pregunta": "¿Qué lesiones causan las malas posturas?",
+   "variantes": [
+    "daños por posturas",
+    "trastornos musculoesqueléticos",
+    "qué me puede pasar por estar torcido",
+    "lesiones por postura",
+    "dolores del trabajo"
+   ],
+   "respuesta": "Molestias y lesiones en músculos, tendones, articulaciones y nervios, sobre todo en cuello, hombros, espalda, brazos y piernas."
+  },
+  {
+   "n": 251,
+   "pregunta": "¿Las molestias por postura aparecen de golpe?",
+   "variantes": [
+    "dolor que va a más",
+    "molestias leves",
+    "me duele poco a poco",
+    "ahora me duele también en casa",
+    "cuándo debo avisar",
+    "Qué hago si me duele al empezar el turno y no se me pasa por la noche",
+    "dolor continuo",
+    "no descanso por el dolor",
+    "dolor de brazo toda la noche"
+   ],
+   "respuesta": "No suelen aparecer de golpe: empiezan durante el trabajo y pueden seguir por la noche o en reposo. No esperes: avisa a tu supervisor y a PRL y que lo valoren."
+  },
+  {
+   "n": 252,
+   "pregunta": "Me duele el cuello cuando trabajo, ¿qué hago?",
+   "variantes": [
+    "dolor de cuello",
+    "cervicales",
+    "tortícolis",
+    "cuello cargado",
+    "dolor en la nuca"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL para revisar el puesto y valorar la mutua. Si el dolor empezó de golpe en una tarea, sigue el procedimiento de accidente."
+  },
+  {
+   "n": 253,
+   "pregunta": "Me duele el hombro al trabajar con los brazos en alto, ¿qué hago?",
+   "variantes": [
+    "brazos por encima de la cabeza",
+    "dolor de hombro",
+    "trabajar en alto con los brazos",
+    "manguito rotador",
+    "colgar piezas arriba"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL. Conviene bajar la altura de trabajo o subirte a una plataforma adecuada, alternar tareas y que lo valore el médico."
+  },
+  {
+   "n": 254,
+   "pregunta": "Trabajo mucho rato agachado o doblado, ¿qué puedo hacer?",
+   "variantes": [
+    "agachado todo el día",
+    "encorvado",
+    "mesa muy baja",
+    "doblar la espalda",
+    "limpiar por abajo"
+   ],
+   "respuesta": "Acerca y sube el trabajo si se puede, flexiona las piernas en vez de la espalda, cambia de postura a menudo y avisa a PRL para mejorar el puesto."
+  },
+  {
+   "n": 255,
+   "pregunta": "Trabajo de rodillas, ¿cómo me protejo?",
+   "variantes": [
+    "arrodillado",
+    "rodilleras",
+    "dolor de rodillas",
+    "trabajar en el suelo",
+    "mantenimiento de rodillas"
+   ],
+   "respuesta": "Usa rodilleras, alterna postura y descansa. Si hay dolor o hinchazón, avisa. Consulta a PRL si la tarea es habitual."
+  },
+  {
+   "n": 256,
+   "pregunta": "Paso toda la jornada de pie, ¿qué puedo hacer?",
+   "variantes": [
+    "estar de pie mucho",
+    "dolor de piernas",
+    "dolor de pies",
+    "piernas cansadas",
+    "puedo sentarme"
+   ],
+   "respuesta": "Cambia el apoyo de una pierna a otra, muévete cuando puedas, usa un reposapiés si lo hay, calzado adecuado y las pausas. Coméntalo con PRL si hay molestias."
+  },
+  {
+   "n": 257,
+   "pregunta": "Estoy muchas horas sentado, ¿es un riesgo?",
+   "variantes": [
+    "sedentarismo",
+    "todo el día sentado",
+    "dolor por estar sentado",
+    "silla y espalda",
+    "trabajo de oficina sentado"
+   ],
+   "respuesta": "Sí. Apoya bien la espalda y los pies, y levántate y muévete cada cierto tiempo."
+  },
+  {
+   "n": 258,
+   "pregunta": "¿Cuánto tiempo puedo estar en la misma postura?",
+   "variantes": [
+    "tiempo máximo en una postura",
+    "cada cuánto moverme",
+    "postura fija",
+    "sin moverme",
+    "cuánto aguantar agachado"
+   ],
+   "respuesta": "No hay un tiempo fijo seguro. Cuanto más tiempo y más forzada, más riesgo: cambia de postura a menudo y haz pausas."
+  },
+  {
+   "n": 259,
+   "pregunta": "¿Sirve de algo hacer estiramientos?",
+   "variantes": [
+    "estirar en el trabajo",
+    "ejercicios de calentamiento",
+    "calentar antes de empezar",
+    "ejercicios para la espalda",
+    "pausas activas"
+   ],
+   "respuesta": "Cambiar de postura y hacer estiramientos suaves ayuda a descansar los músculos, pero no sustituye corregir el puesto. Si hay dolor, consulta antes."
+  },
+  {
+   "n": 260,
+   "pregunta": "¿Cómo se evalúan las posturas de mi puesto?",
+   "variantes": [
+    "método OWAS",
+    "quién estudia mi postura",
+    "evaluación ergonómica",
+    "nivel de riesgo postural",
+    "medir posturas"
+   ],
+   "respuesta": "Observando la posición de espalda, brazos y piernas y la fuerza que se hace, con métodos como OWAS. De ahí sale un nivel de riesgo del 1 al 4."
+  },
+  {
+   "n": 261,
+   "pregunta": "¿Qué significa el nivel de riesgo de una postura?",
+   "variantes": [
+    "riesgo nivel 3",
+    "nivel 4 ergonomía",
+    "qué nivel tiene mi puesto",
+    "resultado del estudio ergonómico",
+    "puesto penoso"
+   ],
+   "respuesta": "Va del 1, situación satisfactoria, al 4, situación penosa. Cuanto más alto, más urgente es mejorar y más seguimiento médico. Pide a PRL el de tu puesto."
+  },
+  {
+   "n": 262,
+   "pregunta": "¿Se puede pedir un estudio ergonómico de mi puesto?",
+   "variantes": [
+    "revisar mi puesto",
+    "estudio de posturas",
+    "el puesto está mal diseñado",
+    "pedir ergonomía",
+    "la máquina está muy baja"
+   ],
+   "respuesta": "Sí, coméntalo con PRL explicando la tarea y las molestias."
+  },
+  {
+   "n": 263,
+   "pregunta": "La mesa o la máquina está a una altura incómoda, ¿qué hago?",
+   "variantes": [
+    "mesa muy baja",
+    "mesa muy alta",
+    "no llego bien",
+    "cinta a mala altura",
+    "soy bajo para la mesa",
+    "Puedo cambiar yo la altura o montar un apoyo",
+    "subirme a una caja",
+    "apoyo improvisado",
+    "palé como tarima"
+   ],
+   "respuesta": "No improvises con cajas ni palés. Avisa a tu supervisor y a PRL para ajustar la altura o usar una plataforma adecuada."
+  },
+  {
+   "n": 265,
+   "pregunta": "¿Qué puestos tienen más riesgo por posturas?",
+   "variantes": [
+    "quién tiene riesgo postural",
+    "mi puesto tiene riesgo",
+    "limpieza y posturas",
+    "mantenimiento y posturas",
+    "almacén y posturas"
+   ],
+   "respuesta": "Los que obligan a estar de pie o sentado mucho tiempo, agacharse, girarse o levantar los brazos, como mantenimiento, limpieza, almacén o producción. La evaluación lo concreta."
+  },
+  {
+   "n": 266,
+   "pregunta": "¿Las pausas y las rotaciones ayudan?",
+   "variantes": [
+    "rotar puestos",
+    "descansos",
+    "pedir más pausas",
+    "alternar tareas",
+    "rotación por dolor",
+    "Ayudan las pausas y rotar de puesto",
+    "pausas cortas",
+    "rotación",
+    "cambiar de tarea"
+   ],
+   "respuesta": "Sí, ayudan a que músculos y tendones se recuperen. La empresa puede fijar rotaciones o pausas, de forma temporal o fija según el puesto."
+  },
+  {
+   "n": 267,
+   "pregunta": "¿Las herramientas pueden obligar a malas posturas?",
+   "variantes": [
+    "herramienta incómoda",
+    "mango que fuerza la muñeca",
+    "mandos lejos",
+    "herramienta pesada",
+    "postura por la herramienta"
+   ],
+   "respuesta": "Sí, una herramienta o mando mal elegido o mal colocado fuerza muñecas, brazos o espalda. Avisa a PRL para buscar otra opción."
+  },
+  {
+   "n": 268,
+   "pregunta": "¿Qué es la tendinitis del hombro?",
+   "variantes": [
+    "manguito de los rotadores",
+    "tendón del hombro",
+    "dolor al levantar el brazo",
+    "hombro inflamado",
+    "lesión de hombro"
+   ],
+   "respuesta": "La inflamación de los tendones del hombro (manguito de los rotadores), relacionada con trabajar con los codos o brazos elevados. El diagnóstico lo hace el médico."
+  },
+  {
+   "n": 270,
+   "pregunta": "¿Apoyar codos o muñecas en un borde es un problema?",
+   "variantes": [
+    "borde de la mesa",
+    "apoyar la muñeca",
+    "codo apoyado",
+    "presión en la mano",
+    "canto duro"
+   ],
+   "respuesta": "Sí, los apoyos prolongados sobre superficies duras pueden irritar tendones y nervios. Cambia el apoyo y avisa si el puesto te obliga."
+  },
+  {
+   "n": 273,
+   "pregunta": "¿Debo contar en el reconocimiento lesiones antiguas?",
+   "variantes": [
+    "decir que me operé",
+    "antecedentes de lesiones",
+    "contar mis dolores",
+    "ocultar una lesión",
+    "deporte y lesiones"
+   ],
+   "respuesta": "Sí, ayuda a protegerte mejor. La información médica es confidencial."
+  },
+  {
+   "n": 274,
+   "pregunta": "¿Qué pasa si el médico detecta algún problema?",
+   "variantes": [
+    "me han detectado una lesión",
+    "derivar al especialista",
+    "qué hacen si tengo dolor",
+    "resultado malo",
+    "después del reconocimiento"
+   ],
+   "respuesta": "Se revisa primero el trabajo para reducir el riesgo, se pueden fijar pausas o rotaciones y, si hace falta, te envían a un especialista."
+  },
+  {
+   "n": 275,
+   "pregunta": "¿Cómo me tengo que colocar para cortar o despiezar?",
+   "variantes": [
+    "postura en despiece",
+    "cómo ponerme para cortar",
+    "postura deshuesando",
+    "mesa de corte",
+    "postura en la sala"
+   ],
+   "respuesta": "Frente a la pieza, cerca de ella, con los pies separados, hombros relajados, codos pegados y sin doblar de más la muñeca ni la espalda. Si la altura no lo permite, avisa a PRL."
+  },
+  {
+   "n": 276,
+   "pregunta": "¿Las malas posturas en casa también influyen?",
+   "variantes": [
+    "dolor por tareas de casa",
+    "deporte y trabajo",
+    "otro empleo",
+    "hábitos fuera del trabajo",
+    "en casa también me duele"
+   ],
+   "respuesta": "Sí, otras actividades, el deporte o las tareas de casa suman carga. Coméntalo en el reconocimiento."
+  }
+ ]
+}

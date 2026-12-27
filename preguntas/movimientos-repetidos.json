@@ -1,0 +1,308 @@
+{
+ "preguntas": [
+  {
+   "n": 279,
+   "pregunta": "¿Qué son los movimientos repetidos?",
+   "variantes": [
+    "qué es trabajo repetitivo",
+    "hacer siempre lo mismo",
+    "repetitividad",
+    "ciclo de trabajo corto",
+    "movimientos continuos"
+   ],
+   "respuesta": "Movimientos continuos que usan los mismos músculos y articulaciones y pueden causar fatiga, sobrecarga, dolor y lesión. Se suele considerar repetido un ciclo de menos de 30 segundos."
+  },
+  {
+   "n": 280,
+   "pregunta": "¿Qué trabajos tienen riesgo por movimientos repetidos?",
+   "variantes": [
+    "quién hace movimientos repetitivos",
+    "riesgo en despiece",
+    "envasado repetitivo",
+    "cadena de montaje",
+    "mi puesto es repetitivo"
+   ],
+   "respuesta": "Entre otros, carnicería, conserveras, cadenas de producción, envasado, limpieza, caja o trabajo con teclado."
+  },
+  {
+   "n": 281,
+   "pregunta": "¿Qué partes del cuerpo se dañan con los movimientos repetidos?",
+   "variantes": [
+    "qué se lesiona",
+    "dolor de brazos",
+    "lesiones en manos",
+    "zonas de riesgo",
+    "cuello y hombros"
+   ],
+   "respuesta": "Sobre todo cuello y hombros, y manos y muñecas; también antebrazos, codos y dedos."
+  },
+  {
+   "n": 282,
+   "pregunta": "¿Qué aumenta el riesgo de lesión por repetición?",
+   "variantes": [
+    "factores de riesgo",
+    "fuerza y repetición",
+    "ritmo alto",
+    "muchas horas cortando",
+    "qué lo empeora"
+   ],
+   "respuesta": "Hacer mucha fuerza, posturas extremas de muñeca o brazo, mucha velocidad, muchas horas y años, y poca recuperación."
+  },
+  {
+   "n": 283,
+   "pregunta": "Se me duermen las manos o los dedos, ¿qué puede ser?",
+   "variantes": [
+    "hormigueo nocturno",
+    "manos dormidas al despertar",
+    "túnel carpiano",
+    "adormecimiento de dedos",
+    "calambres en las manos",
+    "Se me duermen las manos, ¿puede ser por la postura",
+    "hormigueo en las manos",
+    "manos dormidas",
+    "adormecimiento"
+   ],
+   "respuesta": "Puede tener relación con el trabajo (muñecas dobladas, apoyos o repetición, como en el túnel carpiano), pero solo el médico puede saberlo. Avisa a tu supervisor y a PRL y que lo valoren."
+  },
+  {
+   "n": 284,
+   "pregunta": "¿Qué es el síndrome del túnel carpiano?",
+   "variantes": [
+    "túnel carpiano",
+    "nervio mediano",
+    "operación de muñeca",
+    "dolor de muñeca y dedos",
+    "dolor de muñeca por el ratón"
+   ],
+   "respuesta": "La compresión de un nervio en la muñeca. Da dolor, hormigueo y adormecimiento en pulgar y dedos. Se asocia a movimientos repetidos, fuerza y posturas mantenidas. También puede aparecer en trabajo de oficina por el uso del ratón."
+  },
+  {
+   "n": 285,
+   "pregunta": "¿Qué es la epicondilitis?",
+   "variantes": [
+    "codo de tenista",
+    "dolor de codo",
+    "epitrocleítis",
+    "me duele el codo al agarrar",
+    "tendones del codo"
+   ],
+   "respuesta": "La irritación de los tendones del codo, que da dolor en el codo y el brazo. Se relaciona con giros y movimientos forzados de muñeca repetidos."
+  },
+  {
+   "n": 286,
+   "pregunta": "¿Qué es la tenosinovitis?",
+   "variantes": [
+    "vaina del tendón",
+    "muñeca hinchada",
+    "De Quervain",
+    "tendón inflamado",
+    "crujido en la muñeca"
+   ],
+   "respuesta": "La inflamación de la vaina que envuelve el tendón. Suele dar calor, dolor e hinchazón, y con la repetición puede hacerse crónica."
+  },
+  {
+   "n": 287,
+   "pregunta": "Se me queda un dedo enganchado, ¿qué hago?",
+   "variantes": [
+    "dedo en gatillo",
+    "dedo bloqueado",
+    "el dedo no se estira",
+    "me salta el dedo",
+    "dedo atascado"
+   ],
+   "respuesta": "Puede ser un dedo en resorte. Avisa a tu supervisor y a PRL y que lo valore el médico."
+  },
+  {
+   "n": 288,
+   "pregunta": "Me duele el pulgar al usar el cuchillo o la tijera, ¿qué hago?",
+   "variantes": [
+    "dolor en el pulgar",
+    "base del dedo gordo",
+    "dolor al apretar",
+    "dolor al cortar",
+    "pistola de etiquetado"
+   ],
+   "respuesta": "Avisa a tu supervisor y a PRL para revisar herramienta, filo y ritmo, y que lo valore el médico."
+  },
+  {
+   "n": 289,
+   "pregunta": "¿Influye tener el cuchillo mal afilado?",
+   "variantes": [
+    "cuchillo que no corta",
+    "afilado y dolor",
+    "hacer mucha fuerza al cortar",
+    "chaira y tendinitis",
+    "filo en mal estado"
+   ],
+   "respuesta": "Sí, obliga a hacer más fuerza y sobrecarga mano y brazo. Mantén el filo según las indicaciones y pide cambio si no corta bien."
+  },
+  {
+   "n": 290,
+   "pregunta": "¿Las herramientas que vibran empeoran las lesiones?",
+   "variantes": [
+    "vibraciones en la mano",
+    "herramienta que vibra",
+    "radial y manos",
+    "hormigueo por máquina",
+    "taladro"
+   ],
+   "respuesta": "Sí, la vibración es un factor añadido para los tendones. Usa herramientas en buen estado y avisa si notas hormigueo."
+  },
+  {
+   "n": 291,
+   "pregunta": "¿Cómo puedo prevenir lesiones por repetición?",
+   "variantes": [
+    "cómo cuidar las muñecas",
+    "evitar tendinitis",
+    "prevención en la cadena",
+    "proteger las manos",
+    "consejos para no lesionarme"
+   ],
+   "respuesta": "Usa herramientas en buen estado, evita doblar la muñeca, no hagas más fuerza de la necesaria, haz las pausas, rota si está previsto y avisa a las primeras molestias."
+  },
+  {
+   "n": 294,
+   "pregunta": "¿Puedo ponerme una muñequera para trabajar?",
+   "variantes": [
+    "muñequera",
+    "codera",
+    "venda en la muñeca",
+    "férula en el trabajo",
+    "puedo trabajar con muñequera"
+   ],
+   "respuesta": "No la uses por tu cuenta: puede forzar otras zonas y ocultar el problema. Consulta antes al médico."
+  },
+  {
+   "n": 295,
+   "pregunta": "¿Puedo tomar un antiinflamatorio y seguir trabajando?",
+   "variantes": [
+    "tomar pastillas para aguantar",
+    "ibuprofeno en el trabajo",
+    "aguanto con medicación",
+    "calmante para seguir",
+    "crema para el dolor"
+   ],
+   "respuesta": "No te automediques para aguantar el dolor. Consulta al médico y avisa a tu supervisor y a PRL."
+  },
+  {
+   "n": 296,
+   "pregunta": "¿Cuándo se considera que la lesión es del trabajo?",
+   "variantes": [
+    "es enfermedad del trabajo",
+    "mi tendinitis es laboral",
+    "origen profesional",
+    "la mutua me lo cubre",
+    "cómo saber si es por el trabajo"
+   ],
+   "respuesta": "Se valora si hay movimientos repetidos en el puesto, si los síntomas empezaron en él, mejoran con el descanso, coinciden con la zona usada y no hay otra causa."
+  },
+  {
+   "n": 297,
+   "pregunta": "El médico de cabecera me dice que mi tendinitis es del trabajo, ¿qué hago?",
+   "variantes": [
+    "informe del médico de cabecera",
+    "baja por tendinitis",
+    "sospecha de enfermedad profesional",
+    "a quién llevo el informe",
+    "la mutua y la tendinitis"
+   ],
+   "respuesta": "Comunícalo a PRL o DyGP y lleva tus informes para que se valore con la mutua."
+  },
+  {
+   "n": 299,
+   "pregunta": "¿Hay un análisis que detecte estas lesiones?",
+   "variantes": [
+    "prueba para tendinitis",
+    "análisis de sangre y tendones",
+    "ecografía de muñeca",
+    "electromiograma",
+    "cómo se diagnostica"
+   ],
+   "respuesta": "No existe un análisis específico. Se valoran con la historia y la exploración, y el especialista pide las pruebas que hagan falta."
+  },
+  {
+   "n": 301,
+   "pregunta": "¿Cómo se evalúa el riesgo de repetición de mi puesto?",
+   "variantes": [
+    "evaluación de repetitividad",
+    "nivel de riesgo III",
+    "estudio de mi puesto",
+    "método RULA",
+    "checklist de movimientos"
+   ],
+   "respuesta": "Se estudian la postura, la carga física, la repetitividad y la monotonía, y se asigna un nivel de I, satisfactorio, a III, penoso."
+  },
+  {
+   "n": 303,
+   "pregunta": "¿El frío afecta a las manos en trabajos repetitivos?",
+   "variantes": [
+    "manos frías cortando",
+    "trabajar con carne fría",
+    "guantes térmicos",
+    "dedos entumecidos",
+    "frío y tendinitis"
+   ],
+   "respuesta": "El frío reduce la sensibilidad y obliga a hacer más fuerza. Usa los guantes adecuados y respeta los descansos."
+  },
+  {
+   "n": 304,
+   "pregunta": "¿El guante puede influir en el dolor de mano?",
+   "variantes": [
+    "guante grande",
+    "guante apretado",
+    "talla de guante de malla",
+    "guante incómodo",
+    "aprieta el guante"
+   ],
+   "respuesta": "Sí, una talla incorrecta obliga a apretar más. Pide tu talla y, si es anticorte, que ajuste bien."
+  },
+  {
+   "n": 305,
+   "pregunta": "¿El estrés o el ritmo influyen en las lesiones?",
+   "variantes": [
+    "mucha presión",
+    "ritmo de la línea",
+    "monotonía",
+    "tensión y dolor",
+    "no puedo regular el ritmo"
+   ],
+   "respuesta": "Sí, la presión de trabajo, la poca autonomía y el ritmo impuesto aumentan la fatiga y la tensión muscular. Coméntalo con PRL o DyGP."
+  },
+  {
+   "n": 306,
+   "pregunta": "Soy nuevo y me duelen las manos, ¿es normal?",
+   "variantes": [
+    "agujetas en las manos",
+    "primera semana con dolor",
+    "adaptación al puesto",
+    "acabo de entrar y me duele",
+    "dolor por falta de costumbre"
+   ],
+   "respuesta": "No lo des por normal. Avisa a tu supervisor y a PRL para revisar la técnica, la herramienta y la adaptación al puesto."
+  },
+  {
+   "n": 307,
+   "pregunta": "Ya estoy operado de la muñeca, ¿puedo hacer trabajo repetitivo?",
+   "variantes": [
+    "operado de túnel carpiano",
+    "volver tras una operación",
+    "lesión antigua de mano",
+    "reincorporación",
+    "trabajador sensible"
+   ],
+   "respuesta": "Lo tiene que valorar el médico de vigilancia de la salud. Comunícalo a PRL o DyGP antes de seguir si tienes molestias."
+  },
+  {
+   "n": 308,
+   "pregunta": "Noto un dolor de golpe en el brazo haciendo la tarea, ¿es accidente?",
+   "variantes": [
+    "pinchazo repentino en el brazo",
+    "tirón en la muñeca",
+    "dolor brusco cortando",
+    "sobreesfuerzo en el brazo",
+    "me ha crujido el codo"
+   ],
+   "respuesta": "Trátalo como accidente: avisa a tu supervisor, valorad ir a la mutua o urgencias ese día y rellena el Reporte de accidente."
+  }
+ ]
+}

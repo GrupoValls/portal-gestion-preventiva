@@ -1,0 +1,296 @@
+{
+ "preguntas": [
+  {
+   "n": 69,
+   "pregunta": "¿Qué derechos tengo en prevención?",
+   "variantes": [
+    "mis derechos en seguridad",
+    "qué me tiene que garantizar la empresa"
+   ],
+   "respuesta": "Tienes derecho a una protección eficaz: información, formación, consulta y participación, vigilancia de la salud y a parar ante un riesgo grave e inminente."
+  },
+  {
+   "n": 70,
+   "pregunta": "¿Qué obligaciones tiene la empresa en prevención?",
+   "variantes": [
+    "qué tiene que hacer la empresa",
+    "responsabilidad del empresario"
+   ],
+   "respuesta": "Garantizar tu seguridad y salud en todo lo relacionado con el trabajo: evaluar los riesgos, planificar medidas, informarte, formarte, prever las emergencias y vigilar la salud."
+  },
+  {
+   "n": 71,
+   "pregunta": "¿Qué obligaciones tengo yo como trabajador?",
+   "variantes": [
+    "mis deberes en prevención",
+    "qué me toca cumplir"
+   ],
+   "respuesta": "Cuidar tu seguridad y la de tus compañeros: usar bien máquinas, herramientas y productos, usar los EPIs, no anular las protecciones y avisar de inmediato de cualquier riesgo."
+  },
+  {
+   "n": 72,
+   "pregunta": "¿Me pueden sancionar si no cumplo las normas de seguridad?",
+   "variantes": [
+    "me pueden amonestar por no usar el EPI",
+    "qué pasa si me salto una norma"
+   ],
+   "respuesta": "Sí. No cumplir tus obligaciones de prevención se considera un incumplimiento laboral y puede tener consecuencias disciplinarias. Consulta tu convenio colectivo para saber más."
+  },
+  {
+   "n": 73,
+   "pregunta": "¿Puedo quitar una protección de una máquina para trabajar más rápido?",
+   "variantes": [
+    "puentear un sensor",
+    "quitar el resguardo",
+    "anular la seguridad"
+   ],
+   "respuesta": "No. No se pueden anular ni puentear los dispositivos de seguridad. Si una protección estorba o falla, para y avisa a tu supervisor y a mantenimiento."
+  },
+  {
+   "n": 74,
+   "pregunta": "¿Qué es un riesgo laboral?",
+   "variantes": [
+    "definición de riesgo",
+    "qué se considera peligro en el trabajo"
+   ],
+   "respuesta": "La posibilidad de sufrir un daño a causa del trabajo. Su gravedad depende de la probabilidad de que ocurra y de lo grave que pueda ser."
+  },
+  {
+   "n": 75,
+   "pregunta": "¿Qué es un riesgo grave e inminente?",
+   "variantes": [
+    "peligro inmediato",
+    "cuándo puedo parar de trabajar"
+   ],
+   "respuesta": "El que es probable que ocurra de forma inmediata y puede causar un daño grave. Ante él puedes parar y salir de la zona. Si ves a un compañero en riesgo inminente, es tu responsabilidad avisarle, y avisa también a tu supervisor y a PRL."
+  },
+  {
+   "n": 76,
+   "pregunta": "Hay un peligro grave y no localizo a ningún responsable, ¿qué hago?",
+   "variantes": [
+    "emergencia sin encargado",
+    "no hay nadie al mando y hay peligro"
+   ],
+   "respuesta": "Ponte a salvo, avisa a los demás y llama al 112 si hace falta. Puedes tomar las medidas que estén a tu alcance, según tu formación y medios, para evitar el daño. Avisa a un superior en cuanto puedas."
+  },
+  {
+   "n": 77,
+   "pregunta": "¿Me pueden castigar por parar ante un peligro?",
+   "variantes": [
+    "represalias por negarme",
+    "me pueden descontar si paro"
+   ],
+   "respuesta": "No puedes sufrir perjuicio por parar ante un riesgo grave e inminente, salvo que se actúe de mala fe o con negligencia grave."
+  },
+  {
+   "n": 78,
+   "pregunta": "¿Qué es el plan de prevención?",
+   "variantes": [
+    "para qué sirve el plan de prevención",
+    "dónde se recoge la organización preventiva"
+   ],
+   "respuesta": "El documento que organiza la prevención en la empresa: responsabilidades, funciones, procedimientos y recursos."
+  },
+  {
+   "n": 79,
+   "pregunta": "¿Qué es la evaluación de riesgos y cuándo se revisa?",
+   "variantes": [
+    "quién mira los riesgos de mi puesto",
+    "cada cuánto se evalúa",
+    "Hay que evaluar el riesgo biológico de mi puesto",
+    "evaluación de riesgo biológico",
+    "quién estudia los microbios",
+    "riesgo biológico de mi sección",
+    "Se evalúa el riesgo por manipulación de cargas en mi puesto",
+    "evaluación de cargas",
+    "quién mide el peso",
+    "han cambiado las cajas"
+   ],
+   "respuesta": "El análisis de los riesgos de cada puesto, incluidos biológicos y manejo de cargas, para decidir las medidas. La elabora nuestro servicio de prevención, Quirón, con nuestros técnicos. Se actualiza cuando cambia el trabajo y se revisa si hay daños a la salud. Puedes pedir la de tu puesto a PRL."
+  },
+  {
+   "n": 80,
+   "pregunta": "¿Por qué se investiga un accidente?",
+   "variantes": [
+    "investigación de accidentes",
+    "para qué me preguntan cómo pasó"
+   ],
+   "respuesta": "Para encontrar las causas y evitar que se repita. La empresa debe investigar cuando hay un daño a la salud. Para poder investigarlo se necesita antes el Reporte de accidente cumplimentado."
+  },
+  {
+   "n": 81,
+   "pregunta": "¿Qué información sobre riesgos me tienen que dar?",
+   "variantes": [
+    "qué me deben explicar",
+    "riesgos de mi puesto",
+    "Antes de empezar, ¿me tienen que explicar los riesgos del puesto",
+    "no me han explicado nada",
+    "información de riesgos ETT",
+    "soy nuevo de ETT"
+   ],
+   "respuesta": "Los riesgos de la empresa y de tu puesto, las medidas para evitarlos y qué hacer en una emergencia, antes de que empieces (también si eres de ETT). Si no lo han hecho, pídelo a tu supervisor o a PRL."
+  },
+  {
+   "n": 82,
+   "pregunta": "¿Puedo proponer mejoras de seguridad?",
+   "variantes": [
+    "tengo una idea para evitar golpes",
+    "sugerencias de seguridad"
+   ],
+   "respuesta": "Sí, tienes derecho a hacer propuestas. Puedes decírselo a tu supervisor, a PRL, a los delegados de prevención o usar el proyecto Participa (código QR de los tablones)."
+  },
+  {
+   "n": 83,
+   "pregunta": "¿Tengo que hacer la formación de PRL fuera de mi horario o pagarla?",
+   "variantes": [
+    "me pagan las horas del curso",
+    "el curso es fuera de turno",
+    "El curso de prevención de la ETT cuenta como tiempo de trabajo",
+    "me pagan el curso de la ETT",
+    "las horas de formación cuentan",
+    "curso antes del contrato"
+   ],
+   "respuesta": "La formación se hace dentro de la jornada siempre que sea posible; si es fuera, ese tiempo se descuenta de la jornada. Nunca la pagas tú. Si eres de ETT, cuenta como parte del contrato y se hace antes de empezar."
+  },
+  {
+   "n": 84,
+   "pregunta": "Me cambian de puesto o ponen una máquina nueva, ¿me tienen que formar?",
+   "variantes": [
+    "nuevo puesto sin explicación",
+    "máquina nueva"
+   ],
+   "respuesta": "Sí. Debes recibir formación al entrar, al cambiar de funciones y cuando cambian los equipos o la tecnología."
+  },
+  {
+   "n": 85,
+   "pregunta": "¿Quién se encarga de las emergencias y primeros auxilios?",
+   "variantes": [
+    "quién es el equipo de emergencia",
+    "quién sabe primeros auxilios"
+   ],
+   "respuesta": "La empresa designa personas formadas para primeros auxilios, incendios y evacuación. Si no sabes quiénes son en tu centro, pregunta a tu supervisor o a PRL."
+  },
+  {
+   "n": 86,
+   "pregunta": "¿La empresa puede saber el resultado de mi reconocimiento médico?",
+   "variantes": [
+    "mi jefe ve mis análisis",
+    "confidencialidad del médico"
+   ],
+   "respuesta": "No los datos médicos, salvo que des tu consentimiento. Solo recibe las conclusiones sobre tu aptitud para el puesto o las medidas que hagan falta."
+  },
+  {
+   "n": 87,
+   "pregunta": "¿Pueden usar mi estado de salud en mi contra?",
+   "variantes": [
+    "me pueden despedir por el reconocimiento",
+    "discriminación por salud"
+   ],
+   "respuesta": "No. Los datos de la vigilancia de la salud son confidenciales y no pueden usarse para discriminarte ni perjudicarte."
+  },
+  {
+   "n": 88,
+   "pregunta": "Viene una empresa externa a trabajar en el centro, ¿qué hay que hacer?",
+   "variantes": [
+    "contratas",
+    "autónomo en el centro",
+    "coordinación de actividades"
+   ],
+   "respuesta": "Hay que hacer la coordinación de actividades empresariales (CAE) antes de empezar: informarles de los riesgos, las medidas y las emergencias del centro, y subir su documentación a CTAIMA. Avisa a PRL."
+  },
+  {
+   "n": 89,
+   "pregunta": "Tengo una discapacidad o una condición que me hace más sensible, ¿qué hago?",
+   "variantes": [
+    "tengo una limitación",
+    "trabajador especialmente sensible"
+   ],
+   "respuesta": "Comunícalo a PRL o DyGP. La empresa debe tenerlo en cuenta al evaluar tu puesto y protegerte de forma específica."
+  },
+  {
+   "n": 90,
+   "pregunta": "Estoy embarazada y mi puesto tiene riesgos, ¿me pueden cambiar?",
+   "variantes": [
+    "cambio de puesto por embarazo",
+    "baja por riesgo en embarazo"
+   ],
+   "respuesta": "Sí. Primero se adaptan las condiciones o el horario; si no basta, se cambia de puesto, y si no es posible puede suspenderse el contrato por riesgo durante el embarazo o la lactancia. Comunícalo por escrito a PRL o DyGP."
+  },
+  {
+   "n": 91,
+   "pregunta": "¿Puedo salir del trabajo para las pruebas del embarazo?",
+   "variantes": [
+    "permiso para ecografía",
+    "clases de preparación al parto"
+   ],
+   "respuesta": "Sí, para exámenes prenatales y preparación al parto, con sueldo, avisando antes y justificando que deben hacerse en horario de trabajo."
+  },
+  {
+   "n": 92,
+   "pregunta": "¿Hay normas especiales para menores de 18 años?",
+   "variantes": [
+    "alumno en prácticas menor",
+    "trabajador de 17 años"
+   ],
+   "respuesta": "Sí. Antes de que empiecen hay que evaluar su puesto, informarles a ellos y a sus padres o tutores, y respetar los trabajos que tienen limitados."
+  },
+  {
+   "n": 93,
+   "pregunta": "Soy temporal o de ETT, ¿tengo la misma protección?",
+   "variantes": [
+    "derechos de un eventual",
+    "quién me forma si soy de ETT",
+    "Los trabajadores de ETT tienen la misma protección que la plantilla",
+    "menos derechos por ser ETT",
+    "protección igual",
+    "seguridad para temporales"
+   ],
+   "respuesta": "Sí, la misma que el resto. La empresa donde trabajas responde de las condiciones de seguridad, y la ETT de tu formación y vigilancia de la salud."
+  },
+  {
+   "n": 94,
+   "pregunta": "¿Qué es un recurso preventivo?",
+   "variantes": [
+    "para qué sirve el recurso preventivo",
+    "cuándo tiene que haber vigilante"
+   ],
+   "respuesta": "Una persona con formación y capacidad que vigila en el lugar que se cumplan las medidas en trabajos peligrosos o cuando varias tareas a la vez agravan el riesgo."
+  },
+  {
+   "n": 95,
+   "pregunta": "¿Qué es un delegado de prevención?",
+   "variantes": [
+    "qué hace el delegado",
+    "quién nos representa en seguridad"
+   ],
+   "respuesta": "Un representante de los trabajadores para temas de prevención: colabora, es consultado, vigila el cumplimiento y puede proponer medidas."
+  },
+  {
+   "n": 96,
+   "pregunta": "¿Qué es el Comité de Seguridad y Salud?",
+   "variantes": [
+    "cada cuánto se reúne el comité",
+    "quién forma el comité"
+   ],
+   "respuesta": "El órgano donde delegados y empresa tratan la prevención. Existe en empresas o centros con 50 o más trabajadores y se reúne cada trimestre."
+  },
+  {
+   "n": 97,
+   "pregunta": "¿Me tienen que consultar los cambios que afectan a la seguridad?",
+   "variantes": [
+    "cambian la organización sin preguntar",
+    "participación de los trabajadores"
+   ],
+   "respuesta": "Sí. La empresa debe consultar a los trabajadores, a través de sus representantes si los hay, sobre organización, tecnologías nuevas, formación y prevención."
+  },
+  {
+   "n": 98,
+   "pregunta": "¿Puedo acudir a la Inspección de Trabajo?",
+   "variantes": [
+    "denunciar un riesgo",
+    "reclamar a inspección"
+   ],
+   "respuesta": "Sí, si consideras que las medidas de la empresa no bastan para garantizar la seguridad. Conviene avisar antes a tu supervisor y a PRL para corregirlo cuanto antes."
+  }
+ ]
+}
