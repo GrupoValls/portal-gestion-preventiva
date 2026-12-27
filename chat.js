@@ -2,6 +2,8 @@
 (function () {
   const URL_CHAT = 'https://chat-prevencion.frimanchaprl.workers.dev/';
   const TOPE_DIARIO = 15; // preguntas por dispositivo y día
+  // Código para ampliar otras 15 en este dispositivo (se guarda cifrado, no el texto)
+  const HUELLA_CODIGO = '2650e86dad7f6809dc07889457a33f0db5f561fc1c169be6010351b214f9029f';
   // Para hacer pruebas: añade ?fuentes al final de la dirección y verás los documentos usados
   const VER_FUENTES = /[?&]fuentes/.test(location.search);
 
@@ -29,7 +31,7 @@
   document.body.insertAdjacentHTML('beforeend',
     '<button type="button" id="chat-boton" aria-label="Abrir el asistente de prevención"></button>' +
     '<section id="chat-caja" role="dialog" aria-label="Asistente de prevención" hidden>' +
-    '<header><div><b>Asistente de prevención</b><small id="chat-centro">Pregunta lo que necesites</small></div>' +
+    '<header><div><b>Asistente de prevención</b><small id="chat-centro"></small><small id="chat-quedan" style="display:block"></small></div>' +
     '<button type="button" id="chat-cerrar" aria-label="Cerrar">✕</button></header>' +
     '<div id="chat-lista" aria-live="polite"></div>' +
     '<form id="chat-form"><input id="chat-texto" maxlength="500" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta">' +
@@ -59,15 +61,33 @@
   }
 
   // Cuenta las preguntas de hoy en este dispositivo
-  function quedan(sumar) {
+  let memoria = null; // por si el navegador no deja guardar
+  function cuentaDeHoy() {
     const hoy = new Date().toDateString();
-    let cuenta = { dia: hoy, n: 0 };
+    let guardada = memoria;
+    try { guardada = JSON.parse(localStorage.getItem('frimancha_chat')) || memoria; } catch (e) {}
+    return guardada && guardada.dia === hoy ? guardada : { dia: hoy, n: 0, extra: 0 };
+  }
+  function guardar(cuenta) {
+    memoria = cuenta;
+    try { localStorage.setItem('frimancha_chat', JSON.stringify(cuenta)); } catch (e) {}
+    pintarQuedan();
+  }
+  function quedan() {
+    const c = cuentaDeHoy();
+    return Math.max(0, TOPE_DIARIO + (c.extra || 0) - c.n);
+  }
+  function pintarQuedan() {
+    const c = cuentaDeHoy(), n = quedan();
+    $('chat-quedan').textContent = !c.n && !c.extra ? 'Dispones de ' + TOPE_DIARIO + ' preguntas diarias'
+      : n === 1 ? 'Te queda 1 pregunta hoy' : 'Te quedan ' + n + ' preguntas hoy';
+  }
+
+  async function esCodigo(texto) {
     try {
-      const guardada = JSON.parse(localStorage.getItem('frimancha_chat'));
-      if (guardada && guardada.dia === hoy) cuenta = guardada;
-      if (sumar) { cuenta.n++; localStorage.setItem('frimancha_chat', JSON.stringify(cuenta)); }
-    } catch (e) {}
-    return TOPE_DIARIO - cuenta.n;
+      const datos = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto.toLowerCase()));
+      return Array.from(new Uint8Array(datos)).map(x => x.toString(16).padStart(2, '0')).join('') === HUELLA_CODIGO;
+    } catch (e) { return false; }
   }
 
   function ocupar(si) {
@@ -115,7 +135,7 @@
     }
     if (centro) opcion(burbuja, 'Cambiar de centro', () => {
       centro = '';
-      $('chat-centro').textContent = 'Pregunta lo que necesites';
+      $('chat-centro').textContent = '';
       mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
     });
   }
@@ -155,6 +175,7 @@
     $('chat-boton').hidden = si;
     sujetar(si);
     if (si) {
+      pintarQuedan();
       if (!$('chat-lista').children.length) mensaje('Hola. Puedo ayudarte a buscar en la normativa y los documentos de prevención. ¿Qué quieres saber?');
       // En el móvil no se enfoca: así el teclado no tapa el chat al abrirlo
       if (!tactil) $('chat-texto').focus();
@@ -211,12 +232,25 @@
   $('chat-boton').onclick = () => abrir(true);
   $('chat-cerrar').onclick = () => abrir(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
-  $('chat-form').onsubmit = e => {
+  $('chat-form').onsubmit = async e => {
     e.preventDefault();
     const texto = $('chat-texto').value.trim();
     if (!texto || ocupado) return;
+    ocupar(true); // evita que se envíe dos veces mientras se comprueba
+    const codigo = await esCodigo(texto);
+    ocupar(false);
+    const cuenta = cuentaDeHoy();
+    // El código no se envía al asistente ni se muestra en el chat
+    if (codigo) {
+      cuenta.extra = (cuenta.extra || 0) + TOPE_DIARIO;
+      guardar(cuenta);
+      $('chat-texto').value = '';
+      mensaje('Código correcto. Tienes ' + TOPE_DIARIO + ' preguntas más.');
+      return;
+    }
     if (quedan() <= 0) { mensaje('Has llegado al máximo de preguntas de hoy. Vuelve mañana.'); return; }
-    quedan(true);
+    cuenta.n++;
+    guardar(cuenta);
     $('chat-texto').value = '';
     historial.push({ rol: 'usuario', texto });
     mensaje(texto, true);
