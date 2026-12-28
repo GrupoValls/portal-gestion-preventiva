@@ -8,7 +8,7 @@
     "dónde voy en Tenerife",
     "accidente fuera de horario en Tenerife"
    ],
-   "respuesta": "Umivale Activa, Av. Tres de Mayo 24, Santa Cruz (922 595 453), lunes a viernes de 8 a 15 h. Fuera de ese horario, Hospital Quirónsalud Tenerife, C/ Poeta Rodríguez Herrera 1 (922 270 700), 24 h. Antes avisa a tu superior y rellena el Reporte."
+   "respuesta": "En Santa Cruz: Hospital Quirónsalud Tenerife, C/ Poeta Rodríguez Herrera 1 (922 574 226), 24 h. Para gestiones (no es para curas), oficina de Umivale en Av. Tres de Mayo 24 (922 595 453), lunes a viernes de 8 a 15 h. Antes avisa a tu superior y rellena el Reporte; si es grave, 112."
   },
   {
    "n": 766,
@@ -17,7 +17,7 @@
     "mutua en Las Palmas",
     "dónde voy en Gran Canaria"
    ],
-   "respuesta": "Clínica Umivale Activa, C/ Albareda 27, Las Palmas (928 297 541), lunes a viernes de 8 a 15 h. Fuera de ese horario, Clínica Perpetuo Socorro, León y Castillo 407 (928 499 900), 24 h. Antes avisa a tu superior y rellena el Reporte."
+   "respuesta": "Clínica Umivale Activa, C/ Presidente Alvear 31, Las Palmas (928 233 084), lunes a viernes de 8 a 18 h (en agosto, 24 y 31 de diciembre, de 8 a 15 h). Fuera de ese horario, Clínica Perpetuo Socorro, León y Castillo 407 (928 499 900), 24 h. Antes avisa a tu superior y rellena el Reporte; si es grave, 112."
   },
   {
    "n": 767,
@@ -84,9 +84,11 @@
    "pregunta": "¿A qué velocidad se puede circular en el recinto?",
    "variantes": [
     "límite de velocidad",
-    "velocidad en muelles"
+    "velocidad en muelles",
+    "velocidad de la carretilla dentro de la nave",
+    "velocidad en interior y exterior"
    ],
-   "respuesta": "En Frimancha, 20 km/h como máximo en todo el recinto y 5 km/h en los accesos a las zonas de carga y descarga. Cuidado al dar marcha atrás."
+   "respuesta": "En Frimancha, 10 km/h como máximo en el interior y 20 km/h en el exterior. En los accesos a las zonas de carga y descarga, 5 km/h. Cuidado al dar marcha atrás."
   },
   {
    "n": 773,
@@ -1747,12 +1749,13 @@
   },
   {
    "n": 958,
-   "pregunta": "¿Puedo usar guantes con la sierra sinfín?",
+   "pregunta": "¿Qué guante uso en la sierra sinfín de cinta?",
    "variantes": [
+    "puedo usar guantes con la sierra sinfín",
     "guante de malla en la sierra",
-    "guantes y máquina de corte"
+    "guantes en la sierra de cinta"
    ],
-   "respuesta": "No. En Frimancha en la sierra sinfín no se usa guante de malla, porque puede quedar atrapado y arrastrar la mano."
+   "respuesta": "En Frimancha, en la sierra sinfín de cinta se usa guante anticorte. No uses guante de malla ni guante de protección mecánica."
   },
   {
    "n": 959,

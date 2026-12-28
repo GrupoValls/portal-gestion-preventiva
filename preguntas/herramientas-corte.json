@@ -1,0 +1,247 @@
+{
+ "preguntas": [
+  {
+   "n": 1159,
+   "pregunta": "¿En qué dirección corto con el cuchillo?",
+   "variantes": [
+    "cortar hacia el cuerpo",
+    "cómo corto de forma segura"
+   ],
+   "respuesta": "Corta alejando el filo del cuerpo y de la otra mano, sin tirones ni sacudidas. En el deshuesado, donde a veces se trabaja hacia uno mismo, extrema la precaución y usa las protecciones."
+  },
+  {
+   "n": 1160,
+   "pregunta": "¿Puedo cortar producto congelado con el cuchillo?",
+   "variantes": [
+    "despiezar carne congelada",
+    "cortar semicongelado"
+   ],
+   "respuesta": "No. No hagas cortes con cuchillo en productos congelados o semicongelados: exigen mucha fuerza y el cuchillo puede resbalar."
+  },
+  {
+   "n": 1161,
+   "pregunta": "¿Cómo limpio el cuchillo sin cortarme?",
+   "variantes": [
+    "limpiar el cuchillo en el delantal",
+    "secar el filo"
+   ],
+   "respuesta": "No lo limpies en el delantal ni en la ropa. Usa un paño, con el filo hacia fuera de la mano que limpia, y sigue las normas de higiene del centro."
+  },
+  {
+   "n": 1162,
+   "pregunta": "¿Puedo usar el cuchillo para hacer palanca o abrir cajas?",
+   "variantes": [
+    "cuchillo como destornillador",
+    "picar hielo con el cuchillo"
+   ],
+   "respuesta": "No. El cuchillo solo se usa para cortar aquello para lo que está pensado; no sirve de palanca, destornillador, abrelatas ni para picar hielo."
+  },
+  {
+   "n": 1163,
+   "pregunta": "¿Por qué hay que tener el cuchillo bien afilado?",
+   "variantes": [
+    "afilado de cuchillos",
+    "cuchillo que no corta"
+   ],
+   "respuesta": "Porque cuanto mejor corta, menos fuerza haces y menos se sobrecargan la mano y el brazo, con menor riesgo de que resbale."
+  },
+  {
+   "n": 1164,
+   "pregunta": "¿Me tengo que quitar anillos y reloj para usar el cuchillo?",
+   "variantes": [
+    "puedo llevar pulseras cortando",
+    "anillos en el despiece"
+   ],
+   "respuesta": "Sí. Quítate anillos, pulseras y reloj antes de trabajar con cuchillos."
+  },
+  {
+   "n": 1165,
+   "pregunta": "¿Qué cúter es más seguro?",
+   "variantes": [
+    "cúter de seguridad",
+    "cúter retráctil"
+   ],
+   "respuesta": "El de hoja retráctil automática o con hoja oculta. Si la tarea se puede hacer con tijeras u otra herramienta más segura, mejor."
+  },
+  {
+   "n": 1166,
+   "pregunta": "¿Cómo uso el cúter sin cortarme?",
+   "variantes": [
+    "cortes con cúter",
+    "abrir cajas con cúter"
+   ],
+   "respuesta": "Saca solo la hoja necesaria, corta hacia fuera del cuerpo, no pongas la otra mano en la trayectoria y recoge la hoja al terminar."
+  },
+  {
+   "n": 1167,
+   "pregunta": "¿Dónde tiro las cuchillas usadas del cúter?",
+   "variantes": [
+    "cambiar la hoja del cúter",
+    "cuchilla rota"
+   ],
+   "respuesta": "En un lugar o recipiente seguro, nunca sueltas en una papelera o bolsa donde alguien pueda cortarse."
+  },
+  {
+   "n": 1168,
+   "pregunta": "Voy a cortar un fleje, ¿qué protección uso?",
+   "variantes": [
+    "cortar flejes de palés",
+    "gafas para cortar flejes"
+   ],
+   "respuesta": "Guantes anticorte y gafas contra impactos, porque el fleje puede saltar."
+  },
+  {
+   "n": 1169,
+   "pregunta": "¿Qué EPI llevo para usar la radial?",
+   "variantes": [
+    "protección con amoladora",
+    "gafas para la radial"
+   ],
+   "respuesta": "Gafas integrales o pantalla facial, guantes, calzado de seguridad, ropa ajustada y, según la tarea, protección auditiva y mascarilla."
+  },
+  {
+   "n": 1170,
+   "pregunta": "¿Puedo quitar la carcasa de la radial?",
+   "variantes": [
+    "radial sin protector",
+    "quitar la protección del disco"
+   ],
+   "respuesta": "No. La carcasa protectora debe estar siempre puesta y bien ajustada."
+  },
+  {
+   "n": 1171,
+   "pregunta": "Se me ha atascado el disco de la radial, ¿qué hago?",
+   "variantes": [
+    "disco bloqueado",
+    "radial atascada"
+   ],
+   "respuesta": "Desconecta la máquina y, cuando el disco esté parado, libéralo. No lo fuerces ni lo frenes con la mano."
+  },
+  {
+   "n": 1172,
+   "pregunta": "¿Puedo usar la radial por encima de los hombros?",
+   "variantes": [
+    "amolar en alto",
+    "radial con una mano"
+   ],
+   "respuesta": "No. Sujétala con las dos manos, desde una posición estable y por debajo de los hombros."
+  },
+  {
+   "n": 1173,
+   "pregunta": "¿Cómo elijo el disco de la radial?",
+   "variantes": [
+    "disco adecuado",
+    "cambiar el disco de la amoladora"
+   ],
+   "respuesta": "Según el material y la tarea, con el diámetro y la velocidad compatibles con la máquina, sin golpes ni grietas y respetando el sentido de giro."
+  },
+  {
+   "n": 1174,
+   "pregunta": "¿Cómo corto con seguridad en la cortadora de fiambre?",
+   "variantes": [
+    "loncheadora",
+    "cortafiambres"
+   ],
+   "respuesta": "Sujeta la pieza en el carro, mueve el carro por su empuñadura y usa el empujador, nunca la mano. No acerques los dedos a la cuchilla."
+  },
+  {
+   "n": 1175,
+   "pregunta": "La pieza es muy pequeña para la cortadora, ¿qué hago?",
+   "variantes": [
+    "apurar el final del embutido",
+    "restos en la loncheadora"
+   ],
+   "respuesta": "Si no puedes sujetarla bien con el empujador y la púa protectora, desecha o aparta ese final. No lo apures con la mano."
+  },
+  {
+   "n": 1176,
+   "pregunta": "¿Puedo cortar hueso o producto congelado en la cortadora?",
+   "variantes": [
+    "cortar congelado en la loncheadora",
+    "hueso en el cortafiambres"
+   ],
+   "respuesta": "No conviene: no cortes hueso ni producto congelado por debajo de -6 ºC, porque puede dañar la cuchilla."
+  },
+  {
+   "n": 1177,
+   "pregunta": "Se ha atascado la cortadora de fiambre, ¿qué hago?",
+   "variantes": [
+    "loncheadora atascada",
+    "producto enganchado"
+   ],
+   "respuesta": "Párala y desenchúfala antes de desatascar. Recuerda que la cuchilla sigue girando unos segundos."
+  },
+  {
+   "n": 1178,
+   "pregunta": "¿Cómo limpio la cuchilla de la cortadora de fiambre?",
+   "variantes": [
+    "limpieza de la loncheadora",
+    "limpiar el disco"
+   ],
+   "respuesta": "Desenchufada, con el regulador de grosor en 0, con guante anticorte y limpiando desde el centro hacia el filo."
+  },
+  {
+   "n": 1179,
+   "pregunta": "¿Cómo quito los restos de la sierra sinfín?",
+   "variantes": [
+    "limpiar la mesa de la sierra",
+    "virutas en la sierra"
+   ],
+   "respuesta": "Con la máquina parada y con cepillo o rasqueta, nunca con la mano, aunque lleves guantes."
+  },
+  {
+   "n": 1180,
+   "pregunta": "La sierra se ha parado sola, ¿qué hago?",
+   "variantes": [
+    "sierra sinfín averiada",
+    "la sierra no arranca"
+   ],
+   "respuesta": "No intentes arrancarla ni repararla: desconéctala, señala que está fuera de servicio y avisa a mantenimiento."
+  },
+  {
+   "n": 1181,
+   "pregunta": "¿Cómo uso la guillotina de papel con seguridad?",
+   "variantes": [
+    "guillotina manual oficina",
+    "cortar papel con guillotina"
+   ],
+   "respuesta": "Sobre una mesa estable, con el protector puesto, los dedos lejos de la cuchilla y sin superar el grosor que indica el fabricante. Déjala cerrada al terminar."
+  },
+  {
+   "n": 1182,
+   "pregunta": "¿Qué distancia dejo con otras personas al usar la desbrozadora o el cortasetos?",
+   "variantes": [
+    "distancia de seguridad jardinería",
+    "alguien se acerca mientras desbrozo"
+   ],
+   "respuesta": "Al menos 15 metros. Si alguien se acerca más, para el motor. Señaliza la zona si hay paso cerca."
+  },
+  {
+   "n": 1183,
+   "pregunta": "¿Qué EPI uso con la desbrozadora?",
+   "variantes": [
+    "desbrozar",
+    "EPIs jardinería desbrozadora"
+   ],
+   "respuesta": "Casco con pantalla facial, protección auditiva, guantes, calzado de seguridad, pantalón largo resistente y arnés para sujetar la máquina."
+  },
+  {
+   "n": 1184,
+   "pregunta": "¿Cómo reposto una máquina de jardinería de gasolina?",
+   "variantes": [
+    "echar gasolina a la desbrozadora",
+    "repostar la motosierra"
+   ],
+   "respuesta": "Con el motor parado y frío, en un sitio ventilado, sin fumar ni llamas cerca, limpiando los derrames y apartándote del punto de repostado antes de arrancar."
+  },
+  {
+   "n": 1185,
+   "pregunta": "¿Qué precauciones tiene la motosierra?",
+   "variantes": [
+    "usar motosierra",
+    "cortar ramas con motosierra"
+   ],
+   "respuesta": "Solo personal formado, con EPI anticorte, casco, pantalla y protección auditiva; con las dos manos, sin pasar de los hombros, sin cortar con la punta y nunca subido a una escalera o árbol."
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "preguntas": [
+  {
+   "n": 1186,
+   "pregunta": "¿Cómo circulo con la carretilla?",
+   "variantes": [
+    "con las horquillas arriba o abajo",
+    "posición de las horquillas al circular",
+    "cómo llevo el mástil"
+   ],
+   "respuesta": "Con las horquillas a unos 15 cm del suelo y el mástil inclinado hacia atrás, tanto cargado como vacío. No circules con la carga elevada: aumenta el riesgo de vuelco."
+  },
+  {
+   "n": 1187,
+   "pregunta": "La carga no me deja ver, ¿cómo circulo?",
+   "variantes": [
+    "no veo por delante con la carretilla",
+    "circular marcha atrás",
+    "carga muy alta en la carretilla"
+   ],
+   "respuesta": "Circula marcha atrás extremando la precaución. En maniobras complicadas pide que alguien te guíe."
+  },
+  {
+   "n": 1188,
+   "pregunta": "¿Cómo llego a un cruce sin visibilidad con la carretilla?",
+   "variantes": [
+    "cruce ciego carretilla",
+    "puerta o esquina sin ver"
+   ],
+   "respuesta": "Reduce la velocidad, toca el claxon y avanza despacio según lo que veas."
+  },
+  {
+   "n": 1189,
+   "pregunta": "¿Puede pasar alguien por debajo de las horquillas elevadas?",
+   "variantes": [
+    "pasar debajo de la carga",
+    "quedarse bajo la carretilla"
+   ],
+   "respuesta": "No. Nadie puede pasar ni quedarse debajo de las horquillas elevadas, ni con carga ni vacías."
+  },
+  {
+   "n": 1190,
+   "pregunta": "¿Qué compruebo antes de cargar o descargar un camión?",
+   "variantes": [
+    "meter la carretilla en un camión",
+    "carga de camiones con carretilla"
+   ],
+   "respuesta": "Que el camión esté bien colocado, frenado y con calzos en las ruedas antes de empezar."
+  },
+  {
+   "n": 1191,
+   "pregunta": "¿Cómo llevo la transpaleta manual?",
+   "variantes": [
+    "tirar o empujar la transpaleta",
+    "usar la traspaleta"
+   ],
+   "respuesta": "Normalmente tirando de ella por la empuñadura, con la palanca en punto neutro, mirando hacia donde vas y por los recorridos fijados. En una pendiente ligera, baja solo si tiene freno y colocándote detrás de la carga."
+  },
+  {
+   "n": 1192,
+   "pregunta": "¿Puedo usar la transpaleta en una rampa?",
+   "variantes": [
+    "transpaleta en pendiente",
+    "bajar una rampa con la traspaleta"
+   ],
+   "respuesta": "Evítalo. No conviene usarla donde hay rampas ni en suelos húmedos o irregulares. Si hay una pendiente ligera, solo con freno, por detrás de la carga y como referencia sin pasar del 5 %."
+  },
+  {
+   "n": 1193,
+   "pregunta": "¿Cómo meto las horquillas en el palé?",
+   "variantes": [
+    "coger un palé con la transpaleta",
+    "levantar el palé con una sola horquilla"
+   ],
+   "respuesta": "Por la parte más estrecha, hasta el fondo y con las dos horquillas centradas. No intentes levantar la carga con una sola horquilla."
+  },
+  {
+   "n": 1194,
+   "pregunta": "¿Puedo usar un extintor de agua en un cuadro eléctrico?",
+   "variantes": [
+    "agua en fuego eléctrico",
+    "apagar un enchufe con agua"
+   ],
+   "respuesta": "No. El agua conduce la electricidad y te puedes electrocutar. Con electricidad se usa CO2, que es lo más adecuado."
+  },
+  {
+   "n": 1195,
+   "pregunta": "¿Qué precaución tengo con el extintor de CO2?",
+   "variantes": [
+    "quemadura con el extintor de nieve carbónica",
+    "usar CO2 en sitio cerrado"
+   ],
+   "respuesta": "Cógelo por la empuñadura de la boquilla, porque sale muy frío y puede quemar. No apuntes a personas y ten cuidado en sitios pequeños y cerrados, porque desplaza el oxígeno."
+  },
+  {
+   "n": 1196,
+   "pregunta": "Se está quemando una batería de litio, ¿qué hago?",
+   "variantes": [
+    "fuego de patinete eléctrico",
+    "incendio de batería de móvil o vehículo eléctrico"
+   ],
+   "respuesta": "Avisa, activa la alarma, aléjate y llama al 112. Las baterías de litio pueden reavivarse y necesitan un agente extintor específico: no lo intentes si no lo tienes y no sabes usarlo."
+  },
+  {
+   "n": 1197,
+   "pregunta": "¿Qué diferencia hay entre una BIE de 25 y una de 45?",
+   "variantes": [
+    "manguera de incendios 25 o 45",
+    "cuántas personas hacen falta para la manguera"
+   ],
+   "respuesta": "La de 25 mm lleva manguera semirrígida y la puede manejar una sola persona sin extenderla entera. La de 45 mm hay que extenderla del todo, tiene mucha fuerza de retroceso y la usan al menos dos personas con formación."
+  },
+  {
+   "n": 1198,
+   "pregunta": "¿Cómo se usa la manguera de incendios?",
+   "variantes": [
+    "pasos para usar una BIE",
+    "cómo abro la boca de incendio"
+   ],
+   "respuesta": "Corta la electricidad de la zona, abre el armario, comprueba que la lanza está cerrada, extiende la manguera, abre la válvula y dirige el agua a la base del fuego barriendo suavemente. En la de 45 mm, uno sujeta la lanza antes de que otro abra el agua. No ataques solo ni si no estás seguro."
+  },
+  {
+   "n": 1199,
+   "pregunta": "¿Cómo meto la carne en la picadora?",
+   "variantes": [
+    "picadora de carne manos",
+    "atascar carne en la tolva"
+   ],
+   "respuesta": "Siempre con el empujador, nunca con la mano: el riesgo es el atrapamiento y la amputación de dedos."
+  },
+  {
+   "n": 1200,
+   "pregunta": "¿Qué riesgos tiene la envasadora al vacío?",
+   "variantes": [
+    "envasadora de campana",
+    "atraparme con la tapa de la envasadora"
+   ],
+   "respuesta": "Sobre todo golpes y atrapamientos con la tapa. Mantén las manos fuera al cerrarla y no anules sus protecciones."
+  },
+  {
+   "n": 1201,
+   "pregunta": "¿Qué riesgo tienen las amasadoras y cúteres?",
+   "variantes": [
+    "limpiar la amasadora",
+    "cúter de embutidos"
+   ],
+   "respuesta": "Golpes y cortes con cuchillas o palas, sobre todo al limpiarlas. No abras ni anules la tapa de seguridad y antes de limpiar para la máquina y déjala sin energía."
+  },
+  {
+   "n": 1202,
+   "pregunta": "¿Tengo que llevar casco en las cámaras con carne colgada?",
+   "variantes": [
+    "canales colgadas en la cámara",
+    "casco en la cámara"
+   ],
+   "respuesta": "Sí, cuando hay piezas colgadas del techo hay que usar casco protector. Comprueba además que cada pieza queda bien enganchada."
+  },
+  {
+   "n": 1203,
+   "pregunta": "¿Cómo puedo evitar que se caiga una pieza del gancho?",
+   "variantes": [
+    "carne colgada en raíl",
+    "gancho en mal estado"
+   ],
+   "respuesta": "Comprueba que queda bien enganchada y que el gancho está en buen estado y afilado. No te coloques debajo y avisa si un gancho o el raíl está dañado."
+  },
+  {
+   "n": 1204,
+   "pregunta": "¿Cómo me lavo y cuido para evitar infecciones al manipular carne?",
+   "variantes": [
+    "higiene para no contagiarme",
+    "riesgo biológico con la carne"
+   ],
+   "respuesta": "Lávate las manos al dejar el puesto y antes de comer, beber o fumar, protege las heridas antes de empezar y no mezcles la ropa de trabajo con la personal."
+  },
+  {
+   "n": 1205,
+   "pregunta": "¿Qué es un trastorno musculoesquelético?",
+   "variantes": [
+    "TME",
+    "lesiones de músculos y tendones por el trabajo"
+   ],
+   "respuesta": "Es una lesión de músculos, tendones, ligamentos o nervios, por ejemplo tendinitis, epicondilitis o túnel carpiano. Suelen venir de cargas, posturas forzadas y movimientos repetitivos. Si tienes molestias, avisa pronto."
+  },
+  {
+   "n": 1206,
+   "pregunta": "¿Sirven los apoyos o reposapiés si trabajo de pie?",
+   "variantes": [
+    "estar de pie todo el día",
+    "apoyamuslos en la línea"
+   ],
+   "respuesta": "Sí. Apoyar un pie y luego el otro en una barra o escalón, o usar un apoyo alto regulable, alivia la carga de estar de pie. Pídelo a tu responsable o a PRL para que lo valoren."
+  },
+  {
+   "n": 1207,
+   "pregunta": "¿Cómo coloco lo que uso para no forzar el cuerpo?",
+   "variantes": [
+    "alcances en la mesa de despiece",
+    "girar la espalda para tirar huesos"
+   ],
+   "respuesta": "Ten lo que más usas delante y cerca, con los codos doblados. No lances huesos o restos lejos ni gires el tronco: acerca el contenedor o usa la tolva."
+  },
+  {
+   "n": 1208,
+   "pregunta": "¿Qué es el marcado CE de una máquina?",
+   "variantes": [
+    "para qué sirve el CE",
+    "la máquina no tiene CE"
+   ],
+   "respuesta": "Es la marca con la que el fabricante declara que la máquina cumple los requisitos europeos de seguridad. Debe venir con declaración de conformidad y manual en español. Tener CE no basta: antes de usarla hay que evaluar sus riesgos."
+  },
+  {
+   "n": 1209,
+   "pregunta": "¿Qué documentación debe traer una máquina nueva?",
+   "variantes": [
+    "manual de la máquina en español",
+    "declaración de conformidad"
+   ],
+   "respuesta": "Marcado CE, declaración CE de conformidad y manual de instrucciones en español."
+  },
+  {
+   "n": 1210,
+   "pregunta": "¿Qué es un robot colaborativo y qué riesgos tiene?",
+   "variantes": [
+    "trabajar al lado de un robot",
+    "cobot"
+   ],
+   "respuesta": "Es un robot pensado para trabajar junto a personas. Puede haber golpes, atrapamientos, ritmos impuestos o estrés. Respeta su zona, no anules sensores ni paradas y úsalo solo si estás formado."
+  },
+  {
+   "n": 1211,
+   "pregunta": "Si teletrabajo, ¿la empresa tiene que cuidar mi seguridad?",
+   "variantes": [
+    "prevención en el teletrabajo",
+    "riesgos trabajando desde casa"
+   ],
+   "respuesta": "Sí, tienes la misma protección que en el centro: evaluación de riesgos, formación, información y vigilancia de la salud."
+  },
+  {
+   "n": 1212,
+   "pregunta": "¿Pueden entrar en mi casa para evaluar mi puesto de teletrabajo?",
+   "variantes": [
+    "visita del técnico a mi domicilio",
+    "evaluación de riesgos en casa"
+   ],
+   "respuesta": "Solo con tu permiso. Si no lo das, la evaluación se puede hacer con la información que tú facilites. Además, solo se evalúa la zona donde trabajas, no el resto de la vivienda."
+  },
+  {
+   "n": 1213,
+   "pregunta": "Si me accidento teletrabajando, ¿es accidente de trabajo?",
+   "variantes": [
+    "caída en casa teletrabajando",
+    "lesión trabajando desde casa"
+   ],
+   "respuesta": "Puede serlo, igual que en el centro, pero hay que acreditar la relación con el trabajo. Avisa enseguida a tu responsable y a PRL y anota hora, lugar y qué estabas haciendo."
+  },
+  {
+   "n": 1214,
+   "pregunta": "¿El teletrabajo es obligatorio?",
+   "variantes": [
+    "me pueden obligar a teletrabajar",
+    "puedo volver a la oficina"
+   ],
+   "respuesta": "No. Es voluntario para las dos partes, se firma un acuerdo por escrito antes de empezar y el paso desde presencial es reversible."
+  },
+  {
+   "n": 1215,
+   "pregunta": "¿Cómo se investigan las causas de un accidente?",
+   "variantes": [
+    "método de los cinco porqués",
+    "buscar la causa raíz"
+   ],
+   "respuesta": "Se reconstruye qué pasó con hechos comprobados y se pregunta «¿por qué?» varias veces (hasta unas cinco) hasta llegar a la causa de fondo. Después se definen medidas, responsable y plazo."
+  },
+  {
+   "n": 1216,
+   "pregunta": "¿La investigación de un accidente busca culpables?",
+   "variantes": [
+    "me van a echar la culpa",
+    "para qué me preguntan tras un accidente"
+   ],
+   "respuesta": "No. Busca causas para que no vuelva a pasar. Cuenta lo que ocurrió con hechos, sin suposiciones; casi siempre hay varias causas."
+  },
+  {
+   "n": 1217,
+   "pregunta": "¿Quién participa en la investigación de un accidente?",
+   "variantes": [
+    "quién investiga el accidente",
+    "testigos del accidente"
+   ],
+   "respuesta": "La persona accidentada, su responsable, los testigos, PRL y, cuando proceda, los delegados de prevención."
+  },
+  {
+   "n": 1218,
+   "pregunta": "¿Qué es un accidente in misión?",
+   "variantes": [
+    "accidente haciendo un recado de la empresa",
+    "accidente en un desplazamiento de trabajo"
+   ],
+   "respuesta": "El que ocurre durante la jornada en un desplazamiento o tarea encargada por la empresa fuera de tu centro. Es distinto del in itinere, que es el de ir o volver del trabajo."
+  },
+  {
+   "n": 1219,
+   "pregunta": "¿Cuánto cuesta un accidente a la empresa?",
+   "variantes": [
+    "costes de la siniestralidad",
+    "por qué importa reducir accidentes"
+   ],
+   "respuesta": "Más de lo que parece: salarios y cotizaciones durante la baja, material dañado, paradas, sustituciones, posibles sanciones, mal clima y pérdida de imagen. Lo principal es el daño a la persona."
+  },
+  {
+   "n": 1220,
+   "pregunta": "Veo un riesgo en mi puesto, ¿estoy obligado a avisar?",
+   "variantes": [
+    "tengo que comunicar peligros",
+    "deber de informar de riesgos"
+   ],
+   "respuesta": "Sí. La ley te pide informar de inmediato a tu superior y a quien lleve la prevención de cualquier situación que, a tu juicio y con motivos razonables, suponga un riesgo."
+  },
+  {
+   "n": 1221,
+   "pregunta": "¿Cómo puedo proponer una mejora de seguridad?",
+   "variantes": [
+    "sugerencia de prevención",
+    "participar en la prevención"
+   ],
+   "respuesta": "En Frimancha coméntalo con tu responsable, con PRL o con los delegados de prevención. Explica el problema, dónde ocurre y qué propones."
+  },
+  {
+   "n": 1222,
+   "pregunta": "¿Qué es la escucha activa?",
+   "variantes": [
+    "cómo escuchar mejor",
+    "mejorar la comunicación"
+   ],
+   "respuesta": "Escuchar para entender: no interrumpir ni juzgar, preguntar lo que no quede claro y resumir con tus palabras para confirmar que lo has entendido."
+  },
+  {
+   "n": 1223,
+   "pregunta": "¿Qué significa ser asertivo?",
+   "variantes": [
+    "decir las cosas sin discutir",
+    "comunicación asertiva"
+   ],
+   "respuesta": "Decir lo que piensas, pides o no aceptas de forma clara y tranquila, respetando a la otra persona, sin agredir ni callarte."
+  },
+  {
+   "n": 1224,
+   "pregunta": "He discutido con un compañero, ¿cómo lo arreglo?",
+   "variantes": [
+    "conflicto en el trabajo",
+    "mal rollo con un compañero"
+   ],
+   "respuesta": "Espera a calmarte y habla a solas: escucha, explica cómo te afecta sin atacar y busca una solución que sirva a los dos. Si no se resuelve, pide ayuda a tu responsable. Si hay agresiones, amenazas o conductas repetidas, comunícalo: puede no ser un simple conflicto."
+  },
+  {
+   "n": 1225,
+   "pregunta": "Un compañero me critica de malas formas, ¿cómo respondo?",
+   "variantes": [
+    "responder a una crítica",
+    "me hablan a gritos"
+   ],
+   "respuesta": "Mantén la calma, pídele que te lo diga sin gritar ni faltar al respeto, comprueba que has entendido lo que dice y reconoce lo que sea cierto. Si se repite o te humilla, comunícalo."
+  }
+ ]
+}

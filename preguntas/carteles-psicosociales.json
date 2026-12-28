@@ -1,0 +1,238 @@
+{
+ "preguntas": [
+  {
+   "n": 1111,
+   "pregunta": "¿Qué son los riesgos psicosociales?",
+   "variantes": [
+    "riesgos psicosociales",
+    "salud mental en el trabajo"
+   ],
+   "respuesta": "Son los riesgos para la salud que pueden venir de cómo se organiza el trabajo, del contenido de la tarea y de las relaciones, como el estrés, la violencia o el desgaste profesional."
+  },
+  {
+   "n": 1112,
+   "pregunta": "¿Qué factores pueden causar riesgos psicosociales?",
+   "variantes": [
+    "causas del estrés laboral",
+    "qué provoca estrés en el trabajo"
+   ],
+   "respuesta": "Entre otros: exceso o defecto de carga, ritmo alto, poca autonomía, funciones poco claras o contradictorias, turnos y descansos mal organizados, mala comunicación y malas relaciones."
+  },
+  {
+   "n": 1113,
+   "pregunta": "¿La empresa está obligada a evaluar los riesgos psicosociales?",
+   "variantes": [
+    "evaluación psicosocial obligatoria",
+    "se evalúa el estrés"
+   ],
+   "respuesta": "Sí. La Ley de Prevención obliga a proteger la salud en todos los aspectos del trabajo, así que estos riesgos se evalúan y se planifican medidas como con los demás."
+  },
+  {
+   "n": 1114,
+   "pregunta": "¿Cómo se evalúan los riesgos psicosociales?",
+   "variantes": [
+    "cuestionario psicosocial",
+    "métodos FPSICO o ISTAS21"
+   ],
+   "respuesta": "Con métodos reconocidos y fiables, como FPSICO (INSST) o ISTAS21/CoPsoQ, mediante cuestionarios y, si conviene, entrevistas o grupos de discusión, con participación de los trabajadores."
+  },
+  {
+   "n": 1115,
+   "pregunta": "¿Las encuestas psicosociales son anónimas?",
+   "variantes": [
+    "confidencialidad cuestionario de estrés",
+    "pueden saber lo que contesto"
+   ],
+   "respuesta": "Debe protegerse tu intimidad. Pueden ser anónimas y, si no lo son, hace falta tu autorización y garantizar la confidencialidad de los datos."
+  },
+  {
+   "n": 1116,
+   "pregunta": "¿Qué es el burnout o síndrome de estar quemado?",
+   "variantes": [
+    "estoy quemado del trabajo",
+    "desgaste profesional"
+   ],
+   "respuesta": "Es un estrés laboral crónico que acaba en agotamiento emocional, trato distante o negativo y sensación de poca realización. Si te reconoces, coméntalo con PRL o en tu reconocimiento médico."
+  },
+  {
+   "n": 1117,
+   "pregunta": "¿Qué síntomas puede causar el estrés laboral?",
+   "variantes": [
+    "efectos del estrés",
+    "consecuencias de los riesgos psicosociales"
+   ],
+   "respuesta": "Puede dar dolor de cabeza, contracturas, molestias digestivas, ansiedad, insomnio, irritabilidad o falta de concentración, y aumenta el riesgo de accidentes. Si persiste, consulta al médico."
+  },
+  {
+   "n": 1118,
+   "pregunta": "¿Cuál es la postura correcta frente al ordenador?",
+   "variantes": [
+    "cómo sentarme bien en la oficina",
+    "higiene postural oficina"
+   ],
+   "respuesta": "Cabeza recta y hombros relajados, codos pegados al cuerpo y a 90º o algo más, muñecas rectas y apoyadas, caderas y rodillas a 90º o algo más y pies en el suelo o en un reposapiés."
+  },
+  {
+   "n": 1119,
+   "pregunta": "¿Cuánto espacio dejo entre el teclado y el borde de la mesa?",
+   "variantes": [
+    "distancia del teclado",
+    "apoyar las muñecas en la mesa"
+   ],
+   "respuesta": "Deja al menos 10 cm delante del teclado para apoyar manos y antebrazos."
+  },
+  {
+   "n": 1120,
+   "pregunta": "¿Qué ejercicios puedo hacer para manos, muñecas y brazos con el ordenador?",
+   "variantes": [
+    "estiramientos de muñeca",
+    "ejercicios de relajación de manos"
+   ],
+   "respuesta": "Estira los dedos y la muñeca con ayuda de la otra mano (2 series de 30 segundos) y haz círculos o giros suaves de muñecas y manos (1 serie de 15 repeticiones). Para si te duele."
+  },
+  {
+   "n": 1121,
+   "pregunta": "¿Qué ejercicios puedo hacer para cuello y espalda en la oficina?",
+   "variantes": [
+    "estiramientos de cuello",
+    "pausas activas de espalda"
+   ],
+   "respuesta": "Gira suavemente el cuello, sube los hombros, junta los omóplatos con las manos en la nuca, estira los brazos hacia arriba y gira o inclina el tronco sentado, manteniendo unos segundos sin forzar."
+  },
+  {
+   "n": 1122,
+   "pregunta": "¿Cada cuánto conviene hacer pausas activas en la oficina?",
+   "variantes": [
+    "pausas activas",
+    "sedentarismo en el trabajo"
+   ],
+   "respuesta": "Se recomienda hacerlas 3 o 4 veces al día para evitar el sedentarismo, además de cambiar de postura a menudo."
+  },
+  {
+   "n": 1123,
+   "pregunta": "Se me está quemando la ropa, ¿qué hago?",
+   "variantes": [
+    "se incendia la ropa",
+    "ropa ardiendo de un compañero"
+   ],
+   "respuesta": "No corras: tírate al suelo y rueda. Si es otra persona, cúbrela con una manta o prenda que apague las llamas y avisa a emergencias (112)."
+  },
+  {
+   "n": 1124,
+   "pregunta": "Hay humo y tengo que salir, ¿cómo lo hago?",
+   "variantes": [
+    "evacuar con humo",
+    "cómo salir si hay mucho humo"
+   ],
+   "respuesta": "Avanza agachado, donde hay menos humo, y cúbrete nariz y boca con un trapo húmedo."
+  },
+  {
+   "n": 1125,
+   "pregunta": "El fuego no me deja salir, ¿qué hago?",
+   "variantes": [
+    "atrapado en un incendio",
+    "no puedo evacuar"
+   ],
+   "respuesta": "Cierra la puerta y tapa la rendija de abajo con trapos húmedos, avisa al 112 diciendo dónde estás y hazte ver por una ventana."
+  },
+  {
+   "n": 1126,
+   "pregunta": "¿Qué datos tengo que dar en una intoxicación?",
+   "variantes": [
+    "información para toxicología",
+    "llamar por una intoxicación"
+   ],
+   "respuesta": "Quién es (edad, peso, enfermedades), qué producto (etiqueta o ficha de seguridad), cuánto, cuándo y cómo ha ocurrido. Teléfono de Información Toxicológica: 915 620 420 (24 h)."
+  },
+  {
+   "n": 1127,
+   "pregunta": "¿Provoco el vómito si alguien ha tragado un producto?",
+   "variantes": [
+    "vomitar tras intoxicación",
+    "ha bebido un químico"
+   ],
+   "respuesta": "No, salvo que lo indique Toxicología o un sanitario. Llama al 112 o al 915 620 420 y vigila su respiración. Si vomita, despeja las vías respiratorias."
+  },
+  {
+   "n": 1128,
+   "pregunta": "¿Espero a que haya síntomas para pedir ayuda por una intoxicación?",
+   "variantes": [
+    "no tiene síntomas pero ha inhalado",
+    "síntomas tardíos"
+   ],
+   "respuesta": "No. Los síntomas pueden tardar en aparecer: ante la sospecha, pide ayuda médica de inmediato (112 o 915 620 420)."
+  },
+  {
+   "n": 1129,
+   "pregunta": "¿Qué es el protocolo PAS?",
+   "variantes": [
+    "proteger avisar socorrer",
+    "primeros pasos en un accidente"
+   ],
+   "respuesta": "Son los pasos ante un accidente, por este orden: Proteger (que no se agrave ni haya más heridos), Avisar (emergencias de la empresa y 112) y Socorrer."
+  },
+  {
+   "n": 1130,
+   "pregunta": "Un compañero está enganchado a la electricidad, ¿qué hago?",
+   "variantes": [
+    "contacto eléctrico",
+    "persona electrocutada"
+   ],
+   "respuesta": "No le toques mientras siga en contacto: corta la corriente primero. Después avisa al 112 y a emergencias de la empresa."
+  },
+  {
+   "n": 1131,
+   "pregunta": "¿Puedo dar agua o una pastilla a un accidentado?",
+   "variantes": [
+    "dar de beber a un herido",
+    "medicar a un accidentado"
+   ],
+   "respuesta": "No. No le des comida, bebida ni medicamentos. Abrígalo y acompáñalo hasta que llegue la ayuda."
+  },
+  {
+   "n": 1132,
+   "pregunta": "Hay varios heridos, ¿a quién atiendo primero?",
+   "variantes": [
+    "varios accidentados",
+    "prioridad de atención"
+   ],
+   "respuesta": "A los más graves. No muevas a los heridos salvo que sea necesario para protegerlos, comprobar la respiración o hacer RCP."
+  },
+  {
+   "n": 1133,
+   "pregunta": "He tenido un accidente de tráfico, ¿cómo señalizo?",
+   "variantes": [
+    "baliza V16",
+    "accidente con el coche de trabajo"
+   ],
+   "respuesta": "Ponte el chaleco reflectante, coloca la baliza V16 en la parte más alta y plana del vehículo y avisa al 112."
+  },
+  {
+   "n": 1134,
+   "pregunta": "¿Cuáles son los accidentes más comunes con carretillas?",
+   "variantes": [
+    "peligros de la carretilla elevadora",
+    "riesgos de las carretillas"
+   ],
+   "respuesta": "Atropellos, vuelcos, caídas desde las horquillas, caída de la carga y atrapamientos entre la carretilla y una pared u objeto."
+  },
+  {
+   "n": 1135,
+   "pregunta": "¿Puedo subir o bajar bordillos con la carretilla?",
+   "variantes": [
+    "circular por terreno irregular",
+    "desniveles con carretilla"
+   ],
+   "respuesta": "Evítalo: no subas ni bajes bordillos o desniveles y no circules por terreno irregular, porque puede volcar."
+  },
+  {
+   "n": 1136,
+   "pregunta": "¿Qué hago al terminar de usar la carretilla?",
+   "variantes": [
+    "aparcar la carretilla",
+    "dejar la llave puesta"
+   ],
+   "respuesta": "Estaciónala en el lugar previsto, sin tapar pasos, salidas ni equipos de emergencia. Apoya las horquillas en el suelo, pon el freno de estacionamiento, para el motor y retira la llave para que no la use nadie sin autorización."
+  }
+ ]
+}

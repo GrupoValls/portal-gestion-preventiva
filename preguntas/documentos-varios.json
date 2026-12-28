@@ -1,0 +1,184 @@
+{
+ "preguntas": [
+  {
+   "n": 1226,
+   "pregunta": "¿Qué compruebo antes de usar un martillo?",
+   "variantes": [
+    "mango del martillo suelto",
+    "rebabas en el martillo"
+   ],
+   "respuesta": "Que el mango esté limpio, sin grietas y bien encajado en la cabeza, y que la cabeza no tenga rebabas, porque pueden saltar a los ojos. Si está mal, retíralo."
+  },
+  {
+   "n": 1227,
+   "pregunta": "¿Cómo uso bien una llave para tuercas?",
+   "variantes": [
+    "llave inglesa",
+    "alargar la llave con un tubo"
+   ],
+   "respuesta": "Que ajuste bien al tornillo y vaya perpendicular a él. Mejor tirar que empujar, y no la alargues con tubos ni con otra llave."
+  },
+  {
+   "n": 1228,
+   "pregunta": "¿Qué precauciones tengo con el destornillador?",
+   "variantes": [
+    "usar el destornillador como palanca",
+    "atornillar con la pieza en la mano"
+   ],
+   "respuesta": "Usa el tipo adecuado al tornillo y con el mango en buen estado. Apoya la pieza en una base firme, no en la palma de la mano, y no lo uses como palanca ni como cincel."
+  },
+  {
+   "n": 1229,
+   "pregunta": "¿Cómo uso un cincel o cortafríos?",
+   "variantes": [
+    "golpear con cincel",
+    "gafas para picar"
+   ],
+   "respuesta": "Con el filo en buen estado, gafas de seguridad y la vista en el filo. Usa protector de mano y pon pantallas si pueden saltar fragmentos hacia otras personas."
+  },
+  {
+   "n": 1230,
+   "pregunta": "¿Puedo usar una lima sin mango o para hacer palanca?",
+   "variantes": [
+    "lima rota",
+    "golpear con una lima"
+   ],
+   "respuesta": "No. La lima debe llevar su mango bien ajustado, y es frágil: si golpeas o haces palanca con ella puede romperse y saltar trozos."
+  },
+  {
+   "n": 1231,
+   "pregunta": "¿Qué precauciones tengo con un hacha?",
+   "variantes": [
+    "usar el hacha",
+    "transportar un hacha"
+   ],
+   "respuesta": "Comprueba que la cabeza está bien sujeta y el filo en buen estado, ten espacio despejado alrededor, transpórtala con funda y déjala donde no pueda dañar a nadie."
+  },
+  {
+   "n": 1232,
+   "pregunta": "¿Qué es la carga mental del trabajo?",
+   "variantes": [
+    "mucho esfuerzo de concentración",
+    "estoy saturado en el trabajo"
+   ],
+   "respuesta": "Es el esfuerzo mental que te exige el trabajo: atención, ritmo, información. Si supera lo que puedes dar, aparece fatiga mental. Si te pasa de forma habitual, coméntalo con tu responsable o con PRL."
+  },
+  {
+   "n": 1233,
+   "pregunta": "¿Cómo sé si tengo fatiga mental?",
+   "variantes": [
+    "cansancio mental",
+    "me cuesta concentrarme"
+   ],
+   "respuesta": "Puede notarse en menos atención, más errores, lentitud o desmotivación. Si no se quita descansando, o aparecen irritabilidad, problemas de sueño o mareos, consulta con el médico y avisa a PRL."
+  },
+  {
+   "n": 1234,
+   "pregunta": "¿Qué es el tecnoestrés?",
+   "variantes": [
+    "estrés por el ordenador y el móvil",
+    "agobio por las nuevas tecnologías"
+   ],
+   "respuesta": "Es el estrés ligado al uso de la tecnología: ansiedad ante ella, fatiga por exceso de información o necesidad de estar siempre conectado. Coméntalo con PRL si te afecta."
+  },
+  {
+   "n": 1235,
+   "pregunta": "¿Qué síntomas da el tecnoestrés?",
+   "variantes": [
+    "cómo sé si tengo tecnoestrés",
+    "no puedo desconectar del móvil"
+   ],
+   "respuesta": "Cansancio mental, ansiedad, irritabilidad, falta de concentración, problemas de sueño o digestivos y dolores de cuello o espalda. Si persisten, consulta con el médico y avisa a PRL."
+  },
+  {
+   "n": 1236,
+   "pregunta": "¿Cómo se previene el tecnoestrés?",
+   "variantes": [
+    "evitar estar siempre conectado",
+    "me cuesta adaptarme a un programa nuevo"
+   ],
+   "respuesta": "Respeta tu horario y la desconexión digital, haz pausas, pide formación o ayuda cuando haya herramientas nuevas y propón mejoras si algo te complica el trabajo."
+  },
+  {
+   "n": 1237,
+   "pregunta": "¿Por qué es tan importante el orden y la limpieza?",
+   "variantes": [
+    "orden en el puesto",
+    "accidentes por desorden"
+   ],
+   "respuesta": "Porque muchos golpes, caídas y cortes vienen del desorden. Cada cosa en su sitio, retira lo que no sirve y limpia los derrames en cuanto los veas."
+  },
+  {
+   "n": 1238,
+   "pregunta": "Hay aceite o grasa en el suelo, ¿qué hago?",
+   "variantes": [
+    "suelo manchado de grasa",
+    "charco en la zona de paso"
+   ],
+   "respuesta": "Límpialo o sécalo cuanto antes, o avisa y señaliza la zona mientras tanto. Si es por una fuga o gotera, avisa a mantenimiento."
+  },
+  {
+   "n": 1239,
+   "pregunta": "¿Dónde dejo los materiales para que no estorben?",
+   "variantes": [
+    "cajas en el pasillo",
+    "obstruir la salida de emergencia"
+   ],
+   "respuesta": "En los lugares previstos. No apiles en zonas de paso ni de trabajo, y nunca tapes pasillos, escaleras, puertas o salidas de emergencia."
+  },
+  {
+   "n": 1240,
+   "pregunta": "¿Qué significa integrar la prevención en la empresa?",
+   "variantes": [
+    "quién es responsable de la prevención",
+    "la prevención es solo cosa de PRL"
+   ],
+   "respuesta": "Que la seguridad forma parte de cada tarea y de cada decisión, en todos los niveles: no es solo cosa de PRL. Cada persona cumple y vela por la prevención en sus funciones."
+  },
+  {
+   "n": 1241,
+   "pregunta": "¿Qué categorías de EPI hay?",
+   "variantes": [
+    "EPI categoría 3",
+    "diferencia entre categorías de EPI"
+   ],
+   "respuesta": "Categoría I: riesgos mínimos. Categoría III: riesgos muy graves o mortales. Categoría II: el resto. En los de categoría III, junto al marcado CE aparece un número de cuatro cifras."
+  },
+  {
+   "n": 1242,
+   "pregunta": "¿Tengo que revisar el EPI antes de usarlo?",
+   "variantes": [
+    "EPI roto o caducado",
+    "usar un EPI en mal estado"
+   ],
+   "respuesta": "Sí. Uno roto, caducado o modificado no te protege. Si ves algún defecto, avisa y pide la reposición."
+  },
+  {
+   "n": 1243,
+   "pregunta": "Si ya llevo EPI, ¿hacen falta otras medidas?",
+   "variantes": [
+    "el EPI sustituye a las protecciones",
+    "trabajar solo con EPI"
+   ],
+   "respuesta": "Sí. El EPI complementa las protecciones colectivas y los procedimientos, no los sustituye. No quites una protección porque lleves EPI."
+  },
+  {
+   "n": 1244,
+   "pregunta": "Soy de Randstad y he tenido un accidente, ¿qué hago?",
+   "variantes": [
+    "accidente trabajador Randstad",
+    "mutua de Randstad"
+   ],
+   "respuesta": "Avisa enseguida a tu responsable en el centro y a tu oficina de Randstad, que te dará el volante para la mutua. Randstad indica Mutua Universal, 900 203 203, también para urgencias de noche y fines de semana. Si es grave, llama al 112."
+  },
+  {
+   "n": 1245,
+   "pregunta": "Soy de Randstad, ¿en qué plazo entrego el parte de baja o de alta?",
+   "variantes": [
+    "entregar la baja a Randstad",
+    "parte de confirmación ETT"
+   ],
+   "respuesta": "Según Randstad, el parte de baja y los de confirmación en un máximo de 48 horas desde que se expiden, y el alta en las 24 horas siguientes."
+  }
+ ]
+}

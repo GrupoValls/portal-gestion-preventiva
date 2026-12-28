@@ -1,0 +1,282 @@
+{
+ "preguntas": [
+  {
+   "n": 1246,
+   "pregunta": "¿A qué centro voy si me accidento en Fuerteventura?",
+   "variantes": [
+    "mutua en Fuerteventura",
+    "Umivale Fuerteventura"
+   ],
+   "respuesta": "Hospital Parque Fuerteventura, C/ León y Castillo 48 (928 851 500), 24 h. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112."
+  },
+  {
+   "n": 1247,
+   "pregunta": "¿A qué centro voy si me accidento en La Palma?",
+   "variantes": [
+    "mutua en La Palma",
+    "Umivale Santa Cruz de la Palma"
+   ],
+   "respuesta": "Centro Médico Tinabana, Av. El Puente 48, Santa Cruz de La Palma (922 410 202), lunes a viernes de 8:30 a 20:30 h y sábados de 8:30 a 13 h. Fuera de ese horario llama a Umivale (900 365 012). Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112."
+  },
+  {
+   "n": 1248,
+   "pregunta": "¿Dónde está la oficina de Umivale en Tenerife para gestiones?",
+   "variantes": [
+    "centro administrativo Umivale",
+    "papeles de la mutua en Santa Cruz"
+   ],
+   "respuesta": "Av. Tres de Mayo 24, Santa Cruz (922 595 453), lunes a viernes de 8 a 15 h. Es un centro administrativo: para curas ve al centro asistencial que corresponda."
+  },
+  {
+   "n": 1249,
+   "pregunta": "Soy de ETT, ¿cuál es la mutua de mi empresa?",
+   "variantes": [
+    "mutua de Synergie, Adecco o Randstad",
+    "qué mutua tiene mi ETT"
+   ],
+   "respuesta": "Synergie: MAC. Adecco: Fremap. Randstad: Mutua Universal. Si eres de otra ETT, pregúntale a tu ETT. No vayas a Umivale."
+  },
+  {
+   "n": 1250,
+   "pregunta": "Soy de Synergie y me he accidentado, ¿a dónde voy?",
+   "variantes": [
+    "mutua MAC",
+    "accidente Synergie",
+    "centro MAC"
+   ],
+   "respuesta": "Si eres de Synergie, tu mutua es MAC. Llama al 900 230 001 para que te indiquen el centro. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+   "porCentro": {
+    "MONTESANO": "Si eres de Synergie, tu mutua es MAC. Centro MAC, Av. Reyes Católicos 33, Santa Cruz (900 230 001), de lunes a viernes. Fuera de horario, Hospital San Juan de Dios, Ctra. General Santa Cruz-La Laguna 53 (922 645 511), 24 h. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "ORTIGAL": "Si eres de Synergie, tu mutua es MAC. Centro MAC, Av. Reyes Católicos 33, Santa Cruz (900 230 001), de lunes a viernes. Fuera de horario, Hospital San Juan de Dios, Ctra. General Santa Cruz-La Laguna 53 (922 645 511), 24 h. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "GRANCANARIA": "Si eres de Synergie, tu mutua es MAC. Llama al 900 230 001 para que te indiquen el centro en Gran Canaria; fuera de horario, al centro concertado o de salud pública que te digan. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "LANZAROTE": "Si eres de Synergie, tu mutua es MAC. Centro MAC, C/ Rambla Medular 81, local 1, Arrecife (900 230 001), lunes a viernes de 8 a 15 h. Fuera de horario llama al 900 230 001 o ve a un centro de salud pública. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112."
+   }
+  },
+  {
+   "n": 1251,
+   "pregunta": "Soy de Adecco y me he accidentado, ¿a dónde voy?",
+   "variantes": [
+    "mutua Fremap",
+    "accidente Adecco",
+    "taxi Fremap"
+   ],
+   "respuesta": "Si eres de Adecco, tu mutua es Fremap. Llama a Fremap (900 61 00 61) para que te indiquen el centro. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+   "porCentro": {
+    "MONTESANO": "Si eres de Adecco, tu mutua es Fremap. Fremap Santa Cruz, C/ José Zárate y Penichet s/n (922 278 704); La Laguna, C/ Nava y Grimón 72 (922 261 284); Los Cristianos, Av. Juan Carlos I 2 (922 751 956). De 8 a 20 h; fuera de ese horario, urgencias del Servicio Canario de la Salud o Hospital Quirón. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "ORTIGAL": "Si eres de Adecco, tu mutua es Fremap. Fremap Santa Cruz, C/ José Zárate y Penichet s/n (922 278 704); La Laguna, C/ Nava y Grimón 72 (922 261 284); Los Cristianos, Av. Juan Carlos I 2 (922 751 956). De 8 a 20 h; fuera de ese horario, urgencias del Servicio Canario de la Salud o Hospital Quirón. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "GRANCANARIA": "Si eres de Adecco, tu mutua es Fremap. Llama a Fremap (900 61 00 61) para que te indiquen el centro en Gran Canaria. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "LANZAROTE": "Si eres de Adecco, tu mutua es Fremap. Fremap Arrecife, C/ Aniagua esquina Usaje s/n (928 804 000), lunes a jueves de 8 a 18 h y viernes de 8 a 15 h. En festivos o urgencias, 900 61 00 61. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112."
+   }
+  },
+  {
+   "n": 1252,
+   "pregunta": "Soy de Randstad, ¿a qué centro de Mutua Universal voy?",
+   "variantes": [
+    "centro Mutua Universal",
+    "mutua Randstad dirección"
+   ],
+   "respuesta": "Si eres de Randstad, tu mutua es Mutua Universal. Llama al 900 203 203 para que te indiquen el centro. Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+   "porCentro": {
+    "MONTESANO": "Si eres de Randstad, tu mutua es Mutua Universal. Mutua Universal, carretera Santa Cruz-La Laguna, km 1, Santa Cruz (900 203 203). Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "ORTIGAL": "Si eres de Randstad, tu mutua es Mutua Universal. Mutua Universal, carretera Santa Cruz-La Laguna, km 1, Santa Cruz (900 203 203). Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "GRANCANARIA": "Si eres de Randstad, tu mutua es Mutua Universal. Mutua Universal en Las Palmas: C/ León y Castillo 222 (928 242 526) o C/ Juan Rejón 67 (928 010 400). Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112.",
+    "LANZAROTE": "Si eres de Randstad, tu mutua es Mutua Universal. En Lanzarote ve primero a Clínica Jorgani, C.C. Calipso, Av. de las Islas Canarias 5, Costa Teguise (928 346 868) y después a Mutua Universal, C/ Triana 31, Arrecife (928 801 093). Antes avisa a tu responsable y rellena el Reporte; si es grave, llama al 112."
+   }
+  },
+  {
+   "n": 1253,
+   "pregunta": "¿Qué obligaciones de prevención tengo en mi puesto?",
+   "variantes": [
+    "responsabilidades en PRL de mi puesto",
+    "qué me toca en seguridad"
+   ],
+   "respuesta": "En Frimancha, cumple las normas y procedimientos, usa bien los equipos y tus EPIs, avisa de cualquier riesgo, incidente o accidente y coopera en la prevención."
+  },
+  {
+   "n": 1254,
+   "pregunta": "Tengo gente a mi cargo, ¿qué responsabilidad tengo en prevención?",
+   "variantes": [
+    "soy encargado",
+    "obligaciones de un responsable en PRL"
+   ],
+   "respuesta": "En Frimancha, además de cumplir tú las normas, vigila que tu equipo las cumpla y use sus EPIs, y avisa a PRL de riesgos, incidentes y accidentes."
+  },
+  {
+   "n": 1255,
+   "pregunta": "¿Qué EPIs necesito en expediciones?",
+   "variantes": [
+    "EPI operario de expediciones",
+    "qué me pongo en el muelle"
+   ],
+   "respuesta": "En Frimancha, guantes mecánicos, de frío y de vinilo o nitrilo, gorro y braga polar, calzado de seguridad, ropa de frío y, para congelación, parka y botas altas de congelación."
+  },
+  {
+   "n": 1256,
+   "pregunta": "¿Qué EPIs necesita un camarista?",
+   "variantes": [
+    "EPI operario de cámaras",
+    "qué me pongo de camarista"
+   ],
+   "respuesta": "En Frimancha, guantes mecánicos, de frío y de vinilo o nitrilo, gorro y braga polar, calzado de seguridad, ropa de frío, parka y botas altas de congelación."
+  },
+  {
+   "n": 1257,
+   "pregunta": "¿Qué EPIs necesito en mantenimiento?",
+   "variantes": [
+    "EPI técnico de mantenimiento",
+    "equipo para soldar o subir en altura"
+   ],
+   "respuesta": "En Frimancha, según la tarea: ropa de mantenimiento, calzado de seguridad, guantes mecánicos, gafas o pantalla, FFP2, equipo de soldador, arnés con línea de anclaje y casco con barbuquejo, y ropa de frío para las cámaras."
+  },
+  {
+   "n": 1258,
+   "pregunta": "¿Qué EPIs necesita un carnicero de producción?",
+   "variantes": [
+    "EPI despiece",
+    "EPI sala de corte"
+   ],
+   "respuesta": "En Frimancha, guante anticorte y de malla, delantal de malla y de plástico, guantes de vinilo o nitrilo, calzado de seguridad, ropa de frío, gorro y braga polar, protección auditiva y gafas en la limpieza."
+  },
+  {
+   "n": 1259,
+   "pregunta": "¿Qué EPIs necesita un carnicero de tienda?",
+   "variantes": [
+    "EPI dependiente de carnicería",
+    "qué me pongo en el mostrador de carne"
+   ],
+   "respuesta": "En Frimancha, guante anticorte y de malla, delantal plástico, guantes de vinilo o nitrilo, calzado de seguridad o bota de agua, ropa de trabajo, gorro, braga polar, protección auditiva y gafas en la limpieza."
+  },
+  {
+   "n": 1260,
+   "pregunta": "¿Qué EPIs necesita un charcutero?",
+   "variantes": [
+    "EPI charcutería",
+    "qué me pongo en charcutería"
+   ],
+   "respuesta": "En Frimancha, ropa de trabajo, gorro, calzado de seguridad, guantes de vinilo o nitrilo y guante anticorte para cuchillos y para manejar o limpiar la cuchilla del cortafiambres."
+  },
+  {
+   "n": 1261,
+   "pregunta": "¿Qué EPIs necesita un cortador de jamón?",
+   "variantes": [
+    "EPI jamonero",
+    "guante para cortar jamón"
+   ],
+   "respuesta": "En Frimancha, guante anticorte y de malla, delantal de malla y de plástico, guantes de vinilo o nitrilo, calzado de seguridad, ropa de frío, gorro y braga polar y protección auditiva."
+  },
+  {
+   "n": 1262,
+   "pregunta": "¿Qué EPIs necesita una cajera?",
+   "variantes": [
+    "EPI cajera",
+    "qué me pongo en caja"
+   ],
+   "respuesta": "En Frimancha, ropa de trabajo y calzado de seguridad."
+  },
+  {
+   "n": 1263,
+   "pregunta": "¿Qué EPIs necesita un reponedor?",
+   "variantes": [
+    "EPI reposición",
+    "qué me pongo para reponer"
+   ],
+   "respuesta": "En Frimancha, calzado de seguridad, guantes mecánicos, ropa de trabajo y guantes de frío para entrar en las cámaras."
+  },
+  {
+   "n": 1264,
+   "pregunta": "¿Qué EPIs necesito en limpieza e higienización?",
+   "variantes": [
+    "EPI higienización",
+    "qué me pongo para limpiar"
+   ],
+   "respuesta": "En Frimancha, ropa de trabajo, gorro, braga o protección térmica, botas de agua de seguridad, guantes resistentes a químicos, gafas antisalpicaduras, protección auditiva y, según el producto, pantalla facial o mascarilla.",
+   "porCentro": {
+    "MONTESANO": "En Frimancha, ropa de trabajo, gorro, braga o protección térmica, botas de agua de seguridad, guantes resistentes a químicos, gafas antisalpicaduras, protección auditiva y, según el producto, pantalla facial o mascarilla.",
+    "ORTIGAL": "En Frimancha, mono impermeable o vadeador, botas de agua de seguridad, guantes resistentes a químicos, gafas antisalpicaduras, pantalla facial con corrosivos o agua a presión, protección auditiva, gorro y braga térmica, y mascarilla si la pide la evaluación o la ficha del producto.",
+    "GRANCANARIA": "En Frimancha, ropa de trabajo, gorro, braga o protección térmica, botas de agua de seguridad, guantes resistentes a químicos, gafas antisalpicaduras, protección auditiva y, según el producto, pantalla facial o mascarilla.",
+    "LANZAROTE": "En Frimancha, ropa de trabajo, gorro, braga o protección térmica, botas de agua de seguridad, guantes resistentes a químicos, gafas antisalpicaduras, protección auditiva y, según el producto, pantalla facial o mascarilla."
+   }
+  },
+  {
+   "n": 1265,
+   "pregunta": "¿Necesito EPIs en administración o como comercial?",
+   "variantes": [
+    "EPI oficina",
+    "EPI comercial"
+   ],
+   "respuesta": "En Frimancha, no se usan EPIs de forma habitual en oficina ni como comercial. Si vas a una zona productiva, ponte los que exija esa zona."
+  },
+  {
+   "n": 1266,
+   "pregunta": "Soy técnico de PRL o de calidad, ¿qué EPIs uso en las visitas?",
+   "variantes": [
+    "EPI técnico de calidad",
+    "EPI para inspeccionar la nave"
+   ],
+   "respuesta": "En Frimancha, en oficina no se necesitan; en visitas e inspecciones, los que correspondan a los riesgos de cada zona, como calzado de seguridad y ropa de trabajo."
+  },
+  {
+   "n": 1267,
+   "pregunta": "¿Qué EPIs necesita el personal polivalente?",
+   "variantes": [
+    "hago de todo, qué me pongo",
+    "EPI polivalente"
+   ],
+   "respuesta": "En Frimancha, ropa de trabajo y calzado de seguridad, y según la tarea guantes mecánicos, de vinilo o nitrilo, anticorte o de malla, delantal, protección auditiva y gafas."
+  },
+  {
+   "n": 1268,
+   "pregunta": "Soy polivalente, ¿me pueden mandar a cualquier tarea?",
+   "variantes": [
+    "hacer tareas de otro puesto",
+    "me ponen a cortar sin formación"
+   ],
+   "respuesta": "En Frimancha, solo a las tareas para las que tengas formación e información y, cuando haga falta, autorización. Si no la tienes, díselo a tu responsable o a PRL antes de empezar."
+  },
+  {
+   "n": 1269,
+   "pregunta": "¿Qué riesgos tiene el puesto de expediciones?",
+   "variantes": [
+    "riesgos en el muelle",
+    "peligros de expediciones"
+   ],
+   "respuesta": "En Frimancha, frío, golpes, atropellos o atrapamientos con carretillas y transpaletas, manipulación de cargas y movimientos repetitivos. Las carretillas solo con formación y autorización."
+  },
+  {
+   "n": 1270,
+   "pregunta": "¿Qué riesgos tiene el puesto de carnicero?",
+   "variantes": [
+    "riesgos en despiece",
+    "peligros de la sierra y cuchillos"
+   ],
+   "respuesta": "En Frimancha, cortes y atrapamientos, frío, ruido de la sierra, movimientos repetitivos, posturas forzadas y manipulación de cargas."
+  },
+  {
+   "n": 1271,
+   "pregunta": "¿Qué riesgos tiene el puesto de limpieza e higienización?",
+   "variantes": [
+    "peligros al limpiar",
+    "riesgos de higienización"
+   ],
+   "respuesta": "En Frimancha, productos químicos, resbalones por suelos mojados, frío y humedad, posturas forzadas, movimientos repetitivos y, a veces, ruido."
+  },
+  {
+   "n": 1272,
+   "pregunta": "¿Qué riesgos tiene el trabajo de oficina?",
+   "variantes": [
+    "riesgos en administración",
+    "peligros de estar sentado"
+   ],
+   "respuesta": "En Frimancha, sobre todo posturas estáticas, movimientos repetitivos con teclado y ratón, pantallas y carga mental."
+  },
+  {
+   "n": 1273,
+   "pregunta": "¿Qué riesgos tiene un comercial?",
+   "variantes": [
+    "riesgos en las visitas a clientes",
+    "peligros del comercial"
+   ],
+   "respuesta": "En Frimancha, la conducción es el principal, además de la presión por objetivos, el trato con clientes, las pantallas y el manejo puntual de cargas."
+  }
+ ]
+}

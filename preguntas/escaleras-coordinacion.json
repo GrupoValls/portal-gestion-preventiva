@@ -1,0 +1,202 @@
+{
+ "preguntas": [
+  {
+   "n": 1137,
+   "pregunta": "Tengo que dejar la carretilla en una pendiente, ¿qué hago?",
+   "variantes": [
+    "aparcar en rampa",
+    "calzos en la carretilla"
+   ],
+   "respuesta": "Solo de forma excepcional: pon el freno de estacionamiento, para el motor, retira la llave y coloca calzos en las ruedas."
+  },
+  {
+   "n": 1138,
+   "pregunta": "¿Qué medidas tiene que cumplir una escalera fija?",
+   "variantes": [
+    "anchura de una escalera",
+    "medidas de los peldaños"
+   ],
+   "respuesta": "Con carácter general, 1 metro de ancho (55 cm si es de servicio), huella de 23 a 36 cm y contrahuella de 13 a 20 cm, todos los peldaños iguales y un descanso como máximo cada 3,7 metros de altura."
+  },
+  {
+   "n": 1139,
+   "pregunta": "¿Cómo subo y bajo las escaleras con seguridad?",
+   "variantes": [
+    "normas para usar escaleras",
+    "caídas en las escaleras"
+   ],
+   "respuesta": "Sin prisas ni saltar peldaños, cogido al pasamanos, mirando en el sentido de la marcha y sin usar el móvil. Usa calzado cerrado y antideslizante."
+  },
+  {
+   "n": 1140,
+   "pregunta": "¿Puedo dejar cajas o material en las escaleras?",
+   "variantes": [
+    "almacenar en la escalera",
+    "obstáculos en escaleras"
+   ],
+   "respuesta": "No. Las escaleras no son zona de almacenamiento: deben estar libres de cajas, cables y herramientas."
+  },
+  {
+   "n": 1141,
+   "pregunta": "Se ha derramado líquido en la escalera, ¿qué hago?",
+   "variantes": [
+    "escalera mojada",
+    "peldaños resbaladizos"
+   ],
+   "respuesta": "Límpialo enseguida o avisa para que lo limpien y, mientras esté mojado, señalízalo para que nadie resbale."
+  },
+  {
+   "n": 1142,
+   "pregunta": "¿Puedo subir escaleras cargado?",
+   "variantes": [
+    "bajar escaleras con una caja",
+    "no veo los peldaños con la carga"
+   ],
+   "respuesta": "Solo si la carga te deja ver por dónde pisas y puedes ir seguro. Si no, divide la carga, pide ayuda o usa otro medio."
+  },
+  {
+   "n": 1143,
+   "pregunta": "La escalera tiene un peldaño roto o poca luz, ¿a quién aviso?",
+   "variantes": [
+    "pasamanos suelto",
+    "luz fundida en la escalera"
+   ],
+   "respuesta": "Avisa a mantenimiento o a tu responsable. Los desperfectos, la falta de luz y los antideslizantes en mal estado hay que corregirlos cuanto antes."
+  },
+  {
+   "n": 1144,
+   "pregunta": "¿Qué es el empresario titular del centro?",
+   "variantes": [
+    "titular del centro de trabajo",
+    "quién es el dueño del centro a efectos de PRL"
+   ],
+   "respuesta": "Es quien puede poner a disposición y gestionar el centro. Debe informar a las empresas concurrentes de los riesgos del centro, las medidas y las emergencias, y darles instrucciones."
+  },
+  {
+   "n": 1145,
+   "pregunta": "¿Qué diferencia hay entre empresario principal y titular?",
+   "variantes": [
+    "empresario principal",
+    "contrata de la propia actividad"
+   ],
+   "respuesta": "El titular gestiona el centro. El principal es el que contrata obras o servicios de su propia actividad en su centro y, además, debe vigilar que la contrata cumpla la prevención."
+  },
+  {
+   "n": 1146,
+   "pregunta": "¿Qué tiene que acreditar una contrata de la propia actividad antes de empezar?",
+   "variantes": [
+    "documentación por escrito de la contrata",
+    "qué pide el empresario principal"
+   ],
+   "respuesta": "Por escrito: que tiene su evaluación de riesgos y planificación para el trabajo contratado, y que ha informado y formado a sus trabajadores."
+  },
+  {
+   "n": 1147,
+   "pregunta": "¿Cuándo debe darse por escrito la información entre empresas?",
+   "variantes": [
+    "información de riesgos por escrito",
+    "coordinación verbal"
+   ],
+   "respuesta": "Debe darse antes de empezar y cuando haya cambios relevantes, y por escrito si los riesgos son graves o muy graves."
+  },
+  {
+   "n": 1148,
+   "pregunta": "¿Un autónomo también tiene que coordinarse?",
+   "variantes": [
+    "coordinación con autónomos",
+    "autónomo en el centro"
+   ],
+   "respuesta": "Sí. La coordinación se aplica a todas las empresas y trabajadores autónomos que coincidan en el centro: deben informarse de los riesgos y cooperar."
+  },
+  {
+   "n": 1149,
+   "pregunta": "Hay una emergencia mientras trabajan varias empresas, ¿hay que avisar a las demás?",
+   "variantes": [
+    "emergencia con contratas",
+    "avisar a otras empresas"
+   ],
+   "respuesta": "Sí. Toda emergencia o accidente que pueda afectar a otros debe comunicarse a las demás empresas presentes."
+  },
+  {
+   "n": 1150,
+   "pregunta": "¿Qué medios de coordinación de actividades existen?",
+   "variantes": [
+    "reuniones de coordinación",
+    "cómo se coordinan las empresas"
+   ],
+   "respuesta": "Intercambio de información, reuniones, instrucciones, medidas o procedimientos conjuntos, presencia de recursos preventivos o una persona encargada de la coordinación."
+  },
+  {
+   "n": 1151,
+   "pregunta": "¿De quién es la responsabilidad de la prevención en la empresa?",
+   "variantes": [
+    "obligación del empresario",
+    "la prevención es del técnico"
+   ],
+   "respuesta": "Del empresario, que debe integrarla en toda la organización y en todos los niveles de mando. El servicio de prevención le asesora y apoya, pero no le sustituye."
+  },
+  {
+   "n": 1152,
+   "pregunta": "¿Qué formas hay de organizar la prevención en una empresa?",
+   "variantes": [
+    "modalidades preventivas",
+    "servicio de prevención propio o ajeno"
+   ],
+   "respuesta": "Asumirla el empresario (en casos permitidos), trabajadores designados, servicio de prevención propio, mancomunado o ajeno."
+  },
+  {
+   "n": 1153,
+   "pregunta": "¿Me tienen que consultar sobre temas de prevención?",
+   "variantes": [
+    "participación de los trabajadores",
+    "consulta a los trabajadores"
+   ],
+   "respuesta": "Sí. La empresa debe consultar, a ti o a tus delegados, las decisiones que puedan afectar a la seguridad y la salud, y permitir que participes."
+  },
+  {
+   "n": 1154,
+   "pregunta": "¿Qué documentación de prevención tiene que tener la empresa?",
+   "variantes": [
+    "documentos obligatorios PRL",
+    "artículo 23 de la Ley de Prevención"
+   ],
+   "respuesta": "Entre otra: plan de prevención, evaluación de riesgos, planificación, controles de condiciones de trabajo y de salud, y relación de accidentes y enfermedades profesionales."
+  },
+  {
+   "n": 1155,
+   "pregunta": "Se va a comprar una máquina o producto nuevo, ¿hay que valorarlo antes?",
+   "variantes": [
+    "cambios en el puesto",
+    "gestión de cambios"
+   ],
+   "respuesta": "Sí. Antes de un cambio que pueda generar riesgos (equipos, productos, obras o puestos) hay que valorarlo con prevención. Avisa a PRL con antelación."
+  },
+  {
+   "n": 1156,
+   "pregunta": "¿Qué medidas ayudan a prevenir los riesgos psicosociales?",
+   "variantes": [
+    "cómo reducir el estrés en el equipo",
+    "medidas psicosociales"
+   ],
+   "respuesta": "Apoyo y buena comunicación, funciones claras, cierta autonomía, formación, información a tiempo de los cambios, trato justo y medidas para conciliar."
+  },
+  {
+   "n": 1157,
+   "pregunta": "¿Qué es la conciliación laboral y familiar?",
+   "variantes": [
+    "conciliar trabajo y familia",
+    "medidas de conciliación"
+   ],
+   "respuesta": "Son las medidas para compaginar el trabajo con la vida personal y familiar, como permisos, adaptaciones o reducciones de jornada y excedencias. Consulta tu caso con DyGP."
+  },
+  {
+   "n": 1158,
+   "pregunta": "¿Cuántos días de permiso me corresponden por nacimiento, fallecimiento o enfermedad de un familiar?",
+   "variantes": [
+    "permiso por fallecimiento",
+    "permiso de paternidad"
+   ],
+   "respuesta": "Estos permisos se regulan en el Estatuto de los Trabajadores y el convenio, y han cambiado recientemente. Consulta con DyGP los días que se aplican en tu caso."
+  }
+ ]
+}

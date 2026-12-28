@@ -14,6 +14,13 @@
   "higiene-y-ergonomia.json",
   "emergencias-e-incendios.json",
   "organizacion-y-normas.json",
-  "sistema-gestion.json"
+  "sistema-gestion.json",
+  "fichas-preventivas.json",
+  "carteles-psicosociales.json",
+  "escaleras-coordinacion.json",
+  "herramientas-corte.json",
+  "guias-equipos-gestion.json",
+  "documentos-varios.json",
+  "contactos-puestos.json"
  ]
 }
