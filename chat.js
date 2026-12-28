@@ -25,7 +25,16 @@
     '#chat-texto{flex:1;margin:0;width:auto;min-width:0;padding:10px 12px;border:1px solid #bbb;border-radius:20px;font:16px Arial,sans-serif}' +
     '#chat-enviar{flex:none;margin:0;padding:0;border:0;border-radius:50%;width:42px;height:42px;background:#0b4f9c;color:#fff;font-size:18px;cursor:pointer}' +
     '#chat-enviar:disabled{background:#aaa}' +
-    '#chat-caja footer{padding:0 12px 8px;font-size:.7rem;color:#777;text-align:center}';
+    '#chat-caja footer{padding:0 12px 8px;font-size:.7rem;color:#777;text-align:center}' +
+    '.chat-ficha{display:block;width:130px;margin:8px 0 2px;padding:4px;border:1px solid #dce5f1;border-radius:8px;background:#fff;color:#0b4f9c;font:inherit;font-size:.75rem;line-height:1.3;white-space:normal;text-align:center;cursor:zoom-in}' +
+    '.chat-ficha img{display:block;width:100%;height:auto;margin-bottom:4px;border-radius:4px}' +
+    '#chat-visor{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9100;display:flex;flex-direction:column;background:#1b2430;font-family:Arial,sans-serif}' +
+    '#chat-visor[hidden]{display:none}' +
+    '#chat-visor div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#0b4f9c;color:#fff}' +
+    '#chat-visor-cerrar{width:auto;margin:0;padding:4px 8px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}' +
+    '#chat-visor-paginas{flex:1;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}' +
+    '#chat-visor-paginas img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 10px;background:#fff;cursor:zoom-in}' +
+    '#chat-visor-paginas img.grande{width:220%;max-width:1700px;cursor:zoom-out}';
   document.head.appendChild(estilo);
 
   document.body.insertAdjacentHTML('beforeend',
@@ -36,7 +45,10 @@
     '<div id="chat-lista" aria-live="polite"></div>' +
     '<form id="chat-form"><input id="chat-texto" maxlength="500" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta">' +
     '<button id="chat-enviar" aria-label="Enviar">➤</button></form>' +
-    '<footer>Puede equivocarse. No escribas datos personales.</footer></section>');
+    '<footer>Puede equivocarse. No escribas datos personales.</footer></section>' +
+    '<div id="chat-visor" role="dialog" aria-label="Ficha ampliada" hidden>' +
+    '<div><b id="chat-visor-titulo"></b><button type="button" id="chat-visor-cerrar" aria-label="Cerrar ficha">✕</button></div>' +
+    '<div id="chat-visor-paginas"></div></div>');
 
   const $ = id => document.getElementById(id);
   const historial = [];
@@ -90,6 +102,65 @@
     } catch (e) { return false; }
   }
 
+  // Fichas (imágenes) que acompañan a algunas respuestas. La lista está en fichas/fichas.json
+  let fichas = null;
+  function cargarFichas() {
+    if (!fichas) fichas = leerFichas().catch(() => { fichas = null; return new Map(); });
+    return fichas;
+  }
+  async function leerFichas() {
+    const leer = async ruta => {
+      const r = await fetch(ruta, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(ruta);
+      return r.json();
+    };
+    const lista = await leer('fichas/fichas.json');
+    const bancos = await Promise.all(lista.archivos.map(a => leer('preguntas/' + a)));
+    const procedimiento = bancos.map(b => b.procedimiento || '').join('');
+    const respuestas = {};
+    bancos.forEach(b => b.preguntas.forEach(q => {
+      respuestas[q.n] = [q.respuesta].concat(Object.values(q.porCentro || {}));
+    }));
+    // Cada respuesta guardada apunta a su ficha
+    const mapa = new Map();
+    lista.fichas.forEach(f => f.preguntas.forEach(n => (respuestas[n] || []).forEach(texto => {
+      mapa.set(String(texto).split('{PROCEDIMIENTO}').join(procedimiento).trim(), f);
+    })));
+    return mapa;
+  }
+  async function ponerFicha(burbuja, texto) {
+    const ficha = (await cargarFichas()).get(texto.trim());
+    if (!ficha) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chat-ficha';
+    const imagen = document.createElement('img');
+    imagen.alt = '';
+    imagen.onload = () => { $('chat-lista').scrollTop = $('chat-lista').scrollHeight; };
+    imagen.src = ficha.mini;
+    b.append(imagen, '🔍 ' + ficha.titulo);
+    b.onclick = () => verFicha(ficha);
+    // Va antes del botón "Cambiar de centro"
+    burbuja.insertBefore(b, burbuja.querySelector('.chat-opcion'));
+    $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
+  }
+  function verFicha(ficha) {
+    $('chat-texto').blur();
+    $('chat-visor-titulo').textContent = ficha.titulo;
+    $('chat-visor-paginas').replaceChildren(...ficha.paginas.map((ruta, i) => {
+      const imagen = document.createElement('img');
+      imagen.src = ruta;
+      imagen.alt = ficha.titulo + ', página ' + (i + 1);
+      imagen.onclick = () => imagen.classList.toggle('grande');
+      return imagen;
+    }));
+    $('chat-visor').hidden = false;
+    $('chat-visor-paginas').scrollTop = 0;
+  }
+  function cerrarFicha() {
+    $('chat-visor').hidden = true;
+  }
+
   function ocupar(si) {
     ocupado = si;
     $('chat-enviar').disabled = si;
@@ -138,6 +209,7 @@
       $('chat-centro').textContent = '';
       mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
     });
+    ponerFicha(burbuja, r.respuesta);
   }
 
   async function consultar() {
@@ -175,6 +247,7 @@
     $('chat-boton').hidden = si;
     sujetar(si);
     if (si) {
+      cargarFichas();
       pintarQuedan();
       if (!$('chat-lista').children.length) mensaje('Hola. Puedo ayudarte a buscar en la normativa y los documentos de prevención. ¿Qué quieres saber?');
       // En el móvil no se enfoca: así el teclado no tapa el chat al abrirlo
@@ -231,7 +304,11 @@
 
   $('chat-boton').onclick = () => abrir(true);
   $('chat-cerrar').onclick = () => abrir(false);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
+  $('chat-visor-cerrar').onclick = cerrarFicha;
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('chat-visor').hidden) cerrarFicha(); else abrir(false);
+  });
   $('chat-form').onsubmit = async e => {
     e.preventDefault();
     const texto = $('chat-texto').value.trim();
