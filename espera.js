@@ -42,3 +42,12 @@
     }
   };
 })();
+
+// Taller externo y enlace de cierre del correo: sin acceso al resto del portal
+(function () {
+  const datos = new URLSearchParams(location.search);
+  if (!datos.has('id') && !datos.has('externo')) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href="index.html"]').forEach(a => a.remove());
+  });
+})();
