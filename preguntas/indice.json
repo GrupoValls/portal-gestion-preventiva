@@ -22,6 +22,7 @@
   "guias-equipos-gestion.json",
   "documentos-varios.json",
   "contactos-puestos.json",
-  "fds.json"
+  "fds.json",
+  "puestos.json"
  ]
 }
