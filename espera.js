@@ -51,3 +51,31 @@
     document.querySelectorAll('a[href="index.html"]').forEach(a => a.remove());
   });
 })();
+
+// Email: al escribir "@fri" se completa solo con @frimanchacanarias.es
+(function () {
+  const DOMINIO = 'frimanchacanarias.es';
+  document.addEventListener('input', function (e) {
+    const campo = e.target;
+    if (!campo || campo.type !== 'email') return;
+    if ((e.inputType || '').indexOf('delete') === 0) { delete campo.dataset.escrito; return; }
+    const valor = campo.value;
+    // Si ya se ha completado y la persona sigue escribiendo "mancha...", no se duplica
+    let escrito = Number(campo.dataset.escrito || 0);
+    const completo = campo.dataset.completo || '';
+    if (escrito && valor.indexOf(completo) === 0) {
+      const extra = valor.slice(completo.length).toLowerCase();
+      if (extra && DOMINIO.substr(escrito, extra.length) === extra) {
+        campo.value = completo;
+        campo.dataset.escrito = escrito + extra.length;
+        return;
+      }
+    }
+    delete campo.dataset.escrito;
+    const partes = valor.match(/^([^@\s]+)@(fri[a-z.]*)$/i);
+    if (!partes || DOMINIO.indexOf(partes[2].toLowerCase()) !== 0) return;
+    campo.value = partes[1] + '@' + DOMINIO;
+    campo.dataset.completo = campo.value;
+    campo.dataset.escrito = partes[2].length;
+  }, true);
+})();
