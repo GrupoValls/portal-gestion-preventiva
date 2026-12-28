@@ -50,8 +50,23 @@
       <p class="departamento">Departamento de Bienestar y Prevención Laboral</p>
     </header>
 
-    <h2>Comunicación</h2>
+    <h2>Comunicaciones</h2>
     <a href="accidente.html">Reporte de accidente o incidente</a>
+    <details>
+      <summary>Mantenimiento del centro</summary>
+      <details>
+        <summary>Avisar de una avería o desperfecto</summary>
+        <div class="envio"><p>Disponible muy pronto.</p></div>
+      </details>
+      <details>
+        <summary>🔒 Gestión interna de mantenimiento</summary>
+        <form class="envio" id="acceso-mant" novalidate>
+          <input type="password" placeholder="Código de acceso" aria-label="Código de acceso" autocomplete="off">
+          <button>Entrar</button>
+          <p role="status"></p>
+        </form>
+      </details>
+    </details>
 
     <h2>EPIs</h2>
     <a href="solicitud-epis.html">Solicitud de EPIs</a>
@@ -237,6 +252,14 @@
         });
       });
     });
+  </script>
+  <script>
+    // Gestión interna de mantenimiento: el código se comprobará en Google (no se guarda en esta página)
+    const acceso = document.getElementById('acceso-mant');
+    acceso.onsubmit = e => {
+      e.preventDefault();
+      acceso.querySelector('p').textContent = 'Este apartado todavía está en construcción.';
+    };
   </script>
   <script src="chat.js"></script>
 </body>
