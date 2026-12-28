@@ -33,6 +33,7 @@
     .portal .envio button { border: 0; background: #0b4f9c; color: #fff; font-weight: bold; }
     .portal .envio button:disabled { background: #aaa; }
     .portal .envio p { margin: 0; font-size: .9rem; }
+    .portal .envio img { display: block; width: 100%; max-width: 320px; margin: 0 auto 8px; border: 1px solid #ccc; border-radius: 8px; }
     .portal footer { margin-top: 56px; padding: 20px 0 40px; border-top: 2px solid #0b4f9c; text-align: center; font-size: .85rem; line-height: 1.6; color: #555; }
     .portal footer p { margin: 4px 0; }
     .portal footer .lema { font-size: 1rem; font-weight: bold; color: #0b4f9c; margin-bottom: 10px; }
@@ -61,21 +62,25 @@
       <summary>Trabajos en caliente</summary>
       <a href="permiso-caliente.html">A rellenar por mantenimiento</a>
       <details data-clase="caliente"><summary>A rellenar por taller externo</summary></details>
+      <details data-qr="caliente" data-nombre="Permiso de trabajo en caliente"><summary>Escanear código QR</summary></details>
     </details>
     <details>
       <summary>Trabajos en altura</summary>
       <a href="permiso-altura.html">A rellenar por mantenimiento</a>
       <details data-clase="altura"><summary>A rellenar por taller externo</summary></details>
+      <details data-qr="altura" data-nombre="Permiso de trabajo en altura"><summary>Escanear código QR</summary></details>
     </details>
     <details>
       <summary>Trabajos en tensión</summary>
       <a href="permiso-tension.html">A rellenar por mantenimiento</a>
       <details data-clase="tension"><summary>A rellenar por taller externo</summary></details>
+      <details data-qr="tension" data-nombre="Permiso de trabajos en tensión"><summary>Escanear código QR</summary></details>
     </details>
     <details>
       <summary>LOTO (bloqueo y etiquetado)</summary>
       <a href="permiso-loto.html">Permiso de consignación · mantenimiento</a>
       <details data-clase="loto"><summary>Permiso de consignación · taller externo</summary></details>
+      <details data-qr="loto" data-nombre="Permiso de consignación (LOTO)"><summary>Permiso de consignación · código QR</summary></details>
       <a href="loto-ficha.html">Ficha de consignación del equipo</a>
       <a href="loto-retirada.html">Retirada excepcional de candado</a>
     </details>
@@ -83,11 +88,13 @@
       <summary>Espacios confinados</summary>
       <a href="permiso-confinado.html">A rellenar por mantenimiento</a>
       <details data-clase="confinado"><summary>A rellenar por taller externo</summary></details>
+      <details data-qr="confinado" data-nombre="Permiso de trabajo en espacios confinados"><summary>Escanear código QR</summary></details>
     </details>
     <details>
       <summary>Instalaciones frigoríficas</summary>
       <a href="permiso-frigorifico.html">A rellenar por mantenimiento</a>
       <details data-clase="frigorifico"><summary>A rellenar por taller externo</summary></details>
+      <details data-qr="frigorifico" data-nombre="Permiso de trabajo en instalaciones frigoríficas"><summary>Escanear código QR</summary></details>
     </details>
 
     <h2>Registros</h2>
@@ -155,6 +162,80 @@
         }
         enviar.disabled = false;
       };
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script>
+    // Código QR de cada permiso, con su nombre dentro de la imagen
+    const WEB = 'https://grupovalls.github.io/portal-gestion-preventiva/';
+    const PORTAL = 'Portal de Gestión Preventiva · Frimancha Canarias';
+
+    function dibujarQr(nombre, enlace) {
+      const qr = qrcode(0, 'M');
+      qr.addData(enlace);
+      qr.make();
+      const lienzo = document.createElement('canvas'), x = lienzo.getContext('2d');
+      lienzo.width = 640;
+      lienzo.height = 760;
+      x.fillStyle = '#fff';
+      x.fillRect(0, 0, 640, 760);
+      x.textAlign = 'center';
+      x.fillStyle = '#0b4f9c';
+      x.font = 'bold 26px Arial';
+      x.fillText(PORTAL, 320, 48, 600);
+      x.fillStyle = '#222';
+      x.font = 'bold 30px Arial';
+      x.fillText(nombre, 320, 94, 600);
+      const n = qr.getModuleCount(), lado = Math.floor(560 / n), inicio = (640 - lado * n) / 2;
+      x.fillStyle = '#000';
+      for (let f = 0; f < n; f++)
+        for (let c = 0; c < n; c++)
+          if (qr.isDark(f, c)) x.fillRect(inicio + c * lado, 130 + f * lado, lado, lado);
+      x.font = '24px Arial';
+      x.fillText('Escanea el código para rellenar el permiso', 320, 728, 600);
+      return lienzo;
+    }
+
+    document.querySelectorAll('details[data-qr]').forEach(bloque => {
+      bloque.addEventListener('toggle', () => {
+        if (!bloque.open || bloque.querySelector('.envio')) return;
+        const nombre = bloque.dataset.nombre, enlace = WEB + 'permiso-' + bloque.dataset.qr + '.html?externo';
+        bloque.insertAdjacentHTML('beforeend', '<div class="envio"></div>');
+        const caja = bloque.querySelector('.envio');
+        if (!window.qrcode) { caja.textContent = 'No se ha podido crear el código. Recarga la página.'; return; }
+        const lienzo = dibujarQr(nombre, enlace);
+        const imagen = new Image();
+        imagen.src = lienzo.toDataURL('image/png');
+        imagen.alt = 'Código QR. ' + PORTAL + '. ' + nombre;
+        caja.appendChild(imagen);
+        const aviso = document.createElement('p');
+        aviso.setAttribute('role', 'status');
+        const crearBoton = (texto, accion) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = texto;
+          b.onclick = accion;
+          caja.appendChild(b);
+        };
+        lienzo.toBlob(png => {
+          crearBoton('Copiar código QR', async () => {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+              aviso.textContent = '✅ Copiado. Pégalo en tu correo.';
+            } catch (e) {
+              aviso.textContent = 'No se puede copiar aquí: mantén pulsada la imagen o usa el botón derecho.';
+            }
+          });
+          const archivo = new File([png], 'QR ' + nombre + '.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            crearBoton('Enviar código QR', () => navigator.share({
+              files: [archivo], title: PORTAL + ' - ' + nombre,
+              text: PORTAL + '\n' + nombre + '\n' + enlace
+            }).catch(() => {}));
+          }
+          caja.appendChild(aviso);
+        });
+      });
     });
   </script>
   <script src="chat.js"></script>
