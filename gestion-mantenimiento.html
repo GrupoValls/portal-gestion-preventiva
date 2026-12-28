@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestión de mantenimiento</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; color: #222; background: #f4f6f8; }
+  input, select, textarea, button { font: inherit; border: 1px solid #bbc; border-radius: 8px; background: #fff; padding: 9px 12px; color: #222; }
+  button { cursor: pointer; }
+  button.s, .on.chip { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
+  #acceso { max-width: 340px; margin: 10vh auto; padding: 20px; text-align: center; }
+  #acceso img { width: 220px; max-width: 100%; }
+  #acceso input, #acceso button { width: 100%; margin-bottom: 10px; font-size: 18px; text-align: center; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #0b4f9c; color: #fff; padding: 10px 14px; }
+  .top b { font-size: 17px; margin-right: auto; }
+  .top a { color: #fff; }
+  .w { display: flex; align-items: flex-start; }
+  nav { width: 150px; flex: none; padding: 10px; }
+  nav button { display: block; width: 100%; text-align: left; border: 0; background: none; margin-bottom: 4px; }
+  nav button.on { background: #fff; color: #0b4f9c; font-weight: bold; }
+  main { flex: 1; min-width: 0; padding: 12px; }
+  .k { display: flex; gap: 8px; margin-bottom: 10px; }
+  .k button, .k div { flex: 1; text-align: left; background: #fff; border: 0; border-top: 4px solid #0b4f9c; border-radius: 10px; padding: 8px 12px; }
+  .k b { display: block; font-size: 24px; }
+  .k .on { box-shadow: 0 0 0 2px #0b4f9c; }
+  .f { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .f input { flex: 1; min-width: 180px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th { text-align: left; font-size: 11px; color: #667; padding: 8px; border-bottom: 2px solid #0b4f9c; text-transform: uppercase; }
+  td { padding: 9px 8px; border-bottom: 1px solid #e5e8ee; }
+  tr[data-id] { cursor: pointer; }
+  tr.sel { background: #eef5fd; }
+  small { color: #667; font-size: 12px; }
+  .p { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+  .Pendiente { background: #fde7ea; color: #b00020; }
+  .Vista { background: #fff3d6; color: #8a5700; }
+  .Resuelta { background: #e1f3e5; color: #1b7a34; }
+  .pag { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
+  aside { width: 300px; flex: none; background: #fff; border-left: 1px solid #dde; padding: 14px; }
+  aside textarea, aside input, aside button.a { display: block; width: 100%; margin-top: 8px; }
+  aside img { width: 100%; border-radius: 8px; margin-top: 8px; }
+  aside h3 { margin: 8px 0; }
+  .g { display: flex; flex-wrap: wrap; gap: 10px; }
+  .box { flex: 1; min-width: 260px; background: #fff; border-radius: 10px; padding: 14px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  .bar span { width: 150px; flex: none; }
+  .bar i { height: 12px; background: #0b4f9c; border-radius: 4px; }
+  #mensaje { padding: 0 14px; color: #a00; font-weight: bold; }
+  #girar { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; background: #0b4f9c; color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; font-size: 20px; }
+  #girar b { font-size: 70px; }
+  @media (orientation: portrait) and (max-width: 700px) { body.dentro #girar { display: flex; } }
+  @media (max-width: 1000px) {
+    nav { width: 112px; padding: 6px; }
+    nav button { padding: 8px 4px; font-size: 13px; }
+    main { padding: 8px; }
+    aside { position: fixed; top: 0; right: 0; bottom: 0; overflow: auto; box-shadow: -4px 0 14px rgba(0,0,0,.25); z-index: 5; }
+  }
+</style>
+</head>
+<body>
+<form id="acceso">
+  <img src="logo.png" alt="Frimancha Canarias">
+  <h2>Gestión de mantenimiento</h2>
+  <input id="codigo" type="password" inputmode="numeric" maxlength="6" placeholder="Código de 6 números" aria-label="Código" autocomplete="off">
+  <button class="s">Entrar</button>
+  <p id="error" role="alert"></p>
+  <a href="index.html">Volver al inicio</a>
+</form>
+
+<div id="app" hidden>
+  <div class="top">
+    <b>Gestión de mantenimiento</b>
+    <span id="quien"></span>
+    <button type="button" id="actualizar">↻ Actualizar</button>
+    <button type="button" id="salir">Salir</button>
+  </div>
+  <p id="mensaje" role="status"></p>
+  <div class="w">
+    <nav>
+      <button type="button" data-vista="bandeja">📥 Bandeja</button>
+      <button type="button" data-vista="panel">📊 Panel</button>
+      <button type="button" data-vista="historial">🗂️ Historial</button>
+    </nav>
+    <main>
+      <div class="k" id="cuentas"></div>
+      <div class="f" id="filtros">
+        <input id="buscar" type="search" placeholder="🔍 Buscar: fallo, zona, persona, nota...">
+        <select id="fcentro" aria-label="Centro"></select>
+        <select id="fgrupo" aria-label="Grupo"></select>
+        <select id="ffecha" aria-label="Fechas">
+          <option value="0">Cualquier fecha</option>
+          <option value="7">Últimos 7 días</option>
+          <option value="30">Últimos 30 días</option>
+          <option value="90">Últimos 3 meses</option>
+          <option value="365">Último año</option>
+        </select>
+        <button type="button" id="excel">⬇ Excel</button>
+      </div>
+      <div id="vista"></div>
+    </main>
+    <aside id="ficha" hidden></aside>
+  </div>
+</div>
+<div id="girar"><b>📱↻</b><p>Gira el móvil para ver el panel</p><small style="color:#cfe0f5">Si no gira, quita el bloqueo de rotación.</small></div>
+
+<script>
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
+  const CENTROS = {
+    'Frimancha / Montesano La Esperanza': 'Montesano',
+    'Frimancha La Laguna El Ortigal': 'El Ortigal',
+    'Frimancha Gran Canaria': 'Gran Canaria',
+    'Frimancha / Roper Lanzarote': 'Lanzarote'
+  };
+  const DIA = 86400000, POR_PAGINA = 15;
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const sinTildes = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let codigo = '', miCentro = '', avisos = [], vista = 'bandeja', estado = '', pagina = 0, abierto = '', fotoCierre = '';
+
+  async function pedir(datos) {
+    const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(Object.assign({ codigo }, datos)) })).json();
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  }
+
+  // Los avisos antiguos solo tienen la fecha escrita
+  function momento(alta, enviado) {
+    if (alta) return new Date(alta).getTime();
+    const m = String(enviado).match(/(\d+)\/(\d+)\/(\d+)\D+(\d+):(\d+)/);
+    return m ? new Date(m[3], m[2] - 1, m[1], m[4], m[5]).getTime() : 0;
+  }
+
+  async function cargar() {
+    const r = await pedir({ tipo: 'gm_lista' });
+    miCentro = r.centro;
+    avisos = r.avisos.map(a => {
+      const corte = String(a.fallo).indexOf(': ');
+      a.grupo = corte > 0 ? a.fallo.slice(0, corte) : 'Otros';
+      a.que = corte > 0 ? a.fallo.slice(corte + 2) : a.fallo;
+      a.t = momento(a.alta, a.enviado);
+      return a;
+    });
+  }
+
+  const cuando = t => t ? new Date(t).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  const nombreEstado = e => e === 'Pendiente' ? 'Nueva' : e === 'Vista' ? '✓ Vista' : 'Resuelta';
+  const etiqueta = a => '<span class="p ' + esc(a.estado) + '">' + nombreEstado(a.estado) + '</span>';
+  const urgente = a => a.urgencia === 'Urgente';
+
+  // Filtros de centro, grupo, fecha y texto
+  function filtrados() {
+    const c = $('fcentro').value, g = $('fgrupo').value, dias = Number($('ffecha').value), q = sinTildes($('buscar').value);
+    return avisos.filter(a => (!c || a.centro === c) && (!g || a.grupo === g) && (!dias || Date.now() - a.t <= dias * DIA) &&
+      (!q || sinTildes([a.fallo, a.donde, a.nombre, a.detalle, a.nota, a.externo, a.porQuien, CENTROS[a.centro]].join(' ')).includes(q)));
+  }
+
+  function lista() {
+    const todos = filtrados();
+    let filas = todos.filter(a => vista === 'historial' ? a.estado === 'Resuelta' :
+      estado === 'Urgente' ? urgente(a) && a.estado !== 'Resuelta' : estado ? a.estado === estado : a.estado !== 'Resuelta');
+    // Urgentes abiertas arriba; después, las más recientes
+    filas.sort((a, b) => vista === 'historial' ? b.t - a.t : (urgente(b) - urgente(a)) || b.t - a.t);
+    const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
+    pagina = Math.min(pagina, paginas - 1);
+    return '<table><tr><th></th><th>Qué y dónde</th><th>Centro</th><th>Fecha</th><th>Estado</th></tr>' +
+      filas.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA).map(a =>
+        '<tr data-id="' + esc(a.id) + '" class="' + (a.id === abierto ? 'sel' : '') + '"><td>' + (urgente(a) ? '🔴' : '') + '</td><td><b>' + esc(a.que) +
+        '</b><br><small>' + esc(a.donde) + '</small></td><td>' + esc(CENTROS[a.centro] || a.centro) + '</td><td><small>' + cuando(a.t) +
+        '</small></td><td>' + etiqueta(a) + '</td></tr>').join('') +
+      '</table>' + (filas.length ? '' : '<p style="text-align:center">No hay avisos.</p>') +
+      '<div class="pag"><button type="button" data-pag="-1">‹</button><small>Página ' + (pagina + 1) + ' de ' + paginas + ' · ' + filas.length +
+      ' avisos</small><button type="button" data-pag="1">›</button></div>';
+  }
+
+  function duracion(lista, campo) {
+    const tiempos = lista.filter(a => a[campo] && a.t).map(a => Math.max(0, new Date(a[campo]).getTime() - a.t));
+    if (!tiempos.length) return '—';
+    const horas = tiempos.reduce((s, x) => s + x, 0) / tiempos.length / 3600000;
+    return horas < 1 ? Math.round(horas * 60) + ' min' : horas < 48 ? horas.toFixed(1).replace('.', ',') + ' h' : (horas / 24).toFixed(1).replace('.', ',') + ' días';
+  }
+
+  function barras(titulo, lista, clave, ordenar = true) {
+    const n = {};
+    lista.forEach(a => { const k = clave(a); n[k] = (n[k] || 0) + 1; });
+    let pares = Object.entries(n);
+    if (ordenar) pares.sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...pares.map(p => p[1]));
+    return '<div class="box"><b>' + titulo + '</b>' + (pares.map(([k, v]) =>
+      '<div class="bar"><span>' + esc(k) + '</span><i style="width:' + Math.round(v / max * 120) + 'px"></i>' + v + '</div>').join('') || '<p>Sin datos.</p>') + '</div>';
+  }
+
+  function panel() {
+    const todos = filtrados(), abiertas = todos.filter(a => a.estado !== 'Resuelta');
+    const viejas = abiertas.filter(a => Date.now() - a.t > 15 * DIA).sort((a, b) => a.t - b.t);
+    // Mismo centro y mismo sitio más de una vez
+    const sitios = {};
+    todos.forEach(a => {
+      const k = a.centro + '|' + sinTildes(a.donde).trim();
+      (sitios[k] = sitios[k] || []).push(a);
+    });
+    const repetidos = Object.values(sitios).filter(s => s.length > 1).sort((a, b) => b.length - a.length).slice(0, 8);
+    const meses = todos.slice().sort((a, b) => a.t - b.t).filter(a => a.t && Date.now() - a.t < 365 * DIA);
+    return '<div class="k"><div><b>' + duracion(todos, 'visto') + '</b>Tiempo medio en verlo</div><div><b>' + duracion(todos.filter(a => a.estado === 'Resuelta'), 'resuelto') +
+      '</b>Tiempo medio en resolverlo</div><div style="border-color:#b00020"><b>' + viejas.length + '</b>Abiertas hace más de 15 días</div></div><div class="g">' +
+      (miCentro ? '' : barras('Abiertas por centro', abiertas, a => CENTROS[a.centro] || a.centro)) +
+      barras('Qué falla más', todos, a => a.grupo) +
+      barras('Avisos por mes', meses, a => new Date(a.t).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }), false) +
+      '<div class="box"><b>⚠️ Se repite</b>' + (repetidos.map(s => '<p>' + esc(s[0].donde) + ' (' + esc(CENTROS[s[0].centro]) + '): ' + s.length + ' avisos</p>').join('') || '<p>Nada repetido.</p>') + '</div>' +
+      '<div class="box"><b>⏳ Las que más llevan abiertas</b>' + (viejas.slice(0, 8).map(a => '<p>' + esc(a.que) + ' · ' + esc(a.donde) + ' (' + esc(CENTROS[a.centro]) + '): ' +
+        Math.floor((Date.now() - a.t) / DIA) + ' días</p>').join('') || '<p>Ninguna.</p>') + '</div></div>';
+  }
+
+  function pintar() {
+    const todos = filtrados(), cuenta = f => todos.filter(f).length;
+    $('cuentas').hidden = vista !== 'bandeja';
+    $('cuentas').innerHTML = [['Pendiente', 'Nuevas', '#b00020', cuenta(a => a.estado === 'Pendiente')], ['Vista', 'Vistas', '#e0a100', cuenta(a => a.estado === 'Vista')],
+      ['Urgente', 'Urgentes', '#d9480f', cuenta(a => urgente(a) && a.estado !== 'Resuelta')], ['Resuelta', 'Resueltas', '#1b7a34', cuenta(a => a.estado === 'Resuelta')]]
+      .map(([k, texto, color, n]) => '<button type="button" data-estado="' + k + '" class="' + (estado === k ? 'on' : '') + '" style="border-top:4px solid ' + color + '"><b>' + n + '</b>' + texto + '</button>').join('');
+    $('excel').hidden = vista !== 'historial';
+    $('vista').innerHTML = vista === 'panel' ? panel() : lista();
+    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.vista === vista));
+  }
+
+  const actual = () => avisos.find(a => a.id === abierto);
+
+  function abrirFicha(id) {
+    abierto = id;
+    fotoCierre = '';
+    const a = actual(), f = $('ficha');
+    f.hidden = !a;
+    if (!a) return;
+    f.innerHTML = '<button type="button" id="cerrar" style="float:right">✕</button>' + etiqueta(a) + '<h3>' + (urgente(a) ? '🔴 ' : '') + esc(a.que) + '</h3>' +
+      '<p>' + esc(a.donde) + ' · ' + esc(CENTROS[a.centro] || a.centro) + '<br><small>' + esc(a.grupo) + '</small></p>' +
+      '<p>Avisa: ' + esc(a.nombre) + '<br>' + cuando(a.t) + '</p><p>' + esc(a.detalle) + '</p>' +
+      (a.foto ? '<button type="button" class="a" data-foto="aviso">📷 Ver foto del aviso</button>' : '') +
+      (a.fotoCierre ? '<button type="button" class="a" data-foto="cierre">📷 Ver foto del arreglo</button>' : '') +
+      '<textarea id="nota" rows="3" placeholder="Nota (opcional)">' + esc(a.nota) + '</textarea>' +
+      '<input id="externo" placeholder="Taller externo (opcional)" value="' + esc(a.externo) + '">' +
+      '<input id="porQuien" placeholder="Nombre de quien lo arregla (opcional)" value="' + esc(a.porQuien) + '">' +
+      '<p style="margin-bottom:0"><small>Foto del arreglo (opcional)</small></p><input id="fotoNueva" type="file" accept="image/*">' +
+      (a.estado === 'Pendiente' ? '<button type="button" class="a" data-guardar="Vista">✓ Marcar como vista</button>' : '') +
+      (a.estado !== 'Resuelta' ? '<button type="button" class="a s" data-guardar="Resuelta">Resuelta</button>' : '<button type="button" class="a" data-guardar="Vista">Volver a abrir</button>') +
+      '<button type="button" class="a" data-guardar="' + esc(a.estado) + '">Guardar cambios</button>' +
+      (a.visto ? '<p><small>Vista: ' + cuando(new Date(a.visto).getTime()) + '</small></p>' : '') +
+      (a.resuelto ? '<p><small>Resuelta: ' + cuando(new Date(a.resuelto).getTime()) + '</small></p>' : '') +
+      '<p id="aviso" role="status"></p>';
+    $('fotoNueva').onchange = () => reducir($('fotoNueva').files[0]);
+  }
+
+  // La foto se reduce para que se envíe rápido
+  function reducir(archivo) {
+    fotoCierre = '';
+    if (!archivo) return;
+    const imagen = new Image();
+    imagen.onload = () => {
+      const escala = Math.min(1, 1280 / Math.max(imagen.width, imagen.height));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = imagen.width * escala;
+      lienzo.height = imagen.height * escala;
+      lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      fotoCierre = lienzo.toDataURL('image/jpeg', 0.8);
+      URL.revokeObjectURL(imagen.src);
+    };
+    imagen.src = URL.createObjectURL(archivo);
+  }
+
+  $('ficha').onclick = async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'cerrar') { abrirFicha(''); pintar(); return; }
+    const id = abierto;
+    b.disabled = true;
+    try {
+      if (b.dataset.foto) {
+        $('aviso').textContent = 'Cargando foto…';
+        const r = await pedir({ tipo: 'gm_foto', id, cual: b.dataset.foto });
+        if (abierto !== id) return;
+        const imagen = new Image();
+        imagen.src = r.foto;
+        b.replaceWith(imagen);
+        $('aviso').textContent = '';
+        return;
+      }
+      $('aviso').textContent = 'Guardando…';
+      const r = await pedir({ tipo: 'gm_guardar', id, estado: b.dataset.guardar, nota: $('nota').value, externo: $('externo').value, porQuien: $('porQuien').value, fotoCierre });
+      await cargar();
+      if (abierto === id) abrirFicha(id);
+      pintar();
+      if (abierto === id) $('aviso').textContent = '✅ Guardado' + (r.correo ? '. Se ha avisado por correo.' : '.');
+    } catch (error) {
+      b.disabled = false;
+      $('aviso').textContent = 'No se ha podido: ' + error.message;
+    }
+  };
+
+  $('vista').onclick = e => {
+    const fila = e.target.closest('tr[data-id]'), pag = e.target.closest('[data-pag]');
+    if (pag) pagina = Math.max(0, pagina + Number(pag.dataset.pag));
+    if (fila) abrirFicha(fila.dataset.id);
+    if (pag || fila) pintar();
+  };
+  $('cuentas').onclick = e => {
+    const b = e.target.closest('[data-estado]');
+    if (!b) return;
+    estado = estado === b.dataset.estado ? '' : b.dataset.estado;
+    pagina = 0;
+    pintar();
+  };
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    vista = b.dataset.vista;
+    pagina = 0;
+    abrirFicha('');
+    pintar();
+  });
+  $('filtros').oninput = () => { pagina = 0; pintar(); };
+
+  // Descarga del historial para abrir en Excel
+  $('excel').onclick = () => {
+    const celda = v => '"' + String(v || '').replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+    const filas = [['Fecha', 'Centro', 'Grupo', 'Avería', 'Dónde', 'Urgencia', 'Avisa', 'Vista', 'Resuelta', 'Nota', 'Taller externo', 'Resuelto por']]
+      .concat(filtrados().filter(a => a.estado === 'Resuelta').map(a => [cuando(a.t), CENTROS[a.centro] || a.centro, a.grupo, a.que, a.donde, a.urgencia, a.nombre,
+        a.visto ? cuando(new Date(a.visto).getTime()) : '', a.resuelto ? cuando(new Date(a.resuelto).getTime()) : '', a.nota, a.externo, a.porQuien]));
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.map(celda).join(';')).join('\r\n')], { type: 'text/csv' }));
+    enlace.download = 'Historial mantenimiento.csv';
+    enlace.click();
+  };
+
+  async function entrar(nuevo) {
+    codigo = nuevo;
+    $('error').textContent = 'Comprobando…';
+    try {
+      await cargar();
+      try { sessionStorage.setItem('gm_codigo', codigo); } catch (e) {}
+      $('quien').textContent = miCentro ? CENTROS[miCentro] : 'Todos los centros';
+      $('fcentro').hidden = !!miCentro;
+      $('fcentro').innerHTML = '<option value="">Todos los centros</option>' + Object.entries(CENTROS).map(([v, t]) => '<option value="' + esc(v) + '">' + t + '</option>').join('');
+      $('fgrupo').innerHTML = '<option value="">Todos los grupos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
+      $('acceso').hidden = true;
+      $('app').hidden = false;
+      document.body.classList.add('dentro');
+      pintar();
+    } catch (error) {
+      try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
+      $('error').textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
+    }
+  }
+
+  $('acceso').onsubmit = e => {
+    e.preventDefault();
+    entrar($('codigo').value.trim());
+  };
+  $('actualizar').onclick = async () => {
+    $('mensaje').textContent = 'Actualizando…';
+    try { await cargar(); pintar(); $('mensaje').textContent = ''; }
+    catch (error) { $('mensaje').textContent = 'No se ha podido actualizar: ' + error.message; }
+  };
+  $('salir').onclick = () => {
+    try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
+    location.reload();
+  };
+  try { const guardado = sessionStorage.getItem('gm_codigo'); if (guardado) entrar(guardado); } catch (e) {}
+</script>
+</body>
+</html>
