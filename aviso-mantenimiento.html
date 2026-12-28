@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="espera.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avisar de una avería</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
+  main { max-width: 600px; margin: 0 auto; padding: 20px; }
+  img.logo { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
+  header { border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; margin-bottom: 24px; }
+  h1 { font-size: calc(1.5rem + 5pt); text-align: center; margin-bottom: 6px; }
+  label, .rotulo { display: block; margin: 16px 0 6px; font-weight: bold; }
+  input, select, textarea { display: block; width: 100%; padding: 10px; font: inherit; border: 1px solid #aaa; border-radius: 6px; background: #fff; }
+  button { width: 100%; padding: 12px; font: inherit; border: 1px solid #aaa; border-radius: 8px; background: #fff; color: #222; cursor: pointer; }
+  button.elegido { border: 2px solid #0b4f9c; background: #eef5fd; color: #0b4f9c; font-weight: bold; }
+  .grupo { text-align: left; margin-bottom: 8px; padding: 15px; }
+  .fallos { margin: 0 0 12px 20px; }
+  .fallos button { text-align: left; margin-bottom: 6px; font-weight: normal; }
+  .urgencia { display: flex; gap: 8px; }
+  #enviar { margin-top: 20px; background: #ccc; border-color: #ccc; }
+  #enviar.listo { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
+  #otra { border-color: #0b4f9c; color: #0b4f9c; }
+  .falta { border: 2px solid #c00; border-radius: 8px; background: #fff0f0; }
+  #aviso { color: #a00; font-weight: bold; }
+  .nota { font-size: .75rem; color: #444; text-align: center; margin: 0; }
+  .ast { color: #c00; }
+  footer { margin-top: 56px; padding: 20px 0 40px; border-top: 2px solid #0b4f9c; text-align: center; font-size: .85rem; line-height: 1.6; color: #555; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">Volver al inicio</a></p>
+  <img class="logo" src="logo.png" alt="Frimancha Canarias">
+  <header>
+    <h1>Avisar de una avería</h1>
+    <p class="nota">Cumplimenta los datos marcados con <span class="ast">*</span>.</p>
+  </header>
+  <div id="hecho" hidden>
+    <p><b>Aviso enviado correctamente.</b> <span id="copia"></span></p>
+    <button type="button" id="otra">Enviar otro aviso</button>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="centro">Centro <span class="ast">*</span></label>
+    <select id="centro">
+      <option value="">Selecciona un centro</option>
+      <option>Frimancha / Montesano La Esperanza</option>
+      <option>Frimancha La Laguna El Ortigal</option>
+      <option>Frimancha Gran Canaria</option>
+      <option>Frimancha / Roper Lanzarote</option>
+    </select>
+    <label for="nombre">Quién lo rellena (nombre y apellidos) <span class="ast">*</span></label>
+    <input id="nombre" autocomplete="name">
+    <label for="email">Tu email (opcional, para recibir copia)</label>
+    <input id="email" type="email">
+
+    <span class="rotulo">¿Qué falla? <span class="ast">*</span></span>
+    <div id="grupos"></div>
+
+    <label for="donde">¿Dónde está? (zona, cámara o máquina) <span class="ast">*</span></label>
+    <input id="donde">
+    <span class="rotulo">Urgencia <span class="ast">*</span></span>
+    <div class="urgencia" id="urgencia"><button type="button">Normal</button><button type="button">🔴 Urgente</button></div>
+    <label for="detalle">Explícalo un poco</label>
+    <textarea id="detalle" rows="3"></textarea>
+    <label for="foto">Foto (opcional)</label>
+    <input id="foto" type="file" accept="image/*">
+    <button type="submit" id="enviar">Enviar aviso</button>
+    <p id="aviso" role="alert"></p>
+    <p id="estado" role="status"></p>
+  </form>
+  <footer>Departamento de Bienestar y Prevención Laboral<br>© 2027 Frimancha Canarias</footer>
+</main>
+<script>
+  const GRUPOS = [
+    ['❄️ Frío y cámaras', ['La cámara no enfría', 'La puerta no cierra bien', 'Hielo en el suelo o en la puerta', 'Cortina de lamas rota', 'Alarma de la cámara no funciona']],
+    ['⚙️ Máquinas y equipos', ['Sierra o picadora', 'Envasadora o etiquetadora', 'Cinta transportadora', 'Báscula', 'Seta de emergencia o protección dañada']],
+    ['⚡ Electricidad e iluminación', ['Enchufe o cable roto', 'Cuadro eléctrico', 'Luz fundida', 'Salta el diferencial', 'Luz de emergencia']],
+    ['💧 Agua y fontanería', ['Fuga de agua', 'Desagüe atascado', 'No hay agua caliente', 'Grifo o manguera rotos', 'Aseos o duchas']],
+    ['🏭 Instalaciones y edificio', ['Suelo roto', 'Puerta o portón', 'Muelle de carga', 'Techo o pared', 'Estantería, extintor o señal']],
+    ['🧹 Orden y limpieza', ['Suelo mojado o resbaladizo', 'Zona de paso o salida de emergencia obstruida', 'Residuos o contenedores llenos', 'Malos olores', 'Plagas o insectos', 'Falta jabón, papel o desinfectante', 'Vestuarios o comedor en mal estado']]
+  ];
+  const caja = document.getElementById('grupos');
+  const boton = (texto, clase) => Object.assign(document.createElement('button'), { type: 'button', textContent: texto, className: clase });
+  let fallo = '';
+  GRUPOS.forEach(([titulo, fallos]) => {
+    const grupo = boton(titulo, 'grupo'), lista = document.createElement('div');
+    lista.className = 'fallos';
+    lista.hidden = true;
+    [...fallos, 'Otro'].forEach(texto => {
+      const b = boton(texto, '');
+      b.onclick = () => {
+        caja.querySelectorAll('.fallos button').forEach(x => x.classList.remove('elegido'));
+        b.classList.add('elegido');
+        fallo = titulo + ': ' + texto;
+      };
+      lista.appendChild(b);
+    });
+    grupo.onclick = () => {
+      const abrir = lista.hidden;
+      caja.querySelectorAll('.fallos').forEach(x => x.hidden = true);
+      caja.querySelectorAll('.grupo').forEach(x => x.classList.remove('elegido'));
+      lista.hidden = !abrir;
+      grupo.classList.toggle('elegido', abrir);
+    };
+    caja.append(grupo, lista);
+  });
+  // Aplicación de Google que manda los correos
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
+  let idEnvio = Date.now() + '-' + Math.random().toString(36).slice(2);
+  const $ = id => document.getElementById(id);
+  const form = $('f'), enviar = $('enviar');
+  let urgencia = '', foto = '', intentado = false;
+
+  // Devuelve lo que falta o está mal
+  function pendientes() {
+    const faltan = ['centro', 'nombre', 'donde'].map($).filter(c => !c.value.trim());
+    if (!$('email').checkValidity()) faltan.push($('email'));
+    if (!fallo) faltan.push(caja);
+    if (!urgencia) faltan.push($('urgencia'));
+    return faltan;
+  }
+
+  // Botón gris hasta que está todo; el rojo aparece al pulsarlo
+  function revisar() {
+    const faltan = pendientes();
+    enviar.classList.toggle('listo', !faltan.length);
+    form.querySelectorAll('.falta').forEach(c => c.classList.remove('falta'));
+    if (intentado) faltan.forEach(c => c.classList.add('falta'));
+    $('aviso').textContent = intentado && faltan.length ? 'Faltan datos: revisa lo marcado en rojo.' : '';
+  }
+
+  document.querySelectorAll('.urgencia button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.urgencia button').forEach(x => x.classList.remove('elegido'));
+    b.classList.add('elegido');
+    urgencia = b.textContent.includes('Urgente') ? 'Urgente' : 'Normal';
+    revisar();
+  });
+  caja.addEventListener('click', revisar);
+  form.oninput = form.onchange = revisar;
+
+  // La foto se reduce para que se envíe rápido
+  $('foto').addEventListener('change', () => {
+    const archivo = $('foto').files[0];
+    foto = '';
+    if (!archivo) return;
+    const imagen = new Image();
+    imagen.onload = () => {
+      const escala = Math.min(1, 1280 / Math.max(imagen.width, imagen.height));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = imagen.width * escala;
+      lienzo.height = imagen.height * escala;
+      lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      foto = lienzo.toDataURL('image/jpeg', 0.8);
+      URL.revokeObjectURL(imagen.src);
+    };
+    imagen.onerror = () => { $('estado').textContent = 'No se ha podido leer la foto. Prueba con otra.'; $('foto').value = ''; };
+    imagen.src = URL.createObjectURL(archivo);
+  });
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const faltan = pendientes();
+    if (faltan.length) {
+      intentado = true;
+      revisar();
+      faltan[0].scrollIntoView({ block: 'center' });
+      return;
+    }
+    const datos = { tipo: 'averia', id: idEnvio, fallo, urgencia, foto };
+    ['centro', 'nombre', 'email', 'donde', 'detalle'].forEach(id => datos[id] = $(id).value.trim());
+    enviar.disabled = true;
+    $('estado').textContent = 'Enviando… espera unos segundos.';
+    try {
+      const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(datos) })).json();
+      if (!r.ok) throw new Error(r.error);
+      $('copia').textContent = datos.email ? 'Recibirás una copia en tu correo.' : '';
+      form.hidden = true;
+      $('hecho').hidden = false;
+      scrollTo(0, 0);
+    } catch (error) {
+      $('estado').textContent = 'No se ha podido confirmar el envío (' + error.message + '). Inténtalo otra vez.';
+      enviar.disabled = false;
+    }
+  };
+  $('otra').onclick = () => location.reload();
+
+  // Recuerda nombre y email en este dispositivo
+  ['nombre', 'email'].forEach(id => {
+    try { $(id).value = localStorage.getItem('frimancha_averia_' + id) || ''; } catch (e) {}
+    $(id).addEventListener('change', () => {
+      try { localStorage.setItem('frimancha_averia_' + id, $(id).value); } catch (e) {}
+    });
+  });
+  revisar();
+</script>
+</body>
+</html>
