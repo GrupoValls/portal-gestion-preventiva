@@ -21,6 +21,7 @@
   "herramientas-corte.json",
   "guias-equipos-gestion.json",
   "documentos-varios.json",
-  "contactos-puestos.json"
+  "contactos-puestos.json",
+  "fds.json"
  ]
 }
