@@ -1,0 +1,439 @@
+{
+ "archivos": [
+  "basicas.json",
+  "fichas-preventivas.json",
+  "carteles-psicosociales.json",
+  "escaleras-coordinacion.json",
+  "herramientas-corte.json",
+  "guias-equipos-gestion.json",
+  "documentos-varios.json"
+ ],
+ "fichas": [
+  {
+   "titulo": "Ficha n.º 1 · Cuchillos",
+   "mini": "fichas/umivale/cuchillos-mini.jpg",
+   "paginas": [
+    "fichas/umivale/cuchillos-1.jpg",
+    "fichas/umivale/cuchillos-2.jpg"
+   ],
+   "preguntas": [
+    1159,
+    1160,
+    1161,
+    1162,
+    1163,
+    1164
+   ]
+  },
+  {
+   "titulo": "Ficha n.º 2 · Cúter",
+   "mini": "fichas/umivale/cuter-mini.jpg",
+   "paginas": [
+    "fichas/umivale/cuter-1.jpg",
+    "fichas/umivale/cuter-2.jpg"
+   ],
+   "preguntas": [
+    1165,
+    1166,
+    1167,
+    1168
+   ]
+  },
+  {
+   "titulo": "Ficha n.º 5 · Radial y amoladora",
+   "mini": "fichas/umivale/radial-mini.jpg",
+   "paginas": [
+    "fichas/umivale/radial-1.jpg",
+    "fichas/umivale/radial-2.jpg"
+   ],
+   "preguntas": [
+    1169,
+    1170,
+    1171,
+    1172,
+    1173
+   ]
+  },
+  {
+   "titulo": "Ficha n.º 6 · Motosierra",
+   "mini": "fichas/umivale/motosierra-mini.jpg",
+   "paginas": [
+    "fichas/umivale/motosierra-1.jpg",
+    "fichas/umivale/motosierra-2.jpg"
+   ],
+   "preguntas": [
+    1185
+   ]
+  },
+  {
+   "titulo": "Ficha n.º 8 · Sierra de cinta",
+   "mini": "fichas/umivale/sierra-cinta-mini.jpg",
+   "paginas": [
+    "fichas/umivale/sierra-cinta-1.jpg",
+    "fichas/umivale/sierra-cinta-2.jpg"
+   ],
+   "preguntas": [
+    30,
+    1179,
+    1180
+   ]
+  },
+  {
+   "titulo": "Ficha n.º 9 · Cortadora de fiambre",
+   "mini": "fichas/umivale/cortadora-fiambre-mini.jpg",
+   "paginas": [
+    "fichas/umivale/cortadora-fiambre-1.jpg",
+    "fichas/umivale/cortadora-fiambre-2.jpg"
+   ],
+   "preguntas": [
+    1174,
+    1175,
+    1176,
+    1177,
+    1178
+   ]
+  },
+  {
+   "titulo": "Ficha n.º 11 · Guillotina manual",
+   "mini": "fichas/umivale/guillotina-mini.jpg",
+   "paginas": [
+    "fichas/umivale/guillotina-1.jpg",
+    "fichas/umivale/guillotina-2.jpg"
+   ],
+   "preguntas": [
+    1181
+   ]
+  },
+  {
+   "titulo": "Desbrozadora manual",
+   "mini": "fichas/umivale/desbrozadora-mini.jpg",
+   "paginas": [
+    "fichas/umivale/desbrozadora-1.jpg",
+    "fichas/umivale/desbrozadora-2.jpg"
+   ],
+   "preguntas": [
+    1182,
+    1183,
+    1184
+   ]
+  },
+  {
+   "titulo": "Herramientas manuales",
+   "mini": "fichas/umivale/herramientas-manuales-mini.jpg",
+   "paginas": [
+    "fichas/umivale/herramientas-manuales-1.jpg",
+    "fichas/umivale/herramientas-manuales-2.jpg",
+    "fichas/umivale/herramientas-manuales-3.jpg"
+   ],
+   "preguntas": [
+    1226,
+    1227,
+    1228,
+    1229,
+    1230,
+    1231
+   ]
+  },
+  {
+   "titulo": "Ruido",
+   "mini": "fichas/umivale/ruido-mini.jpg",
+   "paginas": [
+    "fichas/umivale/ruido-1.jpg",
+    "fichas/umivale/ruido-2.jpg"
+   ],
+   "preguntas": [
+    1085,
+    1086,
+    1087
+   ]
+  },
+  {
+   "titulo": "Protectores auditivos",
+   "mini": "fichas/umivale/protectores-auditivos-mini.jpg",
+   "paginas": [
+    "fichas/umivale/protectores-auditivos-1.jpg"
+   ],
+   "preguntas": [
+    1088
+   ]
+  },
+  {
+   "titulo": "Sustancias químicas",
+   "mini": "fichas/umivale/quimicos-mini.jpg",
+   "paginas": [
+    "fichas/umivale/quimicos-1.jpg"
+   ],
+   "preguntas": [
+    1089
+   ]
+  },
+  {
+   "titulo": "Prevenir incendios",
+   "mini": "fichas/umivale/incendios-prevencion-mini.jpg",
+   "paginas": [
+    "fichas/umivale/incendios-prevencion-1.jpg"
+   ],
+   "preguntas": [
+    1090,
+    1091,
+    1092
+   ]
+  },
+  {
+   "titulo": "Qué hacer en un incendio",
+   "mini": "fichas/umivale/incendio-actuacion-mini.jpg",
+   "paginas": [
+    "fichas/umivale/incendio-actuacion-1.jpg"
+   ],
+   "preguntas": [
+    1123,
+    1124,
+    1125
+   ]
+  },
+  {
+   "titulo": "Qué hacer ante un accidente",
+   "mini": "fichas/umivale/accidente-mini.jpg",
+   "paginas": [
+    "fichas/umivale/accidente-1.jpg"
+   ],
+   "preguntas": [
+    1129,
+    1130,
+    1131,
+    1132,
+    1133
+   ]
+  },
+  {
+   "titulo": "Almacenamiento",
+   "mini": "fichas/umivale/almacenamiento-mini.jpg",
+   "paginas": [
+    "fichas/umivale/almacenamiento-1.jpg",
+    "fichas/umivale/almacenamiento-2.jpg",
+    "fichas/umivale/almacenamiento-3.jpg"
+   ],
+   "preguntas": [
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101,
+    1102
+   ]
+  },
+  {
+   "titulo": "Autónomos y prevención",
+   "mini": "fichas/umivale/autonomos-mini.jpg",
+   "paginas": [
+    "fichas/umivale/autonomos-1.jpg",
+    "fichas/umivale/autonomos-2.jpg"
+   ],
+   "preguntas": [
+    1103,
+    1104,
+    1105,
+    1106
+   ]
+  },
+  {
+   "titulo": "Seguridad en carnicerías",
+   "mini": "fichas/umivale/carnicerias-mini.jpg",
+   "paginas": [
+    "fichas/umivale/carnicerias-1.jpg",
+    "fichas/umivale/carnicerias-2.jpg"
+   ],
+   "preguntas": [
+    1107,
+    1109
+   ]
+  },
+  {
+   "titulo": "Factores psicosociales",
+   "mini": "fichas/umivale/psicosociales-mini.jpg",
+   "paginas": [
+    "fichas/umivale/psicosociales-1.jpg",
+    "fichas/umivale/psicosociales-2.jpg"
+   ],
+   "preguntas": [
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117
+   ]
+  },
+  {
+   "titulo": "Carga mental",
+   "mini": "fichas/umivale/carga-mental-mini.jpg",
+   "paginas": [
+    "fichas/umivale/carga-mental-1.jpg"
+   ],
+   "preguntas": [
+    1232,
+    1233
+   ]
+  },
+  {
+   "titulo": "Tecnoestrés",
+   "mini": "fichas/umivale/tecnoestres-mini.jpg",
+   "paginas": [
+    "fichas/umivale/tecnoestres-1.jpg",
+    "fichas/umivale/tecnoestres-2.jpg",
+    "fichas/umivale/tecnoestres-3.jpg"
+   ],
+   "preguntas": [
+    1234,
+    1235
+   ]
+  },
+  {
+   "titulo": "Prevenir el tecnoestrés",
+   "mini": "fichas/umivale/tecnoestres-prevencion-mini.jpg",
+   "paginas": [
+    "fichas/umivale/tecnoestres-prevencion-1.jpg",
+    "fichas/umivale/tecnoestres-prevencion-2.jpg"
+   ],
+   "preguntas": [
+    1236
+   ]
+  },
+  {
+   "titulo": "Postura frente al ordenador",
+   "mini": "fichas/umivale/postura-mini.jpg",
+   "paginas": [
+    "fichas/umivale/postura-1.jpg"
+   ],
+   "preguntas": [
+    1118,
+    1119
+   ]
+  },
+  {
+   "titulo": "Ejercicios de relajación",
+   "mini": "fichas/umivale/ejercicios-mini.jpg",
+   "paginas": [
+    "fichas/umivale/ejercicios-1.jpg"
+   ],
+   "preguntas": [
+    1120,
+    1121,
+    1122
+   ]
+  },
+  {
+   "titulo": "Carretillas: prevenir accidentes",
+   "mini": "fichas/umivale/carretillas-accidentes-mini.jpg",
+   "paginas": [
+    "fichas/umivale/carretillas-accidentes-1.jpg"
+   ],
+   "preguntas": [
+    1134,
+    1135
+   ]
+  },
+  {
+   "titulo": "Carretillas: comprobaciones",
+   "mini": "fichas/umivale/carretillas-comprobaciones-mini.jpg",
+   "paginas": [
+    "fichas/umivale/carretillas-comprobaciones-1.jpg"
+   ],
+   "preguntas": [
+    1136,
+    1137
+   ]
+  },
+  {
+   "titulo": "Transpaleta manual",
+   "mini": "fichas/umivale/transpaleta-mini.jpg",
+   "paginas": [
+    "fichas/umivale/transpaleta-1.jpg"
+   ],
+   "preguntas": [
+    1191,
+    1192,
+    1193
+   ]
+  },
+  {
+   "titulo": "Escaleras fijas: medidas",
+   "mini": "fichas/umivale/escaleras-medidas-mini.jpg",
+   "paginas": [
+    "fichas/umivale/escaleras-medidas-1.jpg",
+    "fichas/umivale/escaleras-medidas-2.jpg",
+    "fichas/umivale/escaleras-medidas-3.jpg",
+    "fichas/umivale/escaleras-medidas-4.jpg"
+   ],
+   "preguntas": [
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143
+   ]
+  },
+  {
+   "titulo": "Coordinación de actividades",
+   "mini": "fichas/umivale/coordinacion-mini.jpg",
+   "paginas": [
+    "fichas/umivale/coordinacion-1.jpg",
+    "fichas/umivale/coordinacion-2.jpg",
+    "fichas/umivale/coordinacion-3.jpg",
+    "fichas/umivale/coordinacion-4.jpg"
+   ],
+   "preguntas": [
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149,
+    1150
+   ]
+  },
+  {
+   "titulo": "Integración de la prevención",
+   "mini": "fichas/umivale/integracion-mini.jpg",
+   "paginas": [
+    "fichas/umivale/integracion-1.jpg",
+    "fichas/umivale/integracion-2.jpg"
+   ],
+   "preguntas": [
+    1240
+   ]
+  },
+  {
+   "titulo": "Orden y limpieza",
+   "mini": "fichas/umivale/orden-limpieza-mini.jpg",
+   "paginas": [
+    "fichas/umivale/orden-limpieza-1.jpg",
+    "fichas/umivale/orden-limpieza-2.jpg"
+   ],
+   "preguntas": [
+    1237,
+    1238,
+    1239
+   ]
+  },
+  {
+   "titulo": "Equipos de protección (EPI)",
+   "mini": "fichas/umivale/epis-mini.jpg",
+   "paginas": [
+    "fichas/umivale/epis-1.jpg",
+    "fichas/umivale/epis-2.jpg"
+   ],
+   "preguntas": [
+    1241,
+    1242,
+    1243
+   ]
+  }
+ ]
+}
