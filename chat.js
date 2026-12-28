@@ -121,43 +121,102 @@
     bancos.forEach(b => b.preguntas.forEach(q => {
       respuestas[q.n] = [q.respuesta].concat(Object.values(q.porCentro || {}));
     }));
-    // Cada respuesta guardada apunta a su ficha
+    // Cada respuesta guardada apunta a sus fichas. Si una ficha tiene "centros", solo cuentan los textos de esos centros
+    const porNumero = {};
+    bancos.forEach(b => b.preguntas.forEach(q => { porNumero[q.n] = q; }));
     const mapa = new Map();
-    lista.fichas.forEach(f => f.preguntas.forEach(n => (respuestas[n] || []).forEach(texto => {
-      mapa.set(String(texto).split('{PROCEDIMIENTO}').join(procedimiento).trim(), f);
-    })));
+    lista.fichas.forEach(f => f.preguntas.forEach(n => {
+      const q = porNumero[n];
+      const textos = f.centros && q && q.porCentro ? f.centros.map(c => q.porCentro[c] || q.respuesta) : respuestas[n] || [];
+      textos.forEach(texto => {
+        const clave = String(texto).split('{PROCEDIMIENTO}').join(procedimiento).trim();
+        const suyas = mapa.get(clave) || [];
+        if (!suyas.includes(f)) mapa.set(clave, suyas.concat(f));
+      });
+    }));
     return mapa;
   }
   async function ponerFicha(burbuja, texto) {
-    const ficha = (await cargarFichas()).get(texto.trim());
-    if (!ficha) return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chat-ficha';
-    const imagen = document.createElement('img');
-    imagen.alt = '';
-    imagen.onload = () => { $('chat-lista').scrollTop = $('chat-lista').scrollHeight; };
-    imagen.src = ficha.mini;
-    b.append(imagen, '🔍 ' + ficha.titulo);
-    b.onclick = () => verFicha(ficha);
-    // Va antes del botón "Cambiar de centro"
-    burbuja.insertBefore(b, burbuja.querySelector('.chat-opcion'));
+    const suyas = (await cargarFichas()).get(texto.trim()) || [];
+    suyas.forEach(ficha => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chat-ficha';
+      const imagen = document.createElement('img');
+      imagen.alt = '';
+      imagen.onload = () => { $('chat-lista').scrollTop = $('chat-lista').scrollHeight; };
+      imagen.src = ficha.mini;
+      b.append(imagen, '🔍 ' + ficha.titulo);
+      b.onclick = () => verFicha(ficha);
+      // Va antes del botón "Cambiar de centro"
+      burbuja.insertBefore(b, burbuja.querySelector('.chat-opcion'));
+    });
     $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
+  }
+  function paginaFicha(ruta, alt) {
+    const imagen = document.createElement('img');
+    imagen.src = ruta;
+    imagen.alt = alt;
+    imagen.onclick = () => imagen.classList.toggle('grande');
+    return imagen;
+  }
+  // Las fichas en PDF se convierten en imágenes al abrirlas, con la librería pdf.js
+  const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  let libreria = null;
+  function cargarPdfjs() {
+    if (!libreria) libreria = new Promise((bien, mal) => {
+      const s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js';
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; bien(window.pdfjsLib); };
+      s.onerror = () => { libreria = null; s.remove(); mal(new Error('pdf.js')); };
+      document.head.append(s);
+    });
+    return libreria;
+  }
+  let abierta = 0;
+  async function verPdf(ficha, caja, turno) {
+    const aviso = document.createElement('p');
+    aviso.style.cssText = 'color:#fff;text-align:center';
+    aviso.textContent = 'Cargando la ficha…';
+    const enlace = document.createElement('a');
+    enlace.href = ficha.pdf;
+    enlace.target = '_blank';
+    enlace.textContent = 'Abrir o descargar el PDF';
+    enlace.style.cssText = 'display:block;color:#fff;text-align:center;margin:0 0 10px';
+    caja.replaceChildren(enlace, aviso);
+    try {
+      const pdfjs = await cargarPdfjs();
+      const doc = await pdfjs.getDocument({ url: ficha.pdf, isEvalSupported: false }).promise;
+      for (let i = 1; i <= doc.numPages; i++) {
+        // Si se cierra la ficha o se abre otra, se deja de dibujar
+        if (turno !== abierta) return doc.destroy();
+        const pagina = await doc.getPage(i);
+        const vista = pagina.getViewport({ scale: 1400 / pagina.getViewport({ scale: 1 }).width });
+        const lienzo = document.createElement('canvas');
+        lienzo.width = vista.width;
+        lienzo.height = vista.height;
+        await pagina.render({ canvasContext: lienzo.getContext('2d'), viewport: vista }).promise;
+        if (turno !== abierta) return doc.destroy();
+        caja.insertBefore(paginaFicha(lienzo.toDataURL('image/jpeg', 0.85), ficha.titulo + ', página ' + i), aviso);
+        aviso.textContent = 'Cargando página ' + (i + 1) + ' de ' + doc.numPages + '…';
+      }
+      aviso.remove();
+    } catch (e) {
+      aviso.textContent = 'No se ha podido mostrar la ficha. Pulsa "Abrir o descargar el PDF".';
+    }
   }
   function verFicha(ficha) {
     $('chat-texto').blur();
     $('chat-visor-titulo').textContent = ficha.titulo;
-    $('chat-visor-paginas').replaceChildren(...ficha.paginas.map((ruta, i) => {
-      const imagen = document.createElement('img');
-      imagen.src = ruta;
-      imagen.alt = ficha.titulo + ', página ' + (i + 1);
-      imagen.onclick = () => imagen.classList.toggle('grande');
-      return imagen;
-    }));
+    const caja = $('chat-visor-paginas');
+    const turno = ++abierta;
+    if (ficha.pdf) verPdf(ficha, caja, turno);
+    else caja.replaceChildren(...ficha.paginas.map((ruta, i) => paginaFicha(ruta, ficha.titulo + ', página ' + (i + 1))));
     $('chat-visor').hidden = false;
-    $('chat-visor-paginas').scrollTop = 0;
+    caja.scrollTop = 0;
   }
   function cerrarFicha() {
+    abierta++;
     $('chat-visor').hidden = true;
   }
 
