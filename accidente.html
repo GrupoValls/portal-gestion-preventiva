@@ -68,15 +68,15 @@
     <label for="suceso">Día y hora del suceso <span class="ast">*</span></label>
     <input id="suceso" type="datetime-local" required>
 
-    <label for="entrada">Hora a la que entró el trabajador <span class="ast">*</span></label>
-    <input id="entrada" type="time" required>
-
     </section>
 
     <section class="bloque">
     <h2>👷 Qué ha pasado</h2>
     <label for="trabajador">Nombre y apellidos del trabajador/a <span class="ast">*</span></label>
     <input id="trabajador" required>
+
+    <label for="entrada">Hora a la que entró el trabajador <span class="ast">*</span></label>
+    <input id="entrada" type="time" required>
 
     <label for="zona">Zona del cuerpo afectada <span class="ast">*</span></label>
     <select id="zona" required>
@@ -238,5 +238,6 @@
   });
   revisar();
 </script>
+<script src="accidente-pc.js"></script>
 </body>
 </html>
