@@ -1,0 +1,132 @@
+﻿REVISIÓN DE LOS RETOS DE LA BIBLIOTECA (26 quincenas)
+Marca lo que quieras cambiar indicando el bloque y el número.
+
+1. Del 28/12/2026 al 10/01/2027
+   A · Cuerpo (manos): El guante anticorte va en la mano que sujeta la pieza.
+   B · Un cuchillo sin filo es más seguro que uno afilado. -> MITO. Con un cuchillo sin filo haces más fuerza y es más fácil que resbale.
+   C · Señal W011: Peligro: suelo resbaladizo. Camina despacio, sin correr, y avisa si hay un derrame.
+
+2. Del 11/01/2027 al 24/01/2027
+   A · Cuerpo (espalda): Para levantar una caja, flexiona las rodillas y pega la carga al cuerpo.
+   B · Un accidente sin baja también hay que comunicarlo. -> VERDAD. Comunicarlo permite investigar la causa y evitar que se repita.
+   C · Señal M009: Uso obligatorio de guantes de protección. Ponte los guantes adecuados antes de empezar la tarea.
+
+3. Del 25/01/2027 al 07/02/2027
+   A · Cuerpo (oídos): Los protectores auditivos se llevan puestos todo el tiempo que estés en la zona ruidosa.
+   B · Para apagar un fuego eléctrico se puede usar agua. -> MITO. El agua conduce la electricidad. Usa un extintor apto, como el de CO₂, si es un conato y sabes usarlo.
+   C · Señal E007: Punto de reunión. En una evacuación, ve allí y espera a que te cuenten.
+
+4. Del 08/02/2027 al 21/02/2027
+   A · Cuerpo (pies): Si ves el suelo mojado o con grasa, límpialo o señalízalo enseguida.
+   B · Mezclar lejía con otros productos limpia mejor. -> MITO. Puede desprender gases tóxicos. No mezcles productos químicos.
+   C · Señal F001: Extintor. Aprende dónde está el más cercano y no lo tapes.
+
+5. Del 22/02/2027 al 07/03/2027
+   A · Cuerpo (mente): Si algo del trabajo te está superando, coméntalo pronto con tu responsable o con Prevención.
+   B · Los equipos de protección son el último recurso, después de eliminar o reducir el riesgo. -> VERDAD. Primero se actúa sobre el origen y las protecciones colectivas; el EPI protege del riesgo que queda.
+   C · Señal W012: Peligro: electricidad. No toques ni abras cuadros si no tienes autorización.
+
+6. Del 08/03/2027 al 21/03/2027
+   A · Cuerpo (manos): Un cuchillo bien afilado obliga a hacer menos fuerza. Si no corta, repásalo.
+   B · Si llevas guante anticorte ya no te puedes cortar. -> MITO. Reduce el riesgo, pero no lo elimina. Sigue cortando con cuidado.
+   C · Señal M003: Uso obligatorio de protección auditiva. Colócate los tapones u orejeras antes de entrar.
+
+7. Del 22/03/2027 al 04/04/2027
+   A · Cuerpo (espalda): Empuja la transpaleta en lugar de tirar de ella siempre que puedas.
+   B · Para levantar peso hay que flexionar las rodillas y no la espalda. -> VERDAD. Las piernas son más fuertes y así proteges la columna.
+   C · Señal P003: Prohibido encender llamas abiertas. Ni mecheros ni cerillas ni fuentes de ignición.
+
+8. Del 05/04/2027 al 18/04/2027
+   A · Cuerpo (pies): Usa el calzado de seguridad bien abrochado y cámbialo si la suela está gastada.
+   B · Si conoces bien la máquina, puedes quitar la protección para ir más rápido. -> MITO. Nunca se anulan ni se retiran las protecciones.
+   C · Señal W014: Peligro: carretillas y vehículos de manutención. Mira antes de cruzar y usa los pasos de peatones.
+
+9. Del 19/04/2027 al 02/05/2027
+   A · Cuerpo (oídos): Comprueba que los tapones u orejeras ajustan bien antes de entrar en la zona de ruido.
+   B · Las salidas de emergencia pueden usarse un momento para dejar palés. -> MITO. Tienen que estar libres siempre.
+   C · Señal E010: Desfibrilador (DEA). Ante una parada, llama al 112 y sigue las instrucciones del aparato.
+
+10. Del 03/05/2027 al 16/05/2027
+   A · Cuerpo (manos): El cuchillo que no usas, en su funda o soporte. Nunca suelto sobre la mesa.
+   B · Antes de usar un producto químico conviene leer su etiqueta y su ficha de seguridad. -> VERDAD. Ahí están los peligros, la protección necesaria y qué hacer si hay contacto.
+   C · Señal M008: Uso obligatorio de calzado de seguridad. No entres en la zona sin él.
+
+11. Del 17/05/2027 al 30/05/2027
+   A · Cuerpo (mente): Haz las pausas que te correspondan: descansar también previene errores.
+   B · Si te salpica un producto en los ojos, lo mejor es frotarlos. -> MITO. Lávalos con agua abundante durante al menos 15 minutos y pide atención médica.
+   C · Señal W022: Peligro: objetos punzantes. Cuidado al meter la mano; usa la protección que corresponda.
+
+12. Del 31/05/2027 al 13/06/2027
+   A · Cuerpo (espalda): No gires el tronco cargando peso: mueve los pies.
+   B · Cualquiera puede conducir la carretilla si es un trayecto corto. -> MITO. Solo personas formadas y autorizadas.
+   C · Señal F005: Pulsador de alarma de incendio. Si ves fuego, púlsalo y avisa.
+
+13. Del 14/06/2027 al 27/06/2027
+   A · Cuerpo (pies): No dejes cajas, palés ni mangueras en las zonas de paso.
+   B · Los casi accidentes avisan de un riesgo real. -> VERDAD. Hoy ha sido un susto; la próxima vez puede haber lesión.
+   C · Señal W010: Peligro: bajas temperaturas. Usa la ropa de abrigo y limita el tiempo dentro.
+
+14. Del 28/06/2027 al 11/07/2027
+   A · Cuerpo (manos): Antes de limpiar o desatascar una máquina, párala y asegúrate de que no pueda arrancar.
+   B · Sobre una quemadura se puede poner pasta de dientes. -> MITO. Enfríala con agua corriente y no apliques remedios caseros.
+   C · Señal M004: Uso obligatorio de protección ocular. Ponte las gafas antes de empezar.
+
+15. Del 12/07/2027 al 25/07/2027
+   A · Cuerpo (oídos): Si notas pitidos en los oídos al terminar, avisa a Prevención.
+   B · Antes de reparar un equipo eléctrico hay que dejarlo sin tensión y asegurar que no se conecte. -> VERDAD. Y ese trabajo lo hace personal autorizado.
+   C · Señal E001: Salida de emergencia. Sigue esa dirección y mantén el paso libre.
+
+16. Del 26/07/2027 al 08/08/2027
+   A · Cuerpo (espalda): Si la carga pesa mucho o es voluminosa, pide ayuda o usa un medio mecánico.
+   B · El ruido solo molesta, no hace daño. -> MITO. La exposición continuada puede causar pérdida de audición que no se recupera.
+   C · Señal W024: Peligro: aplastamiento de manos. No metas las manos entre partes móviles.
+
+17. Del 09/08/2027 al 22/08/2027
+   A · Cuerpo (mente): Preguntar una duda antes de empezar es parte de trabajar bien.
+   B · Se puede fumar en un descanso dentro del centro si no hay nadie cerca. -> MITO. En los centros de trabajo no se puede fumar en espacios cerrados.
+   C · Señal P004: Prohibido el paso a peatones. Busca el recorrido señalizado para ir a pie.
+
+18. Del 23/08/2027 al 05/09/2027
+   A · Cuerpo (manos): Nunca intentes coger al vuelo un cuchillo que se cae. Apártate.
+   B · Si alguien se electrocuta, lo primero es cortar la corriente antes de tocarlo. -> VERDAD. Si lo tocas con corriente, puedes ser otra víctima. Llama al 112.
+   C · Señal W017: Peligro: superficie caliente. No toques sin protección y deja que enfríe.
+
+19. Del 06/09/2027 al 19/09/2027
+   A · Cuerpo (pies): En las escaleras, sube y baja sin correr y sujetándote a la barandilla.
+   B · En un incendio con humo conviene avanzar agachado. -> VERDAD. El humo sube y cerca del suelo se respira y se ve mejor.
+   C · Señal E011: Lavaojos de emergencia. Si te salpica un producto, lava los ojos al menos 15 minutos.
+
+20. Del 20/09/2027 al 03/10/2027
+   A · Cuerpo (espalda): Alterna posturas y estira cuello, espalda y brazos en las pausas.
+   B · En una evacuación se puede usar el ascensor si hay prisa. -> MITO. Usa las escaleras y ve al punto de reunión.
+   C · Señal M014: Uso obligatorio de casco. Póntelo antes de entrar en la zona.
+
+21. Del 04/10/2027 al 17/10/2027
+   A · Cuerpo (oídos): Guarda tus protectores limpios y pide otros si están dañados.
+   B · Las gafas de ver sirven como gafas de protección. -> MITO. No están hechas para parar impactos ni salpicaduras.
+   C · Señal W023: Peligro: sustancias corrosivas. Usa guantes y protección ocular; lee la ficha de seguridad.
+
+22. Del 18/10/2027 al 31/10/2027
+   A · Cuerpo (manos): No uses anillos ni pulseras cerca de máquinas con partes en movimiento.
+   B · Puedes negarte a continuar un trabajo si hay un riesgo grave e inminente. -> VERDAD. Lo recoge el artículo 21 de la Ley de Prevención. Avisa de inmediato a tu responsable.
+   C · Señal P002: Prohibido fumar. No fumes ni vapees en esa zona.
+
+23. Del 01/11/2027 al 14/11/2027
+   A · Cuerpo (mente): Al terminar la jornada, desconecta: el descanso es parte de la prevención.
+   B · Trasvasar un producto a una botella de agua es seguro si te acuerdas de lo que es. -> MITO. Otra persona puede confundirlo y beberlo. Usa envases adecuados y etiquetados.
+   C · Señal W015: Peligro: cargas suspendidas. No te coloques ni pases por debajo.
+
+24. Del 15/11/2027 al 28/11/2027
+   A · Cuerpo (pies): Mira por dónde pisas al entrar y salir de las cámaras: puede haber hielo.
+   B · Subirse a una caja para alcanzar algo es aceptable si es poco rato. -> MITO. Usa una escalera o un medio adecuado.
+   C · Señal M011: Obligatorio lavarse las manos. Lávatelas antes de seguir trabajando.
+
+25. Del 29/11/2027 al 12/12/2027
+   A · Cuerpo (espalda): Coloca lo más pesado a la altura entre las rodillas y los hombros.
+   B · La formación en prevención también se aplica cuando cambias de puesto o de equipo. -> VERDAD. La Ley de Prevención exige formación adaptada al puesto y a sus cambios.
+   C · Señal W007: Peligro: obstáculos a nivel del suelo. Mira dónde pisas y retira lo que se pueda.
+
+26. Del 13/12/2027 al 26/12/2027
+   A · Cuerpo (manos): Corta siempre hacia fuera del cuerpo y sin cruzar la otra mano por delante.
+   B · En una hemorragia abundante hay que presionar sobre la herida. -> VERDAD. Presiona con un paño limpio, no retires objetos clavados y llama al 112.
+   C · Señal E012: Ducha de seguridad. Si te cae un producto encima, úsala y quítate la ropa contaminada.
