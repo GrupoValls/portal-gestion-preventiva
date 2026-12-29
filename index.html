@@ -49,7 +49,9 @@
     .portal .pronto { margin: 0 0 12px 20px; color: #667; }
     .portal .interno { margin-top: -4px; font-size: .85rem; }
     .portal .interno > summary { justify-content: flex-end; gap: 6px; margin: 0; padding: 4px 6px; border: 0; background: none; color: #667; }
-    .portal details > a, .portal details > details, .portal .envio { margin-left: 20px; }
+    .portal details > a, .portal details > details, .portal .envio, .portal #panel-bpl > a { margin-left: 20px; }
+    #panel-bpl[hidden], .portal .envio[hidden] { display: none; }
+    .portal #avisos { margin-top: 18px; }
     .portal .envio { margin-bottom: 14px; }
     .portal .envio input, .portal .envio button { box-sizing: border-box; display: block; width: 100%; margin: 0 0 8px; padding: 13px; font: inherit; font-size: 16px; border: 1px solid #bbb; border-radius: 8px; }
     .portal .envio button { border: 0; background: #0b4f9c; color: #fff; font-weight: bold; }
@@ -85,8 +87,6 @@
       <a class="urgente rojo" href="accidente.html"><span>🚑</span><div>He tenido un accidente<small>Reporte de accidente o incidente</small></div></a>
       <a class="urgente naranja" href="aviso-mantenimiento.html"><span>🔧</span><div>Algo está roto<small>Reporte a Mantenimiento</small></div></a>
       <a class="urgente verde" href="participa.html"><span>💡</span><div>Tengo una idea<small>Proyecto Participa</small></div></a>
-
-      <div id="avisos"></div>
 
       <section class="caja">
       <h2>¿Qué necesitas?</h2>
@@ -144,17 +144,31 @@
 
       </section>
 
+      <div id="avisos"></div>
+
       <section class="caja gris">
       <h2>Uso interno · personal autorizado</h2>
       <details class="fila">
-        <summary><span>🔒</span>Gestión de Mantenimiento</summary>
+        <summary><span>🔧</span>Dept. de Mantenimiento</summary>
         <form class="envio" id="acceso-mant" novalidate>
-          <input type="password" placeholder="Código de acceso" aria-label="Código de acceso" autocomplete="off">
+          <input type="password" inputmode="numeric" maxlength="6" placeholder="Código de acceso" aria-label="Código de acceso de Mantenimiento" autocomplete="off">
           <button>Entrar</button>
           <p role="status"></p>
         </form>
       </details>
-      <a href="enviar-avisos.html">📣 Enviar avisos</a>
+      <details class="fila" id="prevencion">
+        <summary><span>🦺</span>Dept. de Prevención</summary>
+        <form class="envio" id="acceso-bpl" novalidate>
+          <input type="password" inputmode="numeric" maxlength="6" placeholder="Código de acceso" aria-label="Código de acceso de Prevención" autocomplete="off">
+          <button>Entrar</button>
+          <p role="status"></p>
+        </form>
+        <div id="panel-bpl" hidden>
+          <a href="enviar-avisos.html">📣 Enviar avisos</a>
+          <a href="gestion-mantenimiento.html" id="ir-global">🔧 Mantenimiento · vista global</a>
+          <div class="envio"><button type="button" id="salir-bpl">Cerrar acceso</button></div>
+        </div>
+      </details>
       </section>
 
       <button type="button" id="instalar">Instalar la app en este dispositivo</button>
@@ -300,12 +314,61 @@
     });
   </script>
   <script>
-    // Gestión interna de mantenimiento: el código se comprobará en Google (no se guarda en esta página)
+    // Dept. de Mantenimiento: se comprueba el código en Google y se abre la gestión (cada centro ve lo suyo)
     const acceso = document.getElementById('acceso-mant');
-    acceso.onsubmit = e => {
+    acceso.onsubmit = async e => {
       e.preventDefault();
-      acceso.querySelector('p').textContent = 'Este apartado todavía está en construcción.';
+      const campo = acceso.querySelector('input'), boton = acceso.querySelector('button'), nota = acceso.querySelector('p');
+      const codigo = campo.value.trim();
+      if (!codigo) { nota.textContent = 'Escribe el código.'; return; }
+      boton.disabled = true;
+      nota.textContent = 'Comprobando…';
+      try {
+        const r = await (await fetch(SCRIPT, { method: 'POST', body: JSON.stringify({ tipo: 'gm_lista', codigo }) })).json();
+        if (!r.ok) throw new Error(r.error);
+        sessionStorage.setItem('gm_codigo', codigo);
+        campo.value = nota.textContent = '';
+        location.href = 'gestion-mantenimiento.html';
+      } catch (error) {
+        nota.textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
+      }
+      boton.disabled = false;
     };
+  </script>
+  <script>
+    // Dept. de Prevención: el código maestro se comprueba en Google (no está escrito en esta página)
+    (function () {
+      const form = document.getElementById('acceso-bpl'), panel = document.getElementById('panel-bpl');
+      const campo = form.querySelector('input'), boton = form.querySelector('button'), nota = form.querySelector('p');
+      const guardado = () => { try { return sessionStorage.getItem('bpl_codigo') || ''; } catch (e) { return ''; } };
+      const mostrar = () => { form.hidden = !!guardado(); panel.hidden = !guardado(); };
+      form.onsubmit = async e => {
+        e.preventDefault();
+        const codigo = campo.value.trim();
+        if (!codigo) { nota.textContent = 'Escribe el código.'; return; }
+        boton.disabled = true;
+        nota.textContent = 'Comprobando…';
+        try {
+          const r = await (await fetch(SCRIPT, { method: 'POST', body: JSON.stringify({ tipo: 'gm_lista', codigo }) })).json();
+          if (!r.ok) throw new Error(r.error);
+          if (r.centro) throw new Error('Ese código es de un centro. Aquí solo entra Prevención.');
+          sessionStorage.setItem('bpl_codigo', codigo);
+          campo.value = nota.textContent = '';
+          mostrar();
+        } catch (error) {
+          nota.textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
+        }
+        boton.disabled = false;
+      };
+      document.getElementById('ir-global').onclick = () => {
+        try { sessionStorage.setItem('gm_codigo', guardado()); } catch (e) {}
+      };
+      document.getElementById('salir-bpl').onclick = () => {
+        try { sessionStorage.removeItem('bpl_codigo'); sessionStorage.removeItem('gm_codigo'); } catch (e) {}
+        mostrar();
+      };
+      mostrar();
+    })();
   </script>
   <script src="chat.js"></script>
   <script src="avisos.js"></script>

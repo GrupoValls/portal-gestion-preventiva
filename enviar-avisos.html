@@ -30,8 +30,10 @@
     <p>Llegan a los móviles que hayan activado los avisos.</p>
   </header>
   <form id="f" novalidate>
-    <label for="codigo">Código de envío</label>
-    <input id="codigo" type="password" autocomplete="off">
+    <div id="pide-codigo">
+      <label for="codigo">Código de envío</label>
+      <input id="codigo" type="password" autocomplete="off">
+    </div>
     <label for="centro">Enviar a</label>
     <select id="centro">
       <option value="">Todos los centros</option>
@@ -52,6 +54,10 @@
 <script>
   const SERVICIO = 'https://avisos-prevencion.frimanchaprl.workers.dev';
   const $ = id => document.getElementById(id);
+  // Si ya se entró en Dept. de Prevención, no se vuelve a pedir el código
+  let delPanel = '';
+  try { delPanel = sessionStorage.getItem('bpl_codigo') || ''; } catch (e) {}
+  if (delPanel) { $('codigo').value = delPanel; $('pide-codigo').hidden = true; }
   $('f').oninput = () => {
     $('v-titulo').textContent = $('titulo').value || 'Así se verá el título';
     $('v-mensaje').textContent = $('mensaje').value || 'y así el mensaje.';
@@ -79,6 +85,7 @@
         (fallidos ? ' (' + fallidos + ' han fallado)' : '') + '.';
       $('mensaje').value = '';
     } catch (error) {
+      if (error.message === 'Código incorrecto') { $('pide-codigo').hidden = false; $('codigo').value = ''; }
       $('estado').textContent = 'No se ha podido enviar: ' + error.message +
         (enviados ? '. Ya había llegado a ' + enviados + '.' : '');
     }
