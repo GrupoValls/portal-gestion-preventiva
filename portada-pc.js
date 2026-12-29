@@ -5,6 +5,8 @@
   const principal = document.querySelector('main.portal');
   if (!principal) return;
 
+  // Ya se usa como app: no hace falta "Instalar en este PC"
+  const instalada = matchMedia('(display-mode: standalone)').matches;
   const I = {
     acc: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>',
     ave: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940z"/>',
@@ -17,7 +19,9 @@
     epi: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/>',
     per: '<path d="M8 4H5v18h14V4h-3M9 2h6v4H9zM9 12h6M9 16h6"/>',
     int: '<path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/>',
-    ins: '<path d="M7 2h10v20H7zM12 7v8m-3-3 3 3 3-3"/>'
+    ins: '<path d="M12 3v11M7 10l5 5 5-5M4 16v4h16v-4"/>',
+    pan: '<path d="M3 4h18v12H3zM8 21h8M12 16v5M12 7v6M9 10.5l3 3 3-3"/>',
+    mov: '<path d="M7 2h10v20H7zM11 18h2"/>'
   };
   // Llave inglesa del botón de avería
   const LLAVE = '<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" stroke="none"><mask id="pc-llave"><rect x="-20" y="-20" width="90" height="90" fill="#fff"/><g fill="#000"><rect x="18.500" y="17" width="11" height="5" rx="1"/><circle cx="24" cy="41.500" r="2.300"/></g><path d="M21.500 17v5M24 17v5M26.500 17v5" stroke="#fff" stroke-width="1"/></mask><g fill="#fff" mask="url(#pc-llave)"><path d="M19.500 4.500C14 6 11 10.500 11 15c0 4.500 3 8 7.500 9.500L20 27l-1.500 15a5.500 5.500 0 0 0 11 0L28 27l2-3c4.500-2 7-5.500 7-10 0-4-2.500-8-6.500-9.500L28.500 14h-7z"/></g></g></svg>';
@@ -109,6 +113,22 @@
   .pc-tramites { margin-top: 18px; padding: 12px 0; }
   .pc-pie { padding-bottom: 6px; }
 }
+/* Desplegable de "Instalar" y "Uso interno" */
+#pc-menu { position: absolute; z-index: 40; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; box-sizing: border-box; width: 360px; max-height: 76vh; overflow-y: auto; padding: 10px; background: #fff; color: #0c2d57; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.35); text-align: left; }
+#pc-menu[hidden] { display: none; }
+#pc-menu .pc-op { box-sizing: border-box; margin: 0; font-family: inherit; line-height: 1.3; cursor: pointer; display: flex; gap: 13px; align-items: center; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: none; color: #0c2d57; text-align: left; font-size: 16px; font-weight: 800; }
+#pc-menu .pc-op:hover, #pc-menu .pc-op:focus-visible { background: #eef5fd; }
+.pc-op i { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #eef3f9; }
+#pc-menu .pc-op svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pc-op small { display: block; font-size: 13px; font-weight: 400; color: #667085; }
+.pc-qr { padding: 8px; text-align: center; }
+.pc-qr b.t { display: block; font-size: 17px; }
+#pc-menu .pc-qr svg { width: 210px; height: 210px; fill: #0c2d57; stroke: none; }
+.pc-qr p { margin: 6px 0 0; text-align: left; font-size: 13.5px; line-height: 1.5; }
+#pc-menu .portal { min-height: 0; max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; }
+#pc-menu .portal .caja.gris { margin: 0; border: 0; box-shadow: none; }
+#pc-menu .portal .caja.gris h2 { display: none; }
+#pc-menu .portal #pasos { margin: 0; }
 #pc-ventana { box-sizing: border-box; width: min(480px, 92vw); max-height: 86vh; padding: 0; border: 0; border-radius: 18px; box-shadow: 0 20px 60px rgba(8,31,63,.35); }
 #pc-ventana::backdrop { background: rgba(8,31,63,.55); }
 #pc-ventana header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #0c2d57; color: #fff; font: bold 17px Arial, sans-serif; }
@@ -150,7 +170,8 @@
     '<a href="entrega-epis.html">' + icono('epi') + 'Entrega de EPIs</a>' +
     '<button type="button" data-ver="permisos">' + icono('per') + 'Permisos de trabajo</button></div>' +
     '<div class="pc-pie">© 2027 Frimancha Canarias</div></div>' +
-    '<dialog id="pc-ventana"><header><span></span><button type="button" aria-label="Cerrar">✕</button></header><main class="portal"></main></dialog>');
+    '<dialog id="pc-ventana"><header><span></span><button type="button" aria-label="Cerrar">✕</button></header><main class="portal"></main></dialog>' +
+    '<div id="pc-menu" hidden></div>');
 
   const pc = document.getElementById('pc'), ventana = document.getElementById('pc-ventana');
   const cuerpo = ventana.querySelector('main');
@@ -177,7 +198,7 @@
       fila.open = true;
       abrir('Permisos de trabajo', fila);
     },
-    interno: () => abrir('Uso interno · personal autorizado', principal.querySelector('.caja.gris')),
+    interno: () => desplegar('interno', () => llevar(principal.querySelector('.caja.gris'))),
     aula: () => {
       const lista = document.createElement('div');
       lista.innerHTML = document.getElementById('menu-aula').innerHTML;
@@ -188,24 +209,70 @@
       if (acceso) location.href = 'avisos.html';
       else abrir('Avisos', document.getElementById('avisos'));
     },
-    instalar: () => {
-      document.getElementById('instalar').click();
-      // Si el navegador no ofrece instalar, se enseñan los pasos
-      setTimeout(() => {
-        const pasos = document.getElementById('pasos');
-        if (!pasos.hidden) abrir('Instalar la app', pasos);
-      }, 50);
-    }
+    instalar: () => desplegar('instalar', () => {
+      menu.innerHTML = (instalada ? '' : opcion('pc', 'pan', 'Instalar en este PC', 'Se abre como un programa más')) +
+        opcion('movil', 'mov', 'Instalar en el móvil', 'Escanea el código QR');
+    })
   };
+
+  // Desplegable bajo los botones de arriba
+  const menu = document.getElementById('pc-menu');
+  let abierto = '', regresar = null;
+  const opcion = (id, k, titulo, sub) =>
+    '<button type="button" class="pc-op" data-op="' + id + '"><i>' + icono(k) + '</i><span>' + titulo + '<small>' + sub + '</small></span></button>';
+  function plegar() {
+    if (regresar) regresar();
+    regresar = null; abierto = '';
+    menu.innerHTML = ''; menu.hidden = true;
+  }
+  function desplegar(cual, rellenar) {
+    const era = abierto;
+    plegar();
+    if (era === cual) return;   // segundo toque: se cierra
+    abierto = cual; rellenar(); menu.hidden = false;
+    // Se coloca bajo los botones, alineado a la derecha
+    const r = pc.querySelector('[data-ver="interno"]').getBoundingClientRect();
+    menu.style.top = r.bottom + scrollY + 10 + 'px';
+    menu.style.right = document.documentElement.clientWidth - r.right + 'px';
+  }
+  // Trae un bloque de la portada móvil al desplegable y lo devuelve al cerrar
+  function llevar(bloque) {
+    const hueco = document.createComment('pc'), caja = document.createElement('div');
+    caja.className = 'portal';
+    bloque.before(hueco);
+    caja.appendChild(bloque); menu.appendChild(caja);
+    regresar = () => hueco.replaceWith(bloque);
+  }
+  // Código QR con la dirección del portal
+  const QR = '<svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="Código QR del portal"><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM2 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM15 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM2 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z"/></svg>';
+  menu.addEventListener('click', e => {
+    const b = e.target.closest('[data-op]');
+    if (!b) return;
+    if (b.dataset.op === 'movil') {
+      menu.innerHTML = '<div class="pc-qr"><b class="t">Escanéalo con la cámara</b>' + QR +
+        '<p><b>Android:</b> pulsa “Instalar la app”.<br><b>iPhone:</b> en Safari, Compartir → Añadir a pantalla de inicio.</p></div>';
+      return;
+    }
+    document.getElementById('instalar').click();
+    // Si el navegador no ofrece instalar, se enseñan los pasos
+    setTimeout(() => {
+      const pasos = document.getElementById('pasos');
+      if (abierto !== 'instalar') return;
+      if (!pasos.hidden) { menu.innerHTML = ''; llevar(pasos); } else plegar();
+    }, 50);
+  });
+  document.addEventListener('click', e => {
+    // isTrusted: no cerrar con el click que este mismo menú lanza sobre el botón de instalar
+    if (e.isTrusted && abierto && !e.composedPath().some(n => n === menu || (n.dataset && n.dataset.ver))) plegar();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') plegar(); });
+
   pc.addEventListener('click', e => {
     const b = e.target.closest('[data-ver]');
     if (!b) return;
     e.stopPropagation();
     acciones[b.dataset.ver]();
   });
-
-  // Si ya se usa como app, sobra el botón de instalar
-  if (matchMedia('(display-mode: standalone)').matches) pc.querySelector('[data-ver="instalar"]').hidden = true;
 
   // El número rojo de avisos se copia del que calcula avisos.js
   const circuloAvisos = pc.querySelector('[data-ver="avisos"] i');
@@ -220,7 +287,8 @@
   const avisos = document.getElementById('avisos');
   if (avisos) { new MutationObserver(marcar).observe(avisos, { childList: true, subtree: true, attributes: true, characterData: true }); marcar(); }
 
-  const ajustar = () => { document.body.classList.toggle('con-pc', ancha.matches); if (!ancha.matches) cerrar(); };
+  const ajustar = () => { document.body.classList.toggle('con-pc', ancha.matches); if (!ancha.matches) { cerrar(); plegar(); } };
   ancha.addEventListener('change', ajustar);
+  addEventListener('resize', () => plegar());
   ajustar();
 })();
