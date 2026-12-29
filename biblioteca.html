@@ -173,12 +173,20 @@
       #pagina .rejilla .apartado { padding: 14px 16px; }
     }
     #ola, #velo, .bienvenida { display: none; }
-    /* ORDENADOR: portada de la ola y centro con menú a la izquierda */
+    /* Buscador dentro de cada centro */
+    #bc { padding: 14px 14px 0; }
+    #bc-texto { box-sizing: border-box; width: 100%; padding: 12px 18px; font-size: 16px; border: 1px solid #c6d0de; border-radius: 30px; }
+    #bc-res { max-height: 60vh; overflow-y: auto; margin-top: 8px; padding: 10px 0 2px; background: #eef3f9; border-radius: 16px; box-shadow: 0 14px 30px rgba(8,31,63,.25); }
+    #bc-res .fila { margin: 0 10px 8px; }
+    #bc-res .texto { padding: 0 14px 10px; }
     @media (min-width: 1000px) {
-      main { grid-template-columns: 340px minmax(0, 1040px); column-gap: 44px; }
-      #inicio { display: none !important; }
-      main { box-sizing: border-box; padding: 0 22px; }
-      #ola { display: block; position: fixed; inset: 0; overflow: hidden; background: #f6f8fb; color: #0c2d57; }
+      #bc { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; position: relative; z-index: 5; width: 340px; margin: 29px 240px 0 0; padding: 0; }
+      #bc-texto { border: 0; padding: 11px 18px; font-size: 15px; }
+      #bc-res { position: absolute; left: 0; right: 0; }
+    }
+    @media (min-width: 1000px) and (max-height: 820px) { #bc { margin-top: 13px; } }
+    /* Portada de la ola y ventana central (móvil y ordenador) */
+      #ola { display: block; position: relative; overflow: hidden; font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif; background: #f6f8fb; color: #0c2d57; }
       #ola .fondo { position: absolute; left: 0; top: 0; width: 100%; }
       #ola .lienzo { position: absolute; left: 0; top: 0; width: 1440px; height: 860px; transform-origin: 0 0; }
       #ola .lienzo > * { position: absolute; }
@@ -187,14 +195,11 @@
       #ola h1 { margin: 0; font-size: 36px; font-weight: 900; }
       #ola .titulo p { margin: 4px 0 0; font-size: 17px; opacity: .85; }
       #ola .portal { right: 40px; top: 30px; color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
-      #ola .buscador { right: 140px; top: 20px; width: 360px; z-index: 3; }
-      #ola-buscar { box-sizing: border-box; width: 100%; padding: 12px 20px; border: 0; border-radius: 30px; font: 15px inherit; }
-      #ola-res { max-height: 420px; overflow-y: auto; margin-top: 8px; padding: 10px 0 2px; background: #eef3f9; border-radius: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.3); }
       #ola h2 { left: 60px; top: 175px; margin: 0; padding: 0; color: #fff; font-size: 40px; font-weight: 800; }
       #ola h2::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 8px; border-radius: 4px; background: #b8202a; }
-      #ola .circulo { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 8px solid #fff; border-radius: 50%; box-sizing: border-box; color: #fff; text-decoration: none; box-shadow: 0 14px 30px rgba(12,45,87,.3); transition: transform .18s; }
+      #ola .circulo { left: var(--x); top: var(--y); width: var(--w); height: var(--w); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 8px solid #fff; border-radius: 50%; box-sizing: border-box; color: #fff; text-decoration: none; box-shadow: 0 14px 30px rgba(12,45,87,.3); transition: transform .18s; }
       #ola .circulo:hover, #ola .circulo:focus-visible { transform: scale(1.07); }
-      #ola .circulo span { line-height: 1.15; }
+      #ola .circulo span { font-size: calc(var(--w) / 3); line-height: 1.15; }
       #ola .circulo b { font-size: 27px; font-weight: 900; }
       #ola .circulo small { font-size: 14px; opacity: .85; }
       #ola .mancha { display: flex; align-items: center; justify-content: center; gap: 18px; border: 0; margin: 0; font: 15px/1.4 inherit; color: #0c2d57; cursor: pointer; box-sizing: border-box; padding: 18px 34px; transition: filter .15s; }
@@ -237,6 +242,53 @@
       #velo .opciones button.mala { border-color: #b42318; background: #fdecec; }
       #velo .nota.bien { color: #1b7f3b; } #velo .nota.mal { color: #b42318; }
 
+    #inicio { display: none !important; }
+    #ola:not([hidden]) ~ .lema { display: none; }
+    #ola .fondo.movil { display: none; }
+    @media (min-width: 1000px) {
+      #ola { position: fixed; inset: 0; }
+    }
+    @media (max-width: 999px) {
+      main { min-height: 0; }
+      body { background: #f6f8fb; }
+      main { background: #f6f8fb; }
+      #ola ~ footer { padding-top: 6px; padding-bottom: 14px; }
+      #ola .fondo.pc { display: none; } #ola .fondo.movil { display: block; }
+      #ola .lienzo { width: 390px; height: 822px; }
+      #ola .portal { left: 16px; right: auto; top: 14px; font-size: 14px; }
+      #ola .titulo { left: 0; width: 390px; top: 38px; justify-content: center; gap: 12px; }
+      #ola .titulo img { width: 82px; padding: 5px; border-radius: 10px; }
+      #ola h1 { font-size: 22px; }
+      #ola .titulo p { margin: 2px 0 0; font-size: 12.5px; }
+      #ola h2 { left: 22px; top: 132px; font-size: 22px; }
+      #ola h2::after { width: 42px; margin-top: 6px; }
+      #ola .circulo { left: var(--mx); top: var(--my); width: var(--mw); height: var(--mw); border-width: 6px; }
+      #ola .circulo span { font-size: calc(var(--mw) / 3); }
+      #ola .circulo b { font-size: 17px; }
+      #ola .circulo small { font-size: 11px; }
+      #ola .mancha { gap: 10px; padding: 8px; font-size: 13px; }
+      #ola .mancha b { font-size: 16px; }
+      #ola .cuerpo { left: 14px; top: 568px; width: 178px; height: 128px; }
+      #ola .cuerpo svg { width: 62px; height: 94px; flex: none; }
+      #ola .senal { left: 204px; top: 552px; width: 172px; height: 156px; gap: 4px; }
+      #ola .senal img { width: 82px; height: 74px; }
+      #ola .mito { left: 20px; top: 712px; width: 350px; height: 106px; gap: 0; }
+      #ola .mito p { margin: 3px 14px 6px; font-size: 11.5px; line-height: 1.3; }
+      #ola .mito button { padding: 5px 16px; font-size: 13px; }
+      #ola .ayuda { display: none; }
+      #velo > div { width: 94vw; max-height: 88vh; padding: 20px 16px 22px; font-size: 16px; }
+      #velo h3 { margin: 0 34px 12px; font-size: 21px; }
+      #velo .dos { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+      #velo .dos > svg { width: 110px; height: 168px; }
+      #velo .dos > div { width: 100%; }
+      #velo .chips { justify-content: center; }
+      #velo .mini img { height: 100px; }
+    }
+    /* ORDENADOR: portada de la ola y centro con menú a la izquierda */
+    @media (min-width: 1000px) {
+      main { grid-template-columns: 340px minmax(0, 1040px); column-gap: 44px; }
+      #inicio { display: none !important; }
+      main { box-sizing: border-box; padding: 0 22px; }
       /* Dentro de un centro */
       main { --c: #0c2d57; --linea: #b8202a; }
       #pc-cab { position: relative; border: 0; background: none; padding: 16px max(40px, calc(50vw - 690px)) 54px; margin-bottom: 0; }
@@ -310,6 +362,10 @@
     </section>
     <header id="pc-cab" hidden></header>
     <aside id="lateral" hidden></aside>
+    <div id="bc" hidden>
+      <input id="bc-texto" type="search" placeholder="🔍 Buscar en este centro…" aria-label="Buscar en este centro" autocomplete="off">
+      <div id="bc-res" aria-live="polite" hidden></div>
+    </div>
     <section id="pagina" hidden></section>
     <p class="lema">La prevención es cosa de todos</p>
     <footer>Departamento de Bienestar y Prevención Laboral <br>© 2027 Frimancha Canarias</footer>
@@ -433,7 +489,8 @@
       el('inicio').hidden = !!c;
       if (el('ola')) el('ola').hidden = !!c;
       pagina.hidden = !c;
-      el('pc-cab').hidden = el('lateral').hidden = !c;
+      el('pc-cab').hidden = el('lateral').hidden = el('bc').hidden = !c;
+      el('bc-texto').value = ''; el('bc-res').hidden = true;
       scrollTo(0, 0);
       if (!c) return;
       lateral(centro, apartado);
@@ -460,21 +517,30 @@
       const docs = DOCUMENTOS.filter(d => d.apartado === apartado && (!d.centros || d.centros.includes(centro)));
       pagina.innerHTML = '<a class="volver" href="#' + centro + '">‹ ' + c[1] + '</a><h2>' + a[1] + '</h2>' +
         '<p class="texto"><i>“' + a[3] + '”</i></p>' +
-        (docs.length ? '<input id="buscar" type="search" placeholder="🔍 Buscar documento…" aria-label="Buscar documento">' : '') +
         '<div id="lista"></div>';
-      const lista = () => {
-        const q = docs.length ? limpio(el('buscar').value) : '';
-        const ver = docs.filter(d => limpio(d.titulo + ' ' + (d.texto || '')).includes(q));
-        el('lista').innerHTML = ver.length ? ver.map(d =>
+      el('lista').innerHTML = docs.length ? docs.map(d =>
           '<a class="doc" href="' + (d.paginas && !d.enlace ? '#' + centro + '/' + apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace) + '"' +
           (d.enlace && d.enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '') + '>' +
           (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '<span class="sin">📄</span>') +
           '<div><b>' + d.titulo + '</b><small>' + (d.texto || '') + '</small></div></a>').join('')
-          : '<p class="texto">' + (docs.length ? 'No hay documentos con ese nombre.' : cargado ? 'Estamos preparando estos documentos.' : 'Cargando…') + '</p>';
-      };
-      if (docs.length) el('buscar').oninput = lista;
-      lista();
+          : '<p class="texto">' + (cargado ? 'Estamos preparando estos documentos.' : 'Cargando…') + '</p>';
     }
+    // Busca en todos los apartados del centro abierto
+    function buscarCentro() {
+      const centro = location.hash.slice(1).split('/')[0], res = el('bc-res');
+      const q = limpio(el('bc-texto').value.trim());
+      res.hidden = !q;
+      if (!q) return;
+      const ver = DOCUMENTOS.filter(d => d.apartado && (!d.centros || d.centros.includes(centro)) &&
+        limpio(d.titulo + ' ' + (d.texto || '') + ' ' + APARTADOS[d.apartado][1]).includes(q));
+      res.innerHTML = ver.length ? ver.map(d => {
+        const enlace = d.paginas && !d.enlace ? '#' + centro + '/' + d.apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace;
+        return '<a class="fila" href="' + enlace + '"' + (enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '') + '>' +
+          (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '') + '<div><b>' + d.titulo + '</b><small>' + APARTADOS[d.apartado][1] + '</small></div></a>';
+      }).join('') : '<p class="texto">' + (cargado ? 'No hay documentos con ese nombre. Prueba con otra palabra.' : 'Cargando…') + '</p>';
+    }
+    el('bc-texto').oninput = buscarCentro;
+    el('bc-res').onclick = e => { if (e.target.closest('a')) { el('bc-res').hidden = true; el('bc-texto').value = ''; } };
     addEventListener('hashchange', () => { pintar(); if (!location.hash.slice(1)) portada(); });
     pintar();
   </script>

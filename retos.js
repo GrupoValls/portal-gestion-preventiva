@@ -1,6 +1,7 @@
-/* Portada de la Biblioteca (ordenador): contenido que cambia cada dos semanas.
-   Hay 26 de cada bloque: un año entero sin repetir. Cada línea es una quincena, en orden. */
-const RETOS_INICIO = Date.UTC(2026, 11, 28);   // lunes en que empieza la primera quincena
+/* Portada de la Biblioteca: los tres retos.
+   Cambian los lunes y los jueves, uno cada vez y por turnos: cuerpo, mito, señal.
+   Hay 35 de cada bloque: un año entero sin repetir. Salen en el orden de la lista. */
+const RETOS_INICIO = Date.UTC(2026, 11, 28);   // lunes en que empieza el primero
 
 // [parte del cuerpo, consejo]
 const CUERPO = [
@@ -29,7 +30,16 @@ const CUERPO = [
   ['mente', 'Al terminar la jornada, desconecta: el descanso es parte de la prevención.'],
   ['pies', 'Mira por dónde pisas al entrar y salir de las cámaras: puede haber hielo.'],
   ['espalda', 'Coloca lo más pesado a la altura entre las rodillas y los hombros.'],
-  ['manos', 'Corta siempre hacia fuera del cuerpo y sin cruzar la otra mano por delante.']
+  ['manos', 'Corta siempre hacia fuera del cuerpo y sin cruzar la otra mano por delante.'],
+  ['espalda', 'Acerca la carga y la superficie de trabajo: cuanto más estires los brazos, más sufre la espalda.'],
+  ['oidos', 'En zonas ruidosas, no te quites los protectores para hablar: apártate a un sitio tranquilo.'],
+  ['pies', 'Baja de la carretilla o del camión de frente a la máquina y sin saltar.'],
+  ['mente', 'Si las tareas se te acumulan, habla con tu responsable para ordenar prioridades.'],
+  ['manos', 'Si un guante anticorte está roto o deshilachado, cámbialo.'],
+  ['espalda', 'Antes de mover una carga, mira el recorrido y decide dónde la vas a dejar.'],
+  ['pies', 'No te subas a cajas, palés ni estanterías para alcanzar algo.'],
+  ['mente', 'El trato respetuoso entre compañeros también es salud laboral.'],
+  ['manos', 'No dejes cuchillos dentro del fregadero o de una cubeta con agua: no se ven.']
 ];
 const PARTES = {   // nombre y fichas de cada parte
   manos: ['🖐️ Manos', ['cuchillos', 'cuter', 'herramientas-manuales', 'sierra-cinta', 'cortadora-fiambre', 'guillotina']],
@@ -66,7 +76,16 @@ const MITOS = [
   ['Trasvasar un producto a una botella de agua es seguro si te acuerdas de lo que es.', false, 'Otra persona puede confundirlo y beberlo. Usa envases adecuados y etiquetados.'],
   ['Subirse a una caja para alcanzar algo es aceptable si es poco rato.', false, 'Usa una escalera o un medio adecuado.'],
   ['La formación en prevención también se aplica cuando cambias de puesto o de equipo.', true, 'La Ley de Prevención exige formación adaptada al puesto y a sus cambios.'],
-  ['En una hemorragia abundante hay que presionar sobre la herida.', true, 'Presiona con un paño limpio, no retires objetos clavados y llama al 112.']
+  ['En una hemorragia abundante hay que presionar sobre la herida.', true, 'Presiona con un paño limpio, no retires objetos clavados y llama al 112.'],
+  ['Si alguien se atraganta y puede toser, hay que animarle a seguir tosiendo.', true, 'La tos es la forma más eficaz de expulsar el objeto. Si deja de poder toser o respirar, pide ayuda y llama al 112.'],
+  ['Un extintor de polvo sirve para cualquier fuego, así que no hace falta formarse.', false, 'No todos sirven para lo mismo y hay que saber usarlos.'],
+  ['A alguien que se ha golpeado fuerte la espalda hay que levantarlo cuanto antes.', false, 'No lo muevas salvo que haya un peligro inmediato. Llama al 112.'],
+  ['La carretilla debe circular con la carga baja.', true, 'Con la carga elevada pierde estabilidad y puede volcar.'],
+  ['Se puede limpiar una máquina en marcha si se hace con cuidado.', false, 'Primero se para y se consigna o desconecta.'],
+  ['Los guantes de protección química valen todos para cualquier producto.', false, 'Cada material resiste unos productos. Consulta la ficha de seguridad.'],
+  ['Llevar el pelo largo recogido evita atrapamientos.', true, 'El pelo suelto puede engancharse en partes en movimiento.'],
+  ['En las escaleras de mano hay que subir y bajar mirando hacia la escalera.', true, 'Y manteniendo tres puntos de apoyo.'],
+  ['Si nadie ve el riesgo, no hace falta comunicarlo.', false, 'Comunicarlo permite corregirlo antes de que alguien se lesione.']
 ];
 
 // [código ISO 7010, significado, qué hacer]
@@ -96,5 +115,14 @@ const SENALES = [
   ['w015', 'Peligro: cargas suspendidas', 'No te coloques ni pases por debajo.'],
   ['m011', 'Obligatorio lavarse las manos', 'Lávatelas antes de seguir trabajando.'],
   ['w007', 'Peligro: obstáculos a nivel del suelo', 'Mira dónde pisas y retira lo que se pueda.'],
-  ['e012', 'Ducha de seguridad', 'Si te cae un producto encima, úsala y quítate la ropa contaminada.']
+  ['e012', 'Ducha de seguridad', 'Si te cae un producto encima, úsala y quítate la ropa contaminada.'],
+  ['w021', 'Peligro: material inflamable', 'Aleja llamas, chispas y fuentes de calor.'],
+  ['m017', 'Uso obligatorio de protección respiratoria', 'Ponte la mascarilla o el equipo indicado y comprueba que ajusta.'],
+  ['w016', 'Peligro: sustancias tóxicas', 'Lee la ficha de seguridad y usa la protección indicada.'],
+  ['f002', 'Manguera contra incendios (BIE)', 'Mantenla accesible; la usa quien está formado.'],
+  ['m015', 'Uso obligatorio de chaleco de alta visibilidad', 'Póntelo para que los vehículos te vean.'],
+  ['w018', 'Peligro: arranque automático', 'No metas las manos: la máquina puede ponerse en marcha sola.'],
+  ['m021', 'Obligatorio desconectar antes de mantenimiento o reparación', 'Desconecta y asegura que no se pueda volver a conectar.'],
+  ['p006', 'Prohibido el paso a carretillas y vehículos industriales', 'Con la carretilla, busca otro recorrido.'],
+  ['w020', 'Peligro: obstáculo en altura', 'Cuidado con la cabeza al pasar.']
 ];
