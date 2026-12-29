@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03676b">
+<title>Participa · Frimancha Canarias</title>
+<style>
+  body { margin:0; background:#dfe5ec; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#222; }
+  main { box-sizing:border-box; max-width:620px; min-height:100vh; margin:0 auto; padding:0 14px 14px; background:#fff; }
+  header { margin:0 -14px 14px; padding:16px 16px 18px; background:linear-gradient(135deg,#03676b,#0a9298); color:#fff; }
+  header a { color:#fff; font-weight:bold; text-decoration:none; }
+  h1 { margin:12px 0 6px; font-size:1.45rem; }
+  header p { margin:0; font-size:.85rem; }
+  .tarjeta { border:1px solid #d5dde6; border-radius:14px; padding:14px 12px 16px; margin-bottom:14px; }
+  h2 { margin:0; font-size:1.05rem; color:#03787c; }
+  label { display:block; margin:14px 0 6px; font-weight:bold; }
+  label em { font-style:normal; font-weight:normal; color:#666; }
+  .ast { color:#c00; }
+  input, select, textarea { box-sizing:border-box; width:100%; padding:11px 12px; font:inherit; font-size:16px; color:#222; background:#fff; border:1px solid #aab; border-radius:10px; }
+  input, select { height:46px; }
+  textarea { resize:vertical; }
+  input[type=file] { height:auto; border-style:dashed; padding:16px 10px; }
+  .falta { border:2px solid #c00; background:#fdeeee; }
+  #vista { display:block; max-width:100%; max-height:220px; margin:10px auto 0; border-radius:10px; }
+  [hidden] { display:none !important; }
+  .barra { position:sticky; bottom:0; margin:0 -14px; padding:8px 14px 12px; background:#fff; border-top:1px solid #d5dde6; }
+  button { display:block; width:100%; padding:15px; font:inherit; font-size:1.1rem; font-weight:bold; border:0; border-radius:12px; background:#ccc; color:#222; cursor:pointer; }
+  button.listo { background:#c8503d; color:#fff; }
+  button:disabled { opacity:.6; }
+  .barra p { margin:6px 0 0; font-size:.9rem; font-weight:bold; color:#a00; }
+  .barra p:empty { display:none; }
+  #hecho { text-align:center; padding:30px 0; }
+  #hecho div { font-size:3.5rem; }
+  footer { margin-top:28px; padding:18px 0 8px; border-top:2px solid #0b4f9c; text-align:center; font-size:.85rem; line-height:1.6; color:#555; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="participa.html">‹ Volver</a>
+    <h1>💡 Participa · Frimancha Canarias</h1>
+    <p>Cuéntanos tu idea. Solo son obligatorios los campos con *.</p>
+  </header>
+
+  <div id="hecho" hidden>
+    <div>🤝</div>
+    <h2>¡Gracias por participar!</h2>
+    <p>Tu propuesta se ha enviado. <span id="copia"></span></p>
+    <button type="button" id="otra" class="listo">Enviar otra propuesta</button>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="tarjeta">
+      <h2>👷 Datos</h2>
+      <label for="centro">Centro <span class="ast">*</span></label>
+      <select id="centro">
+        <option value="">Selecciona un centro</option>
+        <option>Frimancha / Montesano La Esperanza</option>
+        <option>Frimancha La Laguna El Ortigal</option>
+        <option>Frimancha Gran Canaria</option>
+        <option>Frimancha / Roper Lanzarote</option>
+      </select>
+      <label for="nombre">Nombre <em>(opcional)</em></label>
+      <input id="nombre" autocomplete="name">
+      <label for="email">Email <em>(opcional, si quieres copia)</em></label>
+      <input id="email" type="email">
+    </div>
+    <div class="tarjeta">
+      <h2>✍️ Tu propuesta</h2>
+      <label for="propuesta">Escribe tu idea o sugerencia <span class="ast">*</span></label>
+      <textarea id="propuesta" rows="6" maxlength="3000" placeholder="Qué mejorarías y cómo…"></textarea>
+      <label for="foto">Foto <em>(opcional)</em></label>
+      <input id="foto" type="file" accept="image/*">
+      <img id="vista" alt="Foto elegida" hidden>
+    </div>
+    <div class="barra">
+      <button type="submit" id="enviar">Enviar propuesta</button>
+      <p id="aviso" role="alert"></p>
+    </div>
+  </form>
+
+  <footer>Departamento de Bienestar y Prevención Laboral<br>© 2027 Frimancha Canarias</footer>
+</main>
+<script src="espera.js"></script>
+<script>
+  // La misma URL /exec que en el resto de páginas
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
+  let idEnvio = Date.now() + '-' + Math.random().toString(36).slice(2);
+  const $ = id => document.getElementById(id);
+  const form = $('f'), enviar = $('enviar');
+  let foto = '', intentado = false;
+
+  function pendientes() {
+    const faltan = ['centro', 'propuesta'].map($).filter(c => !c.value.trim());
+    if (!$('email').checkValidity()) faltan.push($('email'));
+    return faltan;
+  }
+
+  function revisar() {
+    const faltan = pendientes();
+    enviar.classList.toggle('listo', !faltan.length);
+    form.querySelectorAll('.falta').forEach(c => c.classList.remove('falta'));
+    if (intentado) faltan.forEach(c => c.classList.add('falta'));
+    $('aviso').textContent = intentado && faltan.length ? 'Faltan datos: revisa lo marcado en rojo.' : '';
+  }
+  form.oninput = form.onchange = revisar;
+
+  // La foto se reduce para que se envíe rápido
+  $('foto').addEventListener('change', () => {
+    const archivo = $('foto').files[0];
+    foto = '';
+    $('vista').hidden = true;
+    if (!archivo) return;
+    const imagen = new Image();
+    imagen.onload = () => {
+      const escala = Math.min(1, 1280 / Math.max(imagen.width, imagen.height));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = imagen.width * escala;
+      lienzo.height = imagen.height * escala;
+      lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      foto = lienzo.toDataURL('image/jpeg', 0.8);
+      $('vista').src = foto;
+      $('vista').hidden = false;
+      URL.revokeObjectURL(imagen.src);
+    };
+    imagen.onerror = () => { $('aviso').textContent = 'No se ha podido leer la foto. Prueba con otra.'; $('foto').value = ''; };
+    imagen.src = URL.createObjectURL(archivo);
+  });
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const faltan = pendientes();
+    if (faltan.length) {
+      intentado = true;
+      revisar();
+      faltan[0].scrollIntoView({ block: 'center' });
+      return;
+    }
+    const datos = { tipo: 'participa', id: idEnvio, foto };
+    ['centro', 'nombre', 'email', 'propuesta'].forEach(id => datos[id] = $(id).value.trim());
+    enviar.disabled = true;
+    $('aviso').textContent = '';
+    try {
+      const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(datos) })).json();
+      if (!r.ok) throw new Error(r.error);
+      $('copia').textContent = datos.email ? 'Recibirás una copia en tu correo.' : '';
+      form.hidden = true;
+      $('hecho').hidden = false;
+      scrollTo(0, 0);
+    } catch (error) {
+      $('aviso').textContent = 'No se ha podido confirmar el envío (' + error.message + '). Inténtalo otra vez.';
+      enviar.disabled = false;
+    }
+  };
+  $('otra').onclick = () => location.reload();
+  revisar();
+</script>
+</body>
+</html>
