@@ -30,6 +30,8 @@
     .portal .verde, .portal .verde:hover, .portal .verde:focus { background: #03787c; }
     .portal .caja { margin-top: 18px; padding: 14px 12px 4px; border: 2px solid #0b4f9c; border-radius: 16px; background: #f3f8fd; }
     .portal .caja h2 { margin-top: 0; }
+    .portal #instalar { margin-top: 18px; }
+    #instalar small { display: block; margin-top: 4px; font-size: .8rem; font-weight: normal; }
     .portal .caja.gris { border: 1px solid #c3ccd6; background: #eef0f3; }
     .portal .caja.gris h2 { border-color: #778; color: #556; font-size: .95rem; }
     .portal .urgente:hover, .portal .urgente:focus { filter: brightness(1.08); }
@@ -144,6 +146,9 @@
 
       </section>
 
+      <button type="button" id="instalar">📲 Instalar la app en este dispositivo<small>Imprescindible para recibir avisos</small></button>
+      <div id="pasos" hidden></div>
+
       <div id="avisos"></div>
 
       <section class="caja gris">
@@ -171,8 +176,6 @@
       </details>
       </section>
 
-      <button type="button" id="instalar">Instalar la app en este dispositivo</button>
-      <div id="pasos" hidden></div>
 
       <footer>
         <p class="lema">La prevención es cosa de todos</p>
@@ -182,7 +185,7 @@
     </div>
 
     <nav class="barra" aria-label="Accesos rápidos">
-      <button type="button" id="ir-inicio"><span>🏠</span>Inicio</button>
+      <a href="juegos.html"><span>🎮</span>Juegos</a>
       <a href="biblioteca.html"><span>📚</span>Biblioteca</a>
       <button type="button" id="ir-aula" aria-expanded="false"><span>🎓</span>Aula</button>
       <button type="button" id="ir-chat"><i aria-hidden="true"></i>Chat</button>
@@ -379,10 +382,6 @@
     botonAula.onclick = () => verAula(menuAula.hidden);
     // Se cierra al tocar fuera
     addEventListener('click', e => { if (!menuAula.contains(e.target) && !botonAula.contains(e.target)) verAula(false); });
-    document.getElementById('ir-inicio').onclick = () => {
-      document.querySelectorAll('.portal details').forEach(d => d.open = false);
-      scrollTo({ top: 0, behavior: 'smooth' });
-    };
     document.getElementById('ir-chat').onclick = () => {
       const boton = document.getElementById('chat-boton');
       if (boton) boton.click();

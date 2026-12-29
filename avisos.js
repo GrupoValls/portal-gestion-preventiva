@@ -15,10 +15,12 @@
     #avisos p { margin: 0; line-height: 1.4; }
     #avisos .fila-avisos { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #avisos button, #avisos select, #despedida button { box-sizing: border-box; font: inherit; font-size: 16px; border-radius: 10px; }
+    #avisos select[hidden] { display: none; }
     #avisos select { width: 100%; margin: 10px 0 0; padding: 11px; border: 1px solid #aab; background: #fff; }
     #avisos button { margin-top: 10px; width: 100%; padding: 13px; border: 0; background: #0b4f9c; color: #fff; font-weight: bold; cursor: pointer; }
     #avisos button.suave { width: auto; margin: 0; padding: 8px 12px; border: 1px solid #aab; background: #fff; color: #555; font-weight: normal; font-size: 14px; }
     #avisos button:disabled { opacity: .6; }
+    #avisos .nota-avisos:empty { display: none; }
     #avisos .nota-avisos { margin-top: 8px; font-size: .85rem; color: #8a5a00; }
     #despedida { max-width: 320px; padding: 24px 20px; border: 0; border-radius: 18px; text-align: center; font-family: Arial, sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
     #despedida::backdrop { background: rgba(0,0,0,.45); }
@@ -50,21 +52,29 @@
 
   function pintarApagado(mensaje) {
     caja.innerHTML = '<p><b>🔔 Avisos en tu móvil</b><br>Entérate de las novedades de seguridad de tu centro.</p>' +
-      '<select aria-label="Tu centro"><option value="">Elige tu centro</option>' +
+      '<select aria-label="Tu centro" hidden><option value="">Elige tu centro</option>' +
       CENTROS.map(c => '<option>' + c + '</option>').join('') + '</select>' +
       '<button type="button">Activar avisos</button><p class="nota-avisos" role="status"></p>';
     const centro = caja.querySelector('select'), boton = caja.querySelector('button'),
       nota = caja.querySelector('.nota-avisos');
     centro.value = leer('centro');
+    // Primero solo el botón; al pulsarlo se pide el centro y se confirma
     nota.textContent = mensaje || '';
     boton.onclick = async () => {
       if (!compatible) {
         nota.textContent = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
-          ? 'En iPhone o iPad: instala primero la app (botón "Instalar la app", más abajo), ábrela desde su icono y actívalos allí.'
+          ? 'En iPhone o iPad: instala primero la app (botón "Instalar la app", justo encima), ábrela desde su icono y actívalos allí.'
           : 'Este navegador no permite avisos. Prueba con Chrome.';
         return;
       }
-      if (!centro.value) { nota.textContent = 'Elige primero tu centro.'; return; }
+      if (centro.hidden) {
+        centro.hidden = false;
+        boton.textContent = 'Confirmar';
+        nota.textContent = '';
+        centro.focus();
+        return;
+      }
+      if (!centro.value) { nota.textContent = 'Elige tu centro y pulsa Confirmar.'; return; }
       boton.disabled = true;
       nota.textContent = 'Activando…';
       try {
