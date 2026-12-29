@@ -2,6 +2,10 @@
 <html lang="es">
 <script src="espera.js"></script>
 <head>
+<script>
+  // Solo para Prevención: sin haber puesto la clave en la portada, se vuelve a ella
+  try { if (!sessionStorage.getItem('bpl_codigo')) location.replace('index.html'); } catch (e) { location.replace('index.html'); }
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registro de reunión</title>

@@ -20,6 +20,10 @@
   button { display:block; width:100%; margin-top:18px; padding:15px; font:inherit; font-size:1.1rem; font-weight:bold; border:0; border-radius:12px; background:#0b4f9c; color:#fff; cursor:pointer; }
   button:disabled { opacity:.5; }
   #estado { font-weight:bold; text-align:center; }
+  h2 { margin:28px 0 10px; font-size:1.1rem; color:#0b4f9c; }
+  article { border:1px solid #d5dde6; border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+  article small { display:block; color:#667; } article b, article p { display:block; margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  article button { width:auto; margin:8px 0 0; padding:7px 12px; font-size:.9rem; background:#fff; color:#a00; border:1px solid #d99; }
 </style>
 </head>
 <body>
@@ -50,6 +54,7 @@
     <button id="enviar">Enviar aviso</button>
     <p id="estado" role="status"></p>
   </form>
+  <section id="enviados" hidden><h2>📋 Avisos enviados</h2><div></div></section>
 </main>
 <script>
   const SERVICIO = 'https://avisos-prevencion.frimanchaprl.workers.dev';
@@ -80,10 +85,14 @@
         enviados += r.enviados;
         fallidos += r.fallidos;
         datos.cursor = r.cursor;
+        datos.id = r.id;
+        datos.previos = enviados;
       } while (datos.cursor);
       $('estado').textContent = '✅ Enviado a ' + enviados + (enviados === 1 ? ' dispositivo' : ' dispositivos') +
         (fallidos ? ' (' + fallidos + ' han fallado)' : '') + '.';
       $('mensaje').value = '';
+      delete datos.cursor;
+      verEnviados();
     } catch (error) {
       if (error.message === 'Código incorrecto') { $('pide-codigo').hidden = false; $('codigo').value = ''; }
       $('estado').textContent = 'No se ha podido enviar: ' + error.message +
@@ -91,6 +100,40 @@
     }
     $('enviar').disabled = false;
   };
+  async function pedir(ruta, datos) {
+    const r = await (await fetch(SERVICIO + ruta, { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })).json();
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  }
+  // Historial con el número de dispositivos y la opción de borrar
+  async function verEnviados() {
+    const codigo = $('codigo').value.trim();
+    if (!codigo) return;
+    try {
+      const { avisos } = await pedir('/panel', { codigo });
+      const caja = $('enviados').querySelector('div');
+      caja.innerHTML = avisos.length ? '' : '<p>Todavía no hay avisos.</p>';
+      avisos.forEach(a => {
+        const tarjeta = document.createElement('article');
+        const poner = (etiqueta, texto) => tarjeta.appendChild(Object.assign(document.createElement(etiqueta), { textContent: texto }));
+        poner('small', new Date(a.f).toLocaleString('es-ES') + ' · ' + (a.centro || 'Todos los centros') +
+          (a.enviados === null ? '' : ' · ' + a.enviados + ' dispositivos'));
+        poner('b', a.titulo);
+        poner('p', a.mensaje);
+        const quitar = poner('button', 'Borrar del historial');
+        quitar.type = 'button';
+        quitar.onclick = async () => {
+          if (!confirm('¿Borrar este aviso del historial? La notificación ya enviada no se puede retirar.')) return;
+          try { await pedir('/borrar', { codigo, id: a.id }); tarjeta.remove(); }
+          catch (error) { alert('No se ha podido borrar: ' + error.message); }
+        };
+        caja.appendChild(tarjeta);
+      });
+      $('enviados').hidden = false;
+    } catch (e) {}
+  }
+  verEnviados();
 </script>
 </body>
 </html>

@@ -90,6 +90,11 @@
       <a class="urgente naranja" href="aviso-mantenimiento.html"><span>🔧</span><div>Algo está roto<small>Reporte a Mantenimiento</small></div></a>
       <a class="urgente verde" href="participa.html"><span>💡</span><div>Tengo una idea<small>Proyecto Participa</small></div></a>
 
+      <button type="button" id="instalar">📲 Instalar la app en este dispositivo<small>Imprescindible para recibir avisos</small></button>
+      <div id="pasos" hidden></div>
+
+      <div id="avisos"></div>
+
       <section class="caja">
       <h2>¿Qué necesitas?</h2>
       <details class="fila">
@@ -138,18 +143,8 @@
         <details data-qr="frigorifico" data-nombre="Permiso de trabajo en instalaciones frigoríficas"><summary>Escanear código QR</summary></details>
       </details>
       </details>
-      <details class="fila">
-        <summary><span>✍️</span>Registros</summary>
-      <a href="registro-reunion.html">Registro de reunión</a>
-      <a href="accion-formativa.html">Registro de acción formativa</a>
-      </details>
 
       </section>
-
-      <button type="button" id="instalar">📲 Instalar la app en este dispositivo<small>Imprescindible para recibir avisos</small></button>
-      <div id="pasos" hidden></div>
-
-      <div id="avisos"></div>
 
       <section class="caja gris">
       <h2>Uso interno · personal autorizado</h2>
@@ -170,6 +165,8 @@
         </form>
         <div id="panel-bpl" hidden>
           <a href="enviar-avisos.html">📣 Enviar avisos</a>
+          <a href="registro-reunion.html">👥 Registro de reunión</a>
+          <a href="accion-formativa.html">✍️ Registro de acción formativa</a>
           <a href="gestion-mantenimiento.html" id="ir-global">🔧 Mantenimiento · vista global</a>
           <div class="envio"><button type="button" id="salir-bpl">Cerrar acceso</button></div>
         </div>
