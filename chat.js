@@ -34,7 +34,21 @@
     '#chat-visor-cerrar{width:auto;margin:0;padding:4px 8px;border:0;background:none;color:#fff;font-size:24px;cursor:pointer}' +
     '#chat-visor-paginas{flex:1;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}' +
     '#chat-visor-paginas img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 10px;background:#fff;cursor:zoom-in}' +
-    '#chat-visor-paginas img.grande{width:220%;max-width:1700px;cursor:zoom-out}';
+    '#chat-visor-paginas img.grande{width:220%;max-width:1700px;cursor:zoom-out}' +
+    // En el ordenador: ventana apaisada en el centro, con el fondo oscurecido
+    '#chat-fondo{display:none}' +
+    '@media (min-width:1000px) and (pointer:fine){' +
+    '#chat-caja{top:0;right:0;bottom:0;left:0;margin:auto;width:60vw;height:72vh;min-height:460px;max-width:none;max-height:calc(100vh - 32px);border-radius:18px;box-shadow:0 20px 60px rgba(8,31,63,.35)}' +
+    '#chat-caja:not([hidden]) ~ #chat-fondo{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:8999;background:rgba(8,31,63,.55)}' +
+    '#chat-caja header{padding:14px 20px;background:#0c2d57}' +
+    '#chat-caja header b{font-size:1.15rem}' +
+    '#chat-lista{padding:18px 22px}' +
+    '.chat-msg{width:fit-content;max-width:75%;font-size:1rem}' +
+    '.chat-mio{margin-left:auto}' +
+    '.chat-opcion{min-width:280px}' +
+    '#chat-form{width:auto;max-width:none;padding:14px 22px}' +
+    '#chat-texto{max-width:none}' +
+    '}';
   document.head.appendChild(estilo);
 
   document.body.insertAdjacentHTML('beforeend',
@@ -48,7 +62,8 @@
     '<footer>Puede equivocarse. No escribas datos personales.</footer></section>' +
     '<div id="chat-visor" role="dialog" aria-label="Ficha ampliada" hidden>' +
     '<div><b id="chat-visor-titulo"></b><button type="button" id="chat-visor-cerrar" aria-label="Cerrar ficha">✕</button></div>' +
-    '<div id="chat-visor-paginas"></div></div>');
+    '<div id="chat-visor-paginas"></div></div>' +
+    '<div id="chat-fondo"></div>');
 
   const $ = id => document.getElementById(id);
   const historial = [];
@@ -363,6 +378,7 @@
 
   $('chat-boton').onclick = () => abrir(true);
   $('chat-cerrar').onclick = () => abrir(false);
+  $('chat-fondo').onclick = () => abrir(false);
   $('chat-visor-cerrar').onclick = cerrarFicha;
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
