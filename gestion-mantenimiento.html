@@ -50,14 +50,35 @@
   .bar span { width: 150px; flex: none; }
   .bar i { height: 12px; background: #0b4f9c; border-radius: 4px; }
   #mensaje { padding: 0 14px; color: #a00; font-weight: bold; }
-  #girar { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; background: #0b4f9c; color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; font-size: 20px; }
-  #girar b { font-size: 70px; }
-  @media (orientation: portrait) and (max-width: 700px) { body.dentro #girar { display: flex; } }
+  /* Móvil: todo grande, una pantalla cada vez */
+  body.movil { font-size: 18px; }
+  .movil nav, .movil #cuentas, .movil #fgrupo, .movil #ffecha, .movil #excel { display: none; }
+  .movil .top { font-size: 15px; }
+  .movil .top b { width: 100%; }
+  .movil .top span { margin-right: auto; }
+  .movil main { padding: 12px; }
+  .movil .f { flex-direction: column; }
+  .movil .f select, .movil .f input { width: 100%; flex: none; font-size: 18px; padding: 14px; }
+  .grande, .volver, .tarjeta { display: block; width: 100%; text-align: left; margin-bottom: 12px; border-radius: 14px; }
+  .grande { display: flex; align-items: center; justify-content: space-between; padding: 22px 18px; border: 0; border-left: 10px solid; font-size: 21px; font-weight: bold; }
+  .grande b { font-size: 38px; }
+  .volver { text-align: center; padding: 14px; color: #0b4f9c; border-color: #0b4f9c; font-weight: bold; }
+  .tarjeta { padding: 16px; border: 1px solid #ccd; border-left: 8px solid #bbc; line-height: 1.4; }
+  .tarjeta.urge { border-left-color: #b00020; }
+  .tarjeta small { display: block; font-size: 15px; margin: 4px 0 8px; }
+  .movil .p { font-size: 15px; }
+  .movil aside { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: auto; overflow: auto; z-index: 5; padding: 16px; box-shadow: none; }
+  .movil aside #cerrar { float: none !important; display: block; width: 100%; margin-bottom: 14px; padding: 14px; color: #0b4f9c; border-color: #0b4f9c; font-weight: bold; }
+  .movil aside h3 { font-size: 23px; }
+  .movil aside textarea, .movil aside input, .movil aside button.a { font-size: 18px; padding: 16px; margin-top: 12px; }
+  .movil aside small { font-size: 15px; }
+  .movil .box { min-width: 100%; }
+  .movil #vista .k { flex-direction: column; }
   @media (max-width: 1000px) {
     nav { width: 112px; padding: 6px; }
     nav button { padding: 8px 4px; font-size: 13px; }
     main { padding: 8px; }
-    aside { position: fixed; top: 0; right: 0; bottom: 0; overflow: auto; box-shadow: -4px 0 14px rgba(0,0,0,.25); z-index: 5; }
+    body:not(.movil) aside { position: fixed; top: 0; right: 0; bottom: 0; overflow: auto; box-shadow: -4px 0 14px rgba(0,0,0,.25); z-index: 5; }
   }
 </style>
 </head>
@@ -105,8 +126,6 @@
     <aside id="ficha" hidden></aside>
   </div>
 </div>
-<div id="girar"><b>📱↻</b><p>Gira el móvil para ver el panel</p><small style="color:#cfe0f5">Si no gira, quita el bloqueo de rotación.</small></div>
-
 <script>
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
   const CENTROS = {
@@ -119,7 +138,9 @@
   const $ = id => document.getElementById(id);
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const sinTildes = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  let codigo = '', miCentro = '', avisos = [], vista = 'bandeja', estado = '', pagina = 0, abierto = '', fotoCierre = '';
+  let codigo = '', miCentro = '', avisos = [], vista = 'bandeja', estado = '', pagina = 0, abierto = '', fotoCierre = '', tope = 20;
+  // Móvil: pantalla estrecha, o táctil y tumbada
+  const esMovil = matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
 
   async function pedir(datos) {
     const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(Object.assign({ codigo }, datos)) })).json();
@@ -214,7 +235,37 @@
         Math.floor((Date.now() - a.t) / DIA) + ' días</p>').join('') || '<p>Ninguna.</p>') + '</div></div>';
   }
 
+  // Pantallas del móvil: inicio con botones, lista de avisos y panel
+  const BOTONES = [['Pendiente', 'Nuevas', '#b00020', a => a.estado === 'Pendiente'], ['Vista', 'Vistas / pendientes', '#e0a100', a => a.estado === 'Vista'],
+    ['Urgente', 'Urgentes / pendientes', '#d9480f', a => urgente(a) && a.estado !== 'Resuelta'], ['Resuelta', 'Resueltas', '#1b7a34', a => a.estado === 'Resuelta']];
+
+  function pintarMovil() {
+    const todos = filtrados(), elegido = BOTONES.find(b => b[0] === estado), volver = '<button type="button" class="volver" data-volver>‹ Volver</button>';
+    $('buscar').hidden = !elegido;
+    $('fcentro').hidden = !!elegido || !!miCentro;
+    $('filtros').hidden = vista === 'panel' || (!elegido && !!miCentro);
+    if (vista === 'panel') {
+      $('vista').innerHTML = volver + panel();
+    } else if (!elegido) {
+      $('vista').innerHTML = BOTONES.map(([k, texto, color, f]) => '<button type="button" class="grande" data-estado="' + k + '" style="border-left-color:' + color +
+        '"><span>' + texto + '</span><b style="color:' + color + '">' + todos.filter(f).length + '</b></button>').join('') +
+        '<button type="button" class="volver" data-panel>📊 Ver panel</button>';
+    } else {
+      const filas = todos.filter(elegido[3]).sort((a, b) => (estado === 'Resuelta' ? 0 : urgente(b) - urgente(a)) || b.t - a.t);
+      $('vista').innerHTML = volver + '<h2>' + elegido[1] + ' (' + filas.length + ')</h2>' + filas.slice(0, tope).map(a =>
+        '<button type="button" class="tarjeta' + (urgente(a) ? ' urge' : '') + '" data-id="' + esc(a.id) + '"><b>' + (urgente(a) ? '🔴 ' : '') + esc(a.que) +
+        '</b><small>' + esc(a.donde) + ' · ' + esc(CENTROS[a.centro] || a.centro) + '<br>' + cuando(a.t) + '</small>' + etiqueta(a) + '</button>').join('') +
+        (filas.length ? '' : '<p style="text-align:center">No hay avisos.</p>') +
+        (filas.length > tope ? '<button type="button" class="volver" data-mas>Ver más</button>' : '');
+    }
+  }
+
   function pintar() {
+    document.body.classList.toggle('movil', esMovil.matches);
+    if (esMovil.matches) return pintarMovil();
+    $('filtros').hidden = false;
+    $('buscar').hidden = false;
+    $('fcentro').hidden = !!miCentro;
     const todos = filtrados(), cuenta = f => todos.filter(f).length;
     $('cuentas').hidden = vista !== 'bandeja';
     $('cuentas').innerHTML = [['Pendiente', 'Nuevas', '#b00020', cuenta(a => a.estado === 'Pendiente')], ['Vista', 'Vistas', '#e0a100', cuenta(a => a.estado === 'Vista')],
@@ -233,7 +284,8 @@
     const a = actual(), f = $('ficha');
     f.hidden = !a;
     if (!a) return;
-    f.innerHTML = '<button type="button" id="cerrar" style="float:right">✕</button>' + etiqueta(a) + '<h3>' + (urgente(a) ? '🔴 ' : '') + esc(a.que) + '</h3>' +
+    f.scrollTop = 0;
+    f.innerHTML = '<button type="button" id="cerrar" style="float:right">' + (esMovil.matches ? '‹ Volver' : '✕') + '</button>' + etiqueta(a) + '<h3>' + (urgente(a) ? '🔴 ' : '') + esc(a.que) + '</h3>' +
       '<p>' + esc(a.donde) + ' · ' + esc(CENTROS[a.centro] || a.centro) + '<br><small>' + esc(a.grupo) + '</small></p>' +
       '<p>Avisa: ' + esc(a.nombre) + '<br>' + cuando(a.t) + '</p><p>' + esc(a.detalle) + '</p>' +
       (a.foto ? '<button type="button" class="a" data-foto="aviso">📷 Ver foto del aviso</button>' : '') +
@@ -298,11 +350,19 @@
   };
 
   $('vista').onclick = e => {
-    const fila = e.target.closest('tr[data-id]'), pag = e.target.closest('[data-pag]');
-    if (pag) pagina = Math.max(0, pagina + Number(pag.dataset.pag));
-    if (fila) abrirFicha(fila.dataset.id);
-    if (pag || fila) pintar();
+    const b = e.target.closest('button, tr[data-id]');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.id) abrirFicha(d.id);
+    if (d.pag) pagina = Math.max(0, pagina + Number(d.pag));
+    if (d.estado) { estado = d.estado; tope = 20; }
+    if ('volver' in d) { estado = ''; vista = 'bandeja'; $('buscar').value = ''; }
+    if ('panel' in d) vista = 'panel';
+    if ('mas' in d) tope += 20;
+    pintar();
+    if (d.estado || 'volver' in d || 'panel' in d) scrollTo(0, 0);
   };
+  esMovil.addEventListener('change', () => { if (!$('app').hidden) { estado = ''; vista = 'bandeja'; abrirFicha(''); pintar(); } });
   $('cuentas').onclick = e => {
     const b = e.target.closest('[data-estado]');
     if (!b) return;
@@ -342,7 +402,6 @@
       $('fgrupo').innerHTML = '<option value="">Todos los grupos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
       $('acceso').hidden = true;
       $('app').hidden = false;
-      document.body.classList.add('dentro');
       pintar();
     } catch (error) {
       try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
