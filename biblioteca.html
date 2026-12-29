@@ -173,18 +173,6 @@
       #pagina .rejilla .apartado { padding: 14px 16px; }
     }
     #ola, #velo, .bienvenida { display: none; }
-    /* Buscador dentro de cada centro */
-    #bc { padding: 14px 14px 0; }
-    #bc-texto { box-sizing: border-box; width: 100%; padding: 12px 18px; font-size: 16px; border: 1px solid #c6d0de; border-radius: 30px; }
-    #bc-res { max-height: 60vh; overflow-y: auto; margin-top: 8px; padding: 10px 0 2px; background: #eef3f9; border-radius: 16px; box-shadow: 0 14px 30px rgba(8,31,63,.25); }
-    #bc-res .fila { margin: 0 10px 8px; }
-    #bc-res .texto { padding: 0 14px 10px; }
-    @media (min-width: 1000px) {
-      #bc { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; position: relative; z-index: 5; width: 340px; margin: 29px 240px 0 0; padding: 0; }
-      #bc-texto { border: 0; padding: 11px 18px; font-size: 15px; }
-      #bc-res { position: absolute; left: 0; right: 0; }
-    }
-    @media (min-width: 1000px) and (max-height: 820px) { #bc { margin-top: 13px; } }
     /* Portada de la ola y ventana central (móvil y ordenador) */
       #ola { display: block; position: relative; overflow: hidden; font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif; background: #f6f8fb; color: #0c2d57; }
       #ola .fondo { position: absolute; left: 0; top: 0; width: 100%; }
@@ -362,10 +350,6 @@
     </section>
     <header id="pc-cab" hidden></header>
     <aside id="lateral" hidden></aside>
-    <div id="bc" hidden>
-      <input id="bc-texto" type="search" placeholder="🔍 Buscar en este centro…" aria-label="Buscar en este centro" autocomplete="off">
-      <div id="bc-res" aria-live="polite" hidden></div>
-    </div>
     <section id="pagina" hidden></section>
     <p class="lema">La prevención es cosa de todos</p>
     <footer>Departamento de Bienestar y Prevención Laboral <br>© 2027 Frimancha Canarias</footer>
@@ -489,8 +473,7 @@
       el('inicio').hidden = !!c;
       if (el('ola')) el('ola').hidden = !!c;
       pagina.hidden = !c;
-      el('pc-cab').hidden = el('lateral').hidden = el('bc').hidden = !c;
-      el('bc-texto').value = ''; el('bc-res').hidden = true;
+      el('pc-cab').hidden = el('lateral').hidden = !c;
       scrollTo(0, 0);
       if (!c) return;
       lateral(centro, apartado);
@@ -525,22 +508,6 @@
           '<div><b>' + d.titulo + '</b><small>' + (d.texto || '') + '</small></div></a>').join('')
           : '<p class="texto">' + (cargado ? 'Estamos preparando estos documentos.' : 'Cargando…') + '</p>';
     }
-    // Busca en todos los apartados del centro abierto
-    function buscarCentro() {
-      const centro = location.hash.slice(1).split('/')[0], res = el('bc-res');
-      const q = limpio(el('bc-texto').value.trim());
-      res.hidden = !q;
-      if (!q) return;
-      const ver = DOCUMENTOS.filter(d => d.apartado && (!d.centros || d.centros.includes(centro)) &&
-        limpio(d.titulo + ' ' + (d.texto || '') + ' ' + APARTADOS[d.apartado][1]).includes(q));
-      res.innerHTML = ver.length ? ver.map(d => {
-        const enlace = d.paginas && !d.enlace ? '#' + centro + '/' + d.apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace;
-        return '<a class="fila" href="' + enlace + '"' + (enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '') + '>' +
-          (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '') + '<div><b>' + d.titulo + '</b><small>' + APARTADOS[d.apartado][1] + '</small></div></a>';
-      }).join('') : '<p class="texto">' + (cargado ? 'No hay documentos con ese nombre. Prueba con otra palabra.' : 'Cargando…') + '</p>';
-    }
-    el('bc-texto').oninput = buscarCentro;
-    el('bc-res').onclick = e => { if (e.target.closest('a')) { el('bc-res').hidden = true; el('bc-texto').value = ''; } };
     addEventListener('hashchange', () => { pintar(); if (!location.hash.slice(1)) portada(); });
     pintar();
   </script>
