@@ -5,37 +5,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reporte de accidente o incidente</title>
+<meta name="theme-color" content="#c8382f">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
-  main { max-width: 600px; margin: 0 auto; padding: 20px; }
-  img { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
-  header { border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; margin-bottom: 24px; }
-  h1 { font-size: calc(1.5rem + 5pt); text-align: center; margin-bottom: 6px; }
-  label { display: block; margin: 16px 0 6px; font-weight: bold; }
-  input, select, textarea, canvas { display: block; width: 100%; border: 1px solid #aaa; border-radius: 6px; background: #fff; }
-  input, select, textarea { padding: 10px; font: inherit; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #dfe5ec; color: #222; }
+  main { max-width: 620px; min-height: 100vh; margin: 0 auto; background: #fff; }
+  [hidden] { display: none !important; }
+  header { background: linear-gradient(135deg, #c8382f, #e0564c); color: #fff; padding: 16px 16px 18px; }
+  header a { display: inline-block; color: #fff; text-decoration: none; font-weight: bold; padding: 2px 0; }
+  h1 { font-size: 1.45rem; margin: 10px 0 6px; }
+  .nota { font-size: .8rem; margin: 0; }
+  .cuerpo { padding: 14px; }
+  .bloque { border: 1px solid #d5dde6; border-radius: 14px; padding: 14px 12px 16px; margin-bottom: 14px; }
+  h2 { margin: 0; font-size: 1.05rem; color: #0b4f9c; }
+  label { display: block; margin: 14px 0 6px; font-weight: bold; font-size: .95rem; }
+  input, select, textarea, canvas { display: block; width: 100%; min-width: 0; border: 1px solid #aab; border-radius: 10px; background: #fff; color: #222; }
+  input, select, textarea { padding: 11px; font: inherit; font-size: 16px; }
+  input, select { height: 46px; }
   canvas { touch-action: none; }
-  button { width: 100%; margin-top: 12px; padding: 12px; font: inherit; border: 1px solid #0b4f9c; border-radius: 6px; background: #fff; color: #0b4f9c; }
+  button { width: 100%; margin-top: 10px; padding: 13px; font: inherit; font-weight: bold; border: 1px solid #0b4f9c; border-radius: 12px; background: #fff; color: #0b4f9c; cursor: pointer; }
+  .barra { position: sticky; bottom: 0; margin: 0 -14px; padding: 4px 14px 12px; background: #fff; border-top: 1px solid #d5dde6; }
+  .barra p { margin: 6px 0 0; font-size: .9rem; }
+  .barra p:empty { display: none; }
   #enviar { background: #ccc; border-color: #ccc; color: #222; }
   #enviar.listo { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
-  .nota { font-size: .75rem; color: #444; text-align: center; margin: 0; }
   .ast { color: #c00; }
+  header .ast { color: #fff; }
   .falta { border: 2px solid #c00; background: #fff0f0; }
   #aviso { color: #a00; font-weight: bold; }
+  footer { margin-top: 28px; padding: 18px 0 14px; border-top: 2px solid #0b4f9c; text-align: center; font-size: .85rem; line-height: 1.6; color: #555; }
   /* En el móvil, fecha y hora con el mismo tamaño que el resto */
-  input[type=date], input[type=time], input[type=datetime-local] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; height: 40px; }
+  input[type=date], input[type=time], input[type=datetime-local] { -webkit-appearance: none; appearance: none; }
   input::-webkit-date-and-time-value { text-align: left; }
 </style>
 </head>
 <body>
 <main>
-  <p><a href="index.html">Volver al inicio</a></p>
-  <img src="logo.png" alt="Frimancha Canarias">
   <header>
-    <h1>Reporte de accidentes / incidentes</h1>
+    <a href="index.html">‹ Volver al inicio</a>
+    <h1>🚑 Reporte de accidente o incidente</h1>
     <p class="nota">Cumplimenta todos los datos obligatorios, marcados con <span class="ast">*</span>, antes de enviar el reporte.</p>
   </header>
+  <div class="cuerpo">
 
   <div id="hecho" hidden>
     <p><b>Reporte enviado correctamente.</b> Recibirás una copia en tu correo.</p>
@@ -43,6 +54,8 @@
   </div>
 
   <form id="f" novalidate>
+    <section class="bloque">
+    <h2>📍 Cuándo y dónde</h2>
     <label for="centro">Centro <span class="ast">*</span></label>
     <select id="centro" required>
       <option value="">Selecciona un centro</option>
@@ -58,13 +71,40 @@
     <label for="entrada">Hora a la que entró el trabajador <span class="ast">*</span></label>
     <input id="entrada" type="time" required>
 
+    </section>
+
+    <section class="bloque">
+    <h2>👷 Qué ha pasado</h2>
     <label for="trabajador">Nombre y apellidos del trabajador/a <span class="ast">*</span></label>
     <input id="trabajador" required>
+
+    <label for="zona">Zona del cuerpo afectada <span class="ast">*</span></label>
+    <select id="zona" required>
+      <option value="">Selecciona una zona</option>
+      <option>Cabeza</option>
+      <option>Cara</option>
+      <option>Ojos</option>
+      <option>Cuello</option>
+      <option>Hombro</option>
+      <option>Brazo o codo</option>
+      <option>Muñeca</option>
+      <option>Mano</option>
+      <option>Dedos de la mano</option>
+      <option>Espalda</option>
+      <option>Pecho o abdomen</option>
+      <option>Cadera</option>
+      <option>Pierna o rodilla</option>
+      <option>Tobillo</option>
+      <option>Pie</option>
+      <option>Varias zonas</option>
+      <option>Otra</option>
+      <option>Ninguna (incidente sin lesión)</option>
+    </select>
 
     <label for="tipo">Detallar el tipo de accidente ocurrido (en qué parte del cuerpo se ha hecho daño) <span class="ast">*</span></label>
     <textarea id="tipo" rows="3" required></textarea>
 
-    <label for="area">Planta y área donde se ha producido <span class="ast">*</span></label>
+    <label for="area">Planta, zona o área donde se ha producido <span class="ast">*</span></label>
     <input id="area" required>
 
     <label for="haciendo">¿Qué estaba haciendo el trabajador cuando le ha ocurrido? <span class="ast">*</span></label>
@@ -73,12 +113,20 @@
     <label for="urgencias">¿Ha marchado a urgencias o cualquier otro sitio? <span class="ast">*</span></label>
     <textarea id="urgencias" rows="2" required></textarea>
 
+    </section>
+
+    <section class="bloque">
+    <h2>🛡️ Cómo evitarlo</h2>
     <label for="evitado">¿Se podría haber evitado el mismo? ¿Cómo? <span class="ast">*</span></label>
     <textarea id="evitado" rows="3" required></textarea>
 
     <label for="medidas">¿Se podría implantar alguna medida de prevención para que no vuelva a ocurrir? Enumera posibles soluciones al respecto <span class="ast">*</span></label>
     <textarea id="medidas" rows="4" required></textarea>
 
+    </section>
+
+    <section class="bloque">
+    <h2>✍️ Responsable y firma</h2>
     <label for="responsable">Nombre y apellidos del responsable <span class="ast">*</span></label>
     <input id="responsable" required>
 
@@ -89,15 +137,20 @@
     <canvas id="firma" width="600" height="220"></canvas>
     <button type="button" id="borrar">Borrar firma</button>
 
-    <p id="aviso" role="alert"></p>
-    <button type="submit" id="enviar">Enviar</button>
-    <p id="estado" role="status"></p>
+    </section>
+
+    <div class="barra">
+      <button type="submit" id="enviar">Enviar</button>
+      <p id="aviso" role="alert"></p>
+      <p id="estado" role="status"></p>
+    </div>
   </form>
 
-  <footer style="margin-top:56px;padding:20px 0 40px;border-top:2px solid #0b4f9c;text-align:center;font-size:.85rem;line-height:1.6;color:#555">
+  <footer>
     Departamento de Bienestar y Prevención Laboral<br>
     © 2027 Frimancha Canarias
   </footer>
+  </div>
 </main>
 
 <script>
@@ -160,7 +213,7 @@
     const datos = { tipo: 'accidente', id: idEnvio, firma: canvas.toDataURL('image/png') };
     ['centro', 'suceso', 'entrada', 'trabajador', 'area', 'haciendo', 'urgencias', 'evitado', 'medidas', 'responsable', 'email']
       .forEach(id => datos[id] = document.getElementById(id).value.trim());
-    datos.accidente = document.getElementById('tipo').value.trim();
+    datos.accidente = 'Zona del cuerpo: ' + document.getElementById('zona').value + '. ' + document.getElementById('tipo').value.trim();
     enviar.disabled = true;
     estado.textContent = 'Enviando… espera unos segundos.';
     try {
