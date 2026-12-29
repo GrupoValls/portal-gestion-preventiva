@@ -14,19 +14,36 @@
   <meta name="apple-mobile-web-app-title" content="Prevención">
   <meta name="theme-color" content="#0b4f9c">
   <style>
-    .portal { box-sizing: border-box; max-width: 560px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif; }
-    .portal header { text-align: center; }
-    .portal header img { width: 340px; max-width: 100%; height: auto; }
-    .portal header h1 { margin-bottom: 4px; font-size: 2.2rem; }
-    .portal .departamento { margin-top: 0; font-size: 1.15rem; color: #444; }
-    .portal h2 { font-size: 1.1rem; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0b4f9c; }
+    body { margin: 0; padding: 0; background: #dfe5ec; }
+    .portal { box-sizing: border-box; max-width: 620px; min-height: 100vh; margin: 0 auto; padding-bottom: 84px; background: #fff; font-family: Arial, sans-serif; color: #222; }
+    .portal header { background: linear-gradient(135deg, #0b4f9c, #1b7ad0); color: #fff; text-align: center; padding: 24px 16px; }
+    .portal header img { width: 200px; max-width: 100%; height: auto; background: #fff; border-radius: 14px; padding: 8px; }
+    .portal header h1 { margin: 14px 0 6px; font-size: 1.75rem; color: #fff; }
+    .portal header p { margin: 0; font-size: .95rem; }
+    .portal .foto { display: block; box-sizing: border-box; width: calc(100% - 28px); height: 170px; margin: 14px 14px 0; object-fit: cover; border-radius: 12px; }
+    .portal .cuerpo { padding: 14px; }
+    .portal .urgente { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; padding: 18px; border: 0; border-radius: 16px; color: #fff; font-size: 1.2rem; font-weight: bold; text-decoration: none; }
+    .portal .urgente > span { font-size: 2.1rem; }
+    .portal .urgente small { display: block; margin-top: 3px; font-size: .8rem; font-weight: normal; }
+    .portal .rojo, .portal .rojo:hover, .portal .rojo:focus { background: #c8382f; }
+    .portal .naranja, .portal .naranja:hover, .portal .naranja:focus { background: #c96508; }
+    .portal .urgente:hover, .portal .urgente:focus { filter: brightness(1.08); }
+    .portal h2 { margin: 24px 0 12px; padding-left: 10px; border-left: 5px solid #0b4f9c; font-size: 1.05rem; color: #0b4f9c; }
     .portal a { display: block; margin-bottom: 8px; padding: 14px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; text-decoration: none; }
-    .portal a:hover, .portal a:focus { border-color: #0b4f9c; background: #eef5fd; }
-    .portal summary { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 14px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; cursor: pointer; list-style: none; }
+    .portal a:not(.urgente):hover, .portal a:not(.urgente):focus { border-color: #0b4f9c; background: #eef5fd; }
+    .portal summary { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 14px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; cursor: pointer; list-style: none; }
     .portal summary::-webkit-details-marker { display: none; }
     .portal summary::after { content: "▾"; color: #0b4f9c; }
     .portal details[open] > summary { border-color: #0b4f9c; background: #eef5fd; }
     .portal details[open] > summary::after { content: "▴"; }
+    .portal .fila > summary { justify-content: flex-start; gap: 14px; padding: 17px 16px; margin-bottom: 10px; border-color: #d5dde6; border-radius: 14px; font-size: 1.05rem; font-weight: bold; }
+    .portal .fila > summary > span { font-size: 1.6rem; }
+    .portal .fila > summary::after { content: "›"; margin-left: auto; font-size: 1.5rem; }
+    .portal .fila[open] > summary { border-color: #0b4f9c; }
+    .portal .fila[open] > summary::after { content: "▴"; font-size: 1rem; }
+    .portal .fila { scroll-margin-top: 12px; }
+    .portal .interno { margin-top: -4px; font-size: .85rem; }
+    .portal .interno > summary { justify-content: flex-end; gap: 6px; margin: 0; padding: 4px 6px; border: 0; background: none; color: #667; }
     .portal details > a, .portal details > details, .portal .envio { margin-left: 20px; }
     .portal .envio { margin-bottom: 14px; }
     .portal .envio input, .portal .envio button { box-sizing: border-box; display: block; width: 100%; margin: 0 0 8px; padding: 13px; font: inherit; font-size: 16px; border: 1px solid #bbb; border-radius: 8px; }
@@ -34,9 +51,14 @@
     .portal .envio button:disabled { background: #aaa; }
     .portal .envio p { margin: 0; font-size: .9rem; }
     .portal .envio img { display: block; width: 100%; max-width: 320px; margin: 0 auto 8px; border: 1px solid #ccc; border-radius: 8px; }
-    .portal footer { margin-top: 56px; padding: 20px 0 40px; border-top: 2px solid #0b4f9c; text-align: center; font-size: .85rem; line-height: 1.6; color: #555; }
+    .portal footer { margin-top: 32px; padding: 18px 0 10px; border-top: 2px solid #0b4f9c; text-align: center; font-size: .85rem; line-height: 1.6; color: #555; }
     .portal footer p { margin: 4px 0; }
-    .portal footer .lema { font-size: 1rem; font-weight: bold; color: #0b4f9c; margin-bottom: 10px; }
+    .portal footer .lema { margin-bottom: 10px; font-size: 1rem; font-weight: bold; color: #0b4f9c; }
+    .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid #d5dde6; box-shadow: 0 -2px 10px rgba(0,0,0,.08); }
+    .portal .barra > * { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; width: auto; margin: 0; padding: 8px 0; border: 0; border-radius: 0; background: none; color: #0b4f9c; font: bold .75rem Arial, sans-serif; cursor: pointer; }
+    .barra span { font-size: 1.5rem; line-height: 30px; }
+    .barra img { width: 32px; height: 30px; object-fit: contain; }
+    #chat-boton { display: none !important; }
     #instalar { display: block; width: 100%; margin-top: 32px; padding: 14px; font: inherit; font-weight: bold; border: 0; border-radius: 8px; background: #0b4f9c; color: #fff; }
     #instalar[hidden], #pasos[hidden] { display: none; }
     #pasos { margin-top: 10px; padding: 4px 14px; border-radius: 8px; background: #eef5fd; line-height: 1.5; }
@@ -47,15 +69,14 @@
     <header>
       <img src="logo.png" alt="Frimancha Canarias">
       <h1>Portal de Gestión Preventiva</h1>
-      <p class="departamento">Departamento de Bienestar y Prevención Laboral</p>
+      <p>Departamento de Bienestar y Prevención Laboral</p>
     </header>
+    <img class="foto" src="foto-empresa.jpg" alt="Frimancha Canarias" onerror="this.remove()">
 
-    <h2>Comunicaciones</h2>
-    <a href="accidente.html">Reporte de accidente o incidente</a>
-    <details>
-      <summary>Reporte a Mantenimiento</summary>
-      <a href="aviso-mantenimiento.html">Avisar de una avería o desperfecto</a>
-      <details>
+    <div class="cuerpo">
+      <a class="urgente rojo" href="accidente.html"><span>🚑</span><div>He tenido un accidente<small>Reporte de accidente o incidente</small></div></a>
+      <a class="urgente naranja" href="aviso-mantenimiento.html"><span>🔧</span><div>Algo está roto<small>Reporte a Mantenimiento</small></div></a>
+      <details class="interno">
         <summary>🔒 Gestión interna de mantenimiento</summary>
         <form class="envio" id="acceso-mant" novalidate>
           <input type="password" placeholder="Código de acceso" aria-label="Código de acceso" autocomplete="off">
@@ -63,71 +84,81 @@
           <p role="status"></p>
         </form>
       </details>
-    </details>
 
-    <h2>EPIs</h2>
-    <a href="solicitud-epis.html">Solicitud de EPIs</a>
-    <a href="entrega-epis.html">Entrega de EPIs</a>
+      <h2>¿Qué necesitas?</h2>
+      <details class="fila">
+        <summary><span>🦺</span>EPIs</summary>
+      <a href="solicitud-epis.html">Solicitud de EPIs</a>
+      <a href="entrega-epis.html">Entrega de EPIs</a>
+      </details>
+      <details class="fila">
+        <summary><span>📝</span>Permisos de trabajo</summary>
+      <details>
+        <summary>Trabajos en caliente</summary>
+        <a href="permiso-caliente.html">A rellenar por mantenimiento</a>
+        <details data-clase="caliente"><summary>A rellenar por taller externo</summary></details>
+        <details data-qr="caliente" data-nombre="Permiso de trabajo en caliente"><summary>Escanear código QR</summary></details>
+      </details>
+      <details>
+        <summary>Trabajos en altura</summary>
+        <a href="permiso-altura.html">A rellenar por mantenimiento</a>
+        <details data-clase="altura"><summary>A rellenar por taller externo</summary></details>
+        <details data-qr="altura" data-nombre="Permiso de trabajo en altura"><summary>Escanear código QR</summary></details>
+      </details>
+      <details>
+        <summary>Trabajos en tensión</summary>
+        <a href="permiso-tension.html">A rellenar por mantenimiento</a>
+        <details data-clase="tension"><summary>A rellenar por taller externo</summary></details>
+        <details data-qr="tension" data-nombre="Permiso de trabajos en tensión"><summary>Escanear código QR</summary></details>
+      </details>
+      <details>
+        <summary>LOTO (bloqueo y etiquetado)</summary>
+        <a href="permiso-loto.html">Permiso de consignación · mantenimiento</a>
+        <details data-clase="loto"><summary>Permiso de consignación · taller externo</summary></details>
+        <details data-qr="loto" data-nombre="Permiso de consignación (LOTO)"><summary>Permiso de consignación · código QR</summary></details>
+        <a href="loto-ficha.html">Ficha de consignación del equipo</a>
+        <a href="loto-retirada.html">Retirada excepcional de candado</a>
+      </details>
+      <details>
+        <summary>Espacios confinados</summary>
+        <a href="permiso-confinado.html">A rellenar por mantenimiento</a>
+        <details data-clase="confinado"><summary>A rellenar por taller externo</summary></details>
+        <details data-qr="confinado" data-nombre="Permiso de trabajo en espacios confinados"><summary>Escanear código QR</summary></details>
+      </details>
+      <details>
+        <summary>Instalaciones frigoríficas</summary>
+        <a href="permiso-frigorifico.html">A rellenar por mantenimiento</a>
+        <details data-clase="frigorifico"><summary>A rellenar por taller externo</summary></details>
+        <details data-qr="frigorifico" data-nombre="Permiso de trabajo en instalaciones frigoríficas"><summary>Escanear código QR</summary></details>
+      </details>
+      </details>
+      <details class="fila">
+        <summary><span>✍️</span>Registros</summary>
+      <a href="registro-reunion.html">Registro de reunión</a>
+      <a href="accion-formativa.html">Registro de acción formativa</a>
+      </details>
+      <details class="fila" id="aula">
+        <summary><span>🎓</span>Aula de prevención</summary>
+      <a href="https://grupovalls.github.io/Bienvenida-frimancha-canarias/">Bienvenida / Normas de acceso</a>
+      <a href="aula-pvd.html">Ergonomía de oficina. PVD</a>
+      </details>
 
-    <h2>Permisos de trabajo</h2>
-    <details>
-      <summary>Trabajos en caliente</summary>
-      <a href="permiso-caliente.html">A rellenar por mantenimiento</a>
-      <details data-clase="caliente"><summary>A rellenar por taller externo</summary></details>
-      <details data-qr="caliente" data-nombre="Permiso de trabajo en caliente"><summary>Escanear código QR</summary></details>
-    </details>
-    <details>
-      <summary>Trabajos en altura</summary>
-      <a href="permiso-altura.html">A rellenar por mantenimiento</a>
-      <details data-clase="altura"><summary>A rellenar por taller externo</summary></details>
-      <details data-qr="altura" data-nombre="Permiso de trabajo en altura"><summary>Escanear código QR</summary></details>
-    </details>
-    <details>
-      <summary>Trabajos en tensión</summary>
-      <a href="permiso-tension.html">A rellenar por mantenimiento</a>
-      <details data-clase="tension"><summary>A rellenar por taller externo</summary></details>
-      <details data-qr="tension" data-nombre="Permiso de trabajos en tensión"><summary>Escanear código QR</summary></details>
-    </details>
-    <details>
-      <summary>LOTO (bloqueo y etiquetado)</summary>
-      <a href="permiso-loto.html">Permiso de consignación · mantenimiento</a>
-      <details data-clase="loto"><summary>Permiso de consignación · taller externo</summary></details>
-      <details data-qr="loto" data-nombre="Permiso de consignación (LOTO)"><summary>Permiso de consignación · código QR</summary></details>
-      <a href="loto-ficha.html">Ficha de consignación del equipo</a>
-      <a href="loto-retirada.html">Retirada excepcional de candado</a>
-    </details>
-    <details>
-      <summary>Espacios confinados</summary>
-      <a href="permiso-confinado.html">A rellenar por mantenimiento</a>
-      <details data-clase="confinado"><summary>A rellenar por taller externo</summary></details>
-      <details data-qr="confinado" data-nombre="Permiso de trabajo en espacios confinados"><summary>Escanear código QR</summary></details>
-    </details>
-    <details>
-      <summary>Instalaciones frigoríficas</summary>
-      <a href="permiso-frigorifico.html">A rellenar por mantenimiento</a>
-      <details data-clase="frigorifico"><summary>A rellenar por taller externo</summary></details>
-      <details data-qr="frigorifico" data-nombre="Permiso de trabajo en instalaciones frigoríficas"><summary>Escanear código QR</summary></details>
-    </details>
+      <button type="button" id="instalar">Instalar la app en este dispositivo</button>
+      <div id="pasos" hidden></div>
 
-    <h2>Registros</h2>
-    <a href="registro-reunion.html">Registro de reunión</a>
-    <a href="accion-formativa.html">Registro de acción formativa</a>
+      <footer>
+        <p class="lema">La prevención es cosa de todos</p>
+        <p>Departamento de Bienestar y Prevención Laboral</p>
+        <p>© 2027 Frimancha Canarias</p>
+      </footer>
+    </div>
 
-    <h2>Aula de prevención</h2>
-    <a href="https://grupovalls.github.io/Bienvenida-frimancha-canarias/">Bienvenida / Normas de acceso</a>
-    <a href="aula-pvd.html">Ergonomía de oficina. PVD</a>
-
-    <h2>Documentación PRL</h2>
-    <a href="biblioteca.html">Biblioteca Digital</a>
-
-    <button type="button" id="instalar">Instalar la app en este dispositivo</button>
-    <div id="pasos" hidden></div>
-
-    <footer>
-      <p class="lema">La prevención es cosa de todos</p>
-      <p>Departamento de Bienestar y Prevención Laboral</p>
-      <p>© 2027 Frimancha Canarias</p>
-    </footer>
+    <nav class="barra" aria-label="Accesos rápidos">
+      <button type="button" id="ir-inicio"><span>🏠</span>Inicio</button>
+      <a href="biblioteca.html"><span>📚</span>Biblioteca</a>
+      <button type="button" id="ir-aula"><span>🎓</span>Aula</button>
+      <button type="button" id="ir-chat"><img src="boton-chat.png" alt="">Chat</button>
+    </nav>
   </main>
   <script>
     const boton = document.getElementById('instalar'), pasos = document.getElementById('pasos');
@@ -259,5 +290,21 @@
     };
   </script>
   <script src="chat.js"></script>
+  <script>
+    // Barra de abajo
+    document.getElementById('ir-inicio').onclick = () => {
+      document.querySelectorAll('.portal details').forEach(d => d.open = false);
+      scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('ir-aula').onclick = () => {
+      const aula = document.getElementById('aula');
+      aula.open = true;
+      aula.scrollIntoView({ behavior: 'smooth' });
+    };
+    document.getElementById('ir-chat').onclick = () => {
+      const boton = document.getElementById('chat-boton');
+      if (boton) boton.click();
+    };
+  </script>
 </body>
 </html>
