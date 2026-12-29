@@ -110,13 +110,13 @@
     '<path fill="url(#ac-azul)" d="M0 0H1440V205C1150 285 900 160 620 220S180 300 0 250Z"/>' +
     '<path fill="none" stroke="#e07d1f" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 266C180 316 340 296 620 236S1150 301 1440 221"/></svg>' +
     '<div class="ac-arriba"><img src="logo.png" alt="Frimancha Canarias"><a href="index.html">‹ Volver al inicio</a></div>' +
-    '<div><h1><i>🔧</i>Avería o desperfecto</h1><p>Lo que avisas hoy evita un accidente mañana.</p></div></div>');
+    '<div><h1><i><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><g transform="rotate(45 24 24)" stroke="none"><mask id="av-llave1"><rect x="-20" y="-20" width="90" height="90" fill="#fff"/><g fill="#000"><rect x="18.500" y="17" width="11" height="5" rx="1"/><circle cx="24" cy="41.500" r="2.300"/></g><path d="M21.500 17v5M24 17v5M26.500 17v5" stroke="#fff" stroke-width="1"/></mask><g fill="#fff" mask="url(#av-llave1)"><path d="M19.500 4.500C14 6 11 10.500 11 15c0 4.500 3 8 7.500 9.500L20 27l-1.500 15a5.500 5.500 0 0 0 11 0L28 27l2-3c4.500-2 7-5.500 7-10 0-4-2.500-8-6.500-9.500L28.500 14h-7z"/></g></g></svg></i>Avería o desperfecto</h1><p>Lo que avisas hoy evita un accidente mañana.</p></div></div>');
 
   // La foto es opcional: si se sube foto-averia.jpg sustituye al dibujo
   const dibujo = '<svg viewBox="0 0 330 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="330" height="170" fill="#fdf0e0"/>' +
     '<rect y="145" width="330" height="25" fill="#5d6b7c"/><rect x="55" y="80" width="130" height="68" rx="8" fill="#c96508"/>' +
     '<path d="M95 80V62h50v18" fill="none" stroke="#333" stroke-width="8"/><rect x="55" y="104" width="130" height="7" fill="#8f4600"/><rect x="108" y="96" width="24" height="22" rx="4" fill="#ffd86b"/>' +
-    '<path transform="translate(195 35) scale(4.6)" fill="none" stroke="#0c2d57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940z"/></svg>';
+    '<g transform="translate(200 30) scale(2.500)"><g transform="rotate(45 24 24)" stroke="none"><mask id="av-llave2"><rect x="-20" y="-20" width="90" height="90" fill="#fff"/><g fill="#000"><rect x="18.500" y="17" width="11" height="5" rx="1"/><circle cx="24" cy="41.500" r="2.300"/></g><path d="M21.500 17v5M24 17v5M26.500 17v5" stroke="#fff" stroke-width="1"/></mask><g fill="#0c2d57" mask="url(#av-llave2)"><path d="M19.500 4.500C14 6 11 10.500 11 15c0 4.500 3 8 7.500 9.500L20 27l-1.500 15a5.500 5.500 0 0 0 11 0L28 27l2-3c4.500-2 7-5.500 7-10 0-4-2.500-8-6.500-9.500L28.500 14h-7z"/></g></g></g></svg>';
 
   rejilla.insertAdjacentHTML('afterbegin',
     '<aside class="ac-lado ac-izq">' +

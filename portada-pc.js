@@ -19,11 +19,23 @@
     int: '<path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/>',
     ins: '<path d="M7 2h10v20H7zM12 7v8m-3-3 3 3 3-3"/>'
   };
-  const icono = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
+  // Llave inglesa del botón de avería
+  const LLAVE = '<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" stroke="none"><mask id="pc-llave"><rect x="-20" y="-20" width="90" height="90" fill="#fff"/><g fill="#000"><rect x="18.500" y="17" width="11" height="5" rx="1"/><circle cx="24" cy="41.500" r="2.300"/></g><path d="M21.500 17v5M24 17v5M26.500 17v5" stroke="#fff" stroke-width="1"/></mask><g fill="#fff" mask="url(#pc-llave)"><path d="M19.500 4.500C14 6 11 10.500 11 15c0 4.500 3 8 7.500 9.500L20 27l-1.500 15a5.500 5.500 0 0 0 11 0L28 27l2-3c4.500-2 7-5.500 7-10 0-4-2.500-8-6.500-9.500L28.500 14h-7z"/></g></g></svg>';
+  const icono = k => k === 'ave' ? LLAVE : '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
   const urgente = (href, color, k, titulo, sub) =>
     '<a class="pc-urg" style="--c:' + color + '" href="' + href + '"><i>' + icono(k) + '</i><span>' + titulo + '<small>' + sub + '</small></span><b>→</b></a>';
+  // Iconos en color de los círculos: aro y dibujo del mismo tono, como el logo del chat
+  const COLOR = {
+    bib: ['#c8503d', '<path d="M22 28c10-5 20-4 26 2v44c-6-5-16-6-26-2zM78 28c-10-5-20-4-26 2v44c6-5 16-6 26-2z"/>'],
+    aula: ['#5b3a9c', '<path d="M50 28 14 42l36 14 36-14zM29 54v14c10 10 32 10 42 0V54L50 62z"/><path d="M80 45v24" stroke="#5b3a9c" stroke-width="4" stroke-linecap="round"/>'],
+    jue: ['#2e7d32', '<path d="M32 34h36c14 0 20 34 10 36-6 1-9-10-17-10H39c-8 0-11 11-17 10-10-2-4-36 10-36z"/><path d="M36 40v14M29 47h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="43" r="4" fill="#fff"/><circle cx="70" cy="51" r="4" fill="#fff"/>'],
+    avi: ['#e39b0b', '<path d="M28 65c6-7 5-14 6-23 2-22 30-22 32 0 1 9 0 16 6 23zM42 71a8 8 0 0 0 16 0z"/><circle cx="50" cy="22" r="5"/>']
+  };
+  const dibujo = k => '<svg class="pc-color" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="45" fill="#fff" stroke="' + COLOR[k][0] + '" stroke-width="7"/>' +
+    '<g transform="translate(9 9) scale(.82)" fill="' + COLOR[k][0] + '" stroke="none">' + COLOR[k][1] + '</g></svg>';
   const circulo = (etiqueta, atributos, k, titulo, sub) =>
-    '<' + etiqueta + ' class="pc-cir" ' + atributos + '><i>' + icono(k) + '</i><span>' + titulo + '</span><small>' + sub + '</small></' + etiqueta + '>';
+    '<' + etiqueta + ' class="pc-cir" ' + atributos + '><i>' + dibujo(k) + '</i><span>' + titulo + '</span><small>' + sub + '</small></' + etiqueta + '>';
 
   const estilo = document.createElement('style');
   estilo.textContent = `
@@ -67,6 +79,8 @@
 .pc-cir i::before { content: ""; position: absolute; inset: 11px; border: 1px solid rgba(12,45,87,.18); border-radius: 50%; }
 .pc-cir:hover i, .pc-cir:focus-visible i { transform: translateY(-8px); }
 #pc .pc-cir svg { width: 50px; height: 50px; stroke-width: 1.4; }
+#pc .pc-cir svg.pc-color { position: absolute; inset: 8%; width: 84%; height: 84%; }
+.pc-cir i::before { display: none; }
 /* El mismo logo del chat que en el móvil */
 .pc-chat i::before { display: none; }
 .pc-chat em { position: absolute; inset: 8%; border-radius: 50%; background: url(boton-chat.png) 97.2% 97% / 157.4% 154.1% no-repeat; }

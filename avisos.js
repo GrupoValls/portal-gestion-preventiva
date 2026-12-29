@@ -46,6 +46,9 @@
     '<button type="button" class="quedo">Me quedo 😊</button><button type="button" class="adios">Desactivar avisos</button>';
   document.body.appendChild(dialogo);
 
+  // En el ordenador no llegan notificaciones: basta con el punto rojo al entrar en el portal
+  const esPc = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) &&
+    !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const compatible = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const llamar = async (ruta, datos) => {
     const r = await (await fetch(SERVICIO + ruta, datos && { method: 'POST',
@@ -60,7 +63,8 @@
   const claveBytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
   function pintarApagado(mensaje) {
-    caja.innerHTML = '<p><b>🔔 Avisos en tu móvil</b><br>Entérate de las novedades de seguridad de tu centro.</p>' +
+    caja.innerHTML = '<p><b>🔔 ' + (esPc ? 'Avisos de tu centro' : 'Avisos en tu móvil') + '</b><br>' +
+      (esPc ? 'Al entrar en el portal, un punto rojo te indicará las novedades.' : 'Entérate de las novedades de seguridad de tu centro.') + '</p>' +
       '<select aria-label="Tu centro" hidden><option value="">Elige tu centro</option>' +
       CENTROS.map(c => '<option>' + c + '</option>').join('') + '</select>' +
       '<button type="button">Activar avisos</button><p class="nota-avisos" role="status"></p>' +
@@ -71,7 +75,7 @@
     // Primero solo el botón; al pulsarlo se pide el centro y se confirma
     nota.textContent = mensaje || '';
     boton.onclick = async () => {
-      if (!compatible) {
+      if (!compatible && !esPc) {
         nota.textContent = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
           ? 'En iPhone o iPad: instala primero la app (botón "Instalar la app", justo encima), ábrela desde su icono y actívalos allí.'
           : 'Este navegador no permite avisos. Prueba con Chrome.';
@@ -85,6 +89,13 @@
         return;
       }
       if (!centro.value) { nota.textContent = 'Elige tu centro y pulsa Confirmar.'; return; }
+      if (esPc) {
+        anotar('centro', centro.value);
+        anotar('destino', 'pc');
+        anotar('visto', String(Date.now()));
+        pintarActivo(centro.value);
+        return;
+      }
       boton.disabled = true;
       nota.textContent = 'Activando…';
       try {
@@ -157,7 +168,7 @@
   async function pintarAjustes() {
     const ajustes = document.getElementById('ajustes');
     let activo = false;
-    try { activo = compatible && Notification.permission === 'granted' && !!leer('destino') && !!await suscripcionActual(); } catch (e) {}
+    try { activo = esPc ? leer('destino') === 'pc' : compatible && Notification.permission === 'granted' && !!leer('destino') && !!await suscripcionActual(); } catch (e) {}
     if (!activo) {
       ajustes.innerHTML = '<p>No tienes los avisos activados en este dispositivo. <a href="index.html">Activarlos en la portada</a></p>';
       return;
@@ -171,7 +182,7 @@
   dialogo.querySelector('.adios').onclick = async () => {
     dialogo.close();
     try {
-      const s = await suscripcionActual();
+      const s = esPc ? null : await suscripcionActual();
       if (s) {
         await llamar('/baja', { endpoint: s.endpoint });
         await s.unsubscribe();
@@ -198,6 +209,12 @@
   // Al abrir la portada: comprueba si ya estaban activados
   (async () => {
     pintarApagado();
+    if (esPc) {
+      if (leer('destino') === 'pc') pintarActivo(leer('centro'));
+      // Con el portal abierto, se comprueba cada dos minutos si hay novedades
+      setInterval(marcar, 120000);
+      return;
+    }
     if (!compatible || Notification.permission !== 'granted' || !leer('destino')) return;
     try {
       const s = await suscripcionActual();
