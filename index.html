@@ -41,7 +41,7 @@
     .portal .fila > summary::after { content: "›"; margin-left: auto; font-size: 1.5rem; }
     .portal .fila[open] > summary { border-color: #0b4f9c; }
     .portal .fila[open] > summary::after { content: "▴"; font-size: 1rem; }
-    .portal .fila { scroll-margin-top: 12px; }
+    .portal .pronto { margin: 0 0 12px 20px; color: #667; }
     .portal .interno { margin-top: -4px; font-size: .85rem; }
     .portal .interno > summary { justify-content: flex-end; gap: 6px; margin: 0; padding: 4px 6px; border: 0; background: none; color: #667; }
     .portal details > a, .portal details > details, .portal .envio { margin-left: 20px; }
@@ -57,7 +57,10 @@
     .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid #d5dde6; box-shadow: 0 -2px 10px rgba(0,0,0,.08); }
     .portal .barra > * { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; width: auto; margin: 0; padding: 8px 0; border: 0; border-radius: 0; background: none; color: #0b4f9c; font: bold .75rem Arial, sans-serif; cursor: pointer; }
     .barra span { font-size: 1.5rem; line-height: 30px; }
-    .barra img { width: 32px; height: 30px; object-fit: contain; }
+    .portal .barra > #ir-chat { position: relative; min-height: 66px; }
+    .barra #ir-chat i { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 80px; height: 80px; border: 5px solid #fff; border-radius: 50%; background: #fff url(boton-chat.png) -44.6px -42px / 125.9px 123.3px no-repeat; box-shadow: 0 -3px 10px rgba(0,0,0,.22); }
+    #menu-aula { position: fixed; right: max(12px, calc(50% - 298px)); bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 101; width: 260px; padding: 10px 10px 2px; background: #fff; border: 1px solid #0b4f9c; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    #menu-aula[hidden] { display: none; }
     #chat-boton { display: none !important; }
     #instalar { display: block; width: 100%; margin-top: 32px; padding: 14px; font: inherit; font-weight: bold; border: 0; border-radius: 8px; background: #0b4f9c; color: #fff; }
     #instalar[hidden], #pasos[hidden] { display: none; }
@@ -137,10 +140,9 @@
       <a href="registro-reunion.html">Registro de reunión</a>
       <a href="accion-formativa.html">Registro de acción formativa</a>
       </details>
-      <details class="fila" id="aula">
-        <summary><span>🎓</span>Aula de prevención</summary>
-      <a href="https://grupovalls.github.io/Bienvenida-frimancha-canarias/">Bienvenida / Normas de acceso</a>
-      <a href="aula-pvd.html">Ergonomía de oficina. PVD</a>
+      <details class="fila">
+        <summary><span>💡</span>Proyecto Participa</summary>
+        <p class="pronto">Disponible próximamente.</p>
       </details>
 
       <button type="button" id="instalar">Instalar la app en este dispositivo</button>
@@ -156,9 +158,13 @@
     <nav class="barra" aria-label="Accesos rápidos">
       <button type="button" id="ir-inicio"><span>🏠</span>Inicio</button>
       <a href="biblioteca.html"><span>📚</span>Biblioteca</a>
-      <button type="button" id="ir-aula"><span>🎓</span>Aula</button>
-      <button type="button" id="ir-chat"><img src="boton-chat.png" alt="">Chat</button>
+      <button type="button" id="ir-aula" aria-expanded="false"><span>🎓</span>Aula</button>
+      <button type="button" id="ir-chat"><i aria-hidden="true"></i>Chat</button>
     </nav>
+    <div id="menu-aula" hidden>
+      <a href="https://grupovalls.github.io/Bienvenida-frimancha-canarias/">Bienvenida / Normas de acceso</a>
+      <a href="aula-pvd.html">Ergonomía de oficina. PVD</a>
+    </div>
   </main>
   <script>
     const boton = document.getElementById('instalar'), pasos = document.getElementById('pasos');
@@ -292,14 +298,14 @@
   <script src="chat.js"></script>
   <script>
     // Barra de abajo
+    const menuAula = document.getElementById('menu-aula'), botonAula = document.getElementById('ir-aula');
+    const verAula = ver => { menuAula.hidden = !ver; botonAula.setAttribute('aria-expanded', ver); };
+    botonAula.onclick = () => verAula(menuAula.hidden);
+    // Se cierra al tocar fuera
+    addEventListener('click', e => { if (!menuAula.contains(e.target) && !botonAula.contains(e.target)) verAula(false); });
     document.getElementById('ir-inicio').onclick = () => {
       document.querySelectorAll('.portal details').forEach(d => d.open = false);
       scrollTo({ top: 0, behavior: 'smooth' });
-    };
-    document.getElementById('ir-aula').onclick = () => {
-      const aula = document.getElementById('aula');
-      aula.open = true;
-      aula.scrollIntoView({ behavior: 'smooth' });
     };
     document.getElementById('ir-chat').onclick = () => {
       const boton = document.getElementById('chat-boton');
