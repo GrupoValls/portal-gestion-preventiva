@@ -4,11 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biblioteca Digital</title>
-  <script>
-    location.replace('https://www.canva.com/design/DAG4mCVzvM0/qKgg59TeWueWuJADYuJM1A/view?utm_content=DAG4mCVzvM0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=ha01f7fcb10');
-  </script>
+  <link rel="icon" href="icono-192.png">
+  <meta name="theme-color" content="#0b4f9c">
+  <style>
+    body { margin: 0; background: #dfe5ec; font-family: Arial, sans-serif; color: #222; }
+    main { max-width: 620px; min-height: 100vh; margin: 0 auto; background: #fff; }
+    [hidden] { display: none !important; }
+    .hero { background: linear-gradient(135deg, #0b4f9c, #1b7ad0); color: #fff; text-align: center; padding: 26px 18px; }
+    .hero img { background: #fff; border-radius: 12px; padding: 8px; width: 190px; }
+    .hero h1 { margin: 16px 0 6px; font-size: 1.8rem; }
+    .hero p { margin: 0; line-height: 1.5; }
+    .volver { display: inline-block; padding: 16px 18px 0; color: #0b4f9c; text-decoration: none; font-weight: bold; }
+    h2 { margin: 0; padding: 16px 18px 6px; color: #0b4f9c; }
+    .texto { margin: 0; padding: 0 18px 14px; line-height: 1.55; color: #444; }
+    .foto { display: block; box-sizing: border-box; width: calc(100% - 28px); height: 170px; margin: 14px; object-fit: cover; border-radius: 12px; }
+    .elige { text-align: center; font-weight: bold; margin: 18px 0 12px; }
+    .centros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px; }
+    .centros a { border-radius: 14px; background: #0b4f9c; color: #fff; padding: 24px 8px; text-align: center; font-weight: bold; font-size: 1.05rem; text-decoration: none; }
+    .centros span { display: block; font-size: 2rem; margin-bottom: 8px; }
+    .apartado { display: flex; gap: 14px; align-items: center; margin: 0 14px 12px; border: 1px solid #d5dde6; border-radius: 14px; padding: 18px 16px; font-weight: bold; font-size: 1.05rem; color: #222; text-decoration: none; }
+    .apartado > span { font-size: 1.8rem; }
+    .apartado small { display: block; font-weight: normal; font-size: .8rem; color: #667; margin-top: 3px; }
+    .centros a:hover, .apartado:hover { filter: brightness(.96); }
+    #buscar { box-sizing: border-box; display: block; width: calc(100% - 28px); margin: 0 14px 8px; padding: 13px; font-size: 16px; border: 1px solid #bbc; border-radius: 10px; }
+    .doc { display: flex; gap: 12px; align-items: center; margin: 0 14px; padding: 12px 0; border-bottom: 1px solid #e3e8ee; text-decoration: none; color: #222; }
+    .doc img { width: 64px; height: 84px; object-fit: cover; border: 1px solid #ccc; border-radius: 6px; }
+    .doc .sin { width: 64px; height: 84px; flex: none; display: flex; align-items: center; justify-content: center; background: #eef3f9; border-radius: 6px; font-size: 1.8rem; }
+    .doc b { color: #0b4f9c; }
+    .doc small { display: block; margin-top: 4px; line-height: 1.4; color: #556; }
+    .lema { text-align: center; color: #0b4f9c; font-weight: bold; margin: 26px 14px 8px; }
+    footer { text-align: center; font-size: .8rem; line-height: 1.6; color: #555; padding: 0 14px 30px; }
+  </style>
 </head>
 <body>
-  <p>Abriendo la Biblioteca Digital…</p>
+  <main>
+    <section id="inicio">
+      <a class="volver" href="index.html">‹ Volver al portal</a>
+      <div class="hero" style="margin-top:14px">
+        <img src="logo.png" alt="Frimancha Canarias">
+        <h1>Biblioteca Digital</h1>
+        <p>Toda la información de prevención,<br>siempre a mano</p>
+      </div>
+      <img class="foto" src="foto-empresa.jpg" alt="Frimancha Canarias" onerror="this.remove()">
+      <p class="elige">Elige tu centro</p>
+      <div class="centros" id="centros"></div>
+    </section>
+    <section id="pagina" hidden></section>
+    <p class="lema">La prevención es cosa de todos</p>
+    <footer>Departamento de Bienestar y Prevención Laboral<br>© 2027 Frimancha Canarias</footer>
+  </main>
+  <script>
+    const CENTROS = {
+      montesano: ['🏭', 'Montesano La Esperanza'],
+      ortigal: ['🥩', 'La Laguna El Ortigal'],
+      grancanaria: ['🌴', 'Gran Canaria'],
+      lanzarote: ['🌋', 'Lanzarote']
+    };
+    const APARTADOS = {
+      emergencias: ['🚨', 'Accidentes y emergencias', 'Qué hacer, mutua y evacuación', 'En una emergencia, saber qué hacer ahorra tiempo.'],
+      puesto: ['👷', 'Tu puesto de trabajo', 'Información de riesgos (art. 18)', 'Conocer tus riesgos es el primer paso para evitarlos.'],
+      quimicos: ['🧪', 'Productos químicos', 'Fichas de datos de seguridad', 'Antes de usar un producto, lee su ficha.'],
+      equipos: ['🔪', 'Equipos y herramientas', 'Fichas e instrucciones de uso', 'Un corte se evita antes de empezar.'],
+      normas: ['📘', 'Normas, políticas y procedimientos', 'Cómo trabajamos en la empresa', 'Las normas protegen cuando las cumplimos todos.'],
+      estudios: ['📊', 'Evaluaciones y estudios', 'Mediciones y publicaciones de PRL', 'Medimos para mejorar.']
+    };
+    // Aquí irán los documentos. Cada uno:
+    // { apartado: 'equipos', centros: ['ortigal'], titulo: '…', texto: '…', enlace: '…', imagen: '…' }
+    // Sin "centros" se ve en todos.
+    const DOCUMENTOS = [];
+
+    const el = id => document.getElementById(id);
+    el('centros').innerHTML = Object.entries(CENTROS).map(([id, [icono, nombre]]) =>
+      '<a href="#' + id + '"><span>' + icono + '</span>' + nombre + '</a>').join('');
+    const limpio = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // La dirección manda: #ortigal o #ortigal/equipos (así funciona el botón "atrás")
+    function pintar() {
+      const [centro, apartado] = location.hash.slice(1).split('/');
+      const c = CENTROS[centro], a = APARTADOS[apartado], pagina = el('pagina');
+      el('inicio').hidden = !!c;
+      pagina.hidden = !c;
+      scrollTo(0, 0);
+      if (!c) return;
+      if (!a) {
+        pagina.innerHTML = '<a class="volver" href="#">‹ Cambiar de centro</a><h2>' + c[1] + '</h2>' +
+          '<p class="texto">Antes de empezar una tarea, consulta aquí cómo hacerla con seguridad.</p>' +
+          '<img class="foto" src="foto-' + centro + '.jpg" alt="" onerror="this.remove()">' +
+          Object.entries(APARTADOS).map(([id, [icono, nombre, resumen]]) =>
+            '<a class="apartado" href="#' + centro + '/' + id + '"><span>' + icono + '</span><div>' + nombre + '<small>' + resumen + '</small></div></a>').join('');
+        return;
+      }
+      const docs = DOCUMENTOS.filter(d => d.apartado === apartado && (!d.centros || d.centros.includes(centro)));
+      pagina.innerHTML = '<a class="volver" href="#' + centro + '">‹ ' + c[1] + '</a><h2>' + a[1] + '</h2>' +
+        '<p class="texto"><i>“' + a[3] + '”</i></p>' +
+        (docs.length ? '<input id="buscar" type="search" placeholder="🔍 Buscar documento…" aria-label="Buscar documento">' : '') +
+        '<div id="lista"></div>';
+      const lista = () => {
+        const q = docs.length ? limpio(el('buscar').value) : '';
+        const ver = docs.filter(d => limpio(d.titulo + ' ' + (d.texto || '')).includes(q));
+        el('lista').innerHTML = ver.length ? ver.map(d =>
+          '<a class="doc" href="' + d.enlace + '" target="_blank" rel="noopener">' +
+          (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '<span class="sin">📄</span>') +
+          '<div><b>' + d.titulo + '</b><small>' + (d.texto || '') + '</small></div></a>').join('')
+          : '<p class="texto">' + (docs.length ? 'No hay documentos con ese nombre.' : 'Estamos preparando estos documentos.') + '</p>';
+      };
+      if (docs.length) el('buscar').oninput = lista;
+      lista();
+    }
+    addEventListener('hashchange', pintar);
+    pintar();
+  </script>
 </body>
 </html>
