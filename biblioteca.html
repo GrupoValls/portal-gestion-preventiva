@@ -32,6 +32,7 @@
     .doc .sin { width: 64px; height: 84px; flex: none; display: flex; align-items: center; justify-content: center; background: #eef3f9; border-radius: 6px; font-size: 1.8rem; }
     .doc b { color: #0b4f9c; }
     .doc small { display: block; margin-top: 4px; line-height: 1.4; color: #556; }
+    .hoja { display: block; box-sizing: border-box; width: calc(100% - 28px); margin: 0 14px 12px; border: 1px solid #ccc; }
     .lema { text-align: center; color: #0b4f9c; font-weight: bold; margin: 26px 14px 8px; }
     footer { text-align: center; font-size: .8rem; line-height: 1.6; color: #555; padding: 0 14px 30px; }
   </style>
@@ -68,10 +69,34 @@
       normas: ['📘', 'Normas, políticas y procedimientos', 'Cómo trabajamos en la empresa', 'Las normas protegen cuando las cumplimos todos.'],
       estudios: ['📊', 'Evaluaciones y estudios', 'Mediciones y publicaciones de PRL', 'Medimos para mejorar.']
     };
-    // Aquí irán los documentos. Cada uno:
-    // { apartado: 'equipos', centros: ['ortigal'], titulo: '…', texto: '…', enlace: '…', imagen: '…' }
-    // Sin "centros" se ve en todos.
-    const DOCUMENTOS = [];
+    // Los documentos salen de fichas/fichas.json (la misma lista que usa el chat).
+    // Aquí solo se indica en qué apartado va cada ficha; las que tienen PDF van a "quimicos".
+    const REPARTO = {
+      emergencias: ['accidente', 'incendio-actuacion', 'incendios-prevencion'],
+      quimicos: ['quimicos'],
+      equipos: ['cuchillos', 'cuter', 'radial', 'motosierra', 'sierra-cinta', 'cortadora-fiambre', 'guillotina', 'desbrozadora',
+        'herramientas-manuales', 'carretillas-accidentes', 'carretillas-comprobaciones', 'transpaleta', 'escaleras-medidas',
+        'protectores-auditivos', 'epis']
+    };   // las fichas que no están en esta lista no se muestran
+    // Otros documentos o enlaces que se añadan a mano
+    const DOCUMENTOS = [
+      { apartado: 'emergencias', titulo: 'Reporte de accidente o incidente', texto: 'Comunícalo desde el portal.', enlace: 'accidente.html' }
+    ];
+    let cargado = false;
+    fetch('fichas/fichas.json', { cache: 'no-cache' }).then(r => r.json()).then(datos => {
+      datos.fichas.forEach(f => {
+        const clave = f.mini.split('/').pop().replace('-mini.jpg', '');
+        const [tipo, ...resto] = f.titulo.split(' · ');
+        const esPdf = !!f.pdf;
+        DOCUMENTOS.push({
+          apartado: esPdf ? 'quimicos' : Object.keys(REPARTO).find(a => REPARTO[a].includes(clave)),
+          centros: f.centros && f.centros.map(c => c.toLowerCase()),
+          titulo: esPdf ? resto.join(' · ') : (resto.length && tipo.startsWith('Ficha n.º') ? resto.join(' · ') : f.titulo),
+          texto: esPdf ? tipo + ' (PDF)' : clave === 'sierra-cinta' ? 'Ficha de Umivale. En Frimancha: guante anticorte (no mecánico ni de malla).' : 'Ficha preventiva de Umivale',
+          imagen: f.mini, enlace: f.pdf, paginas: f.paginas
+        });
+      });
+    }).catch(() => {}).finally(() => { cargado = true; pintar(); });
 
     const el = id => document.getElementById(id);
     el('centros').innerHTML = Object.entries(CENTROS).map(([id, [icono, nombre]]) =>
@@ -80,7 +105,7 @@
 
     // La dirección manda: #ortigal o #ortigal/equipos (así funciona el botón "atrás")
     function pintar() {
-      const [centro, apartado] = location.hash.slice(1).split('/');
+      const [centro, apartado, numero] = location.hash.slice(1).split('/');
       const c = CENTROS[centro], a = APARTADOS[apartado], pagina = el('pagina');
       el('inicio').hidden = !!c;
       pagina.hidden = !c;
@@ -94,6 +119,14 @@
             '<a class="apartado" href="#' + centro + '/' + id + '"><span>' + icono + '</span><div>' + nombre + '<small>' + resumen + '</small></div></a>').join('');
         return;
       }
+      // Ficha abierta: #ortigal/equipos/3
+      const doc = DOCUMENTOS[numero];
+      if (doc && doc.paginas) {
+        pagina.innerHTML = '<a class="volver" href="#' + centro + '/' + apartado + '">‹ ' + a[1] + '</a><h2>' + doc.titulo + '</h2>' +
+          doc.paginas.map((ruta, i) => '<a href="' + ruta + '" target="_blank"><img class="hoja" src="' + ruta + '" alt="Página ' + (i + 1) + '"></a>').join('') +
+          '<p class="texto">Toca una página para ampliarla.</p>';
+        return;
+      }
       const docs = DOCUMENTOS.filter(d => d.apartado === apartado && (!d.centros || d.centros.includes(centro)));
       pagina.innerHTML = '<a class="volver" href="#' + centro + '">‹ ' + c[1] + '</a><h2>' + a[1] + '</h2>' +
         '<p class="texto"><i>“' + a[3] + '”</i></p>' +
@@ -103,10 +136,11 @@
         const q = docs.length ? limpio(el('buscar').value) : '';
         const ver = docs.filter(d => limpio(d.titulo + ' ' + (d.texto || '')).includes(q));
         el('lista').innerHTML = ver.length ? ver.map(d =>
-          '<a class="doc" href="' + d.enlace + '" target="_blank" rel="noopener">' +
+          '<a class="doc" href="' + (d.paginas && !d.enlace ? '#' + centro + '/' + apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace) + '"' +
+          (d.enlace && d.enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '') + '>' +
           (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '<span class="sin">📄</span>') +
           '<div><b>' + d.titulo + '</b><small>' + (d.texto || '') + '</small></div></a>').join('')
-          : '<p class="texto">' + (docs.length ? 'No hay documentos con ese nombre.' : 'Estamos preparando estos documentos.') + '</p>';
+          : '<p class="texto">' + (docs.length ? 'No hay documentos con ese nombre.' : cargado ? 'Estamos preparando estos documentos.' : 'Cargando…') + '</p>';
       };
       if (docs.length) el('buscar').oninput = lista;
       lista();
