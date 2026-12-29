@@ -158,7 +158,8 @@
           tarjeta.appendChild(Object.assign(document.createElement(etiqueta), { textContent: texto })));
         lista.appendChild(tarjeta);
       });
-      if (avisos.length) anotar('visto', String(avisos[0].f));
+      // Solo cuenta como leído si la pantalla está a la vista
+      if (avisos.length && document.visibilityState === 'visible') anotar('visto', String(avisos[0].f));
       if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
     } catch (e) {
       lista.innerHTML = '<p class="vacio">No se han podido cargar los avisos. Comprueba la conexión.</p>';

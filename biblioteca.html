@@ -10,22 +10,29 @@
     body { margin: 0; background: #dfe5ec; font-family: Arial, sans-serif; color: #222; }
     main { max-width: 620px; min-height: 100vh; margin: 0 auto; background: #fff; }
     [hidden] { display: none !important; }
-    .hero { background: linear-gradient(135deg, #0b4f9c, #1b7ad0); color: #fff; text-align: center; padding: 26px 18px; }
-    .hero img { background: #fff; border-radius: 12px; padding: 8px; width: 190px; }
-    .hero h1 { margin: 16px 0 6px; font-size: 1.8rem; }
-    .hero p { margin: 0; line-height: 1.5; }
     .volver { display: inline-block; padding: 16px 18px 0; color: #0b4f9c; text-decoration: none; font-weight: bold; }
     h2 { margin: 0; padding: 16px 18px 6px; color: #0b4f9c; }
     .texto { margin: 0; padding: 0 18px 14px; line-height: 1.55; color: #444; }
     .foto { display: block; box-sizing: border-box; width: calc(100% - 28px); height: 170px; margin: 14px; object-fit: cover; border-radius: 12px; }
-    .elige { text-align: center; font-weight: bold; margin: 18px 0 12px; }
-    .centros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px; }
-    .centros a { border-radius: 14px; background: #0b4f9c; color: #fff; padding: 24px 8px; text-align: center; font-weight: bold; font-size: 1.05rem; text-decoration: none; }
-    .centros span { display: block; font-size: 2rem; margin-bottom: 8px; }
+    .cab { position: relative; color: #fff; text-align: center; padding-bottom: 50px; }
+    .cab > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .cab-dentro { position: relative; padding: 14px 20px 0; }
+    .arriba { display: block; text-align: left; color: #fff; font-weight: bold; text-decoration: none; padding: 4px 0; }
+    .marca { width: 180px; margin: 0 auto; padding: 10px 12px; background: #fff; border-radius: 16px; box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+    .marca img { display: block; width: 100%; }
+    .cab h1 { margin: 16px 0 6px; font-size: 1.8rem; }
+    .cab p { margin: 0; color: #d6e4f7; }
+    #inicio h2 { padding: 8px 20px 12px; text-align: center; font-size: 1.05rem; color: #0c2d57; }
+    .centros { display: grid; gap: 10px; padding: 0 20px; }
+    .centros a { display: flex; gap: 14px; align-items: center; padding: 13px 16px; border-left: 7px solid; border-radius: 16px; background: #fff; color: #0c2d57; text-decoration: none; box-shadow: 0 4px 14px rgba(12,45,87,.12); }
+    .centros i { display: flex; align-items: center; justify-content: center; flex: none; width: 50px; height: 50px; border-radius: 50%; font-style: normal; font-size: 1.6rem; }
+    .centros b { display: block; font-size: 1.05rem; }
+    .centros small { display: block; margin-top: 2px; font-size: .8rem; color: #667085; }
+    .centros em { margin-left: auto; font-style: normal; font-size: 1.9rem; line-height: 1; }
+    .centros a:hover, .apartado:hover { filter: brightness(.96); }
     .apartado { display: flex; gap: 14px; align-items: center; margin: 0 14px 12px; border: 1px solid #d5dde6; border-radius: 14px; padding: 18px 16px; font-weight: bold; font-size: 1.05rem; color: #222; text-decoration: none; }
     .apartado > span { font-size: 1.8rem; }
     .apartado small { display: block; font-weight: normal; font-size: .8rem; color: #667; margin-top: 3px; }
-    .centros a:hover, .apartado:hover { filter: brightness(.96); }
     #buscar { box-sizing: border-box; display: block; width: calc(100% - 28px); margin: 0 14px 8px; padding: 13px; font-size: 16px; border: 1px solid #bbc; border-radius: 10px; }
     .doc { display: flex; gap: 12px; align-items: center; margin: 0 14px; padding: 12px 0; border-bottom: 1px solid #e3e8ee; text-decoration: none; color: #222; }
     .doc img { width: 64px; height: 84px; object-fit: cover; border: 1px solid #ccc; border-radius: 6px; }
@@ -35,31 +42,187 @@
     .hoja { display: block; box-sizing: border-box; width: calc(100% - 28px); margin: 0 14px 12px; border: 1px solid #ccc; }
     .lema { text-align: center; color: #0b4f9c; font-weight: bold; margin: 26px 14px 8px; }
     footer { text-align: center; font-size: .8rem; line-height: 1.6; color: #555; padding: 0 14px 30px; }
+    #pc-cab, #lateral { display: none; }
+    #buscar-todo { box-sizing: border-box; width: 100%; max-width: 520px; margin-top: 16px; padding: 14px 18px; border: 0; border-radius: 30px; font-size: 16px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    #resultados { min-height: 260px; padding-top: 4px; }
+    .fila { display: flex; gap: 12px; align-items: center; margin: 0 20px 8px; padding: 10px 14px; border-radius: 14px; background: #fff; color: #0c2d57; text-decoration: none; box-shadow: 0 3px 10px rgba(12,45,87,.08); }
+    .fila img { flex: none; width: 44px; height: 56px; object-fit: cover; border: 1px solid #d5dde6; border-radius: 6px; }
+    .fila b { display: block; font-size: .92rem; } .fila small { display: block; margin-top: 2px; font-size: .75rem; color: #667085; }
+    .extra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 20px 0; }
+    .extra article { min-width: 0; border-radius: 16px; padding: 16px; }
+    .extra h3 { margin: 0 0 8px; font-size: 1rem; }
+    .consejo { display: flex; gap: 14px; align-items: center; background: linear-gradient(135deg, #0c2d57, #15508f); color: #fff; }
+    .consejo svg { flex: none; width: 58px; height: 58px; }
+    .consejo h3 { color: #ffd34d; margin-bottom: 4px; }
+    .consejo p { margin: 0; line-height: 1.45; }
+    .ojear { background: #fff; color: #0c2d57; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
+    #destacados { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+    #destacados a { flex: 0 0 104px; color: #0c2d57; text-decoration: none; font-size: .78rem; font-weight: bold; line-height: 1.3; text-align: center; }
+    #destacados img { display: block; width: 100%; height: 138px; object-fit: cover; object-position: top; margin-bottom: 6px; border: 1px solid #d5dde6; border-radius: 10px; }
+    .urgente { background: #fdecec; color: #8f1d15; }
+    .urgente a { display: block; margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #fff; color: #8f1d15; font-weight: bold; text-decoration: none; }
+    .urgente a.tel { display: flex; gap: 10px; align-items: baseline; background: #b42318; color: #fff; }
+    .urgente .tel b { font-size: 1.6rem; }
+    /* ORDENADOR: en el móvil no cambia nada */
+    @media (min-width: 1000px) {
+      html, body { height: 100%; overflow: hidden; }
+      body { background: #f6f8fb; font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif; }
+      main { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1000px); grid-template-rows: auto minmax(0, 1fr) auto auto;
+        justify-content: center; column-gap: 28px; max-width: none; min-height: 0; height: 100vh; height: 100dvh; background: none; }
+      #inicio { grid-column: 1 / -1; grid-row: 1 / 3; min-height: 0; overflow-y: auto; margin: 0 calc(50% - 50vw); background: none; }
+      .lema { grid-column: 1 / -1; grid-row: 3; margin: 6px 0 2px; }
+      footer { grid-column: 1 / -1; grid-row: 4; padding: 0 0 8px; font-size: 12px; }
+      footer br { display: none; }
+
+      /* Portada */
+      .cab { padding-bottom: 62px; }
+      .arriba { position: absolute; left: max(30px, calc(50% - 620px)); top: 22px; }
+      .marca { width: 160px; }
+      .cab h1 { margin: 14px 0 4px; font-size: 34px; }
+      .cab p { font-size: 17px; }
+      #inicio h2 { font-size: 20px; padding: 0 0 12px; }
+      .centros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 1240px; margin: 0 auto; padding: 0 30px; }
+      .centros a { padding: 14px 16px; border-left: 0; border-top: 6px solid; transition: transform .15s; }
+      .centros a:hover { transform: translateY(-4px); filter: none; }
+      .centros em { display: none; }
+      .extra { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; max-width: 1240px; margin: 0 auto; padding: 20px 30px 6px; }
+      .consejo { flex-direction: column; justify-content: center; text-align: center; }
+      .consejo svg { width: 84px; height: 84px; }
+      .consejo p { font-size: 17px; }
+      #destacados { justify-content: space-between; overflow: hidden; }
+      #destacados a:nth-child(n+5) { display: none; }
+      #destacados a { flex: 1 1 0; min-width: 0; }
+      #destacados img { height: 160px; }
+      #resultados { max-width: 800px; margin: 0 auto; }
+
+      /* La portada ocupa toda la pantalla: a lo ancho y hasta abajo */
+      #inicio { display: flex; flex-direction: column; }
+      .cab { flex: none; }
+      #escaparate { flex: 1 0 auto; display: flex; flex-direction: column; }
+      .centros, .extra { box-sizing: border-box; width: 100%; max-width: none; padding-left: 30px; padding-right: 30px; }
+      .extra { flex: 1; grid-template-rows: minmax(0, 1fr); padding-bottom: 8px; }
+      .ojear { display: flex; flex-direction: column; min-height: 0; }
+      #destacados { flex: 1; padding-bottom: 0; }
+      #destacados a { display: flex; flex-direction: column; }
+      #destacados img { flex: 1; height: 0; min-height: 84px; }
+      #destacados a span { flex: none; min-height: 2.6em; }
+      .urgente { display: flex; flex-direction: column; }
+      .urgente a { display: flex; flex: 1; align-items: center; justify-content: center; font-size: 17px; }
+      .urgente a.tel { flex: 1.5; align-items: center; }
+      .urgente .tel b { font-size: 2.4rem; }
+      .consejo p { max-width: 24ch; font-size: 22px; }
+
+      /* Dentro de un centro */
+      #pc-cab { display: block; grid-column: 1 / -1; grid-row: 1; margin: 0 calc(50% - 50vw) 18px; padding: 16px max(30px, calc(50vw - 664px)) 20px;
+        background: linear-gradient(135deg, #081f3f, #15508f); border-bottom: 4px solid #b8202a; color: #fff; }
+      #pc-cab div { display: flex; align-items: center; gap: 18px; }
+      #pc-cab img { width: 100px; padding: 5px 7px; background: #fff; border-radius: 10px; }
+      #pc-cab h1 { margin: 0; font-size: 26px; }
+      #pc-cab p { margin: 3px 0 0; color: #d6e4f7; font-size: 14px; }
+      #pc-cab a { margin-left: auto; color: #fff; font-weight: 600; text-decoration: none; }
+      #lateral { display: flex; flex-direction: column; gap: 14px; grid-column: 1; grid-row: 2; min-height: 0; overflow-y: auto; }
+      #lateral nav { padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(12,45,87,.08); }
+      #lateral h3 { margin: 6px 10px 8px; font-size: 13px; color: #667085; text-transform: uppercase; letter-spacing: .06em; }
+      #lateral a { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 10px; color: #0c2d57; font-size: 14px; text-decoration: none; }
+      #lateral a:hover { background: #f2f6fc; }
+      #lateral a.activo { background: #e6f0fc; font-weight: 700; box-shadow: inset 4px 0 0 #0b4f9c; }
+      #lateral a span { font-size: 18px; }
+      #pagina { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; padding: 8px 14px 20px; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(12,45,87,.08); }
+      #pagina .volver { display: none; }
+      #pagina .volver.ficha { display: inline-block; }
+      #pagina h2 { font-size: 24px; }
+      #pagina .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 14px; }
+      #pagina .rejilla .apartado { margin: 0; padding: 22px 18px; }
+      #lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; align-items: stretch; padding: 4px 14px; }
+      #lista > .texto { grid-column: 1 / -1; padding: 0; }
+      #lista .doc { margin: 0; padding: 12px; border: 1px solid #e3e8ee; border-radius: 14px; }
+      #lista .doc:hover { border-color: #0b4f9c; box-shadow: 0 6px 16px rgba(12,45,87,.12); }
+      #lista .doc img, #lista .doc .sin { width: 82px; height: 108px; flex: none; }
+      #buscar { max-width: 460px; }
+      #pagina .foto { height: 190px; }
+      #pagina .hojas { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; padding: 0 14px; }
+      #pagina .hoja { width: 100%; margin: 0; }
+    }
+    /* Portátiles con poca altura */
+    @media (min-width: 1000px) and (max-height: 820px) {
+      .cab { padding-bottom: 36px; }
+      .marca { width: 100px; padding: 5px 7px; border-radius: 10px; }
+      .cab h1 { margin: 4px 0 0; font-size: 24px; }
+      .cab p { display: none; }
+      #buscar-todo { margin-top: 8px; padding: 9px 16px; }
+      #inicio h2 { font-size: 16px; padding-bottom: 6px; }
+      .centros a { padding: 8px 12px; }
+      .centros i { width: 38px; height: 38px; font-size: 20px; }
+      .centros b { font-size: 15px; }
+      .centros small { font-size: 11.5px; }
+      .extra { padding-top: 10px; gap: 12px; }
+      .extra article { padding: 10px 12px; }
+      .extra h3 { margin-bottom: 4px; }
+      .consejo svg { width: 44px; height: 44px; }
+      .consejo p { font-size: 17px; }
+      .urgente a { font-size: 14px; }
+      .urgente .tel b { font-size: 24px; }
+      #destacados a { font-size: 11.5px; }
+      .urgente a { margin-top: 5px; padding: 6px 12px; }
+      #pc-cab { padding-top: 8px; padding-bottom: 10px; margin-bottom: 12px; }
+      #pc-cab img { width: 76px; }
+      #pc-cab h1 { font-size: 21px; }
+      #lateral { gap: 8px; }
+      #lateral h3 { margin: 2px 10px 4px; }
+      #lateral a { padding: 5px 10px; font-size: 13px; }
+      #pagina .rejilla .apartado { padding: 14px 16px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <section id="inicio">
-      <a class="volver" href="index.html">‹ Volver al portal</a>
-      <div class="hero" style="margin-top:14px">
-        <img src="logo.png" alt="Frimancha Canarias">
-        <h1>Biblioteca Digital</h1>
-        <p>Toda la información de prevención,<br>siempre a mano</p>
+      <div class="cab">
+        <svg viewBox="0 0 390 312" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="azul" x2="1" y2="1"><stop stop-color="#081f3f"/><stop offset="1" stop-color="#15508f"/></linearGradient></defs>
+          <path fill="url(#azul)" d="M0 0H390V270C300 304 210 250 130 276S30 302 0 290Z"/>
+          <path fill="none" stroke="#b8202a" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 300C45 312 80 308 135 288S300 316 390 280"/>
+        </svg>
+        <div class="cab-dentro">
+          <a class="arriba" href="index.html">‹ Portal</a>
+          <div class="marca"><img src="logo.png" alt="Frimancha Canarias"></div>
+          <h1>Biblioteca Digital</h1>
+          <p>Prevención siempre a mano</p>
+          <input id="buscar-todo" type="search" placeholder="🔍 Cuchillos, lejía, incendio…" aria-label="Buscar en toda la biblioteca" autocomplete="off">
+        </div>
       </div>
-      <img class="foto" src="foto-empresa.jpg" alt="Frimancha Canarias" onerror="this.remove()">
-      <p class="elige">Elige tu centro</p>
-      <div class="centros" id="centros"></div>
+      <div id="resultados" aria-live="polite" hidden></div>
+      <div id="escaparate">
+        <h2>¿Dónde trabajas?</h2>
+        <div class="centros" id="centros"></div>
+        <div class="extra">
+          <article class="consejo">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6a20 20 0 0 0-11 36c3 2 4 5 4 8h14c0-3 1-6 4-8A20 20 0 0 0 32 6z" fill="#ffd34d"/><path d="M26 55h12M28 61h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 28l5 6 5-6M32 34v13" fill="none" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><h3>El consejo de hoy</h3><p id="consejo"></p></div>
+          </article>
+          <article class="ojear"><h3>Fichas para ojear</h3><div id="destacados"></div></article>
+          <article class="urgente">
+            <h3>¿Ha pasado algo?</h3>
+            <a class="tel" href="tel:112"><b>112</b><span>Emergencias</span></a>
+            <a href="accidente.html">🚨 Comunicar accidente o incidente</a>
+            <a href="aviso-mantenimiento.html">🔧 Avisar de una avería</a>
+          </article>
+        </div>
+      </div>
     </section>
+    <header id="pc-cab" hidden></header>
+    <aside id="lateral" hidden></aside>
     <section id="pagina" hidden></section>
     <p class="lema">La prevención es cosa de todos</p>
-    <footer>Departamento de Bienestar y Prevención Laboral<br>© 2027 Frimancha Canarias</footer>
+    <footer>Departamento de Bienestar y Prevención Laboral <br>© 2027 Frimancha Canarias</footer>
   </main>
   <script>
+    // icono, nombre, nombre corto, lugar, color de la franja y fondo del icono
     const CENTROS = {
-      montesano: ['🏭', 'Montesano La Esperanza'],
-      ortigal: ['🥩', 'La Laguna El Ortigal'],
-      grancanaria: ['🌴', 'Gran Canaria'],
-      lanzarote: ['🌋', 'Lanzarote']
+      montesano: ['🏭', 'Montesano La Esperanza', 'Montesano', 'La Esperanza · Tenerife', '#0c2d57', '#dbe7f8'],
+      ortigal: ['🥩', 'La Laguna El Ortigal', 'El Ortigal', 'La Laguna · Tenerife', '#b8202a', '#f9dedf'],
+      grancanaria: ['🌴', 'Gran Canaria', 'Gran Canaria', 'Las Palmas', '#10756b', '#d7efe9'],
+      lanzarote: ['🌋', 'Lanzarote', 'Lanzarote', 'Arrecife', '#b5530b', '#fbe6d4']
     };
     const APARTADOS = {
       emergencias: ['🚨', 'Accidentes y emergencias', 'Qué hacer, mutua y evacuación', 'En una emergencia, saber qué hacer ahorra tiempo.'],
@@ -96,11 +259,70 @@
           imagen: f.mini, enlace: f.pdf, paginas: f.paginas
         });
       });
-    }).catch(() => {}).finally(() => { cargado = true; pintar(); });
+    }).catch(() => {}).finally(() => { cargado = true; pintar(); portada(); });
 
     const el = id => document.getElementById(id);
-    el('centros').innerHTML = Object.entries(CENTROS).map(([id, [icono, nombre]]) =>
-      '<a href="#' + id + '"><span>' + icono + '</span>' + nombre + '</a>').join('');
+    el('centros').innerHTML = Object.entries(CENTROS).map(([id, [icono, , corto, lugar, color, fondo]]) =>
+      '<a href="#' + id + '" style="border-color:' + color + '"><i style="background:' + fondo + '">' + icono + '</i><div><b>' + corto +
+      '</b><small>' + lugar + '</small></div><em style="color:' + color + '">›</em></a>').join('');
+    // PORTADA. Consejos del día: cambiar o añadir aquí
+    const CONSEJOS = [
+      'Un cuchillo bien afilado obliga a hacer menos fuerza. Si no corta, repásalo.',
+      'Suelo mojado o con grasa: límpialo o señalízalo en cuanto lo veas.',
+      'El guante anticorte va en la mano que sujeta la pieza.',
+      'No mezcles productos de limpieza: pueden soltar gases tóxicos.',
+      'Para levantar una caja, dobla las rodillas y pega la carga al cuerpo.',
+      'Antes de limpiar o desatascar una máquina, párala y asegúrate de que no pueda arrancar.',
+      'Las salidas y los extintores, siempre despejados.',
+      'Si un EPI está roto, pide otro. No trabajes con él.',
+      'Con la carretilla, avisa con el claxon en cruces y puertas.',
+      'Un susto sin lesión también se comunica: puede evitar el siguiente.',
+      'En las cámaras, comprueba que la puerta se puede abrir desde dentro.',
+      'El cuchillo que no usas, en su funda o soporte. Nunca suelto en la mesa.',
+      'Haz pausas cortas y estira manos, cuello y espalda.',
+      'Antes de usar un producto químico, lee su etiqueta.'
+    ];
+    const dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    el('consejo').textContent = CONSEJOS[dia % CONSEJOS.length];
+    let ultimo = '';
+    try { ultimo = localStorage.getItem('frimancha_biblioteca_centro') || ''; } catch (e) {}
+    // El documento se abre en el último centro consultado, si vale para él
+    function destino(d) {
+      let centro = !d.centros || d.centros.includes(ultimo) ? ultimo : d.centros[0];
+      if (!CENTROS[centro]) centro = d.centros ? d.centros[0] : 'montesano';
+      const enlace = d.paginas && !d.enlace ? '#' + centro + '/' + d.apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace;
+      return 'href="' + enlace + '"' + (enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '');
+    }
+    function portada() {
+      // Cada día salen unas fichas distintas
+      const fichas = DOCUMENTOS.filter(d => d.imagen && d.apartado && d.apartado !== 'quimicos');
+      el('destacados').innerHTML = !fichas.length ? '' : Array.from({ length: Math.min(8, fichas.length) }, (_, i) => fichas[(dia * 4 + i) % fichas.length])
+        .map(d => '<a ' + destino(d) + '><img src="' + d.imagen + '" alt=""><span>' + d.titulo + '</span></a>').join('');
+      buscarTodo();
+    }
+    function buscarTodo() {
+      const q = limpio(el('buscar-todo').value.trim());
+      el('resultados').hidden = !q;
+      el('escaparate').hidden = !!q;
+      if (!q) return;
+      const ver = DOCUMENTOS.filter(d => d.apartado && limpio(d.titulo + ' ' + (d.texto || '') + ' ' + APARTADOS[d.apartado][1]).includes(q));
+      el('resultados').innerHTML = ver.length ? ver.map(d => '<a class="fila" ' + destino(d) + '>' +
+        (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '') + '<div><b>' + d.titulo + '</b><small>' +
+        (d.centros ? d.centros.map(c => CENTROS[c] ? CENTROS[c][2] : c).join(', ') : APARTADOS[d.apartado][1]) + '</small></div></a>').join('')
+        : '<p class="texto">' + (cargado ? 'No hay documentos con ese nombre. Prueba con otra palabra.' : 'Cargando…') + '</p>';
+    }
+    el('buscar-todo').oninput = buscarTodo;
+    // Ordenador: cabecera y menú de la izquierda dentro de cada centro
+    function lateral(centro, apartado) {
+      const c = CENTROS[centro];
+      el('pc-cab').innerHTML = '<div><img src="logo.png" alt="Frimancha Canarias"><section><h1>Biblioteca Digital</h1>' +
+        '<p>' + c[1] + '</p></section><a href="index.html">‹ Volver al portal</a></div>';
+      el('lateral').innerHTML = '<nav><h3>Apartados</h3>' + Object.entries(APARTADOS).map(([id, [icono, nombre]]) =>
+        '<a href="#' + centro + '/' + id + '"' + (id === apartado ? ' class="activo" aria-current="page"' : '') + '><span>' + icono + '</span>' + nombre + '</a>').join('') +
+        '</nav><nav><h3>Centro</h3>' + Object.entries(CENTROS).map(([id, [icono, , corto]]) =>
+        '<a href="#' + id + (APARTADOS[apartado] ? '/' + apartado : '') + '"' + (id === centro ? ' class="activo"' : '') + '><span>' + icono + '</span>' + corto + '</a>').join('') +
+        '<a href="#"><span>🏠</span>Portada de la biblioteca</a></nav>';
+    }
     const limpio = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
     // La dirección manda: #ortigal o #ortigal/equipos (así funciona el botón "atrás")
@@ -109,21 +331,26 @@
       const c = CENTROS[centro], a = APARTADOS[apartado], pagina = el('pagina');
       el('inicio').hidden = !!c;
       pagina.hidden = !c;
+      el('pc-cab').hidden = el('lateral').hidden = !c;
       scrollTo(0, 0);
       if (!c) return;
+      lateral(centro, apartado);
+      ultimo = centro;
+      try { localStorage.setItem('frimancha_biblioteca_centro', centro); } catch (e) {}
+      pagina.scrollTop = 0;
       if (!a) {
         pagina.innerHTML = '<a class="volver" href="#">‹ Cambiar de centro</a><h2>' + c[1] + '</h2>' +
           '<p class="texto">Antes de empezar una tarea, consulta aquí cómo hacerla con seguridad.</p>' +
           '<img class="foto" src="foto-' + centro + '.jpg" alt="" onerror="this.remove()">' +
-          Object.entries(APARTADOS).map(([id, [icono, nombre, resumen]]) =>
-            '<a class="apartado" href="#' + centro + '/' + id + '"><span>' + icono + '</span><div>' + nombre + '<small>' + resumen + '</small></div></a>').join('');
+          '<div class="rejilla">' + Object.entries(APARTADOS).map(([id, [icono, nombre, resumen]]) =>
+            '<a class="apartado" href="#' + centro + '/' + id + '"><span>' + icono + '</span><div>' + nombre + '<small>' + resumen + '</small></div></a>').join('') + '</div>';
         return;
       }
       // Ficha abierta: #ortigal/equipos/3
       const doc = DOCUMENTOS[numero];
       if (doc && doc.paginas) {
-        pagina.innerHTML = '<a class="volver" href="#' + centro + '/' + apartado + '">‹ ' + a[1] + '</a><h2>' + doc.titulo + '</h2>' +
-          doc.paginas.map((ruta, i) => '<a href="' + ruta + '" target="_blank"><img class="hoja" src="' + ruta + '" alt="Página ' + (i + 1) + '"></a>').join('') +
+        pagina.innerHTML = '<a class="volver ficha" href="#' + centro + '/' + apartado + '">‹ ' + a[1] + '</a><h2>' + doc.titulo + '</h2>' +
+          '<div class="hojas">' + doc.paginas.map((ruta, i) => '<a href="' + ruta + '" target="_blank"><img class="hoja" src="' + ruta + '" alt="Página ' + (i + 1) + '"></a>').join('') + '</div>' +
           '<p class="texto">Toca una página para ampliarla.</p>';
         return;
       }
@@ -145,7 +372,7 @@
       if (docs.length) el('buscar').oninput = lista;
       lista();
     }
-    addEventListener('hashchange', pintar);
+    addEventListener('hashchange', () => { pintar(); if (!location.hash.slice(1)) portada(); });
     pintar();
   </script>
 </body>
