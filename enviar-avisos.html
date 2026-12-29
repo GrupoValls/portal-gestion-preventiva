@@ -24,6 +24,73 @@
   article { border:1px solid #d5dde6; border-radius:14px; padding:12px 14px; margin-bottom:10px; }
   article small { display:block; color:#667; } article b, article p { display:block; margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
   article button { width:auto; margin:8px 0 0; padding:7px 12px; font-size:.9rem; background:#fff; color:#a00; border:1px solid #d99; }
+  /* ORDENADOR: formulario a la izquierda y el móvil a la derecha. En el móvil la página no cambia */
+  .solo-pc, #historico:not([open]) { display:none; }
+  /* El título se elige en un desplegable; el cuadro solo sale con "Otros" */
+  #titulo:not(.otro) { display:none; }
+  #titulo.otro { margin-top:8px; }
+  @media (min-width:1000px) {
+    body { background:#f6f8fb; font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif; color:#0c2d57; }
+    main { display:grid; grid-template-columns:minmax(30px,1fr) minmax(0,700px) 56px 280px minmax(30px,1fr); grid-template-rows:auto 1fr; max-width:none; padding:0 0 16px; background:none; }
+    form, #enviados { grid-column:2; }
+    .movil.solo-pc { grid-column:4; grid-row:2; }
+    header { grid-column:1/-1; position:relative; height:160px; margin:0; padding:22px max(30px,calc(50% - 518px)); box-sizing:border-box; background:none; display:flex; align-items:flex-start; gap:22px; }
+    header > svg { position:absolute; left:0; top:0; width:100%; height:100%; }
+    header > :not(svg) { position:relative; }
+    header img { width:128px; padding:6px 9px; background:#fff; border-radius:10px; }
+    h1 { margin:2px 0 4px; font-size:30px; font-weight:900; }
+    header p { font-size:14px; color:#d6e4f7; }
+    header a, header button.solo-pc { display:block; width:auto; margin:6px 0 0; padding:10px 20px; border:0; border-radius:30px; background:#fff; color:#0c2d57; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+    header button.solo-pc { margin-left:auto; }
+    form { align-self:start; padding:20px 26px; background:#fff; border-radius:20px; box-shadow:0 8px 24px rgba(12,45,87,.12); }
+    label { margin:12px 0 6px; font-size:13px; }
+    input, select, textarea { border-color:#c6d6ec; border-radius:12px; font-size:15px; }
+    label[for=centro], #centro, form .vista { display:none; }
+    .solo-pc.bloque { display:block; }
+    .centros { display:flex; justify-content:space-between; padding:0 8px; }
+    .centros button { display:flex; flex-direction:column; align-items:center; gap:6px; width:112px; margin:0; padding:0; border:0; background:none; color:#0c2d57; font-family:inherit; font-size:13px; font-weight:800; white-space:nowrap; }
+    .centros button:nth-child(even) { position:relative; top:12px; }
+    .centros i { display:flex; align-items:center; justify-content:center; width:68px; height:68px; border:5px solid var(--c); border-radius:50%; background:#fff; font-style:normal; font-size:28px; box-shadow:0 6px 16px rgba(12,45,87,.16); transition:transform .15s; }
+    .centros button:hover i { transform:translateY(-4px); }
+    .centros button[aria-pressed=true] i { background:var(--c); box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c); }
+    label[for=titulo] { margin-top:26px; }
+    #enviar { margin-top:14px; border-radius:30px; background:#b42318; font-size:16px; }
+    #estado { margin:8px 0 0; font-size:14px; }
+    #estado:empty { display:none; }
+    .movil.solo-pc { display:flex; flex-direction:column; align-self:start; box-sizing:border-box; height:clamp(420px,calc(100vh - 185px),540px); padding:0 9px 12px; border:9px solid #101828; border-radius:40px; background:linear-gradient(160deg,#35557f,#0c2d57); overflow:hidden; }
+    .hora { margin:20px 0 14px; color:#fff; text-align:center; font-size:40px; font-weight:300; }
+    .noti { display:flex; flex:none; gap:10px; padding:11px 12px; border-radius:16px; background:#fff; font-size:12.5px; box-shadow:0 6px 16px rgba(0,0,0,.3); }
+    .noti i { display:flex; flex:none; align-items:center; justify-content:center; width:32px; height:32px; border-radius:9px; background:#0c2d57; font-style:normal; }
+    .noti b, .noti span { display:block; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .noti span { color:#475467; max-height:96px; overflow:hidden; }
+    .movil h3 { margin:16px 4px 6px; color:#cfe0f7; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+    #mini { min-height:0; overflow-y:auto; }
+    #mini div { margin-bottom:6px; padding:7px 10px; border-radius:11px; background:rgba(255,255,255,.14); color:#fff; font-size:11.5px; font-weight:700; }
+    #mini small { display:block; font-weight:400; color:#cfe0f7; }
+    #mini p { margin:0 4px; color:#cfe0f7; font-size:12px; }
+    @media (max-height:760px) {
+      header { height:128px; padding-top:14px; margin-bottom:-6px; }
+      header img { width:104px; }
+      h1 { font-size:24px; }
+      form { padding:12px 24px; }
+      label { margin:7px 0 4px; }
+      input, select, textarea { padding:8px 12px; }
+      textarea { height:70px; }
+      .centros i { width:52px; height:52px; font-size:22px; }
+      .centros button { gap:3px; }
+      .centros button:nth-child(even) { top:6px; }
+      label[for=titulo] { margin-top:14px; }
+      #enviar { margin-top:10px; padding:11px; }
+    }
+    #historico { box-sizing:border-box; width:min(660px,92vw); max-height:82vh; padding:0; border:0; border-radius:20px; color:#0c2d57; box-shadow:0 20px 60px rgba(8,31,63,.4); }
+    #historico::backdrop { background:rgba(8,31,63,.6); }
+    #historico .cima { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#0c2d57; color:#fff; font-weight:800; font-size:17px; }
+    #historico .cima button { width:auto; margin:0; padding:0 4px; background:none; font-size:20px; }
+    #historico section, #historico > p { margin:0; padding:16px 20px; }
+    #historico h2 { display:none; }
+    #enviados:not([hidden]) ~ p { display:none; }
+    #enviados button { display:block; width:auto; }
+  }
 </style>
 </head>
 <body>
@@ -125,14 +192,100 @@
         quitar.type = 'button';
         quitar.onclick = async () => {
           if (!confirm('¿Borrar este aviso del historial? La notificación ya enviada no se puede retirar.')) return;
-          try { await pedir('/borrar', { codigo, id: a.id }); tarjeta.remove(); }
+          try { await pedir('/borrar', { codigo, id: a.id }); tarjeta.remove(); ultimos = ultimos.filter(o => o.id !== a.id); pintarUltimos(); }
           catch (error) { alert('No se ha podido borrar: ' + error.message); }
         };
         caja.appendChild(tarjeta);
       });
       $('enviados').hidden = false;
+      ultimos = avisos;
+      pintarUltimos();
     } catch (e) {}
   }
+  // ORDENADOR: centros en círculos, títulos en desplegable, móvil de muestra e histórico en el centro
+  let ultimos = null;
+  const ancha = matchMedia('(min-width: 1000px)');
+  const crear = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild; };
+  const CENTROS = [['', '📡', 'Todos', '#0c2d57'], ['Frimancha / Montesano La Esperanza', '🏭', 'Montesano', '#2b5d9e'],
+    ['Frimancha La Laguna El Ortigal', '🥩', 'El Ortigal', '#b8202a'], ['Frimancha Gran Canaria', '🌴', 'Gran Canaria', '#10756b'],
+    ['Frimancha / Roper Lanzarote', '🌋', 'Lanzarote', '#b5530b']];
+  const TITULOS = ['🚨 Simulacro de evacuación', '⚠️ Riesgo detectado', '🦺 Recordatorio de EPIs', '🎓 Formación', '🌧️ Alerta meteorológica'];
+
+  const circulos = crear('<div class="solo-pc bloque"><label>Enviar a</label><div class="centros">' + CENTROS.map(([v, icono, nombre, color]) =>
+    '<button type="button" aria-pressed="' + !v + '" data-v="' + v + '" style="--c:' + color + '"><i>' + icono + '</i>' + nombre + '</button>').join('') + '</div></div>');
+  $('centro').after(circulos);
+  circulos.onclick = e => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    $('centro').value = b.dataset.v;
+    circulos.querySelectorAll('[data-v]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  };
+
+  const tipo = crear('<select class="tipo" aria-label="Título"><option value="">Elige el título…</option>' +
+    TITULOS.map(t => '<option>' + t + '</option>').join('') + '<option value="otro">✏️ Otros (escribirlo)</option></select>');
+  $('titulo').before(tipo);
+  tipo.onchange = () => {
+    const otro = tipo.value === 'otro';
+    $('titulo').classList.toggle('otro', otro);
+    $('titulo').value = otro ? '' : tipo.value;
+    if (otro) $('titulo').focus();
+    $('f').oninput();
+  };
+
+  const movil = crear('<aside class="solo-pc movil" aria-label="Así se verá en el móvil"><div class="hora"></div>' +
+    '<div class="noti"><i>🔔</i><div></div></div><h3>Enviados</h3><div id="mini"><p>Aquí verás los últimos avisos enviados.</p></div></aside>');
+  document.querySelector('main').appendChild(movil);
+  movil.querySelector('.noti div').append($('v-titulo').cloneNode(true), $('v-mensaje').cloneNode(true));
+  const [muestraTitulo, muestraTexto] = movil.querySelector('.noti div').children;
+  muestraTitulo.removeAttribute('id'); muestraTexto.removeAttribute('id');
+  new MutationObserver(() => {
+    muestraTitulo.textContent = $('v-titulo').textContent;
+    muestraTexto.textContent = $('v-mensaje').textContent;
+  }).observe(document.querySelector('.vista'), { childList: true, subtree: true, characterData: true });
+  const reloj = () => { movil.querySelector('.hora').textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); };
+  reloj(); setInterval(reloj, 20000);
+  function pintarUltimos() {
+    const mini = $('mini');
+    mini.innerHTML = ultimos.length ? '' : '<p>Todavía no hay avisos.</p>';
+    ultimos.slice(0, 6).forEach(a => {
+      const fila = mini.appendChild(document.createElement('div'));
+      fila.textContent = a.titulo;
+      fila.appendChild(document.createElement('small')).textContent =
+        new Date(a.f).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' }) + ' · ' + (a.centro || 'Todos los centros');
+    });
+  }
+
+  // Cabecera y ventana del histórico
+  const cabecera = document.querySelector('header'), volver = cabecera.querySelector('a');
+  cabecera.prepend(crear('<svg class="solo-pc bloque" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#0e3565" d="M0 0H1440V108C1140 166 900 92 612 126S180 178 0 148Z"/>' +
+    '<path fill="none" stroke="#b8202a" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 160C180 192 324 150 612 136S1140 178 1440 120"/></svg>'));
+  const logo = crear('<img class="solo-pc bloque" src="logo.png" alt="Frimancha Canarias">');
+  const textos = crear('<div></div>');
+  textos.append(cabecera.querySelector('h1'), cabecera.querySelector('p'));
+  cabecera.append(logo, textos);
+  const boton = crear('<button type="button" class="solo-pc">📋 Consultar histórico</button>');
+  cabecera.append(boton, volver);
+  const ventana = crear('<dialog id="historico"><div class="cima">Histórico de avisos<button type="button" aria-label="Cerrar">✕</button></div></dialog>');
+  document.body.appendChild(ventana);
+  const aviso = crear('<p>Para ver el histórico, escribe primero el código de envío.</p>');
+  ventana.append(aviso);
+  const enviados = $('enviados');
+  const ajustar = () => {
+    if (ancha.matches) { ventana.insertBefore(enviados, aviso); volver.textContent = '‹ Portal'; }
+    else { if (ventana.open) ventana.close(); document.querySelector('main').insertBefore(enviados, movil); volver.textContent = '‹ Volver al inicio'; cabecera.prepend(volver); }
+    if (ancha.matches) cabecera.append(volver);
+  };
+  boton.onclick = () => {
+    aviso.textContent = $('codigo').value.trim() ? 'Cargando…' : 'Para ver el histórico, escribe primero el código de envío.';
+    ventana.showModal();
+    verEnviados();
+  };
+  ventana.querySelector('.cima button').onclick = () => ventana.close();
+  ventana.onclick = e => { if (e.target === ventana) ventana.close(); };
+  $('codigo').onchange = () => verEnviados();
+  ancha.addEventListener('change', ajustar);
+  ajustar();
+
   verEnviados();
 </script>
 </body>
