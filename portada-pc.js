@@ -119,22 +119,22 @@
 @media (max-width: 999px) {
   body.con-pc { margin: 0; background: #f6f8fb; }
   body.con-pc > main.portal { display: none; }
-  body.con-pc #pc { display: flex; flex-direction: column; min-height: 100vh; overflow: hidden; }
+  body.con-pc #pc { display: flex; flex-direction: column; min-height: calc(100vh / var(--z, 1)); overflow: hidden; zoom: var(--z, 1); }
   #pc .pc-ola { display: none; }
-  #pc .pc-ola.movil { display: block; height: 420px; }
-  .pc-cab { height: 420px; padding: 14px 16px 0; }
+  #pc .pc-ola.movil { display: block; height: 400px; }
+  .pc-cab { height: 400px; padding: 12px 16px 0; }
   .pc-arriba { align-items: flex-start; }
   .pc-arriba img { width: 104px; padding: 5px 7px; }
   .pc-arriba div { gap: 18px; padding-top: 4px; }
   #pc .pc-arriba button { font-size: 13px; gap: 5px; }
   .pc-arriba svg { width: 17px; height: 17px; }
-  .pc-medio { display: block; margin-top: 28px; text-align: center; }
+  .pc-medio { display: block; margin-top: 18px; text-align: center; }
   .pc-titulo { padding-top: 0; }
   .pc-titulo em { font-size: 10.5px; letter-spacing: 1.6px; }
   .pc-titulo em i { display: none; }
   #pc .pc-titulo h1 { max-width: 320px; margin: 12px auto 9px; font-size: 25px; }
   .pc-titulo p { font-size: 13px; }
-  .pc-circulos { display: block; position: relative; flex: none; height: 276px; max-width: 460px; margin: -182px auto 0; padding: 0; }
+  .pc-circulos { display: block; position: relative; flex: none; height: 276px; max-width: 460px; margin: -178px auto 0; padding: 0; }
   #pc .pc-cir { position: absolute; width: 112px; margin-left: -56px; }
   .pc-cir i { width: var(--t); }
   .pc-cir span { margin-top: 6px; font-size: 14px; }
@@ -145,21 +145,20 @@
   #pc .pc-cir:nth-child(3) { left: 82%; top: 6px; --t: 92px; }
   #pc .pc-cir:nth-child(4) { left: 33%; top: 164px; --t: 78px; }
   #pc .pc-cir:nth-child(5) { left: 67%; top: 150px; --t: 86px; }
-  .pc-urgentes { box-sizing: border-box; width: 100%; max-width: 460px; margin: 0 auto; padding: 26px 16px 0; gap: 10px; }
+  .pc-urgentes { box-sizing: border-box; width: 100%; max-width: 460px; margin: 0 auto; padding: 20px 16px 0; gap: 9px; }
   #pc a.pc-urg { gap: 13px; padding: 7px 18px 7px 7px; }
   .pc-urg i { width: 46px; height: 46px; }
   .pc-urg svg { width: 25px; height: 25px; }
   .pc-urg span { font-size: 16px; font-weight: 800; }
   .pc-urg small { font-size: 12px; }
-  .pc-tramites { flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 6px; width: calc(100% - 32px); max-width: 428px; margin-top: 20px; padding: 14px 0 0; }
+  .pc-tramites { flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 6px; width: calc(100% - 32px); max-width: 428px; margin-top: 14px; padding: 12px 0 0; }
   #pc .pc-tramites em { display: none; }
   #pc .pc-tramites > * { flex: 1 1 0; flex-direction: column; gap: 4px; font-size: 12.5px; text-align: center; line-height: 1.3; }
-  .pc-pie { margin-top: auto; padding-top: 8px; }
-  #pc-menu { width: min(360px, calc(100vw - 24px)); }
+  .pc-pie { margin-top: auto; padding: 8px 0 8px; }
   #pc-ventana { width: 94vw; }
 }
 /* Desplegable de "Instalar" y "Uso interno" */
-#pc-menu { position: absolute; z-index: 40; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; box-sizing: border-box; width: 360px; max-height: 76vh; overflow-y: auto; padding: 10px; background: #fff; color: #0c2d57; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.35); text-align: left; }
+#pc-menu { position: absolute; z-index: 40; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; box-sizing: border-box; width: 360px; max-width: calc(100vw - 24px); max-height: 76vh; overflow-y: auto; padding: 10px; background: #fff; color: #0c2d57; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.35); text-align: left; }
 #pc-menu[hidden] { display: none; }
 #pc-menu .pc-op { box-sizing: border-box; margin: 0; font-family: inherit; line-height: 1.3; cursor: pointer; display: flex; gap: 13px; align-items: center; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: none; color: #0c2d57; text-align: left; font-size: 16px; font-weight: 800; }
 #pc-menu .pc-op:hover, #pc-menu .pc-op:focus-visible { background: #eef5fd; }
@@ -173,6 +172,23 @@
 #pc-menu .portal { min-height: 0; max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; }
 #pc-menu .portal .caja.gris { margin: 0; border: 0; box-shadow: none; }
 #pc-menu .portal .caja.gris h2 { display: none; }
+/* Uso interno: las mismas filas, iconos y desplegables que "Instalar" */
+#pc-menu .portal .caja.gris { padding: 0; background: none; }
+#pc-menu .portal details { margin: 0; }
+#pc-menu .portal .fila > summary, #pc-menu #panel-bpl a { display: flex; gap: 13px; align-items: center; justify-content: flex-start; box-sizing: border-box; margin: 0; padding: 12px; border: 0; border-radius: 12px; background: none; color: #0c2d57; font: 800 16px/1.3 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+#pc-menu .portal .fila > summary:hover, #pc-menu .portal .fila[open] > summary, #pc-menu #panel-bpl a:hover { background: #eef5fd; }
+#pc-menu .portal .fila > summary::after { content: none; }
+#pc-menu .portal .fila > summary > i, #pc-menu #panel-bpl a > i { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #eef3f9; }
+#pc-menu .portal .fila > summary small, #pc-menu #panel-bpl a small { display: block; font-size: 13px; font-weight: 400; color: #667085; }
+#pc-menu .portal .envio { margin: 8px 0 6px; padding: 0 12px; }
+#pc-menu .portal .envio input { border: 1px solid #c6d6ec; border-radius: 12px; }
+#pc-menu .portal .envio button { border-radius: 30px; background: #0c2d57; }
+#pc-menu .portal .fila > summary > span, #pc-menu #panel-bpl a > span { font-size: inherit; }
+#pc-menu .portal .fila > summary svg, #pc-menu #panel-bpl a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#pc-menu #panel-bpl { margin: 4px 0 0 16px; }
+#pc-menu #panel-bpl a { font-size: 15px; padding: 8px 12px; }
+#pc-menu #panel-bpl a > i { width: 36px; height: 36px; }
+#pc-menu #panel-bpl a svg { width: 19px; height: 19px; }
 #pc-menu .portal #pasos { margin: 0; }
 #pc-ventana { box-sizing: border-box; width: min(480px, 92vw); max-height: 86vh; padding: 0; border: 0; border-radius: 18px; box-shadow: 0 20px 60px rgba(8,31,63,.35); }
 #pc-ventana::backdrop { background: rgba(8,31,63,.55); }
@@ -264,6 +280,30 @@
     })
   };
 
+  // Uso interno con las mismas filas que "Instalar": icono de línea, título y explicación
+  const ICONOS = {
+    llave: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940z"/>',
+    escudo: I.epi,
+    megafono: '<path d="M3 10v4h3l9 5V5l-9 5zM18 9a4 4 0 0 1 0 6M7 14l1 6h3l-1-5"/>',
+    grupo: '<path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M16 5a3 3 0 0 1 0 6M18 14c3 .7 4 3 4 6"/>',
+    firma: '<path d="M4 20h16M5 16l1-4 10-10 3 3-10 10zM14 4l3 3"/>',
+    vista: '<path d="M3 4h18v12H3zM8 21h8M12 16v5"/>'
+  };
+  const fila = (k, titulo, sub) => '<i><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[k] + '</svg></i><span>' + titulo + (sub ? '<small>' + sub + '</small>' : '') + '</span>';
+  const interno = principal.querySelector('.caja.gris');
+  const resumenes = interno.querySelectorAll('.fila > summary');
+  if (resumenes[0]) resumenes[0].innerHTML = fila('llave', 'Dept. de Mantenimiento', 'Partes de avería de tu centro');
+  if (resumenes[1]) resumenes[1].innerHTML = fila('escudo', 'Dept. de Prevención', 'Avisos y registros');
+  [['enviar-avisos', 'megafono', 'Enviar avisos'], ['registro-reunion', 'grupo', 'Registro de reunión'],
+    ['accion-formativa', 'firma', 'Registro de acción formativa'], ['gestion-mantenimiento', 'vista', 'Mantenimiento · vista global']].forEach(([pagina, k, titulo]) => {
+    const enlace = interno.querySelector('a[href="' + pagina + '.html"]');
+    if (enlace) enlace.innerHTML = fila(k, titulo);
+  });
+  // Como en "Instalar", solo hay un apartado abierto a la vez
+  interno.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) interno.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; });
+  }));
+
   // Desplegable bajo los botones de arriba
   const menu = document.getElementById('pc-menu');
   let abierto = '', regresar = null;
@@ -282,7 +322,7 @@
     // Se coloca bajo los botones, alineado a la derecha
     const r = pc.querySelector('[data-ver="interno"]').getBoundingClientRect();
     menu.style.top = r.bottom + scrollY + 10 + 'px';
-    menu.style.right = document.documentElement.clientWidth - r.right + 'px';
+    menu.style.right = ancha.matches ? document.documentElement.clientWidth - r.right + 'px' : '12px';
   }
   // Trae un bloque de la portada móvil al desplegable y lo devuelve al cerrar
   function llevar(bloque) {
@@ -346,20 +386,31 @@
   const avisos = document.getElementById('avisos');
   if (avisos) { new MutationObserver(marcar).observe(avisos, { childList: true, subtree: true, attributes: true, characterData: true }); marcar(); }
 
+  // En el móvil, todo tiene que caber en la pantalla: si es baja, se reduce en proporción
+  function encajar() {
+    pc.style.setProperty('--z', 1);
+    if (ancha.matches) return;
+    pc.style.minHeight = '0';
+    const alto = pc.getBoundingClientRect().height;
+    pc.style.minHeight = '';
+    pc.style.setProperty('--z', Math.max(0.7, Math.min(1, innerHeight / alto)).toFixed(3));
+  }
   // En el móvil, lo urgente va debajo de los círculos
   const urgentes = pc.querySelector('.pc-urgentes');
   const ajustar = () => {
     cerrar(); plegar();
     if (ancha.matches) pc.querySelector('.pc-medio').appendChild(urgentes);
     else pc.querySelector('.pc-circulos').after(urgentes);
+    encajar();
   };
   ancha.addEventListener('change', ajustar);
   // Solo si cambia el ancho: en el móvil el teclado cambia el alto y no debe cerrar el desplegable
   let ancho = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; plegar(); } });
+  addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; plegar(); encajar(); } });
   const quitarInstalar = () => { pc.querySelector('[data-ver="instalar"]').style.visibility = 'hidden'; };
   addEventListener('appinstalled', () => { if (!ancha.matches) { quitarInstalar(); plegar(); } });
   if (instalada && !ancha.matches) quitarInstalar();
   document.body.classList.add('con-pc');
   ajustar();
+  addEventListener('load', encajar);
 })();
