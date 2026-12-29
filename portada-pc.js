@@ -1,4 +1,4 @@
-// Portada para PC (pantallas anchas). En el móvil no cambia nada.
+// Portada nueva: la misma para ordenador (pantallas anchas) y móvil, cada una con su colocación.
 // EPIs, permisos, avisos y uso interno son los mismos de la portada móvil: se muestran en una ventana.
 (function () {
   const ancha = matchMedia('(min-width: 1000px)');
@@ -6,7 +6,7 @@
   if (!principal) return;
 
   // Ya se usa como app: no hace falta "Instalar en este PC"
-  const instalada = matchMedia('(display-mode: standalone)').matches;
+  const instalada = matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
   const I = {
     acc: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>',
     ave: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940z"/>',
@@ -65,6 +65,7 @@
 .pc-arriba svg { width: 20px; height: 20px; }
 .pc-medio { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-top: 14px; }
 .pc-titulo { padding-top: 34px; }
+.pc-titulo em i { font-style: normal; }
 .pc-titulo em { display: block; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #9fc0ea; }
 #pc .pc-titulo h1 { margin: 14px 0 10px; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; color: #fff; }
 .pc-titulo p { margin: 0; font-size: 21px; color: #d6e4f7; }
@@ -97,7 +98,7 @@
 .pc-tramites svg { width: 24px; height: 24px; color: #b8202a; }
 .pc-pie { padding: 0 0 14px; text-align: center; font-size: 12px; color: #98a2b3; }
 /* Portátiles con poca altura: todo más compacto para que quepa sin desplazarse */
-@media (max-height: 780px) {
+@media (min-width: 1000px) and (max-height: 780px) {
   .pc-cab { height: 312px; padding-top: 18px; }
   .pc-arriba img { width: 130px; }
   .pc-medio { margin-top: 6px; }
@@ -112,6 +113,50 @@
   .pc-cir span { margin-top: 8px; font-size: 17px; }
   .pc-tramites { margin-top: 18px; padding: 12px 0; }
   .pc-pie { padding-bottom: 6px; }
+}
+.pc-ola.movil { display: none; }
+/* MÓVIL: la misma ola, los círculos en zigzag y debajo lo urgente */
+@media (max-width: 999px) {
+  body.con-pc { margin: 0; background: #f6f8fb; }
+  body.con-pc > main.portal { display: none; }
+  body.con-pc #pc { display: flex; flex-direction: column; min-height: 100vh; overflow: hidden; }
+  #pc .pc-ola { display: none; }
+  #pc .pc-ola.movil { display: block; height: 420px; }
+  .pc-cab { height: 420px; padding: 14px 16px 0; }
+  .pc-arriba { align-items: flex-start; }
+  .pc-arriba img { width: 104px; padding: 5px 7px; }
+  .pc-arriba div { gap: 18px; padding-top: 4px; }
+  #pc .pc-arriba button { font-size: 13px; gap: 5px; }
+  .pc-arriba svg { width: 17px; height: 17px; }
+  .pc-medio { display: block; margin-top: 28px; text-align: center; }
+  .pc-titulo { padding-top: 0; }
+  .pc-titulo em { font-size: 10.5px; letter-spacing: 1.6px; }
+  .pc-titulo em i { display: none; }
+  #pc .pc-titulo h1 { max-width: 320px; margin: 12px auto 9px; font-size: 25px; }
+  .pc-titulo p { font-size: 13px; }
+  .pc-circulos { display: block; position: relative; flex: none; height: 276px; max-width: 460px; margin: -182px auto 0; padding: 0; }
+  #pc .pc-cir { position: absolute; width: 112px; margin-left: -56px; }
+  .pc-cir i { width: var(--t); }
+  .pc-cir span { margin-top: 6px; font-size: 14px; }
+  .pc-cir small { display: none; }
+  .pc-cir u { min-width: 23px; height: 23px; border-radius: 12px; font-size: 11px; line-height: 17px; }
+  #pc .pc-cir:nth-child(1) { left: 18%; top: 36px; --t: 92px; }
+  #pc .pc-cir:nth-child(2) { left: 50%; top: 66px; --t: 78px; }
+  #pc .pc-cir:nth-child(3) { left: 82%; top: 6px; --t: 92px; }
+  #pc .pc-cir:nth-child(4) { left: 33%; top: 164px; --t: 78px; }
+  #pc .pc-cir:nth-child(5) { left: 67%; top: 150px; --t: 86px; }
+  .pc-urgentes { box-sizing: border-box; width: 100%; max-width: 460px; margin: 0 auto; padding: 26px 16px 0; gap: 10px; }
+  #pc a.pc-urg { gap: 13px; padding: 7px 18px 7px 7px; }
+  .pc-urg i { width: 46px; height: 46px; }
+  .pc-urg svg { width: 25px; height: 25px; }
+  .pc-urg span { font-size: 16px; font-weight: 800; }
+  .pc-urg small { font-size: 12px; }
+  .pc-tramites { flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 6px; width: calc(100% - 32px); max-width: 428px; margin-top: 20px; padding: 14px 0 0; }
+  #pc .pc-tramites em { display: none; }
+  #pc .pc-tramites > * { flex: 1 1 0; flex-direction: column; gap: 4px; font-size: 12.5px; text-align: center; line-height: 1.3; }
+  .pc-pie { margin-top: auto; padding-top: 8px; }
+  #pc-menu { width: min(360px, calc(100vw - 24px)); }
+  #pc-ventana { width: 94vw; }
 }
 /* Desplegable de "Instalar" y "Uso interno" */
 #pc-menu { position: absolute; z-index: 40; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; box-sizing: border-box; width: 360px; max-height: 76vh; overflow-y: auto; padding: 10px; background: #fff; color: #0c2d57; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.35); text-align: left; }
@@ -148,10 +193,14 @@
     '<path fill="url(#pc-azul)" d="M0 0H1440V330C1150 440 900 270 620 360S180 490 0 420Z"/>' +
     '<path class="l1" vector-effect="non-scaling-stroke" d="M0 444C180 514 340 474 620 384S1150 464 1440 354"/>' +
     '<path class="l2" vector-effect="non-scaling-stroke" d="M0 462C180 532 340 492 620 402S1150 482 1440 372"/></svg>' +
+    '<svg class="pc-ola movil" viewBox="0 0 390 420" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="pc-azul-m" x2="1" y2="1"><stop stop-color="#081f3f"/><stop offset="1" stop-color="#15508f"/></linearGradient></defs>' +
+    '<path fill="url(#pc-azul-m)" d="M0 0H390V215C330 200 280 280 190 300S60 285 0 352Z"/>' +
+    '<path class="l1" vector-effect="non-scaling-stroke" d="M0 352C60 285 100 319 190 300S330 200 390 215"/></svg>' +
     '<div class="pc-arriba"><img src="logo.png" alt="Frimancha Canarias"><div>' +
     '<button type="button" data-ver="instalar">' + icono('ins') + 'Instalar</button>' +
     '<button type="button" data-ver="interno">' + icono('int') + 'Uso interno</button></div></div>' +
-    '<div class="pc-medio"><div class="pc-titulo"><em>Departamento de Bienestar y Prevención Laboral</em>' +
+    '<div class="pc-medio"><div class="pc-titulo"><em><i>Departamento de </i>Bienestar y Prevención Laboral</em>' +
     '<h1>Portal de Gestión Preventiva</h1><p>La prevención es cosa de todos</p></div>' +
     '<nav class="pc-urgentes" aria-label="Comunicaciones">' +
     urgente('accidente.html', '#b42318', 'acc', 'Accidente o incidente', 'Comunicarlo ahora') +
@@ -209,7 +258,7 @@
       if (acceso) location.href = 'avisos.html';
       else abrir('Avisos', document.getElementById('avisos'));
     },
-    instalar: () => desplegar('instalar', () => {
+    instalar: () => !ancha.matches ? instalarAqui() : desplegar('instalar', () => {
       menu.innerHTML = (instalada ? '' : opcion('pc', 'pan', 'Instalar en este PC', 'Se abre como un programa más')) +
         opcion('movil', 'mov', 'Instalar en el móvil', 'Escanea el código QR');
     })
@@ -245,12 +294,22 @@
   }
   // Código QR con la dirección del portal
   const QR = '<svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="Código QR del portal"><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM2 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM15 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM2 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z"/></svg>';
+  // En el móvil: se instala directamente; si el navegador no lo ofrece, se enseñan los pasos
+  function instalarAqui() {
+    if (abierto === 'instalar') return plegar();
+    plegar();
+    document.getElementById('instalar').click();
+    setTimeout(() => {
+      const pasos = document.getElementById('pasos');
+      if (!pasos.hidden) desplegar('instalar', () => llevar(pasos));
+    }, 80);
+  }
   menu.addEventListener('click', e => {
     const b = e.target.closest('[data-op]');
     if (!b) return;
     if (b.dataset.op === 'movil') {
       menu.innerHTML = '<div class="pc-qr"><b class="t">Escanéalo con la cámara</b>' + QR +
-        '<p><b>Android:</b> pulsa “Instalar la app”.<br><b>iPhone:</b> en Safari, Compartir → Añadir a pantalla de inicio.</p></div>';
+        '<p><b>Android:</b> pulsa “Instalar”, arriba.<br><b>iPhone:</b> en Safari, Compartir → Añadir a pantalla de inicio.</p></div>';
       return;
     }
     document.getElementById('instalar').click();
@@ -287,8 +346,20 @@
   const avisos = document.getElementById('avisos');
   if (avisos) { new MutationObserver(marcar).observe(avisos, { childList: true, subtree: true, attributes: true, characterData: true }); marcar(); }
 
-  const ajustar = () => { document.body.classList.toggle('con-pc', ancha.matches); if (!ancha.matches) { cerrar(); plegar(); } };
+  // En el móvil, lo urgente va debajo de los círculos
+  const urgentes = pc.querySelector('.pc-urgentes');
+  const ajustar = () => {
+    cerrar(); plegar();
+    if (ancha.matches) pc.querySelector('.pc-medio').appendChild(urgentes);
+    else pc.querySelector('.pc-circulos').after(urgentes);
+  };
   ancha.addEventListener('change', ajustar);
-  addEventListener('resize', () => plegar());
+  // Solo si cambia el ancho: en el móvil el teclado cambia el alto y no debe cerrar el desplegable
+  let ancho = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; plegar(); } });
+  const quitarInstalar = () => { pc.querySelector('[data-ver="instalar"]').style.visibility = 'hidden'; };
+  addEventListener('appinstalled', () => { if (!ancha.matches) { quitarInstalar(); plegar(); } });
+  if (instalada && !ancha.matches) quitarInstalar();
+  document.body.classList.add('con-pc');
   ajustar();
 })();

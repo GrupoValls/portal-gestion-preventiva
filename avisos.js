@@ -77,7 +77,7 @@
     boton.onclick = async () => {
       if (!compatible && !esPc) {
         nota.textContent = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
-          ? 'En iPhone o iPad: instala primero la app (botón "Instalar la app", justo encima), ábrela desde su icono y actívalos allí.'
+          ? 'En iPhone o iPad: instala primero la app (botón "Instalar", arriba del todo), ábrela desde su icono y actívalos allí.'
           : 'Este navegador no permite avisos. Prueba con Chrome.';
         return;
       }

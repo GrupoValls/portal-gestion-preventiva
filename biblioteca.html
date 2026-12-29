@@ -307,8 +307,28 @@
       #pc-cab h1 { font-size: 25px; }
       #lateral a.menu { margin-bottom: 8px; padding: 6px 14px; font-size: 14px; }
       #lateral a.menu span { width: 34px; height: 34px; font-size: 17px; }
-      .bienvenida span { font-size: 70px; } .bienvenida b { font-size: 30px; }
+      .bienvenida span { font-size: 70px; margin-bottom: 10px; } .bienvenida b { font-size: 30px; }
       #lista .doc img, #lista .doc .sin { height: 170px; }
+    }
+    /* Centros en el ordenador: los mismos iconos que en el móvil y letra sobria */
+    @media (min-width: 1000px) {
+      #pc-cab, #lateral, #pagina { font-family: "Segoe UI", Inter, system-ui, Roboto, Arial, sans-serif; }
+      #pc-cab h1 { font-size: 30px; font-weight: 700; }
+      #pc-cab a { font-weight: 700; }
+      #lateral a.menu { font-size: 15.5px; font-weight: 700; padding: 6px 16px 6px 6px; }
+      #lateral a.menu span { width: 48px; height: 48px; background: none !important; font-size: 30px; }
+      #lateral a.menu.activo span { background: #fff !important; }
+      #pagina h2 { font-size: 26px; font-weight: 700; }
+      .bienvenida span { font-size: 110px; margin-bottom: 18px; }
+      .bienvenida b { font-size: 34px; font-weight: 700; }
+      .bienvenida p { font-size: 18px; color: #475467; }
+      #lista .doc b { color: #0c2d57; font-weight: 700; font-size: 15px; }
+    }
+    @media (min-width: 1000px) and (max-height: 820px) {
+      #pc-cab h1 { font-size: 23px; }
+      #lateral a.menu { font-size: 14px; padding: 4px 14px 4px 4px; }
+      #lateral a.menu span { width: 38px; height: 38px; font-size: 24px; }
+      .bienvenida span { font-size: 70px; margin-bottom: 10px; } .bienvenida b { font-size: 27px; }
     }
   </style>
 </head>
@@ -457,9 +477,9 @@
       document.querySelector('main').style.setProperty('--c', color);
       el('pc-cab').innerHTML = '<svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V76C1150 34 980 134 660 124S220 79 0 136Z" fill="' + color + '"/>' +
         '<path d="M0 136C220 79 340 114 660 124S1150 34 1440 76" fill="none" stroke="' + (centro === 'montesano' ? '#b8202a' : '#0c2d57') + '" stroke-width="6" vector-effect="non-scaling-stroke"/></svg>' +
-        '<div><img src="logo.png" alt="Frimancha Canarias"><section><h1>' + c[0] + ' ' + c[2] + '</h1><p>Biblioteca Digital · ' + c[3] + '</p></section><a href="#">‹ Cambiar de centro</a></div>';
+        '<div><img src="logo.png" alt="Frimancha Canarias"><section><h1>' + c[2] + '</h1><p>Biblioteca Digital · ' + c[3] + '</p></section><a href="#">‹ Cambiar de centro</a></div>';
       el('lateral').innerHTML = Object.entries(APARTADOS).map(([id, [icono, nombre]]) =>
-        '<a class="menu' + (id === apartado ? ' activo" aria-current="page" style="background:' + COLOR_AP[id] : '') + '" href="#' + centro + '/' + id + '"><span style="background:' + COLOR_AP[id] + '">' + icono + '</span>' + nombre + '</a>').join('');
+        '<a class="menu' + (id === apartado ? ' activo" aria-current="page" style="background:' + COLOR_AP[id] : '') + '" href="#' + centro + '/' + id + '"><span>' + icono + '</span>' + nombre + '</a>').join('');
     }
     // color de cada centro (cabecera y bienvenida) y de cada apartado
     const COLORES = { montesano: ['#0c2d57', '#e3ecf9'], ortigal: ['#8f1d24', '#fbe6e7'], grancanaria: ['#0b5a52', '#dcf1ec'], lanzarote: ['#8c3f08', '#fbe9da'] };
