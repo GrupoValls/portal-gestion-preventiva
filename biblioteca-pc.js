@@ -117,7 +117,13 @@
       lienzo.style.transform = 'translateX(' + (w - 1440 * s) / 2 + 'px) scale(' + s + ')';
       ola.querySelector('.fondo.pc').style.height = 560 * s + 'px';
     } else {
-      const w = main.clientWidth, s = Math.min(w / 390, 1.3);
+      // Cabe entera en la pantalla: se ajusta al ancho y también al alto (contando el pie)
+      const w = main.clientWidth;
+      const pie = [...main.querySelectorAll(':scope > .lema, :scope > footer')].reduce((t, el) => {
+        const e = getComputedStyle(el);
+        return t + el.offsetHeight + (el.offsetHeight ? parseFloat(e.marginTop) + parseFloat(e.marginBottom) : 0);
+      }, 0);
+      const s = Math.max(0.65, Math.min(w / 390, (innerHeight - pie) / 822, 1.3));
       ola.style.height = 822 * s + 'px';
       lienzo.style.transform = 'translateX(' + (w - 390 * s) / 2 + 'px) scale(' + s + ')';
       ola.querySelector('.fondo.movil').style.height = 430 * s + 'px';
