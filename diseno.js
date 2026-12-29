@@ -7,7 +7,7 @@
     'accion-formativa': '✍️', 'loto-ficha': '🔒', 'loto-retirada': '🔓', firmar: '🖊️' };
   // Títulos de bloque para las partes que no tienen: antes de qué campo va cada uno
   const TITULOS = {
-    'aviso-mantenimiento': { centro: '📍 Quién avisa', grupos: '🔧 Qué falla', donde: '📝 Detalles' },
+    'aviso-mantenimiento': { centro: '📍 Quién avisa', grupos: '🔧 ¿Qué falla?', donde: '📝 Detalles' },
     'solicitud-epis': { centro: '👷 Datos', firma: '✍️ Firma' },
     'entrega-epis': { centro: '👷 Datos' },
     'registro-reunion': { centro: '📍 Datos de la reunión' },
@@ -74,7 +74,12 @@
     if (antes && antes.matches('.rotulo, label:not([for])')) destino = antes;
     const h = document.createElement('h2');
     h.textContent = texto;
-    destino.before(h);
+    // Si el campo ya tenía su propio rótulo con la misma pregunta, se queda solo el título
+    if (destino.matches('.rotulo, label') && destino.textContent.replace('*', '').trim() === texto.replace(/^\S+ /, '')) {
+      if (destino.querySelector('.ast')) h.append(' ', destino.querySelector('.ast'));
+      h.style.marginBottom = '10px';
+      destino.replaceWith(h);
+    } else destino.before(h);
   });
 
   // El botón de enviar queda siempre a mano, abajo

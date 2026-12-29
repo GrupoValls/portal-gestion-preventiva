@@ -27,6 +27,11 @@
     .portal .urgente small { display: block; margin-top: 3px; font-size: .8rem; font-weight: normal; }
     .portal .rojo, .portal .rojo:hover, .portal .rojo:focus { background: #c8382f; }
     .portal .naranja, .portal .naranja:hover, .portal .naranja:focus { background: #c96508; }
+    .portal .verde, .portal .verde:hover, .portal .verde:focus { background: #03787c; }
+    .portal .caja { margin-top: 18px; padding: 14px 12px 4px; border: 2px solid #0b4f9c; border-radius: 16px; background: #f3f8fd; }
+    .portal .caja h2 { margin-top: 0; }
+    .portal .caja.gris { border: 1px solid #c3ccd6; background: #eef0f3; }
+    .portal .caja.gris h2 { border-color: #778; color: #556; font-size: .95rem; }
     .portal .urgente:hover, .portal .urgente:focus { filter: brightness(1.08); }
     .portal h2 { margin: 24px 0 12px; padding-left: 10px; border-left: 5px solid #0b4f9c; font-size: 1.05rem; color: #0b4f9c; }
     .portal a { display: block; margin-bottom: 8px; padding: 14px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; text-decoration: none; }
@@ -79,15 +84,9 @@
     <div class="cuerpo">
       <a class="urgente rojo" href="accidente.html"><span>🚑</span><div>He tenido un accidente<small>Reporte de accidente o incidente</small></div></a>
       <a class="urgente naranja" href="aviso-mantenimiento.html"><span>🔧</span><div>Algo está roto<small>Reporte a Mantenimiento</small></div></a>
-      <details class="interno">
-        <summary>🔒 Gestión interna de mantenimiento</summary>
-        <form class="envio" id="acceso-mant" novalidate>
-          <input type="password" placeholder="Código de acceso" aria-label="Código de acceso" autocomplete="off">
-          <button>Entrar</button>
-          <p role="status"></p>
-        </form>
-      </details>
+      <a class="urgente verde" href="participa.html"><span>💡</span><div>Tengo una idea<small>Proyecto Participa</small></div></a>
 
+      <section class="caja">
       <h2>¿Qué necesitas?</h2>
       <details class="fila">
         <summary><span>🦺</span>EPIs</summary>
@@ -140,7 +139,20 @@
       <a href="registro-reunion.html">Registro de reunión</a>
       <a href="accion-formativa.html">Registro de acción formativa</a>
       </details>
-      <a href="participa.html" style="display:flex;align-items:center;gap:14px;padding:17px 16px;margin-bottom:10px;border-color:#d5dde6;border-radius:14px;font-size:1.05rem;font-weight:bold"><span style="font-size:1.6rem">💡</span>Proyecto Participa<span style="margin-left:auto;font-size:1.5rem;color:#0b4f9c">›</span></a>
+
+      </section>
+
+      <section class="caja gris">
+      <h2>Uso interno · personal autorizado</h2>
+      <details class="fila">
+        <summary><span>🔒</span>Gestión de mantenimiento</summary>
+        <form class="envio" id="acceso-mant" novalidate>
+          <input type="password" placeholder="Código de acceso" aria-label="Código de acceso" autocomplete="off">
+          <button>Entrar</button>
+          <p role="status"></p>
+        </form>
+      </details>
+      </section>
 
       <button type="button" id="instalar">Instalar la app en este dispositivo</button>
       <div id="pasos" hidden></div>
