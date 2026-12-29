@@ -12,7 +12,7 @@
     bib: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
     aula: '<path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',
     chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 10h.01M12 10h.01M16 10h.01"/>',
-    reto: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+    jue: '<path d="M7 6h10a5 5 0 0 1 4.900 4l1 5.500a2.800 2.800 0 0 1-4.800 2.400L15.500 15h-7l-2.600 2.900a2.800 2.800 0 0 1-4.800-2.400l1-5.500A5 5 0 0 1 7 6zM7 9v4M5 11h4M15.500 10h.01M18 12h.01"/>',
     avi: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.300 21a2 2 0 0 0 3.400 0"/>',
     epi: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/>',
     per: '<path d="M8 4H5v18h14V4h-3M9 2h6v4H9zM9 12h6M9 16h6"/>',
@@ -67,6 +67,9 @@
 .pc-cir i::before { content: ""; position: absolute; inset: 11px; border: 1px solid rgba(12,45,87,.18); border-radius: 50%; }
 .pc-cir:hover i, .pc-cir:focus-visible i { transform: translateY(-8px); }
 #pc .pc-cir svg { width: 50px; height: 50px; stroke-width: 1.4; }
+/* El mismo logo del chat que en el móvil */
+.pc-chat i::before { display: none; }
+.pc-chat em { position: absolute; inset: 8%; border-radius: 50%; background: url(boton-chat.png) 97.2% 97% / 157.4% 154.1% no-repeat; }
 .pc-cir span { margin-top: 18px; font-size: 20px; font-weight: 700; }
 .pc-cir small { margin-top: 4px; font-size: 14px; color: #667085; }
 .pc-cir u { position: absolute; top: 0; right: 0; box-sizing: border-box; min-width: 28px; height: 28px; padding: 0 6px; border: 3px solid #fff; border-radius: 14px; background: #d92d20; color: #fff; font: bold 13px/22px Arial, sans-serif; text-decoration: none; }
@@ -124,9 +127,9 @@
     '<nav class="pc-circulos" aria-label="Secciones">' +
     circulo('a', 'href="biblioteca.html"', 'bib', 'Biblioteca', 'Documentación por centro') +
     circulo('button', 'type="button" data-ver="aula"', 'aula', 'Aula', 'Formación en vídeo') +
-    circulo('button', 'type="button" data-ver="chat"', 'chat', 'Consultas', 'Chat de prevención') +
-    circulo('a', 'href="juegos.html"', 'reto', 'Retos', 'Juegos de prevención') +
+    circulo('a', 'href="juegos.html"', 'jue', 'Juegos', 'Aprende jugando') +
     circulo('button', 'type="button" data-ver="avisos"', 'avi', 'Avisos', 'Novedades de tu centro') +
+    '<button class="pc-cir pc-chat" type="button" data-ver="chat"><i><em></em></i><span>Chat</span><small>Asistente de prevención</small></button>' +
     '</nav>' +
     '<div class="pc-tramites"><em>TRÁMITES</em>' +
     '<a href="solicitud-epis.html">' + icono('epi') + 'Solicitud de EPIs</a>' +
