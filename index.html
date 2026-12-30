@@ -148,27 +148,16 @@
 
       <section class="caja gris">
       <h2>Uso interno · personal autorizado</h2>
-      <details class="fila">
+      <details class="fila" id="mantenimiento">
         <summary><span>🔧</span>Dept. de Mantenimiento</summary>
-        <form class="envio" id="acceso-mant" novalidate>
-          <input type="password" inputmode="numeric" maxlength="6" placeholder="Código de acceso" aria-label="Código de acceso de Mantenimiento" autocomplete="off">
-          <button>Entrar</button>
-          <p role="status"></p>
-        </form>
       </details>
       <details class="fila" id="prevencion">
         <summary><span>🦺</span>Dept. de Prevención</summary>
-        <form class="envio" id="acceso-bpl" novalidate>
-          <input type="password" inputmode="numeric" maxlength="6" placeholder="Código de acceso" aria-label="Código de acceso de Prevención" autocomplete="off">
-          <button>Entrar</button>
-          <p role="status"></p>
-        </form>
-        <div id="panel-bpl" hidden>
+        <div id="panel-bpl">
           <a href="enviar-avisos.html">📣 Enviar avisos</a>
           <a href="registro-reunion.html">👥 Registro de reunión</a>
           <a href="accion-formativa.html">✍️ Registro de acción formativa</a>
-          <a href="gestion-mantenimiento.html" id="ir-global">🔧 Mantenimiento · vista global</a>
-          <div class="envio"><button type="button" id="salir-bpl">Cerrar acceso</button></div>
+          <a href="gestion-mantenimiento.html">🔧 Mantenimiento · vista global</a>
         </div>
       </details>
       </section>
@@ -312,63 +301,6 @@
         });
       });
     });
-  </script>
-  <script>
-    // Dept. de Mantenimiento: se comprueba el código en Google y se abre la gestión (cada centro ve lo suyo)
-    const acceso = document.getElementById('acceso-mant');
-    acceso.onsubmit = async e => {
-      e.preventDefault();
-      const campo = acceso.querySelector('input'), boton = acceso.querySelector('button'), nota = acceso.querySelector('p');
-      const codigo = campo.value.trim();
-      if (!codigo) { nota.textContent = 'Escribe el código.'; return; }
-      boton.disabled = true;
-      nota.textContent = 'Comprobando…';
-      try {
-        const r = await (await fetch(SCRIPT, { method: 'POST', body: JSON.stringify({ tipo: 'gm_lista', codigo }) })).json();
-        if (!r.ok) throw new Error(r.error);
-        sessionStorage.setItem('gm_codigo', codigo);
-        campo.value = nota.textContent = '';
-        location.href = 'gestion-mantenimiento.html';
-      } catch (error) {
-        nota.textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
-      }
-      boton.disabled = false;
-    };
-  </script>
-  <script>
-    // Dept. de Prevención: el código maestro se comprueba en Google (no está escrito en esta página)
-    (function () {
-      const form = document.getElementById('acceso-bpl'), panel = document.getElementById('panel-bpl');
-      const campo = form.querySelector('input'), boton = form.querySelector('button'), nota = form.querySelector('p');
-      const guardado = () => { try { return sessionStorage.getItem('bpl_codigo') || ''; } catch (e) { return ''; } };
-      const mostrar = () => { form.hidden = !!guardado(); panel.hidden = !guardado(); };
-      form.onsubmit = async e => {
-        e.preventDefault();
-        const codigo = campo.value.trim();
-        if (!codigo) { nota.textContent = 'Escribe el código.'; return; }
-        boton.disabled = true;
-        nota.textContent = 'Comprobando…';
-        try {
-          const r = await (await fetch(SCRIPT, { method: 'POST', body: JSON.stringify({ tipo: 'gm_lista', codigo }) })).json();
-          if (!r.ok) throw new Error(r.error);
-          if (r.centro) throw new Error('Ese código es de un centro. Aquí solo entra Prevención.');
-          sessionStorage.setItem('bpl_codigo', codigo);
-          campo.value = nota.textContent = '';
-          mostrar();
-        } catch (error) {
-          nota.textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
-        }
-        boton.disabled = false;
-      };
-      document.getElementById('ir-global').onclick = () => {
-        try { sessionStorage.setItem('gm_codigo', guardado()); } catch (e) {}
-      };
-      document.getElementById('salir-bpl').onclick = () => {
-        try { sessionStorage.removeItem('bpl_codigo'); sessionStorage.removeItem('gm_codigo'); } catch (e) {}
-        mostrar();
-      };
-      mostrar();
-    })();
   </script>
   <script src="chat.js"></script>
   <script src="avisos.js"></script>

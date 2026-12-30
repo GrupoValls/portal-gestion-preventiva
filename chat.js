@@ -2,8 +2,6 @@
 (function () {
   const URL_CHAT = 'https://chat-prevencion.frimanchaprl.workers.dev/';
   const TOPE_DIARIO = 15; // preguntas por dispositivo y día
-  // Código para ampliar otras 15 en este dispositivo (se guarda cifrado, no el texto)
-  const HUELLA_CODIGO = '2650e86dad7f6809dc07889457a33f0db5f561fc1c169be6010351b214f9029f';
   // Para hacer pruebas: añade ?fuentes al final de la dirección y verás los documentos usados
   const VER_FUENTES = /[?&]fuentes/.test(location.search);
 
@@ -116,28 +114,22 @@
     const hoy = new Date().toDateString();
     let guardada = memoria;
     try { guardada = JSON.parse(localStorage.getItem('frimancha_chat')) || memoria; } catch (e) {}
-    return guardada && guardada.dia === hoy ? guardada : { dia: hoy, n: 0, extra: 0 };
+    return guardada && guardada.dia === hoy ? guardada : { dia: hoy, n: 0 };
   }
   function guardar(cuenta) {
     memoria = cuenta;
     try { localStorage.setItem('frimancha_chat', JSON.stringify(cuenta)); } catch (e) {}
     pintarQuedan();
   }
+  // Prevención pregunta sin límite
+  const sinLimite = () => ((window.Portal && window.Portal.usuario()) || {}).tipo === 'Prevención';
   function quedan() {
-    const c = cuentaDeHoy();
-    return Math.max(0, TOPE_DIARIO + (c.extra || 0) - c.n);
+    return sinLimite() ? Infinity : Math.max(0, TOPE_DIARIO - cuentaDeHoy().n);
   }
   function pintarQuedan() {
     const c = cuentaDeHoy(), n = quedan();
-    $('chat-quedan').textContent = !c.n && !c.extra ? 'Dispones de ' + TOPE_DIARIO + ' preguntas diarias'
+    $('chat-quedan').textContent = sinLimite() ? 'Sin límite de preguntas' : !c.n ? 'Dispones de ' + TOPE_DIARIO + ' preguntas diarias'
       : n === 1 ? 'Te queda 1 pregunta hoy' : 'Te quedan ' + n + ' preguntas hoy';
-  }
-
-  async function esCodigo(texto) {
-    try {
-      const datos = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto.toLowerCase()));
-      return Array.from(new Uint8Array(datos)).map(x => x.toString(16).padStart(2, '0')).join('') === HUELLA_CODIGO;
-    } catch (e) { return false; }
   }
 
   // Fichas (imágenes) que acompañan a algunas respuestas. La lista está en fichas/fichas.json
@@ -430,18 +422,7 @@
     e.preventDefault();
     const texto = $('chat-texto').value.trim();
     if (!texto || ocupado) return;
-    ocupar(true); // evita que se envíe dos veces mientras se comprueba
-    const codigo = await esCodigo(texto);
-    ocupar(false);
     const cuenta = cuentaDeHoy();
-    // El código no se envía al asistente ni se muestra en el chat
-    if (codigo) {
-      cuenta.extra = (cuenta.extra || 0) + TOPE_DIARIO;
-      guardar(cuenta);
-      $('chat-texto').value = '';
-      mensaje('Código correcto. Tienes ' + TOPE_DIARIO + ' preguntas más.');
-      return;
-    }
     if (quedan() <= 0) { mensaje('Has llegado al máximo de preguntas de hoy. Vuelve mañana.'); return; }
     cuenta.n++;
     guardar(cuenta);

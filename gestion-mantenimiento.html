@@ -12,9 +12,8 @@
   input, select, textarea, button { font: inherit; border: 1px solid #bbc; border-radius: 8px; background: #fff; padding: 9px 12px; color: #222; }
   button { cursor: pointer; }
   button.s, .on.chip { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
-  #acceso { max-width: 340px; margin: 10vh auto; padding: 20px; text-align: center; }
-  #acceso img { width: 220px; max-width: 100%; }
-  #acceso input, #acceso button { width: 100%; margin-bottom: 10px; font-size: 18px; text-align: center; }
+  #puerta { max-width: 340px; margin: 10vh auto; padding: 20px; text-align: center; }
+  #puerta img { width: 220px; max-width: 100%; }
   .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #0b4f9c; color: #fff; padding: 10px 14px; }
   .top b { font-size: 17px; margin-right: auto; }
   .top a { color: #fff; }
@@ -83,14 +82,12 @@
 </style>
 </head>
 <body>
-<form id="acceso">
+<div id="puerta">
   <img src="logo.png" alt="Frimancha Canarias">
   <h2>Gestión de mantenimiento</h2>
-  <input id="codigo" type="password" inputmode="numeric" maxlength="6" placeholder="Código de 6 números" aria-label="Código" autocomplete="off">
-  <button class="s">Entrar</button>
   <p id="error" role="alert"></p>
   <a href="index.html">Volver al inicio</a>
-</form>
+</div>
 
 <div id="app" hidden>
   <div class="top">
@@ -400,7 +397,7 @@
       $('fcentro').hidden = !!miCentro;
       $('fcentro').innerHTML = '<option value="">Todos los centros</option>' + Object.entries(CENTROS).map(([v, t]) => '<option value="' + esc(v) + '">' + t + '</option>').join('');
       $('fgrupo').innerHTML = '<option value="">Todos los grupos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
-      $('acceso').hidden = true;
+      $('puerta').hidden = true;
       $('app').hidden = false;
       pintar();
     } catch (error) {
@@ -409,20 +406,19 @@
     }
   }
 
-  $('acceso').onsubmit = e => {
-    e.preventDefault();
-    entrar($('codigo').value.trim());
-  };
   $('actualizar').onclick = async () => {
     $('mensaje').textContent = 'Actualizando…';
     try { await cargar(); pintar(); $('mensaje').textContent = ''; }
     catch (error) { $('mensaje').textContent = 'No se ha podido actualizar: ' + error.message; }
   };
-  $('salir').onclick = () => {
-    try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
-    location.reload();
-  };
-  try { const guardado = sessionStorage.getItem('gm_codigo'); if (guardado) entrar(guardado); } catch (e) {}
+  $('salir').onclick = () => { location.href = 'index.html'; };
+  // Sin claves: se entra con la sesión del portal (comun.js deja la llave preparada)
+  addEventListener('DOMContentLoaded', () => {
+    let guardado = '';
+    try { guardado = sessionStorage.getItem('gm_codigo') || ''; } catch (e) {}
+    if (guardado) entrar(guardado);
+    else $('error').textContent = 'No tienes acceso. Inicia sesión en la portada con un usuario de Mantenimiento o de Prevención.';
+  });
 </script>
 <script src="comun.js"></script>
 </body>

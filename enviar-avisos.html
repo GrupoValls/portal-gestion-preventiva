@@ -126,9 +126,12 @@
 <script>
   const SERVICIO = 'https://avisos-prevencion.frimanchaprl.workers.dev';
   const $ = id => document.getElementById(id);
-  // Si ya se entró en Dept. de Prevención, no se vuelve a pedir el código
+  // Solo para Prevención: la llave llega con la sesión y no se escribe
   let delPanel = '';
-  try { delPanel = sessionStorage.getItem('bpl_codigo') || ''; } catch (e) {}
+  try {
+    if (!sessionStorage.getItem('bpl_codigo')) location.replace('index.html');
+    delPanel = sessionStorage.getItem('avisos_codigo') || '';
+  } catch (e) { location.replace('index.html'); }
   if (delPanel) { $('codigo').value = delPanel; $('pide-codigo').hidden = true; }
   $('f').oninput = () => {
     $('v-titulo').textContent = $('titulo').value || 'Así se verá el título';

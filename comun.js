@@ -108,7 +108,8 @@
     '#acceso .err{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#8f1d15;font-size:13.5px;font-weight:700;text-align:left}#acceso .err:empty{display:none}' +
     '#acceso .candado{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:#fbe6e7;font-size:30px;line-height:64px}' +
     '#pc .pc-arriba button.perfil{justify-content:center;width:34px;height:34px;margin-top:-3px;padding:0;border:1.5px solid #fff;border-radius:50%}' +
-    '#pc .pc-arriba button.perfil.dentro{background:#fff;color:#0c2d57}' +
+    '#pc .pc-arriba button.perfil.dentro{border-color:#fff;background:#e34234;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
+    '#acceso .h b.correo{overflow:hidden;white-space:nowrap}[data-oculto]{display:none!important}' +
     '@media (max-width:370px){#pc .pc-arriba div{gap:12px}}';
   document.head.appendChild(estilo);
 
@@ -215,6 +216,12 @@
     abrir(escapar(u.email), u.todosCentros ? 'Acceso a todos los centros' : 'Centro: ' + (CENTROS[u.centro] || 'sin asignar'),
       '<button type="button" class="btn o" data-ir="cambiar">🔑 Cambiar contraseña</button>' +
       '<button type="button" class="btn o" data-ir="salir">🚪 Cerrar sesión</button>' + enlace('luego', 'Cerrar', true));
+    // El correo se encoge hasta caber en una línea
+    const t = ventana.querySelector('.h b');
+    t.className = 'correo';
+    let letra = 20;
+    while (t.scrollWidth > t.clientWidth && letra > 11) t.style.fontSize = --letra + 'px';
+    if (t.scrollWidth > t.clientWidth) { t.style.whiteSpace = 'normal'; t.style.overflowWrap = 'anywhere'; }
   }
   function salir() {
     const s = sesion();
@@ -253,6 +260,24 @@
   }, true);
 
   window.Portal = { usuario, bloqueo };
+
+  // ---------- Uso interno: cada uno entra según su tipo, sin escribir claves ----------
+  // Las llaves las entrega la hoja de usuarios al iniciar sesión; no están escritas en la página
+  const llaves = (usuario() || {}).llaves || {};
+  [['gm_codigo', llaves.gm], ['bpl_codigo', llaves.prl], ['avisos_codigo', llaves.avisos]].forEach(([k, v]) => {
+    try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {}
+  });
+  const ocultar = e => { if (e) e.setAttribute('data-oculto', ''); };
+  const mant = document.getElementById('mantenimiento'), prl = document.getElementById('prevencion');
+  if (mant && prl) {
+    if (!llaves.gm || llaves.prl) ocultar(llaves.prl ? null : mant);
+    if (!llaves.prl) ocultar(prl);
+    if (!llaves.gm && !llaves.prl) {
+      ocultar(prl.closest('section'));
+      ocultar(document.querySelector('#pc [data-ver="interno"]'));
+    }
+    mant.querySelector('summary').addEventListener('click', e => { e.preventDefault(); location.href = 'gestion-mantenimiento.html'; });
+  }
 
   // ---------- Portada: icono de perfil y aviso de la primera vez ----------
   const zona = document.querySelector('#pc .pc-arriba div');
