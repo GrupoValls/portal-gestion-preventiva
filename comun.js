@@ -617,3 +617,143 @@
     'html body.panel-forma main{padding-bottom:0!important}html body.panel-forma form>.dis-barra{margin-bottom:0!important}}';
   document.head.appendChild(estilo);
 })();
+
+/* Panel de Prevención: iconos como los de la portada y apartado Registros (paso 1) */
+(function () {
+  const G = {
+    'Registros': ['#b8202a', '<path d="M30 18h28l16 16v48H30z"/><path d="M58 18v16h16" fill="none" stroke="#fff" stroke-width="4"/><g fill="#fff"><rect x="38" y="56" width="7" height="16"/><rect x="49" y="46" width="7" height="26"/><rect x="60" y="52" width="7" height="20"/></g>'],
+    'Averías': ['#b45309', '<g transform="translate(16 16) scale(2.85)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></g>'],
+    'Enviar aviso': ['#d18b00', '<path d="M28 65c6-7 5-14 6-23 2-22 30-22 32 0 1 9 0 16 6 23zM42 71a8 8 0 0 0 16 0z"/><circle cx="50" cy="22" r="5"/>'],
+    'Añadir vídeo': ['#0f766e', '<rect x="18" y="31" width="44" height="38" rx="7"/><path d="M66 45l18-12v34L66 55z"/>'],
+    'Biblioteca': ['#c8503d', '<path d="M22 28c10-5 20-4 26 2v44c-6-5-16-6-26-2zM78 28c-10-5-20-4-26 2v44c6-5 16-6 26-2z"/>'],
+    'Juegos': ['#2e7d32', '<path d="M32 34h36c14 0 20 34 10 36-6 1-9-10-17-10H39c-8 0-11 11-17 10-10-2-4-36 10-36z"/><path d="M36 40v14M29 47h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="43" r="4" fill="#fff"/><circle cx="70" cy="51" r="4" fill="#fff"/>'],
+    'Reunión': ['#15508f', '<circle cx="50" cy="32" r="11"/><path d="M32 62c0-12 8-19 18-19s18 7 18 19z"/><circle cx="25" cy="43" r="8"/><circle cx="75" cy="43" r="8"/><rect x="18" y="66" width="64" height="9" rx="4"/>'],
+    'Acción formativa': ['#5b3a99', '<path d="M50 28 14 42l36 14 36-14zM29 54v14c10 10 32 10 42 0V54L50 62z"/><path d="M80 45v24" stroke="#5b3a99" stroke-width="5" stroke-linecap="round"/>'],
+    'Usuarios': ['#55657d', '<circle cx="40" cy="36" r="13"/><path d="M18 76c0-15 10-24 22-24s22 9 22 24z"/><circle cx="68" cy="40" r="9"/><path d="M66 55c11 0 18 8 18 19H68c0-7-1-13-6-17z"/>']
+  };
+  const icono = nombre => {
+    const [color, dibujo] = G[nombre];
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#fff" stroke="' + color + '" stroke-width="7"/><g transform="translate(10 10) scale(.8)" fill="' + color + '">' + dibujo + '</g></svg>';
+  };
+  const APARTADOS = {
+    videos: { nombre: 'Vídeos PRL', unidad: 'visionados', color: '#0f766e', claro: '#2dd4bf' },
+    archivos: { nombre: 'Archivos', unidad: 'consultas', color: '#b4432f', claro: '#f59e7b' },
+    chat: { nombre: 'Chat', unidad: 'preguntas', color: '#1d4ed8', claro: '#7dafff' }
+  };
+  const limpio = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function montar(panel) {
+    const estilo = document.createElement('style');
+    estilo.textContent = `
+#panel-prl .a{grid-template-columns:repeat(3,1fr)}
+#panel-prl .a>*{font-family:Inter,system-ui,sans-serif;font-weight:600}
+#panel-prl .a i{width:50px;height:50px;background:#fff!important;border:1px solid #dbe3ee;box-shadow:0 5px 14px rgba(12,45,87,.16)}
+#panel-prl .a i svg{width:84%;height:84%;fill:initial;stroke:none}
+#panel-prl .a .reg{background:#0c2d57;color:#fff}
+#panel-prl .a .reg:hover{background:#15508f}
+#panel-prl .m.rg{font-family:Inter,system-ui,sans-serif;color:#0c2d57;overflow-y:auto}
+#panel-prl .rg-fila{display:flex;flex:none;justify-content:flex-end}
+#panel-prl .rg-pdf{padding:10px 18px;border:0;border-radius:22px;background:linear-gradient(135deg,#0c2d57,#15508f);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+#panel-prl .rg-cols{display:grid;gap:10px}
+#panel-prl .rg-caja{display:flex;flex-direction:column;gap:14px;padding:16px 18px;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(12,45,87,.08)}
+#panel-prl .rg-cab{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600}
+#panel-prl .rg-cab b{margin-left:auto;font-size:30px;font-weight:600}
+#panel-prl .rg-cab small{font-size:12px;font-weight:400;color:#667085}
+#panel-prl .rg-linea{display:flex;gap:10px;align-items:center;font-size:13px}
+#panel-prl .rg-linea>em{display:flex;flex:none;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eef2f8;color:#667085;font-size:12px;font-style:normal}
+#panel-prl .rg-linea>div{flex:1;min-width:0}
+#panel-prl .rg-texto{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+#panel-prl .rg-barra{height:14px;border-radius:14px;background:#eef2f8}
+#panel-prl .rg-barra i{display:block;height:14px;border-radius:14px}
+#panel-prl .rg-vacio{font-size:13px;color:#667085}
+#panel-prl .rg-ver{margin-top:auto;padding:9px;border:0;border-radius:20px;background:#f2f6fc;color:#15508f;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+#panel-prl .rg-tabla{flex:none;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(12,45,87,.08);overflow:hidden}
+#panel-prl .rg-tr{display:grid;grid-template-columns:1fr 1.4fr .8fr;gap:8px;padding:10px 14px;border-bottom:1px solid #eef2f8;font-size:12px}
+#panel-prl .rg-tr span:nth-child(2),#panel-prl .rg-tr span:nth-child(4){display:none}
+@media (min-width:1000px){
+#panel-prl .a{grid-template-columns:repeat(9,1fr);gap:10px}
+#panel-prl .a i{width:56px;height:56px}
+#panel-prl .rg-cols{grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+#panel-prl .rg-tr{grid-template-columns:1fr 1fr 1.6fr .6fr .7fr;font-size:13px}
+#panel-prl .rg-tr span:nth-child(2),#panel-prl .rg-tr span:nth-child(4){display:block}
+}
+@media (max-height:700px){#panel-prl .a i{width:40px;height:40px}}`;
+    document.head.appendChild(estilo);
+
+    const accesos = panel.querySelector('.a');
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'reg';
+    boton.innerHTML = '<i></i><span>Registros</span>';
+    accesos.prepend(boton);
+    [...accesos.children].forEach(t => {
+      const nombre = t.querySelector('span').textContent.trim();
+      if (G[nombre]) t.querySelector('i').innerHTML = icono(nombre);
+    });
+
+    const vista = document.createElement('div');
+    vista.className = 'm rg';
+    vista.dataset.vista = 'registros';
+    vista.hidden = true;
+    const aviso = panel.querySelector('p.aviso');
+    panel.querySelector('.v').insertBefore(vista, aviso);
+    const atras = panel.querySelector('.atras');
+    let detalle = '';
+
+    // Los datos llegarán en el siguiente paso; de momento todo está a cero
+    const datos = () => window.REG_DATOS || { videos: [], archivos: [], chat: [], vistos: [] };
+    const total = lista => lista.reduce((suma, x) => suma + x[1], 0);
+    const lineas = (lista, a) => lista.length ? lista.map(([nombre, n], i) =>
+      '<div class="rg-linea"><em' + (i ? '' : ' style="background:' + a.color + ';color:#fff"') + '>' + (i + 1) + '</em><div><div class="rg-texto"><span>' + limpio(nombre) + '</span><span>' + n + '</span></div>' +
+      '<div class="rg-barra"><i style="width:' + (n / lista[0][1] * 100) + '%;background:linear-gradient(90deg,' + a.color + ',' + a.claro + ')"></i></div></div></div>').join('')
+      : '<p class="rg-vacio">Todavía no hay datos.</p>';
+    const fila = celdas => '<div class="rg-tr">' + celdas.map(c => '<span>' + limpio(c) + '</span>').join('') + '</div>';
+
+    function pintar() {
+      const d = datos();
+      const boton = texto => '<div class="rg-fila"><button type="button" class="rg-pdf">⬇ ' + texto + '</button></div>';
+      if (!detalle) {
+        vista.innerHTML = boton('Descargar todo en PDF') + '<div class="rg-cols">' + Object.entries(APARTADOS).map(([clave, a]) =>
+          '<div class="rg-caja"><div class="rg-cab">' + a.nombre + '<b style="color:' + a.color + '">' + total(d[clave]) + '</b><small>' + a.unidad + '</small></div>' +
+          lineas(d[clave].slice(0, 4), a) + '<button type="button" class="rg-ver" data-rg="' + clave + '">Ver todo →</button></div>').join('') + '</div>';
+      } else if (detalle === 'videos') {
+        vista.innerHTML = boton('Descargar PDF') + '<div class="rg-tabla">' + fila(['Persona', 'Centro', 'Vídeo', 'Fecha', 'Visto']) +
+          (d.vistos.length ? d.vistos.map(fila).join('') : '<p class="rg-vacio" style="padding:14px">Todavía no hay datos.</p>') + '</div>';
+      } else {
+        vista.innerHTML = boton('Descargar PDF') + '<div class="rg-caja">' + lineas(d[detalle], APARTADOS[detalle]) + '</div>';
+      }
+      panel.querySelector('.tit b').textContent = detalle ? APARTADOS[detalle].nombre : 'Registros';
+      panel.querySelector('.tit small').textContent = detalle ? 'Detalle' : 'Vídeos, archivos y chat';
+    }
+
+    function abrir() {
+      detalle = '';
+      panel.querySelectorAll('[data-vista]').forEach(v => { v.hidden = v !== vista; });
+      atras.hidden = false;
+      delete panel.querySelector('.v').dataset.tema;
+      pintar();
+    }
+
+    boton.addEventListener('click', abrir);
+    vista.addEventListener('click', e => {
+      const ver = e.target.closest('[data-rg]');
+      if (ver) { detalle = ver.dataset.rg; pintar(); }
+      else if (e.target.closest('.rg-pdf')) {
+        aviso.textContent = 'El PDF llegará más adelante.';
+        setTimeout(() => { aviso.textContent = ''; }, 2500);
+      }
+    });
+    // Desde el detalle, la flecha vuelve a Registros
+    atras.addEventListener('click', e => {
+      if (!vista.hidden && detalle) { e.stopPropagation(); detalle = ''; pintar(); }
+    });
+    dispatchEvent(new Event('resize'));
+  }
+
+  let intentos = 0;
+  const espera = setInterval(() => {
+    const panel = document.getElementById('panel-prl');
+    if (panel) montar(panel);
+    if (panel || ++intentos > 100) clearInterval(espera);
+  }, 100);
+})();
