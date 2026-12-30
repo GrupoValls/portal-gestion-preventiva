@@ -486,3 +486,38 @@
   const irA = document.querySelector('.ep-ir');
   if (irA) irA.parentNode.remove();
 })();
+
+/* Biblioteca en PC: apartados de cada centro como botones blancos con los círculos de la portada */
+(function () {
+  const menu = document.getElementById('lateral');
+  if (!menu) return;
+  // apartado: color y dibujo (en el dibujo, C se cambia por el color)
+  const A = {
+    emergencias: ['#b42318', '<path d="M32 66V52a18 18 0 0 1 36 0v14zM25 70h50v9H25z"/><path d="M50 18v8M26 28l6 6M74 28l-6 6" stroke="C" stroke-width="6" stroke-linecap="round"/>'],
+    puesto: ['#0b4f9c', '<path d="M20 66c0-17 8-28 21-33v18h5V27h8v24h5V33c13 5 21 16 21 33z"/><path d="M13 70h74v8H13z"/>'],
+    quimicos: ['#5b3a9c', '<path d="M37 20h26v7h-4v18l18 27c3 5 0 10-6 10H29c-6 0-9-5-6-10l18-27V27h-4z"/>'],
+    equipos: ['#10756b', '<g transform="translate(18 18) scale(2.7)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></g>'],
+    normas: ['#c8503d', '<path d="M22 28c10-5 20-4 26 2v44c-6-5-16-6-26-2zM78 28c-10-5-20-4-26 2v44c6-5 16-6 26-2z"/>'],
+    estudios: ['#e08a0b', '<path d="M22 50h14v28H22zM43 34h14v44H43zM64 22h14v56H64z"/>']
+  };
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (min-width:1000px){' +
+    '#lateral a.menu{--d:clamp(46px,8.8vh,68px);gap:14px!important;margin:0 0 clamp(6px,1.3vh,11px)!important;padding:5px 18px 5px 5px!important;border-radius:60px!important;background:#fff;box-shadow:0 6px 16px rgba(12,45,87,.1)!important;font-size:15.5px!important;font-weight:600!important}' +
+    '#lateral a.menu:hover{transform:translateY(-2px)}#lateral a.menu.activo{background:var(--a)!important;color:#fff!important}' +
+    '#lateral a.menu::after{content:"→";margin-left:auto;font-size:20px;font-weight:400;color:var(--a)}#lateral a.menu.activo::after{color:#fff}' +
+    '#lateral a.menu span{box-sizing:border-box;width:var(--d)!important;height:var(--d)!important;border:1px solid #dbe3ee;border-radius:50%;background:#fff!important;box-shadow:0 4px 12px rgba(12,45,87,.14)!important;transform:none!important}' +
+    '#lateral a.menu span svg{width:84%;height:84%}' +
+    Object.entries(A).map(([id, a]) => '#lateral a.menu[href$="/' + id + '"]{--a:' + a[0] + '}').join('') +
+    '.bienvenida{background:#fff!important;border-radius:28px!important;box-shadow:0 8px 22px rgba(12,45,87,.08)}.bienvenida span{display:none}}';
+  document.head.appendChild(estilo);
+
+  // Cambia los emojis por los círculos (el menú se vuelve a escribir al cambiar de apartado)
+  const dibujar = () => menu.querySelectorAll('a.menu').forEach(enlace => {
+    const a = A[enlace.getAttribute('href').split('/').pop()], caja = enlace.querySelector('span');
+    if (!a || !caja || caja.querySelector('svg')) return;
+    caja.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#fff" stroke="' + a[0] + '" stroke-width="7"/>' +
+      '<g transform="translate(9 9) scale(.82)" fill="' + a[0] + '">' + a[1].split('"C"').join('"' + a[0] + '"') + '</g></svg>';
+  });
+  new MutationObserver(dibujar).observe(menu, { childList: true });
+  dibujar();
+})();
