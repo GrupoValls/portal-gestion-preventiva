@@ -13,6 +13,11 @@
   };
   const TITULOS = ['🚨 Simulacro de evacuación', '⚠️ Riesgo detectado', '🦺 Recordatorio de EPIs', '🎓 Formación', '🌧️ Alerta meteorológica'];
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Mismas claves que usa la hoja de usuarios y la Biblioteca
+  const CORTOS = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
+  const APARTADOS = { emergencias: 'Accidentes y emergencias', puesto: 'Tu puesto de trabajo', quimicos: 'Productos químicos', equipos: 'Equipos y herramientas', normas: 'Normas y procedimientos', estudios: 'Evaluaciones y estudios' };
+  const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  const chips = (lista, marcado) => lista.map(([v, n]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (v === marcado) + '">' + n + '</button>').join('');
 
   const DIBUJOS = {
     llave: '<path d="M15 3a6 6 0 0 0-5.500 8.500L3 18l3 3 6.500-6.500A6 6 0 0 0 21 9l-4 4-4-1-1-4 4-4z"/>',
@@ -28,7 +33,7 @@
     ['llave', '#b45309', 'Averías', 'gestion-mantenimiento.html'],
     ['campana', '#d18b00', 'Enviar aviso', 'aviso'],
     ['video', '#0f766e', 'Añadir vídeo', 'videos'],
-    ['libro', '#c2483a', 'Biblioteca', '!Subir documentos desde aquí llegará en el siguiente paso.'],
+    ['libro', '#c2483a', 'Biblioteca', 'biblio'],
     ['juego', '#2e7d32', 'Juegos', '!La gestión de los juegos llegará más adelante.'],
     ['acta', '#15508f', 'Reunión', 'registro-reunion.html'],
     ['gente', '#5b3a99', 'Acción formativa', 'accion-formativa.html'],
@@ -56,7 +61,26 @@
 #panel-prl .chips button[aria-pressed="true"]{border-color:#0c2d57;background:#0c2d57;color:#fff}
 #panel-prl .chips.mini button{padding:6px 10px;font-weight:600;font-size:12px}
 #panel-prl .t button{border:0;padding:0;background:none;color:#15508f;font:900 12px system-ui,Arial,sans-serif;white-space:nowrap;cursor:pointer}
-#panel-prl .m[data-vista="aviso"]{overflow-y:auto}#panel-prl .m[data-vista="aviso"] .pub{flex:none;min-height:auto;overflow:visible}
+#panel-prl .m.largo{overflow-y:auto}#panel-prl .m.largo .pub{flex:none;min-height:auto;overflow:visible}
+#panel-prl .v[data-tema] .h{position:relative;overflow:hidden;border-bottom-color:var(--borde);background:linear-gradient(135deg,var(--medio),var(--claro));color:#0c2d57}
+#panel-prl .v[data-tema] .h small{color:#2b476d}
+#panel-prl .v[data-tema] .h .x{position:relative;z-index:1;background:rgba(12,45,87,.1);color:#0c2d57}
+#panel-prl .v[data-tema] .h::after{content:attr(data-icono);position:absolute;right:62px;top:-6px;font-size:66px;opacity:.28;transform:rotate(-12deg);pointer-events:none}
+#panel-prl .v[data-tema="aviso"]{--claro:#dcf0df;--medio:#a9d3b4;--borde:#5e9f74}
+#panel-prl .v[data-tema="usuarios"]{--claro:#fbdcd6;--medio:#f0a597;--borde:#cc6455}
+#panel-prl .v[data-tema="videos"]{--claro:#dcebfc;--medio:#a5c6ef;--borde:#4a7fc1}
+#panel-prl .v[data-tema="biblio"]{--claro:#f5d6c1;--medio:#e0a179;--borde:#b06a3b}
+#panel-prl .modos{display:flex;gap:6px;margin-bottom:11px}#panel-prl .modos button{flex:1;padding:10px 6px;border:1px solid #c6d6ec;border-radius:20px;background:#fff;color:#0c2d57;font:800 12.500px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#panel-prl .modos button[aria-pressed="true"]{border-color:#0c2d57;background:#0c2d57;color:#fff}
+#panel-prl .zona{display:block;padding:14px;border:2px dashed #c98a5e;border-radius:14px;background:#fdf3ec;text-align:center;font-size:13.500px;cursor:pointer;overflow-wrap:anywhere}
+#panel-prl .zona input{position:absolute;width:1px;height:1px;opacity:0}
+#panel-prl .zona:focus-within{outline:3px solid #b06a3b}
+#panel-prl .zona small{display:block;font-weight:400;color:#667085}
+#panel-prl select{display:block;width:100%;height:46px;margin-top:5px;padding:0 10px;border:1px solid #cfdbec;border-radius:12px;background:#fff;color:#0c2d57;font:400 16px system-ui,Arial,sans-serif}
+#panel-prl .busca{padding:6px 13px 4px}#panel-prl .busca input{height:40px;margin:0}
+#panel-prl .r button.editar{color:#15508f}
+#panel-prl .r img.doc{width:46px;height:62px;border:1px solid #e1e9f4;object-fit:cover;background:#fff}
+#panel-prl .cancelar{display:block;width:100%;margin-top:8px;border:0;background:none;color:#15508f;font:800 13px system-ui,Arial,sans-serif;cursor:pointer}
 #panel-prl [data-lista="enviados"] p{overflow:visible;white-space:normal}
 #panel-prl .error{margin:0 0 10px;color:#b8202a;font-size:13px;font-weight:700}#panel-prl .error:empty{display:none}
 #panel-prl .pub{flex:1;min-height:0;overflow-y:auto}
@@ -97,7 +121,7 @@
 #panel-prl .a>*:hover,#panel-prl .k>*:hover{background:#eef5fd}
 #panel-prl .m.dos{display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:100%;overflow:hidden}
 #panel-prl .dos form{align-self:start;max-height:100%;overflow-y:auto;padding:20px}
-#panel-prl .m[data-vista="aviso"] .pub{min-height:0;overflow-y:auto}
+#panel-prl .m.largo{overflow:hidden}#panel-prl .m.largo .pub{min-height:0;overflow-y:auto}
 }`;
   document.head.appendChild(estilo);
 
@@ -121,7 +145,7 @@
       const dentro = '<i style="background:' + color + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + DIBUJOS[d] + '</svg></i><span>' + nombre + '</span>';
       return /\.html/.test(va) ? '<a href="' + va + '">' + dentro + '</a>' : '<button type="button" data-va="' + esc(va) + '">' + dentro + '</button>';
     }).join('') + '</div></div>' +
-    '<div class="m dos" data-vista="aviso" hidden><form class="c" data-form="aviso" novalidate><label>Enviar a</label><div class="chips" data-grupo="centro">' +
+    '<div class="m dos largo" data-vista="aviso" hidden><form class="c" data-form="aviso" novalidate><label>Enviar a</label><div class="chips" data-grupo="centro">' +
     [['', 'Todos']].concat(Object.entries(CENTROS)).map(([v, n], i) => '<button type="button" data-centro="' + v + '" aria-pressed="' + !i + '">' + n + '</button>').join('') +
     '</div><label>Título</label><div class="chips mini">' + TITULOS.map(t => '<button type="button" data-titulo="' + t + '">' + t + '</button>').join('') +
     '</div><input name="titulo" maxlength="80" placeholder="Elige uno o escríbelo" aria-label="Título"><label>Mensaje<textarea name="mensaje" rows="4" maxlength="300" placeholder="Escribe el aviso…"></textarea></label>' +
@@ -130,6 +154,21 @@
     '<div class="m dos" data-vista="videos" hidden><form class="c" data-form="video" novalidate><label>Enlace de YouTube<input name="enlace" type="url" placeholder="Pega aquí el enlace"></label>' +
     '<label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Manipulación de cargas"></label><p class="error" role="alert"></p><button class="btn">Publicar vídeo</button></form>' +
     '<div class="c pub"><div class="t">Publicados</div><div data-lista="videos"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="m dos largo" data-vista="usuarios" hidden><form class="c" data-form="usuario" novalidate><label>Correo<input name="email" type="email" autocomplete="off" placeholder="correo@frimanchacanarias.es"></label>' +
+    '<label>Contraseña<input name="clave" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="De 8 a 15 caracteres"></label>' +
+    '<label>Tipo</label><div class="chips" data-uno="tipo">' + chips(['Trabajador', 'Mantenimiento', 'Prevención'].map(t => [t, t]), 'Trabajador') + '</div>' +
+    '<label>Centros (puedes marcar varios)</label><div class="chips" data-varios="centros">' + chips([['todos', 'Todos']].concat(Object.entries(CORTOS)), '') + '</div>' +
+    '<label>Avisos que recibe</label><div class="chips" data-uno="avisos">' + chips([['centro', 'Los de su centro'], ['todos', 'Todos']], 'centro') + '</div>' +
+    '<p class="error" role="alert"></p><button class="btn">Guardar usuario</button><button type="button" class="cancelar" hidden>Cancelar cambios</button></form>' +
+    '<div class="c pub"><div class="t"><span data-total>Usuarios</span></div><div class="busca"><input data-buscar type="search" placeholder="🔍 Buscar por correo" aria-label="Buscar por correo"></div><div data-lista="usuarios"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="m dos largo" data-vista="biblio" hidden><form class="c" data-form="doc" novalidate><div class="modos"><button type="button" data-modo="pdf" aria-pressed="true">📄 Subir PDF</button><button type="button" data-modo="enlace" aria-pressed="false">🔗 Pegar enlace</button></div>' +
+    '<label class="zona" data-solo="pdf"><input type="file" name="pdf" accept="application/pdf,.pdf"><b>⬆️ Elegir archivo PDF</b><small>La portada se crea sola</small></label>' +
+    '<label data-solo="enlace" hidden>Enlace<input name="enlace" type="url" placeholder="https://…"></label>' +
+    '<label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Plan de emergencia"></label>' +
+    '<label>Centros</label><div class="chips" data-varios="centros">' + chips([['todos', 'Todos']].concat(Object.entries(CORTOS)), 'todos') + '</div>' +
+    '<label>Apartado<select name="apartado"><option value="">Elige apartado</option>' + Object.entries(APARTADOS).map(([v, n]) => '<option value="' + v + '">' + n + '</option>').join('') + '</select></label>' +
+    '<p class="error" role="alert"></p><button class="btn">Publicar</button></form>' +
+    '<div class="c pub"><div class="t">Publicados por ti</div><div data-lista="docs"><p class="nada">Cargando…</p></div></div></div>' +
     '<p class="aviso" aria-live="polite"></p></div>';
   document.body.appendChild(panel);
 
@@ -208,7 +247,7 @@
     });
   }
 
-  let hoja = '', fallo = '', reloj = 0;
+  let reloj = 0;
   function decir(texto) {
     q('.aviso').textContent = texto;
     clearTimeout(reloj);
@@ -288,10 +327,194 @@
     mandar.disabled = false; mandar.textContent = 'Enviar aviso';
   };
 
-  const TEXTOS = { inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos Umivale', 'Publicar en el Aula'], aviso: ['Enviar aviso', 'Notificaciones al móvil'] };
+  // Chips: en unos se elige uno y en otros varios ("Todos" quita los demás)
+  panel.querySelectorAll('[data-uno],[data-varios]').forEach(grupo => grupo.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    if (grupo.dataset.uno) return marcar(grupo, [b.dataset.v]);
+    let v = marcados(grupo);
+    v = v.includes(b.dataset.v) ? v.filter(x => x !== b.dataset.v) : b.dataset.v === 'todos' ? ['todos'] : v.filter(x => x !== 'todos').concat(b.dataset.v);
+    marcar(grupo, v);
+  }));
+  const marcados = grupo => [...grupo.querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.v);
+  const marcar = (grupo, v) => grupo.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', v.includes(b.dataset.v)));
+  const fallo = x => x.message === 'Petición no válida' ? 'Falta actualizar el script de usuarios.' : x.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : x.message;
+
+  // Usuarios
+  const fu = q('[data-form="usuario"]'), guardar = fu.querySelector('.btn'), cancelar = fu.querySelector('.cancelar'), buscar = q('[data-buscar]');
+  const gTipo = fu.querySelector('[data-uno="tipo"]'), gCentros = fu.querySelector('[data-varios="centros"]'), gAvisos = fu.querySelector('[data-uno="avisos"]');
+  let usuarios = [], yo = '', editando = '';
+  function formUsuario(u) {
+    editando = u ? u.email : '';
+    fu.reset();
+    fu.elements.email.value = editando;
+    fu.elements.email.readOnly = !!u;
+    fu.elements.clave.placeholder = u ? 'En blanco: se queda la que tiene' : 'De 8 a 15 caracteres';
+    marcar(gTipo, [u ? u.tipo : 'Trabajador']);
+    marcar(gCentros, u ? (u.todosCentros ? ['todos'] : u.centros) : []);
+    marcar(gAvisos, [u && u.todosAvisos ? 'todos' : 'centro']);
+    guardar.textContent = u ? 'Guardar cambios' : 'Guardar usuario';
+    cancelar.hidden = !u;
+    fu.querySelector('.error').textContent = '';
+  }
+  function pintarUsuarios() {
+    const t = buscar.value.trim().toLowerCase(), ver = usuarios.filter(u => u.email.includes(t));
+    q('[data-total]').textContent = 'Usuarios (' + usuarios.length + ')';
+    const caja = q('[data-lista="usuarios"]');
+    if (!ver.length) return nada('usuarios', usuarios.length ? 'Ningún correo coincide.' : 'Todavía no hay usuarios.');
+    caja.textContent = '';
+    ver.forEach(u => {
+      const linea = document.createElement('div');
+      linea.className = 'r';
+      linea.innerHTML = '<div><p title="' + esc(u.email) + '"><strong>' + esc(u.email) + '</strong></p><small>' + esc(u.tipo + ' · ' + (u.todosCentros ? 'Todos los centros' : u.centros.map(c => CORTOS[c]).join(', ') || 'Sin centro')) +
+        '</small></div><button type="button" class="editar">✎ Editar</button>' + (u.email === yo ? '' : '<button type="button" class="quitar" aria-label="Borrar usuario">✕</button>');
+      linea.querySelector('.editar').onclick = () => { formUsuario(u); fu.scrollIntoView({ block: 'start' }); };
+      const quitar = linea.querySelector('.quitar');
+      if (quitar) quitar.onclick = async () => {
+        if (!confirm('¿Borrar a ' + u.email + '? Ya no podrá entrar.')) return;
+        quitar.disabled = true;
+        try {
+          usuarios = (await enviar(USUARIOS, { accion: 'usuarioBorrar', token: token(), email: u.email })).usuarios;
+          if (editando === u.email) formUsuario();
+          pintarUsuarios();
+        } catch (x) { decir(fallo(x)); quitar.disabled = false; }
+      };
+      caja.appendChild(linea);
+    });
+  }
+  const cargarUsuarios = () => enviar(USUARIOS, { accion: 'usuarios', token: token() }).then(r => { usuarios = r.usuarios; yo = r.yo; pintarUsuarios(); })
+    .catch(x => nada('usuarios', esc(fallo(x))));
+  buscar.oninput = pintarUsuarios;
+  cancelar.onclick = () => formUsuario();
+  fu.onsubmit = async e => {
+    e.preventDefault();
+    if (guardar.disabled) return;
+    const error = fu.querySelector('.error'), centros = marcados(gCentros), tipo = marcados(gTipo)[0];
+    const datos = { accion: 'usuarioGuardar', token: token(), nuevo: !editando, email: fu.elements.email.value.trim(), clave: fu.elements.clave.value,
+      tipo, todosCentros: centros.includes('todos'), centros: centros.filter(c => c !== 'todos'), todosAvisos: marcados(gAvisos)[0] === 'todos' };
+    error.textContent = '';
+    if (!datos.email) return void (error.textContent = 'Escribe el correo.');
+    if ((datos.nuevo || datos.clave) && (datos.clave.length < 8 || datos.clave.length > 15)) return void (error.textContent = 'La contraseña debe tener de 8 a 15 caracteres.');
+    if (tipo !== 'Prevención' && !centros.length) return void (error.textContent = 'Marca al menos un centro.');
+    const texto = guardar.textContent;
+    guardar.disabled = true; guardar.textContent = 'Guardando…';
+    try {
+      usuarios = (await enviar(USUARIOS, datos)).usuarios;
+      formUsuario();
+      pintarUsuarios();
+      decir('✅ Usuario guardado');
+    } catch (x) { error.textContent = fallo(x); guardar.textContent = texto; }
+    guardar.disabled = false;
+  };
+
+  // Biblioteca: PDF (con portada de su primera página) o enlace
+  const fd = q('[data-form="doc"]'), publicarDoc = fd.querySelector('.btn'), zona = fd.querySelector('.zona b'), gDoc = fd.querySelector('[data-varios="centros"]');
+  let modo = 'pdf';
+  fd.querySelector('.modos').onclick = e => {
+    const b = e.target.closest('[data-modo]');
+    if (!b) return;
+    modo = b.dataset.modo;
+    fd.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    fd.querySelectorAll('[data-solo]').forEach(x => { x.hidden = x.dataset.solo !== modo; });
+    fd.querySelector('.error').textContent = '';
+  };
+  fd.elements.pdf.onchange = () => {
+    const a = fd.elements.pdf.files[0];
+    zona.textContent = a ? '📄 ' + a.name : '⬆️ Elegir archivo PDF';
+    if (a && !fd.elements.titulo.value) fd.elements.titulo.value = a.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').slice(0, 80);
+  };
+  let lector;
+  const pdfjs = () => lector || (lector = new Promise((si, no) => {
+    const g = document.createElement('script');
+    g.src = PDFJS + 'pdf.min.js';
+    g.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; si(window.pdfjsLib); };
+    g.onerror = () => { lector = null; g.remove(); no(new Error('No se ha podido preparar el lector de PDF. Revisa la conexión.')); };
+    document.head.appendChild(g);
+  }));
+  async function portadaPdf(archivo) {
+    const lib = await pdfjs();
+    const doc = await lib.getDocument({ data: await archivo.arrayBuffer() }).promise.catch(() => { throw new Error('No se puede leer ese PDF. ¿Tiene contraseña o está dañado?'); });
+    const hoja = await doc.getPage(1), medida = hoja.getViewport({ scale: 1 }), vista = hoja.getViewport({ scale: 200 / medida.width });
+    const lienzo = document.createElement('canvas');
+    lienzo.width = vista.width; lienzo.height = Math.min(vista.height, 400);
+    await hoja.render({ canvasContext: lienzo.getContext('2d'), viewport: vista }).promise;
+    return { portada: comprimir(lienzo), paginas: doc.numPages };
+  }
+  // La portada se guarda en una celda de la hoja: no puede pasar de 45.000 letras
+  function comprimir(lienzo) {
+    for (let q = 0.75; q > 0.1; q -= 0.15) { const d = lienzo.toDataURL('image/jpeg', q); if (d.length < 45000) return d; }
+    return '';
+  }
+  function portadaEnlace(titulo) {
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = 200; c.height = 270;
+    x.fillStyle = '#0c2d57'; x.fillRect(0, 0, 200, 270);
+    x.fillStyle = '#b8202a'; x.fillRect(0, 196, 200, 6);
+    x.fillStyle = '#fff'; x.textAlign = 'center';
+    x.font = '48px system-ui'; x.fillText('🔗', 100, 80);
+    x.font = 'bold 20px system-ui';
+    let linea = '', y = 128;
+    titulo.split(' ').forEach(p => { if (x.measureText(linea + p).width > 170 && linea) { if (y < 180) x.fillText(linea.trim(), 100, y); linea = ''; y += 24; } linea += p + ' '; });
+    if (y < 190) x.fillText(linea.trim(), 100, y);
+    return comprimir(c);
+  }
+  const enBase64 = archivo => new Promise((si, no) => { const r = new FileReader(); r.onload = () => si(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => no(new Error('No se ha podido leer el archivo.')); r.readAsDataURL(archivo); });
+  function pintarDocs(lista) {
+    const caja = q('[data-lista="docs"]');
+    if (!lista.length) return nada('docs', 'Todavía no has publicado ninguno.');
+    caja.textContent = '';
+    lista.slice().reverse().forEach(d => {
+      const linea = document.createElement('div');
+      linea.className = 'r';
+      linea.innerHTML = '<img class="doc" alt="" src="' + esc(d.imagen) + '"><div><p><strong>' + esc(d.titulo) + '</strong></p><small>' +
+        esc((d.centros ? d.centros.map(c => CORTOS[c]).join(', ') : 'Todos') + ' · ' + (APARTADOS[d.apartado] || '')) + '</small></div><button type="button">✕ Quitar</button>';
+      const boton = linea.querySelector('button');
+      boton.onclick = async () => {
+        if (!confirm('¿Quitar "' + d.titulo + '" de la Biblioteca?')) return;
+        boton.disabled = true; boton.textContent = 'Quitando…';
+        try { pintarDocs((await enviar(USUARIOS, { accion: 'docBorrar', token: token(), id: d.id })).docs); }
+        catch (x) { decir(fallo(x)); boton.disabled = false; boton.textContent = '✕ Quitar'; }
+      };
+      caja.appendChild(linea);
+    });
+  }
+  const cargarDocs = () => enviar(USUARIOS, { accion: 'docs' }).then(r => pintarDocs(r.docs)).catch(x => nada('docs', esc(fallo(x))));
+  fd.onsubmit = async e => {
+    e.preventDefault();
+    if (publicarDoc.disabled) return;
+    const error = fd.querySelector('.error'), centros = marcados(gDoc), archivo = fd.elements.pdf.files[0];
+    const datos = { accion: 'docNuevo', token: token(), titulo: fd.elements.titulo.value.trim(), apartado: fd.elements.apartado.value,
+      todos: centros.includes('todos'), centros: centros.filter(c => c !== 'todos') };
+    const enlace = fd.elements.enlace.value.trim();
+    error.textContent = '';
+    if (modo === 'pdf' && !archivo) return void (error.textContent = 'Elige el archivo PDF.');
+    if (modo === 'pdf' && archivo.size > 20 * 1024 * 1024) return void (error.textContent = 'El PDF pesa más de 20 MB. Comprímelo y vuelve a probar.');
+    if (modo === 'enlace' && !/^https:\/\/\S+$/.test(enlace)) return void (error.textContent = 'Pega un enlace que empiece por https://');
+    if (!datos.titulo) return void (error.textContent = 'Escribe un título.');
+    if (!centros.length) return void (error.textContent = 'Marca al menos un centro.');
+    if (!datos.apartado) return void (error.textContent = 'Elige el apartado.');
+    publicarDoc.disabled = true; publicarDoc.textContent = 'Publicando… no cierres';
+    try {
+      if (modo === 'pdf') Object.assign(datos, await portadaPdf(archivo), { pdf: await enBase64(archivo) });
+      else Object.assign(datos, { enlace, portada: portadaEnlace(datos.titulo) });
+      pintarDocs((await enviar(USUARIOS, datos)).docs);
+      fd.reset();
+      zona.textContent = '⬆️ Elegir archivo PDF';
+      marcar(gDoc, ['todos']);
+      decir('✅ Publicado en la Biblioteca');
+    } catch (x) { error.textContent = fallo(x); }
+    publicarDoc.disabled = false; publicarDoc.textContent = 'Publicar';
+  };
+
+  const TEXTOS = { inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos Umivale', 'Publicar en el Aula'], aviso: ['Enviar aviso', 'Notificaciones al móvil'], usuarios: ['Usuarios', 'Dar y quitar accesos'], biblio: ['Biblioteca', 'Publicar documentos'] };
+  const ICONOS = { videos: '🎬', aviso: '📣', usuarios: '👥', biblio: '📚' };
   function ver(cual) {
     panel.querySelectorAll('[data-vista]').forEach(v => { v.hidden = v.dataset.vista !== cual; });
     q('.atras').hidden = cual === 'inicio';
+    if (ICONOS[cual]) { q('.v').dataset.tema = cual; q('.h').dataset.icono = ICONOS[cual]; }
+    else delete q('.v').dataset.tema;
+    if (cual === 'usuarios') cargarUsuarios();
+    if (cual === 'biblio') cargarDocs();
     q('.tit b').textContent = TEXTOS[cual][0];
     q('.tit small').textContent = TEXTOS[cual][1];
     panel.querySelectorAll('.error').forEach(x => { x.textContent = ''; });
@@ -302,10 +525,6 @@
     cargarAverias().catch(() => { numero('pend', '–'); numero('urg', '–'); nada('averias', 'No se han podido cargar.'); }).then(pintar);
     cargarAvisos().catch(() => { numero('mes', '–'); nada('avisos', 'No se han podido cargar.'); nada('enviados', 'No se han podido cargar.'); }).then(pintar);
     cargarVideos();
-    // El enlace de la hoja solo se lo da el script a Prevención; no está escrito en la página
-    if (!hoja) enviar(USUARIOS, { accion: 'enlaceHoja', token: token() }).then(r => { hoja = r.url; fallo = ''; }).catch(x => {
-      fallo = x.message === 'Petición no válida' ? 'Falta actualizar el script de usuarios.' : 'No se ha podido abrir la hoja. Inténtalo otra vez.';
-    });
   }
 
   function abrir() {
@@ -333,11 +552,6 @@
     const va = b.dataset.va;
     if (TEXTOS[va]) ver(va);
     else if (va[0] === '!') decir(va.slice(1));
-    else if (hoja) {
-      const w = window.open(hoja, '_blank');
-      if (w) w.opener = null; else location.href = hoja;
-    }
-    else decir(fallo || 'Un momento, se está preparando…');
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) cerrar(); });
   addEventListener('resize', () => { if (!panel.hidden && !q('[data-vista="inicio"]').hidden) pintar(); });

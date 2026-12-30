@@ -421,7 +421,19 @@
           imagen: f.mini, enlace: f.pdf, paginas: f.paginas
         });
       });
-    }).catch(() => {}).finally(() => { cargado = true; pintar(); portada(); });
+    }).catch(() => {}).finally(() => { cargado = true; pintar(); portada(); publicados(); });
+    // Documentos que publica Prevención desde su panel
+    const SCRIPT_DOCS = 'https://script.google.com/macros/s/AKfycbxLVUIGWLwPJCFMaX8_Xl2skQ96dOtmPVRnGH74DkjUtr-s0Omq1kGG3HH3Z8McSuim/exec';
+    const escapar = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    function publicados() {
+      fetch(SCRIPT_DOCS, { method: 'POST', body: JSON.stringify({ accion: 'docs' }) }).then(r => r.json()).then(r => {
+        if (!r.ok || !r.docs.length) return;
+        // El último que se sube, el primero
+        r.docs.reverse().forEach(d => DOCUMENTOS.push({ apartado: d.apartado, centros: d.centros || undefined, titulo: escapar(d.titulo),
+          texto: d.paginas ? 'PDF · ' + d.paginas + (d.paginas === 1 ? ' página' : ' páginas') : 'Enlace', imagen: escapar(d.imagen), enlace: escapar(d.enlace), nuevo: true }));
+        pintar(); portada();
+      }).catch(() => {});
+    }
 
     const el = id => document.getElementById(id);
     el('centros').innerHTML = Object.entries(CENTROS).map(([id, [icono, , corto, lugar, color, fondo]]) =>
@@ -446,6 +458,7 @@
     ];
     const dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
     el('consejo').textContent = CONSEJOS[dia % CONSEJOS.length];
+    const FUERA = /^https:|\.pdf$/;   // se abren en otra pestaña
     let ultimo = '';
     try { ultimo = localStorage.getItem('frimancha_biblioteca_centro') || ''; } catch (e) {}
     // El documento se abre en el último centro consultado, si vale para él
@@ -453,7 +466,7 @@
       let centro = !d.centros || d.centros.includes(ultimo) ? ultimo : d.centros[0];
       if (!CENTROS[centro]) centro = d.centros ? d.centros[0] : 'montesano';
       const enlace = d.paginas && !d.enlace ? '#' + centro + '/' + d.apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace;
-      return 'href="' + enlace + '"' + (enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '');
+      return 'href="' + enlace + '"' + (FUERA.test(enlace) ? ' target="_blank" rel="noopener"' : '');
     }
     function portada() {
       // Cada día salen unas fichas distintas
@@ -521,13 +534,14 @@
           '<p class="texto">Toca una página para ampliarla.</p>';
         return;
       }
-      const docs = DOCUMENTOS.filter(d => d.apartado === apartado && (!d.centros || d.centros.includes(centro)));
+      // Lo publicado desde el panel sale arriba
+      const docs = DOCUMENTOS.filter(d => d.apartado === apartado && (!d.centros || d.centros.includes(centro))).sort((x, y) => !!y.nuevo - !!x.nuevo);
       pagina.innerHTML = '<a class="volver" href="#' + centro + '">‹ ' + c[1] + '</a><h2>' + a[1] + '</h2>' +
         '<p class="texto"><i>“' + a[3] + '”</i></p>' +
         '<div id="lista"></div>';
       el('lista').innerHTML = docs.length ? docs.map(d =>
           '<a class="doc" href="' + (d.paginas && !d.enlace ? '#' + centro + '/' + apartado + '/' + DOCUMENTOS.indexOf(d) : d.enlace) + '"' +
-          (d.enlace && d.enlace.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '') + '>' +
+          (d.enlace && FUERA.test(d.enlace) ? ' target="_blank" rel="noopener"' : '') + '>' +
           (d.imagen ? '<img src="' + d.imagen + '" alt="" loading="lazy">' : '<span class="sin">📄</span>') +
           '<div><b>' + d.titulo + '</b><small>' + (d.texto || '') + '</small></div></a>').join('')
           : '<p class="texto">' + (cargado ? 'Estamos preparando estos documentos.' : 'Cargando…') + '</p>';
