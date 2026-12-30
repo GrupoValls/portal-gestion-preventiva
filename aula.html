@@ -231,6 +231,23 @@
 
   // Primero la última lista vista, y luego la de la hoja
   try { const antes = JSON.parse(localStorage.getItem('aula_videos')); if (antes && antes.length) { pintar(antes); $('estado').textContent = ''; } } catch (e) {}
+  // Formaciones creadas desde el panel: la última, la primera
+  const CORTOS = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
+  pedir({ accion: 'formaciones' }).then(r => {
+    r.formaciones.forEach(f => {
+      const tarjeta = document.createElement('a');
+      tarjeta.className = 'vid';
+      tarjeta.href = 'formacion.html?f=' + encodeURIComponent(f.id);
+      tarjeta.innerHTML = '<div class="min"><img alt="" loading="lazy"><s class="mio"></s></div><b></b><small></small>';
+      const img = tarjeta.querySelector('img');
+      if (f.portada) img.src = f.portada; else img.remove();
+      tarjeta.querySelector('b').textContent = f.titulo;
+      tarjeta.querySelector('small').textContent = 'Vídeo y test' + (f.centros ? ' · ' + f.centros.map(c => CORTOS[c]).join(', ') : '');
+      $('formaciones').prepend(tarjeta);
+    });
+    filtrar();
+  }).catch(() => {});
+
   pedir({ accion: 'videos' }).then(r => mostrar(r.videos)).catch(x => {
     if (!$('videos').children.length) $('estado').textContent = 'No se han podido cargar los vídeos.';
   });

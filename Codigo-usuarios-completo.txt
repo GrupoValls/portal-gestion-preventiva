@@ -1,0 +1,373 @@
+// Usuarios del Portal de Gestión Preventiva
+const CENTROS = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
+const GUARDADA = '✔ Guardada';   // lo que se ve en la celda cuando ya está cifrada
+const TIPOS = ['Trabajador', 'Mantenimiento', 'Prevención'];
+const CABECERA = ['Correo', 'Contraseña nueva', 'Tipo', 'Centro', 'Todos los centros', 'Todos los avisos', 'Clave cifrada', 'Sal', 'Alta'];
+
+// Ejecutar UNA vez para crear las pestañas
+function preparar() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const h = libro.getSheetByName('Usuarios') || libro.insertSheet('Usuarios');
+  h.getRange(1, 1, 1, CABECERA.length).setValues([CABECERA]).setFontWeight('bold').setBackground('#0c2d57').setFontColor('#ffffff');
+  h.setFrozenRows(1);
+  h.getRange('A2:B1000').setNumberFormat('@');
+  const lista = v => SpreadsheetApp.newDataValidation().requireValueInList(v, true).build();
+  h.getRange('C2:C1000').setDataValidation(lista(TIPOS));
+  h.getRange('D2:D1000').setDataValidation(lista(Object.values(CENTROS)));
+  h.getRange('E2:F1000').setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
+  h.setColumnWidth(1, 280);
+  h.setColumnWidths(2, 5, 140);
+  h.hideColumns(7, 2);
+  const s = libro.getSheetByName('Sesiones') || libro.insertSheet('Sesiones');
+  s.getRange(1, 1, 1, 3).setValues([['Sesión', 'Correo', 'Fecha']]);
+  s.hideSheet();
+}
+
+// Si escribes una contraseña en la hoja, se cifra y se borra
+function onEdit() { cifrarPendientes(); }
+
+function cifrarPendientes() {
+  const h = hoja('Usuarios');
+  h.getDataRange().getValues().forEach((f, i) => {
+    const clave = String(f[1]);
+    if (i === 0 || !f[0]) return;
+    const celda = h.getRange(i + 1, 2);
+    if (!clave && f[6]) celda.setValue(GUARDADA);
+    if (!clave || clave === GUARDADA) return;
+    if (!claveValida(clave)) { celda.setNote('La contraseña debe tener de 8 a 15 caracteres'); return; }
+    guardarClave(h, i + 1, clave);
+    celda.setValue(GUARDADA).clearNote();
+    // Una contraseña puesta en la hoja cierra lo que hubiera abierto con ese correo
+    borrarSesiones(s => s[1] === limpio(f[0]));
+    h.getRange(i + 1, 1).setValue(limpio(f[0]));
+    if (!f[2]) h.getRange(i + 1, 3).setValue('Trabajador');
+    if (!f[8]) h.getRange(i + 1, 9).setValue(new Date());
+  });
+}
+
+function doPost(e) {
+  let r;
+  try {
+    const d = JSON.parse(e.postData.contents);
+    const acciones = { registrar, entrar, sesion, salir, recuperar, nueva, cambiar, videos, videoNuevo, videoBorrar, usuarios, usuarioGuardar, usuarioBorrar, docs, docNuevo, docBorrar, formaciones, formacion, formacionNueva, formacionBorrar };
+    if (!Object.prototype.hasOwnProperty.call(acciones, d.accion)) throw new Error('Petición no válida');
+    const candado = LockService.getScriptLock();
+    candado.waitLock(20000);
+    try {
+      cifrarPendientes();
+      r = acciones[d.accion](d);
+      SpreadsheetApp.flush();
+    } finally { candado.releaseLock(); }
+    r.ok = true;
+  } catch (error) {
+    r = { ok: false, error: error.message };
+  }
+  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------- Acciones ----------
+function registrar(d) {
+  const correo = comprobarCorreo(d.email);
+  if (buscar(correo)) return { registrado: true };
+  comprobarClave(d.clave);
+  if (!Object.prototype.hasOwnProperty.call(CENTROS, d.centro)) throw new Error('Elige tu centro');
+  const h = hoja('Usuarios');
+  const n = h.getLastRow() + 1;
+  h.getRange(n, 1, 1, 6).setNumberFormats([['@', '@', '@', '@', 'General', 'General']])
+    .setValues([[correo, GUARDADA, 'Trabajador', CENTROS[d.centro], false, false]]);
+  guardarClave(h, n, d.clave);
+  h.getRange(n, 9).setValue(new Date());
+  return abrirSesion(correo);
+}
+
+function entrar(d) {
+  const correo = comprobarCorreo(d.email);
+  const cache = CacheService.getScriptCache(), k = 'fallos:' + correo;
+  const fallos = Number(cache.get(k) || 0);
+  if (fallos >= 8) throw new Error('Demasiados intentos. Espera 15 minutos.');
+  const u = buscar(correo);
+  if (!u || !u.cifrada || cifrar(String(d.clave), u.sal) !== u.cifrada) {
+    cache.put(k, String(fallos + 1), 900);
+    throw new Error('Correo o contraseña incorrectos');
+  }
+  cache.remove(k);
+  return abrirSesion(correo);
+}
+
+function sesion(d) {
+  const u = buscar(correoDeSesion(d.token));
+  if (!u) throw new Error('Sesión no válida');
+  return { usuario: datos(u) };
+}
+
+function salir(d) {
+  borrarSesiones(f => f[0] === huella(String(d.token)));
+  return {};
+}
+
+function recuperar(d) {
+  const correo = comprobarCorreo(d.email);
+  const cache = CacheService.getScriptCache();
+  if (cache.get('enviado:' + correo)) throw new Error('Ya te hemos enviado un código. Espera 2 minutos para pedir otro.');
+  if (!buscar(correo)) throw new Error('Ese correo no está registrado');
+  const codigo = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 10), 16) % 1000000).padStart(6, '0');
+  cache.put('codigo:' + correo, JSON.stringify({ codigo: codigo, intentos: 0 }), 900);
+  cache.put('enviado:' + correo, '1', 120);
+  MailApp.sendEmail({
+    to: correo,
+    subject: 'Tu código para cambiar la contraseña',
+    body: 'Tu código es: ' + codigo + '\n\nVale durante 15 minutos. Si no lo has pedido, no hagas nada.\n\nPortal de Gestión Preventiva · Frimancha Canarias',
+    name: 'Portal de Gestión Preventiva'
+  });
+  return {};
+}
+
+function nueva(d) {
+  const correo = comprobarCorreo(d.email);
+  comprobarClave(d.clave);
+  const cache = CacheService.getScriptCache(), k = 'codigo:' + correo;
+  const guardado = JSON.parse(cache.get(k) || 'null');
+  if (!guardado) throw new Error('El código ha caducado. Pide otro.');
+  if (String(d.codigo).trim() !== guardado.codigo) {
+    guardado.intentos++;
+    if (guardado.intentos >= 5) cache.remove(k); else cache.put(k, JSON.stringify(guardado), 900);
+    throw new Error('Código incorrecto');
+  }
+  const u = buscar(correo);
+  if (!u) throw new Error('Ese correo no está registrado');
+  guardarClave(hoja('Usuarios'), u.fila, d.clave);
+  cache.remove(k);
+  cache.remove('fallos:' + correo);
+  borrarSesiones(f => f[1] === correo);
+  return abrirSesion(correo);
+}
+
+function cambiar(d) {
+  const u = buscar(correoDeSesion(d.token));
+  if (!u || cifrar(String(d.actual), u.sal) !== u.cifrada) throw new Error('La contraseña actual no es correcta');
+  comprobarClave(d.clave);
+  guardarClave(hoja('Usuarios'), u.fila, d.clave);
+  return {};
+}
+
+// ---------- Vídeos del Aula (pestaña "Videos") ----------
+function hojaVideos() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  let h = libro.getSheetByName('Videos');
+  if (!h) {
+    h = libro.insertSheet('Videos');
+    h.getRange(1, 1, 1, 3).setValues([['Vídeo', 'Título', 'Fecha']]).setFontWeight('bold').setBackground('#0c2d57').setFontColor('#ffffff');
+  }
+  return h;
+}
+function videos() {
+  const filas = hojaVideos().getDataRange().getValues().slice(1);
+  return { videos: filas.map(f => ({ id: idYouTube(f[0]), titulo: String(f[1]) })).filter(v => v.id) };
+}
+// Vale el enlace entero o solo el identificador
+function idYouTube(texto) {
+  const t = String(texto || '').trim();
+  const m = t.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || t.match(/^([\w-]{11})$/);
+  return m ? m[1] : '';
+}
+function soloPrevencion(token) {
+  const u = buscar(correoDeSesion(token));
+  if (!u || u.tipo !== 'Prevención') throw new Error('Solo Prevención puede hacer esto');
+}
+function videoNuevo(d) {
+  soloPrevencion(d.token);
+  const id = idYouTube(d.enlace);
+  // Sin signos al principio, para que la hoja no lo tome como fórmula
+  const titulo = String(d.titulo || '').trim().replace(/^[=+\-@\s]+/, '').slice(0, 80);
+  if (!id) throw new Error('Pega un enlace de YouTube');
+  if (!titulo) throw new Error('Escribe un título');
+  if (videos().videos.some(v => v.id === id)) throw new Error('Ese vídeo ya está');
+  hojaVideos().appendRow(['https://youtu.be/' + id, titulo, new Date()]);
+  return videos();
+}
+function videoBorrar(d) {
+  soloPrevencion(d.token);
+  const h = hojaVideos(), filas = h.getDataRange().getValues();
+  for (let i = filas.length - 1; i > 0; i--) if (idYouTube(filas[i][0]) === d.id) h.deleteRow(i + 1);
+  return videos();
+}
+
+// ---------- Usuarios (panel de Prevención) ----------
+function usuarios(d) {
+  soloPrevencion(d.token);
+  const lista = hoja('Usuarios').getDataRange().getValues().slice(1).filter(f => f[0]).map(f => {
+    const u = datos({ correo: limpio(f[0]), tipo: f[2] || 'Trabajador', centro: f[3], todosCentros: f[4] === true, todosAvisos: f[5] === true });
+    return { email: u.email, tipo: u.tipo, centros: u.centros, todosCentros: u.todosCentros, todosAvisos: u.todosAvisos };
+  });
+  return { yo: correoDeSesion(d.token), usuarios: lista.sort((a, b) => a.email.localeCompare(b.email)) };
+}
+
+function usuarioGuardar(d) {
+  soloPrevencion(d.token);
+  const yo = correoDeSesion(d.token), correo = comprobarCorreo(d.email), u = buscar(correo);
+  if (d.nuevo && u) throw new Error('Ese correo ya existe. Búscalo en la lista y pulsa Editar.');
+  if (!d.nuevo && !u) throw new Error('Ese usuario ya no existe');
+  if (TIPOS.indexOf(d.tipo) < 0) throw new Error('Elige el tipo');
+  if (correo === yo && d.tipo !== 'Prevención') throw new Error('No puedes quitarte a ti mismo Prevención');
+  const clave = String(d.clave || '');
+  if (d.nuevo || clave) comprobarClave(clave);
+  const centros = (d.centros || []).filter(k => Object.prototype.hasOwnProperty.call(CENTROS, k)).map(k => CENTROS[k]);
+  if (!centros.length && !d.todosCentros && d.tipo !== 'Prevención') throw new Error('Marca al menos un centro');
+  const h = hoja('Usuarios'), n = u ? u.fila : h.getLastRow() + 1;
+  if (!u) h.getRange(n, 1, 1, 2).setNumberFormat('@').setValues([[correo, GUARDADA]]);
+  // La casilla Centro admite varios, así que se le quita la lista desplegable
+  h.getRange(n, 4).clearDataValidations();
+  h.getRange(n, 3, 1, 4).setValues([[d.tipo, centros.join(', '), d.todosCentros === true, d.todosAvisos === true]]);
+  if (!u) h.getRange(n, 9).setValue(new Date());
+  if (clave) {
+    guardarClave(h, n, clave);
+    h.getRange(n, 2).setValue(GUARDADA);
+    if (correo !== yo) borrarSesiones(s => s[1] === correo);
+  }
+  return usuarios(d);
+}
+
+function usuarioBorrar(d) {
+  soloPrevencion(d.token);
+  const correo = comprobarCorreo(d.email);
+  if (correo === correoDeSesion(d.token)) throw new Error('No puedes borrar tu propio usuario');
+  const u = buscar(correo);
+  if (u) hoja('Usuarios').deleteRow(u.fila);
+  borrarSesiones(s => s[1] === correo);
+  return usuarios(d);
+}
+
+// ---------- Documentos de la Biblioteca (pestaña "Documentos") ----------
+const APARTADOS = ['emergencias', 'puesto', 'quimicos', 'equipos', 'normas', 'estudios'];
+const CARPETA = 'Biblioteca del Portal';
+
+// Ejecutar UNA vez desde el editor: pide permiso para Drive y comprueba que se puede compartir
+function autorizar() {
+  hojaDocs();
+  const prueba = carpeta().createFile('prueba.txt', 'prueba');
+  try {
+    compartir(prueba);
+    Logger.log('✔ Todo correcto: ya se pueden publicar documentos');
+  } finally { prueba.setTrashed(true); }
+}
+function carpeta() {
+  const ya = DriveApp.getFoldersByName(CARPETA);
+  return ya.hasNext() ? ya.next() : DriveApp.createFolder(CARPETA);
+}
+function compartir(archivo) {
+  try { archivo.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); }
+  catch (e) { throw new Error('Tu Drive no permite compartir con enlace. Pídeselo a informática o usa "Pegar enlace".'); }
+}
+function hojaDocs() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  let h = libro.getSheetByName('Documentos');
+  if (!h) {
+    h = libro.insertSheet('Documentos');
+    h.getRange(1, 1, 1, 9).setValues([['Id', 'Título', 'Centros', 'Apartado', 'Enlace', 'Archivo de Drive', 'Portada', 'Páginas', 'Fecha']]).setFontWeight('bold').setBackground('#0c2d57').setFontColor('#ffffff');
+  }
+  return h;
+}
+function docs() {
+  return { docs: hojaDocs().getDataRange().getValues().slice(1).filter(f => f[0] && f[4]).map(f => {
+    const centros = Object.keys(CENTROS).filter(k => String(f[2]).split(', ').indexOf(CENTROS[k]) >= 0);
+    return { id: String(f[0]), titulo: String(f[1]), centros: f[2] === 'Todos' ? null : centros, apartado: f[3], enlace: f[4], imagen: f[6], paginas: Number(f[7]) || 0 };
+  }) };
+}
+function docNuevo(d) {
+  soloPrevencion(d.token);
+  const titulo = String(d.titulo || '').trim().replace(/^[=+\-@\s]+/, '').slice(0, 80);
+  if (!titulo) throw new Error('Escribe un título');
+  if (APARTADOS.indexOf(d.apartado) < 0) throw new Error('Elige el apartado');
+  const centros = d.todos ? 'Todos' : (d.centros || []).filter(k => Object.prototype.hasOwnProperty.call(CENTROS, k)).map(k => CENTROS[k]).join(', ');
+  if (!centros) throw new Error('Marca al menos un centro');
+  const portada = String(d.portada || '');
+  if (portada && (portada.indexOf('data:image/jpeg;base64,') !== 0 || portada.length > 49000)) throw new Error('Portada no válida');
+  let enlace = String(d.enlace || '').trim(), idArchivo = '';
+  if (d.pdf) {
+    const bytes = Utilities.base64Decode(d.pdf);
+    const archivo = carpeta().createFile(Utilities.newBlob(bytes, 'application/pdf', titulo + '.pdf'));
+    try { compartir(archivo); } catch (e) { archivo.setTrashed(true); throw e; }
+    idArchivo = archivo.getId();
+    enlace = 'https://drive.google.com/file/d/' + idArchivo + '/view';
+  } else if (!/^https:\/\/[^\s"'<>]+$/.test(enlace)) throw new Error('Pega un enlace que empiece por https://');
+  hojaDocs().appendRow([Utilities.getUuid(), titulo, centros, d.apartado, enlace, idArchivo, portada, Number(d.paginas) || '', new Date()]);
+  return docs();
+}
+function docBorrar(d) {
+  soloPrevencion(d.token);
+  const h = hojaDocs(), filas = h.getDataRange().getValues();
+  for (let i = filas.length - 1; i > 0; i--) {
+    if (String(filas[i][0]) !== d.id) continue;
+    if (filas[i][5]) try { DriveApp.getFileById(filas[i][5]).setTrashed(true); } catch (e) {}
+    h.deleteRow(i + 1);
+  }
+  return docs();
+}
+
+// ---------- Ayudas ----------
+function hoja(nombre) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(nombre); }
+function limpio(correo) { return String(correo || '').trim().toLowerCase(); }
+function claveValida(c) { return typeof c === 'string' && c.length >= 8 && c.length <= 15; }
+function comprobarClave(c) { if (!claveValida(c)) throw new Error('La contraseña debe tener de 8 a 15 caracteres'); }
+function comprobarCorreo(correo) {
+  const c = limpio(correo);
+  if (c.length > 100 || !/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(c)) throw new Error('Escribe un correo válido');
+  return c;
+}
+
+function buscar(correo) {
+  const filas = hoja('Usuarios').getDataRange().getValues();
+  for (let i = 1; i < filas.length; i++) {
+    const f = filas[i];
+    if (correo && limpio(f[0]) === correo) {
+      return { fila: i + 1, correo: correo, tipo: f[2] || 'Trabajador', centro: f[3], todosCentros: f[4] === true, todosAvisos: f[5] === true, cifrada: f[6], sal: f[7] };
+    }
+  }
+  return null;
+}
+
+// Lo que recibe la página (nunca la contraseña)
+function datos(u) {
+  // La celda Centro puede tener varios: "Montesano, El Ortigal"
+  const marcados = String(u.centro || '').split(',').map(t => t.trim());
+  const centros = Object.keys(CENTROS).filter(k => marcados.indexOf(CENTROS[k]) >= 0);
+  return { email: u.correo, tipo: u.tipo, centro: centros[0] || '', centros: centros,
+    todosCentros: u.todosCentros || u.tipo === 'Prevención', todosAvisos: u.todosAvisos, llaves: llaves(u, centros) };
+}
+
+// Llaves de uso interno según el tipo. Se guardan en las propiedades del proyecto y nadie las teclea
+function llaves(u, centros) {
+  const p = PropertiesService.getScriptProperties();
+  const v = k => String(p.getProperty(k) || '').trim();
+  if (u.tipo === 'Prevención') return { gm: v('CODIGO_MAESTRO'), prl: v('CODIGO_MAESTRO'), avisos: v('CODIGO_AVISOS') };
+  if (u.tipo !== 'Mantenimiento') return {};
+  return { gm: u.todosCentros ? v('CODIGO_MAESTRO') : centros.map(c => v('CODIGO_' + c.toUpperCase())).filter(Boolean).join(',') };
+}
+
+function base64(bytes) { return Utilities.base64Encode(bytes); }
+function huella(texto) { return base64(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, texto, Utilities.Charset.UTF_8)); }
+function cifrar(clave, sal) {
+  let x = clave;
+  for (let i = 0; i < 500; i++) x = base64(Utilities.computeHmacSha256Signature(x, sal, Utilities.Charset.UTF_8));
+  return x;
+}
+function guardarClave(h, fila, clave) {
+  const sal = Utilities.getUuid();
+  h.getRange(fila, 7, 1, 2).setValues([[cifrar(clave, sal), sal]]);
+}
+
+function abrirSesion(correo) {
+  const token = Utilities.getUuid() + Utilities.getUuid();
+  hoja('Sesiones').appendRow([huella(token), correo, new Date()]);
+  return { token: token, usuario: datos(buscar(correo)) };
+}
+function correoDeSesion(token) {
+  const h = huella(String(token));
+  const f = hoja('Sesiones').getDataRange().getValues().find((f, i) => i > 0 && f[0] === h);
+  if (!f) throw new Error('Sesión no válida');
+  return f[1];
+}
+function borrarSesiones(cual) {
+  const h = hoja('Sesiones'), filas = h.getDataRange().getValues();
+  for (let i = filas.length - 1; i > 0; i--) if (cual(filas[i])) h.deleteRow(i + 1);
+}

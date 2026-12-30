@@ -16,6 +16,8 @@
   // Mismas claves que usa la hoja de usuarios y la Biblioteca
   const CORTOS = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
   const APARTADOS = { emergencias: 'Accidentes y emergencias', puesto: 'Tu puesto de trabajo', quimicos: 'Productos químicos', equipos: 'Equipos y herramientas', normas: 'Normas y procedimientos', estudios: 'Evaluaciones y estudios' };
+  const ALMACEN = 'https://videos-portal.frimanchaprl.workers.dev';
+  const pestanas = cual => '<div class="modos">' + [['videos', '▶️ Umivale (YouTube)'], ['forma', '🎓 Formación Frimancha']].map(([v, n]) => '<button type="button" data-va="' + v + '" aria-pressed="' + (v === cual) + '">' + n + '</button>').join('') + '</div>';
   const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   const chips = (lista, marcado) => lista.map(([v, n]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (v === marcado) + '">' + n + '</button>').join('');
 
@@ -65,7 +67,6 @@
 #panel-prl .v[data-tema] .h{position:relative;overflow:hidden;border-bottom-color:var(--borde);background:linear-gradient(135deg,var(--medio),var(--claro));color:#0c2d57}
 #panel-prl .v[data-tema] .h small{color:#2b476d}
 #panel-prl .v[data-tema] .h .x{position:relative;z-index:1;background:rgba(12,45,87,.1);color:#0c2d57}
-#panel-prl .v[data-tema] .h::after{content:attr(data-icono);position:absolute;right:62px;top:-6px;font-size:66px;opacity:.28;transform:rotate(-12deg);pointer-events:none}
 #panel-prl .v[data-tema="aviso"]{--claro:#dcf0df;--medio:#a9d3b4;--borde:#5e9f74}
 #panel-prl .v[data-tema="usuarios"]{--claro:#fbdcd6;--medio:#f0a597;--borde:#cc6455}
 #panel-prl .v[data-tema="videos"]{--claro:#dcebfc;--medio:#a5c6ef;--borde:#4a7fc1}
@@ -81,6 +82,18 @@
 #panel-prl .busca{padding:6px 13px 4px}#panel-prl .busca input{height:40px;margin:0}
 #panel-prl .r button.editar{color:#15508f}
 #panel-prl .r img.doc{width:46px;height:62px;border:1px solid #e1e9f4;object-fit:cover;background:#fff}
+#panel-prl .caja{padding:4px 13px 12px}#panel-prl .caja .nota{margin-bottom:8px;font-size:12px;color:#667085}
+#panel-prl .preg{margin-bottom:10px;padding:10px;border:1px solid #cfdbec;border-radius:12px;background:#f6f9fd}
+#panel-prl .preg header{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900}
+#panel-prl .preg header button{padding:2px 6px;border:0;background:none;color:#b8202a;font-weight:800;cursor:pointer}
+#panel-prl .preg input[type="text"]{height:40px}
+#panel-prl .opc{display:flex;align-items:center;gap:8px;margin-top:5px}#panel-prl .opc input[type="text"]{margin:0}
+#panel-prl .opc input[type="radio"]{flex:none;width:22px;height:22px;margin:0;padding:0}
+#panel-prl .mas{display:block;width:100%;margin-bottom:10px;padding:10px;border:2px dashed #4a7fc1;border-radius:12px;background:none;color:#0c2d57;font:800 13.500px system-ui,Arial,sans-serif;cursor:pointer}
+#panel-prl .hecho{margin-top:10px;padding:11px;border-radius:12px;background:#dcebfc;font-size:13px;overflow-wrap:anywhere}
+#panel-prl .hecho button{display:block;margin-top:6px;border:0;background:none;color:#15508f;font-weight:900;cursor:pointer}
+#panel-prl .v[data-tema="videos"] .zona{border-color:#4a7fc1;background:#eef5fd}
+#panel-prl .v[data-tema="videos"] .zona:focus-within{outline-color:#4a7fc1}
 #panel-prl .cancelar{display:block;width:100%;margin-top:8px;border:0;background:none;color:#15508f;font:800 13px system-ui,Arial,sans-serif;cursor:pointer}
 #panel-prl [data-lista="enviados"] p{overflow:visible;white-space:normal}
 #panel-prl .error{margin:0 0 10px;color:#b8202a;font-size:13px;font-weight:700}#panel-prl .error:empty{display:none}
@@ -152,7 +165,7 @@
     '</div><input name="titulo" maxlength="80" placeholder="Elige uno o escríbelo" aria-label="Título"><label>Mensaje<textarea name="mensaje" rows="4" maxlength="300" placeholder="Escribe el aviso…"></textarea></label>' +
     '<p class="error" role="alert"></p><button class="btn">Enviar aviso</button></form>' +
     '<div class="c pub"><div class="t">Enviados</div><div data-lista="enviados"><p class="nada">Cargando…</p></div></div></div>' +
-    '<div class="m dos" data-vista="videos" hidden><form class="c" data-form="video" novalidate><label>Enlace de YouTube<input name="enlace" type="url" placeholder="Pega aquí el enlace"></label>' +
+    '<div class="m dos" data-vista="videos" hidden><form class="c" data-form="video" novalidate>' + pestanas('videos') + '<label>Enlace de YouTube<input name="enlace" type="url" placeholder="Pega aquí el enlace"></label>' +
     '<label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Manipulación de cargas"></label><p class="error" role="alert"></p><button class="btn">Publicar vídeo</button></form>' +
     '<div class="c pub"><div class="t">Publicados</div><div data-lista="videos"><p class="nada">Cargando…</p></div></div></div>' +
     '<div class="m dos largo" data-vista="usuarios" hidden><form class="c" data-form="usuario" novalidate><label>Correo<input name="email" type="email" autocomplete="off" placeholder="correo@frimanchacanarias.es"></label>' +
@@ -170,6 +183,14 @@
     '<label>Apartado<select name="apartado"><option value="">Elige apartado</option>' + Object.entries(APARTADOS).map(([v, n]) => '<option value="' + v + '">' + n + '</option>').join('') + '</select></label>' +
     '<p class="error" role="alert"></p><button class="btn">Publicar</button></form>' +
     '<div class="c pub"><div class="t">Publicados por ti</div><div data-lista="docs"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="m dos largo" data-vista="forma" hidden><form class="c" data-form="forma" novalidate>' + pestanas('forma') +
+    '<label class="zona"><input type="file" name="video" accept="video/mp4,video/webm,.mp4,.webm"><b>⬆️ Elegir vídeo</b><small>MP4 · la portada sale del propio vídeo</small></label>' +
+    '<label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Pantallas de visualización"></label>' +
+    '<label>Centros</label><div class="chips" data-varios="centros">' + chips([['todos', 'Todos']].concat(Object.entries(CORTOS)), 'todos') + '</div>' +
+    '<label>Aprobado con</label><div class="chips" data-uno="aprobado">' + chips([['60', '60 %'], ['70', '70 %'], ['80', '80 %'], ['100', '100 %']], '70') + '</div></form>' +
+    '<div class="c pub"><div class="t">Preguntas del test</div><div class="caja"><p class="nota">Marca con el círculo la respuesta correcta.</p><div data-preguntas></div>' +
+    '<button type="button" class="mas">＋ Añadir pregunta</button><p class="error" role="alert"></p><button type="button" class="btn crear">Crear formación y enlace</button><div class="hecho" hidden></div></div>' +
+    '<div class="t">Formaciones creadas</div><div data-lista="formaciones"><p class="nada">Cargando…</p></div></div></div>' +
     '<p class="aviso" aria-live="polite"></p></div>';
   document.body.appendChild(panel);
 
@@ -507,13 +528,153 @@
     publicarDoc.disabled = false; publicarDoc.textContent = 'Publicar';
   };
 
-  const TEXTOS = { inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos Umivale', 'Publicar en el Aula'], aviso: ['Enviar aviso', 'Notificaciones al móvil'], usuarios: ['Usuarios', 'Dar y quitar accesos'], biblio: ['Biblioteca', 'Publicar documentos'] };
-  const ICONOS = { videos: '🎬', aviso: '📣', usuarios: '👥', biblio: '📚' };
+  // Formaciones propias: vídeo guardado en nuestro almacén + test
+  const ff = q('[data-form="forma"]'), vf = q('[data-vista="forma"]'), crear = vf.querySelector('.crear'), preguntas = vf.querySelector('[data-preguntas]'), hecho = vf.querySelector('.hecho');
+  let serie = 0;
+  function otraPregunta() {
+    if (preguntas.children.length >= 15) return decir('Como mucho 15 preguntas.');
+    const n = 'r' + (serie++), d = document.createElement('div');
+    d.className = 'preg';
+    d.innerHTML = '<header><span></span><button type="button" aria-label="Quitar pregunta">✕</button></header><input type="text" class="texto" maxlength="200" placeholder="Escribe la pregunta" aria-label="Pregunta">' +
+      [0, 1, 2].map(i => '<div class="opc"><input type="radio" name="' + n + '" value="' + i + '" aria-label="Correcta"><input type="text" maxlength="150" placeholder="Respuesta ' + (i + 1) + '" aria-label="Respuesta ' + (i + 1) + '"></div>').join('');
+    d.querySelector('header button').onclick = () => { d.remove(); numerar(); };
+    preguntas.appendChild(d);
+    numerar();
+  }
+  const numerar = () => preguntas.querySelectorAll('header span').forEach((x, i) => { x.textContent = 'Pregunta ' + (i + 1); });
+  vf.querySelector('.mas').onclick = otraPregunta;
+  otraPregunta();
+  const zonaV = ff.querySelector('.zona b');
+  ff.elements.video.onchange = () => {
+    const a = ff.elements.video.files[0];
+    zonaV.textContent = a ? '🎬 ' + a.name + ' (' + Math.ceil(a.size / 1048576) + ' MB)' : '⬆️ Elegir vídeo';
+  };
+
+  // La portada es un fotograma del propio vídeo (si no se puede, se queda sin ella)
+  const fotograma = archivo => new Promise(si => {
+    const v = document.createElement('video'), url = URL.createObjectURL(archivo);
+    const fin = d => { clearTimeout(limite); URL.revokeObjectURL(url); si(d); };
+    const limite = setTimeout(() => fin(''), 8000);
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.onloadeddata = () => { v.currentTime = Math.min(2, v.duration / 2); };
+    v.onseeked = () => {
+      const c = document.createElement('canvas');
+      c.width = 354; c.height = Math.round(354 * v.videoHeight / v.videoWidth) || 200;
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      fin(comprimir(c));
+    };
+    v.onerror = () => fin('');
+    v.src = url;
+    v.load();
+  });
+
+  async function almacen(ruta, opciones) {
+    const r = await (await fetch(ALMACEN + ruta, opciones)).json();
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  }
+  const alAlmacen = (ruta, datos) => almacen(ruta, { method: 'POST', body: JSON.stringify(datos) });
+  async function subirVideo(archivo, avance) {
+    const tipo = archivo.type || (/\.webm$/i.test(archivo.name) ? 'video/webm' : 'video/mp4');
+    const s = await alAlmacen('/empezar', { token: token(), tipo, tamano: archivo.size });
+    const partes = [];
+    for (let n = 1, i = 0; i < archivo.size; n++, i += s.trozo) {
+      avance(Math.round(i / archivo.size * 100));
+      // Si falla la conexión, ese trozo se intenta hasta tres veces
+      for (let vez = 1; ; vez++) {
+        try { partes.push((await almacen('/parte?clave=' + s.clave + '&id=' + encodeURIComponent(s.id) + '&n=' + n, { method: 'PUT', body: archivo.slice(i, i + s.trozo) })).parte); break; }
+        catch (x) { if (vez === 3) throw x; await new Promise(r => setTimeout(r, 2000)); }
+      }
+    }
+    return (await alAlmacen('/terminar', { clave: s.clave, id: s.id, partes })).url;
+  }
+  const borrarVideo = url => alAlmacen('/borrar', { token: token(), clave: url.split('/').pop() });
+
+  const enlaceDe = id => new URL('formacion.html?f=' + id, location.href.split('#')[0]).href;
+  function copiar(texto) {
+    (navigator.clipboard ? navigator.clipboard.writeText(texto) : Promise.reject()).then(() => decir('📋 Enlace copiado')).catch(() => prompt('Copia el enlace:', texto));
+  }
+  function pintarFormaciones(lista) {
+    const caja = q('[data-lista="formaciones"]');
+    if (!lista.length) return nada('formaciones', 'Todavía no hay ninguna.');
+    caja.textContent = '';
+    lista.slice().reverse().forEach(f => {
+      const linea = document.createElement('div');
+      linea.className = 'r';
+      linea.innerHTML = '<div><p><strong>' + esc(f.titulo) + '</strong></p><small>' + esc(f.centros ? f.centros.map(c => CORTOS[c]).join(', ') : 'Todos') +
+        '</small></div><button type="button" class="editar">📋 Enlace</button><button type="button" class="quitar">✕ Quitar</button>';
+      linea.querySelector('.editar').onclick = () => copiar(enlaceDe(f.id));
+      const boton = linea.querySelector('.quitar');
+      boton.onclick = async () => {
+        if (!confirm('¿Quitar "' + f.titulo + '"? Se borra el vídeo y el enlace deja de funcionar.')) return;
+        boton.disabled = true; boton.textContent = 'Quitando…';
+        try {
+          pintarFormaciones((await enviar(USUARIOS, { accion: 'formacionBorrar', token: token(), id: f.id })).formaciones);
+          hecho.hidden = true;
+          await borrarVideo(f.video);
+        } catch (x) { decir(fallo(x)); boton.disabled = false; boton.textContent = '✕ Quitar'; }
+      };
+      caja.appendChild(linea);
+    });
+  }
+  const cargarFormaciones = () => enviar(USUARIOS, { accion: 'formaciones' }).then(r => pintarFormaciones(r.formaciones)).catch(x => nada('formaciones', esc(fallo(x))));
+
+  const avisarSalida = e => { e.preventDefault(); e.returnValue = ''; };
+  ff.onsubmit = e => e.preventDefault();
+  crear.onclick = async () => {
+    const error = vf.querySelector('.error'), archivo = ff.elements.video.files[0], titulo = ff.elements.titulo.value.trim();
+    const centros = marcados(ff.querySelector('[data-varios="centros"]'));
+    const lista = [...preguntas.children].map(d => {
+      const marcada = d.querySelector('input[type="radio"]:checked');
+      return { texto: d.querySelector('.texto').value.trim(), opciones: [...d.querySelectorAll('.opc input[type="text"]')].map(x => x.value.trim()), correcta: marcada ? +marcada.value : -1 };
+    });
+    error.textContent = '';
+    hecho.hidden = true;
+    const mal = lista.findIndex(p => !p.texto || p.opciones.some(o => !o) || p.correcta < 0);
+    if (!archivo) return void (error.textContent = 'Elige el vídeo.');
+    if (!/\.(mp4|webm)$/i.test(archivo.name)) return void (error.textContent = 'El vídeo tiene que ser MP4 (o WEBM).');
+    if (archivo.size > 500 * 1048576) return void (error.textContent = 'El vídeo pesa más de 500 MB. Comprímelo y vuelve a probar.');
+    if (!titulo) return void (error.textContent = 'Escribe un título.');
+    if (!centros.length) return void (error.textContent = 'Marca al menos un centro.');
+    if (!lista.length) return void (error.textContent = 'Añade al menos una pregunta.');
+    if (mal >= 0) return void (error.textContent = 'Completa la pregunta ' + (mal + 1) + ': texto, tres respuestas y cuál es la correcta.');
+    crear.disabled = true; crear.textContent = 'Preparando…';
+    addEventListener('beforeunload', avisarSalida);
+    let video = '';
+    try {
+      const portada = await fotograma(archivo);
+      video = await subirVideo(archivo, p => { crear.textContent = 'Subiendo vídeo… ' + p + ' % (no cierres)'; });
+      crear.textContent = 'Creando el enlace…';
+      const r = await enviar(USUARIOS, { accion: 'formacionNueva', token: token(), titulo, todos: centros.includes('todos'), centros: centros.filter(c => c !== 'todos'),
+        aprobado: +marcados(ff.querySelector('[data-uno="aprobado"]'))[0], preguntas: lista, video, portada });
+      video = '';
+      pintarFormaciones(r.formaciones);
+      ff.reset();
+      zonaV.textContent = '⬆️ Elegir vídeo';
+      marcar(ff.querySelector('[data-varios="centros"]'), ['todos']);
+      marcar(ff.querySelector('[data-uno="aprobado"]'), ['70']);
+      preguntas.textContent = '';
+      otraPregunta();
+      const enlace = enlaceDe(r.id);
+      hecho.innerHTML = '✅ <b>Formación creada</b><br>' + esc(enlace) + '<button type="button">📋 Copiar enlace</button>';
+      hecho.querySelector('button').onclick = () => copiar(enlace);
+      hecho.hidden = false;
+    } catch (x) {
+      error.textContent = fallo(x);
+      // Si el vídeo llegó a subirse pero no se creó la formación, no se deja ocupando sitio
+      if (video) borrarVideo(video).catch(() => {});
+    }
+    removeEventListener('beforeunload', avisarSalida);
+    crear.disabled = false; crear.textContent = 'Crear formación y enlace';
+  };
+
+  const TEXTOS = { inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos', 'Publicar en el Aula'], forma: ['Nueva formación', 'El enlace se crea solo'], aviso: ['Enviar aviso', 'Notificaciones al móvil'], usuarios: ['Usuarios', 'Dar y quitar accesos'], biblio: ['Biblioteca', 'Publicar documentos'] };
   function ver(cual) {
     panel.querySelectorAll('[data-vista]').forEach(v => { v.hidden = v.dataset.vista !== cual; });
     q('.atras').hidden = cual === 'inicio';
-    if (ICONOS[cual]) { q('.v').dataset.tema = cual; q('.h').dataset.icono = ICONOS[cual]; }
-    else delete q('.v').dataset.tema;
+    if (cual === 'inicio') delete q('.v').dataset.tema;
+    else q('.v').dataset.tema = cual === 'forma' ? 'videos' : cual;
+    if (cual === 'forma') cargarFormaciones();
     if (cual === 'usuarios') cargarUsuarios();
     if (cual === 'biblio') cargarDocs();
     q('.tit b').textContent = TEXTOS[cual][0];

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formación PRL</title>
+<meta name="theme-color" content="#081f3f">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
+  main { max-width: 600px; margin: 0 auto; padding: 20px; }
+  .logo { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
+  header { border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; margin-bottom: 24px; }
+  h1 { font-size: calc(1.5rem + 5pt); text-align: center; margin-bottom: 6px; }
+  h2 { font-size: 1.1rem; margin-top: 28px; border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; }
+  label { display: block; margin: 16px 0 6px; font-weight: bold; }
+  input, select, canvas { width: 100%; border: 1px solid #aaa; border-radius: 6px; background: #fff; }
+  input, select { padding: 9px; font: inherit; font-weight: normal; }
+  input[type=checkbox], input[type=radio] { width: auto; margin-right: 8px; }
+  canvas { display: block; touch-action: none; }
+  video { width: 100%; border-radius: 8px; background: #000; }
+  fieldset { border: 1px solid #ccd9ea; border-radius: 6px; margin: 12px 0; padding: 8px 12px; }
+  legend { font-weight: bold; }
+  .check { font-weight: normal; margin: 10px 0; line-height: 1.5; }
+  button { width: 100%; margin-top: 12px; padding: 12px; font: inherit; border: 1px solid #0b4f9c; border-radius: 6px; background: #fff; color: #0b4f9c; }
+  button.principal { background: #0b4f9c; color: #fff; }
+  button:disabled { background: #ccc; border-color: #ccc; color: #222; }
+  .instrucciones { text-align: center; line-height: 1.7; color: #444; margin: 8px 0 4px; }
+  .ast { color: #c00; }
+  .aviso { color: #a00; font-weight: bold; }
+</style>
+<script src="espera.js"></script>
+</head>
+<body>
+<main>
+  <p><a href="aula.html">‹ Aula de prevención</a></p>
+  <img class="logo" src="logo.png" alt="Frimancha Canarias">
+  <header>
+    <h1 id="titulo">Formación PRL</h1>
+    <p class="instrucciones">• Rellene todos los campos obligatorios.<br>
+      • Visualice íntegramente el vídeo formativo.<br>
+      • Supere el test final (<span id="minimo">…</span>).</p>
+  </header>
+
+  <p id="carga" role="status">Cargando la formación…</p>
+  <form id="datos" hidden>
+    <label for="centro">Centro de trabajo <span class="ast">*</span></label>
+    <select id="centro" required>
+      <option value="">Selecciona un centro</option>
+    </select>
+    <label for="nombre">Nombre <span class="ast">*</span></label>
+    <input id="nombre" autocomplete="given-name" required>
+    <label for="apellidos">Apellidos <span class="ast">*</span></label>
+    <input id="apellidos" autocomplete="family-name" required>
+    <label for="dni">DNI / NIE <span class="ast">*</span></label>
+    <input id="dni" maxlength="12" autocapitalize="characters" required>
+    <label for="puesto">Puesto de trabajo <span class="ast">*</span></label>
+    <input id="puesto" maxlength="60" required>
+    <label for="email">Correo electrónico <span class="ast">*</span></label>
+    <input id="email" type="email" autocomplete="email" required>
+    <button class="principal" style="margin-top:24px">Comenzar formación</button>
+  </form>
+
+  <section id="bloque-video" hidden>
+    <h2>Vídeo</h2>
+    <video id="video" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+    <p id="aviso-video" class="aviso" role="alert"></p>
+    <label class="check"><input type="checkbox" id="visto" disabled>Declaro haber visualizado íntegramente el vídeo.</label>
+    <button type="button" id="ir-test" class="principal" disabled>Realizar test</button>
+  </section>
+
+  <section id="bloque-test" hidden>
+    <h2>Test final</h2>
+    <form id="test"></form>
+    <p id="aviso-test" class="aviso" role="alert"></p>
+    <button type="button" id="corregir" class="principal">Enviar test</button>
+  </section>
+
+  <section id="bloque-firma" hidden>
+    <h2>Firma</h2>
+    <p>Test superado. Firma para finalizar la formación.</p>
+    <canvas id="firma" width="600" height="200"></canvas>
+    <button type="button" id="borrar">Borrar firma</button>
+    <p id="aviso-firma" class="aviso" role="alert"></p>
+    <button type="button" id="enviar" class="principal">Finalizar y enviar</button>
+  </section>
+
+  <p id="final" role="status"></p>
+
+  <footer style="margin-top:56px;padding:20px 0 40px;border-top:2px solid #0b4f9c;text-align:center;font-size:.85rem;line-height:1.6;color:#555">
+    Departamento de Bienestar y Prevención Laboral<br>
+    © 2027 Frimancha Canarias
+  </footer>
+</main>
+
+<script>
+  // La formación se crea desde el panel de Prevención; aquí llega por el enlace ?f=
+  const USUARIOS = 'https://script.google.com/macros/s/AKfycbxLVUIGWLwPJCFMaX8_Xl2skQ96dOtmPVRnGH74DkjUtr-s0Omq1kGG3HH3Z8McSuim/exec';
+  const CENTROS = { montesano: 'Frimancha / Montesano La Esperanza', ortigal: 'Frimancha La Laguna El Ortigal', grancanaria: 'Frimancha Gran Canaria', lanzarote: 'Frimancha / Roper Lanzarote' };
+  let TITULO = '', PREGUNTAS = [], APROBADO = 70;
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
+  const $ = id => document.getElementById(id);
+  const idEnvio = Date.now() + '-' + Math.random().toString(36).slice(2);
+  const video = $('video'), lienzo = $('firma'), ctx = lienzo.getContext('2d');
+  let visto = 0, firmado = false, dibujando = false;
+
+  const seguro = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  async function cargar() {
+    const r = await (await fetch(USUARIOS, { method: 'POST', body: JSON.stringify({ accion: 'formacion', id: new URLSearchParams(location.search).get('f') }) })).json();
+    if (!r.ok) throw new Error(r.error === 'Petición no válida' ? 'Falta actualizar el script' : r.error);
+    const f = r.formacion;
+    TITULO = f.titulo; PREGUNTAS = f.preguntas; APROBADO = f.aprobado;
+    document.title = TITULO;
+    $('titulo').textContent = TITULO;
+    $('minimo').textContent = APROBADO === 100 ? 'todas las respuestas correctas' : 'mínimo ' + APROBADO + ' % de aciertos';
+    (f.centros || Object.keys(CENTROS)).forEach(c => $('centro').add(new Option(CENTROS[c])));
+    video.src = f.video;
+    $('test').innerHTML = PREGUNTAS.map((p, i) => '<fieldset><legend>' + (i + 1) + '. ' + seguro(p.texto) + '</legend>' +
+      p.opciones.map((o, j) => '<label class="check"><input type="radio" name="p' + i + '" value="' + j + '">' + seguro(o) + '</label>').join('') + '</fieldset>').join('');
+    $('carga').hidden = true;
+    $('datos').hidden = false;
+  }
+  cargar().catch(e => { $('carga').textContent = 'No se ha podido abrir la formación: ' + (e.message === 'Failed to fetch' ? 'revisa la conexión' : e.message) + '.'; });
+
+  // 1. Datos
+  $('datos').onsubmit = e => {
+    e.preventDefault();
+    if (['nombre', 'apellidos', 'dni', 'puesto'].some(id => !$(id).value.trim())) return;
+    $('datos').hidden = true;
+    $('bloque-video').hidden = false;
+    video.play().catch(() => {});
+  };
+
+  // 2. Vídeo: no se puede adelantar ni acelerar
+  video.ontimeupdate = () => {
+    if (!video.seeking && video.currentTime - visto < 1.5) visto = Math.max(visto, video.currentTime);
+  };
+  video.onseeking = () => {
+    if (video.currentTime > visto + 1) {
+      video.currentTime = visto;
+      $('aviso-video').textContent = 'No se puede adelantar: hay que ver el vídeo completo.';
+    }
+  };
+  video.onratechange = () => { if (video.playbackRate !== 1) video.playbackRate = 1; };
+  video.onerror = () => $('aviso-video').textContent = 'No se ha podido cargar el vídeo. Revisa la conexión y recarga la página.';
+  video.onended = () => {
+    if (visto < video.duration - 2) return;
+    $('visto').disabled = false;
+    $('aviso-video').textContent = '';
+  };
+  $('visto').onchange = () => $('ir-test').disabled = !$('visto').checked;
+  $('ir-test').onclick = () => {
+    $('bloque-test').hidden = false;
+    $('bloque-test').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // 3. Test: hay que llegar al mínimo; se puede repetir
+  const respuesta = i => document.querySelector('input[name="p' + i + '"]:checked');
+  $('corregir').onclick = () => {
+    if (PREGUNTAS.some((p, i) => !respuesta(i))) { $('aviso-test').textContent = 'Responde las ' + PREGUNTAS.length + ' preguntas.'; return; }
+    const aciertos = PREGUNTAS.filter((p, i) => +respuesta(i).value === p.correcta).length;
+    if (aciertos * 100 < APROBADO * PREGUNTAS.length) {
+      $('aviso-test').textContent = 'Test no superado: ' + aciertos + ' de ' + PREGUNTAS.length + ' correctas. Vuelve a intentarlo.';
+      $('test').reset();
+      return;
+    }
+    $('aviso-test').textContent = '';
+    $('test').querySelectorAll('input').forEach(c => c.disabled = true);
+    $('corregir').hidden = true;
+    $('bloque-firma').hidden = false;
+    $('bloque-firma').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // 4. Firma
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  const punto = e => {
+    const r = lienzo.getBoundingClientRect();
+    return [(e.clientX - r.left) * lienzo.width / r.width, (e.clientY - r.top) * lienzo.height / r.height];
+  };
+  lienzo.onpointerdown = e => { dibujando = true; lienzo.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...punto(e)); };
+  lienzo.onpointermove = e => { if (!dibujando) return; ctx.lineTo(...punto(e)); ctx.stroke(); firmado = true; };
+  lienzo.onpointerup = lienzo.onpointercancel = () => dibujando = false;
+  $('borrar').onclick = () => { ctx.clearRect(0, 0, lienzo.width, lienzo.height); firmado = false; };
+
+  // 5. Envío
+  $('enviar').onclick = async () => {
+    if (!firmado) { $('aviso-firma').textContent = 'Falta la firma.'; return; }
+    $('enviar').disabled = true;
+    $('aviso-firma').textContent = '';
+    $('final').textContent = 'Enviando… espera unos segundos.';
+    try {
+      const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify({
+        tipo: 'aula', id: idEnvio, dni: $('dni').value.trim().toUpperCase(), puesto: $('puesto').value.trim(), titulo: TITULO, centro: $('centro').value,
+        nombre: $('nombre').value.trim(), apellidos: $('apellidos').value.trim(), email: $('email').value.trim(),
+        // El script sigue pidiendo "rgpd", aunque ya no hay casilla en la página
+        test: PREGUNTAS.map(p => [p.texto, p.opciones[p.correcta]]), visto: $('visto').checked, rgpd: true,
+        firma: lienzo.toDataURL('image/png') }) })).json();
+      if (!r.ok) throw new Error(r.error);
+      ['bloque-video', 'bloque-test', 'bloque-firma'].forEach(id => $(id).hidden = true);
+      video.pause();
+      $('final').innerHTML = '<h2>¡Gracias!</h2><p>Has completado la formación. Te hemos enviado el justificante por email: revisa también la carpeta de spam.</p>';
+      scrollTo(0, 0);
+    } catch (err) {
+      $('final').textContent = 'No se ha podido enviar (' + err.message + '). Vuelve a pulsar el botón.';
+      $('enviar').disabled = false;
+    }
+  };
+</script>
+<script src="comun.js"></script>
+</body>
+</html>

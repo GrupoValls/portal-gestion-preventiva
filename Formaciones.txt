@@ -1,0 +1,54 @@
+// ---------- Formaciones con vídeo y test (pestaña "Formaciones") ----------
+const ALMACEN = 'https://videos-portal.frimanchaprl.workers.dev/v/';
+
+function hojaFormaciones() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  let h = libro.getSheetByName('Formaciones');
+  if (!h) {
+    h = libro.insertSheet('Formaciones');
+    h.getRange(1, 1, 1, 8).setValues([['Id', 'Título', 'Centros', 'Vídeo', 'Portada', 'Aprobado %', 'Preguntas', 'Fecha']]).setFontWeight('bold').setBackground('#0c2d57').setFontColor('#ffffff');
+  }
+  return h;
+}
+function filasFormaciones() { return hojaFormaciones().getDataRange().getValues().slice(1).filter(f => f[0] && f[3]); }
+function centrosDe(celda) {
+  return celda === 'Todos' ? null : Object.keys(CENTROS).filter(k => String(celda).split(', ').indexOf(CENTROS[k]) >= 0);
+}
+
+// Lista para el Aula y para el panel
+function formaciones() {
+  return { formaciones: filasFormaciones().map(f => ({ id: String(f[0]), titulo: String(f[1]), centros: centrosDe(f[2]), video: f[3], portada: f[4] })) };
+}
+// Una sola, para la página del trabajador
+function formacion(d) {
+  const f = filasFormaciones().find(f => String(f[0]) === String(d.id));
+  if (!f) throw new Error('Esa formación ya no existe');
+  return { formacion: { titulo: String(f[1]), centros: centrosDe(f[2]), video: f[3], aprobado: Number(f[5]) || 70, preguntas: JSON.parse(f[6]) } };
+}
+function formacionNueva(d) {
+  soloPrevencion(d.token);
+  const titulo = String(d.titulo || '').trim().replace(/^[=+\-@\s]+/, '').slice(0, 80);
+  if (!titulo) throw new Error('Escribe un título');
+  const centros = d.todos ? 'Todos' : (d.centros || []).filter(k => Object.prototype.hasOwnProperty.call(CENTROS, k)).map(k => CENTROS[k]).join(', ');
+  if (!centros) throw new Error('Marca al menos un centro');
+  const video = String(d.video || '');
+  if (video.indexOf(ALMACEN) !== 0) throw new Error('Vídeo no válido');
+  const portada = String(d.portada || '');
+  if (portada && (portada.indexOf('data:image/jpeg;base64,') !== 0 || portada.length > 49000)) throw new Error('Portada no válida');
+  const preguntas = (d.preguntas || []).slice(0, 15).map(p => ({
+    texto: String(p.texto || '').trim().slice(0, 200),
+    opciones: (p.opciones || []).slice(0, 3).map(o => String(o).trim().slice(0, 150)),
+    correcta: Number(p.correcta)
+  }));
+  if (!preguntas.length || preguntas.some(p => !p.texto || p.opciones.length !== 3 || p.opciones.some(o => !o) || [0, 1, 2].indexOf(p.correcta) < 0)) throw new Error('Revisa las preguntas');
+  const aprobado = [60, 70, 80, 100].indexOf(Number(d.aprobado)) >= 0 ? Number(d.aprobado) : 70;
+  const id = Utilities.getUuid().slice(0, 8);
+  hojaFormaciones().appendRow([id, titulo, centros, video, portada, aprobado, JSON.stringify(preguntas), new Date()]);
+  return Object.assign(formaciones(), { id: id });
+}
+function formacionBorrar(d) {
+  soloPrevencion(d.token);
+  const h = hojaFormaciones(), filas = h.getDataRange().getValues();
+  for (let i = filas.length - 1; i > 0; i--) if (String(filas[i][0]) === String(d.id)) h.deleteRow(i + 1);
+  return formaciones();
+}
