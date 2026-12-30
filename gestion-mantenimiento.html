@@ -135,12 +135,16 @@
   const $ = id => document.getElementById(id);
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const sinTildes = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let misCentros = [];
   let codigo = '', miCentro = '', avisos = [], vista = 'bandeja', estado = '', pagina = 0, abierto = '', fotoCierre = '', tope = 20;
   // Móvil: pantalla estrecha, o táctil y tumbada
   const esMovil = matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
 
-  async function pedir(datos) {
-    const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(Object.assign({ codigo }, datos)) })).json();
+  // Quien lleva varios centros tiene una llave por centro, separadas por comas
+  async function pedir(datos, llave) {
+    const aviso = datos.id && avisos.find(a => a.id === datos.id);
+    llave = llave || (aviso && aviso.llave) || codigo;
+    const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(Object.assign({ codigo: llave }, datos)) })).json();
     if (!r.ok) throw new Error(r.error);
     return r;
   }
@@ -153,9 +157,12 @@
   }
 
   async function cargar() {
-    const r = await pedir({ tipo: 'gm_lista' });
-    miCentro = r.centro;
-    avisos = r.avisos.map(a => {
+    const llaves = codigo.split(',');
+    const listas = await Promise.all(llaves.map(k => pedir({ tipo: 'gm_lista' }, k)));
+    // Con un solo centro se ve solo ese; con varios o con todos, se puede filtrar
+    miCentro = listas.length === 1 ? listas[0].centro : '';
+    misCentros = listas.map(r => r.centro).filter(Boolean);
+    avisos = listas.flatMap((r, i) => r.avisos.map(a => Object.assign(a, { llave: llaves[i] }))).map(a => {
       const corte = String(a.fallo).indexOf(': ');
       a.grupo = corte > 0 ? a.fallo.slice(0, corte) : 'Otros';
       a.que = corte > 0 ? a.fallo.slice(corte + 2) : a.fallo;
@@ -393,9 +400,9 @@
     try {
       await cargar();
       try { sessionStorage.setItem('gm_codigo', codigo); } catch (e) {}
-      $('quien').textContent = miCentro ? CENTROS[miCentro] : 'Todos los centros';
+      $('quien').textContent = misCentros.length ? misCentros.map(c => CENTROS[c]).join(' · ') : 'Todos los centros';
       $('fcentro').hidden = !!miCentro;
-      $('fcentro').innerHTML = '<option value="">Todos los centros</option>' + Object.entries(CENTROS).map(([v, t]) => '<option value="' + esc(v) + '">' + t + '</option>').join('');
+      $('fcentro').innerHTML = '<option value="">' + (misCentros.length ? 'Mis centros' : 'Todos los centros') + '</option>' + Object.entries(CENTROS).filter(([v]) => !misCentros.length || misCentros.includes(v)).map(([v, t]) => '<option value="' + esc(v) + '">' + t + '</option>').join('');
       $('fgrupo').innerHTML = '<option value="">Todos los grupos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
       $('puerta').hidden = true;
       $('app').hidden = false;

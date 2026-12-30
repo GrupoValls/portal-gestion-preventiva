@@ -314,7 +314,7 @@
         if (r.error) throw new Error(r.error);
         if (r.preguntarCentro) {
           espera.textContent = '¿Sobre qué centro quieres consultar?';
-          r.preguntarCentro.forEach(([clave, nombre]) => opcion(espera, nombre, () => {
+          r.preguntarCentro.filter(([clave]) => !mios || mios.includes(clave.toLowerCase())).forEach(([clave, nombre]) => opcion(espera, nombre, () => {
             if (ocupado) return;
             centro = clave;
             $('chat-centro').textContent = 'Centro: ' + nombre;
@@ -333,16 +333,19 @@
 
   // Solo con sesión; quien no tiene todos los centros consulta únicamente el suyo
   const NOMBRES = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
-  let fijo = false;
+  let fijo = false, mios = null;   // mios: los centros que puede consultar (null = todos)
   function permitido() {
     if (!window.Portal) return true;
     const u = window.Portal.usuario();
     if (!u) { window.Portal.bloqueo('Chat'); return false; }
-    fijo = !u.todosCentros;
-    if (!fijo) return true;
-    if (!NOMBRES[u.centro]) { window.Portal.bloqueo('Chat', ''); return false; }
-    centro = u.centro.toUpperCase();
-    $('chat-centro').textContent = 'Centro: ' + NOMBRES[u.centro];
+    mios = u.todosCentros ? null : u.centros || [u.centro];
+    fijo = !!mios && mios.length === 1;
+    if (!mios) return true;
+    if (!NOMBRES[mios[0]]) { window.Portal.bloqueo('Chat', ''); return false; }
+    if (fijo) {
+      centro = mios[0].toUpperCase();
+      $('chat-centro').textContent = 'Centro: ' + NOMBRES[mios[0]];
+    }
     return true;
   }
 

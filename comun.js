@@ -78,7 +78,9 @@
   }
   const sesion = () => leer('portal_sesion');
   const usuario = () => (sesion() || {}).usuario || null;
-  const puede = c => { const u = usuario(); return !!u && (u.todosCentros || u.centro === c); };
+  const suyos = u => u.centros || (u.centro ? [u.centro] : []);
+  const nombres = u => suyos(u).map(c => CENTROS[c]).join(', ');
+  const puede = c => { const u = usuario(); return !!u && (u.todosCentros || suyos(u).includes(c)); };
 
   async function pedir(datos) {
     let r;
@@ -214,7 +216,7 @@
   function perfil() {
     const u = usuario();
     if (!u) return entrar('');
-    abrir(escapar(u.email), u.todosCentros ? 'Acceso a todos los centros' : 'Centro: ' + (CENTROS[u.centro] || 'sin asignar'),
+    abrir(escapar(u.email), u.todosCentros ? 'Acceso a todos los centros' : (suyos(u).length > 1 ? 'Centros: ' : 'Centro: ') + (nombres(u) || 'sin asignar'),
       '<button type="button" class="btn o" data-ir="cambiar">🔑 Cambiar contraseña</button>' +
       '<button type="button" class="btn o" data-ir="salir">🚪 Cerrar sesión</button>' + enlace('luego', 'Cerrar', true));
     // El correo se encoge hasta caber en una línea
@@ -241,7 +243,7 @@
         '<p>Regístrate o inicia sesión para ' + (c === undefined ? 'usarlo' : 'ver la documentación de tu centro') + '.</p>' +
         '<button type="button" class="btn" data-ir="registro">Registrarme o entrar</button>' + enlace('luego', 'Ahora no', true));
     } else {
-      const mio = CENTROS[u.centro];
+      const mio = nombres(u);
       abrir('', '', '<div class="candado">🔒</div><p style="font-size:19px;font-weight:800;margin-bottom:8px">No tienes acceso a este centro</p>' +
         (mio ? '<p>Tu usuario es de <b>' + mio + '</b>. Solo puedes ver la documentación de tu centro.</p><button type="button" class="btn" data-ir="micentro">Ir a mi centro</button>'
           : '<p>Tu usuario no tiene centro asignado. Avisa a Prevención.</p>') + enlace('luego', 'Cerrar', true));
