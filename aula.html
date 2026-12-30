@@ -46,16 +46,17 @@
   .pr { position: absolute; right: 10px; top: 10px; padding: 5px 12px; border-radius: 20px; background: #0c2d57; color: #fff; font-size: 12px; font-weight: 800; }
   .vid b { display: block; padding: 9px 14px 1px; font-size: 14.5px; }
   .vid small { display: block; padding: 0 14px 11px; color: #667085; font-size: 12px; }
-  .quitar { position: absolute; right: 8px; top: 8px; z-index: 1; border: 0; border-radius: 20px; padding: 7px 13px; background: #fff; color: #b8202a; font: 800 12.5px/1.3 Inter, system-ui, "Segoe UI", Arial, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; }
-  #anadir, #form button { display: block; width: 100%; padding: 13px; border: 0; border-radius: 30px; background: #0c2d57; color: #fff; font: 800 15px/1.3 Inter, system-ui, "Segoe UI", Arial, sans-serif; cursor: pointer; }
-  #anadir { margin-bottom: 14px; }
-  #form { margin: 0 0 14px; padding: 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
-  #form label { display: block; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; }
-  #form input { display: block; width: 100%; height: 46px; margin-top: 5px; padding: 0 13px; border: 1px solid #cfdbec; border-radius: 12px; color: #0c2d57; font: 400 16px system-ui, Arial, sans-serif; }
-  #form button:disabled { opacity: .6; }
-  #form .gris { margin-top: 8px; background: none; color: #667085; }
-  #error { margin: 0 0 10px; color: #b8202a; font-size: 13.5px; font-weight: 700; }
-  #error:empty { display: none; }
+  #visor { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9400; display: flex; flex-direction: column; justify-content: center; padding: 12px; background: rgba(3,12,28,.96); }
+  #visor > div { width: 100%; max-width: 1100px; margin: 0 auto; }
+  #visor .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: #fff; }
+  #visor b { font-size: 15px; }
+  #visor button { flex: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 18px; cursor: pointer; }
+  #visor .marco { position: relative; width: 100%; max-width: calc((100vh - 140px) * 16 / 9); margin: 0 auto; aspect-ratio: 16 / 9; background: #000; }
+  #visor iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+  #visor p { margin: 12px 0 0; text-align: center; font-size: 12px; }
+  #visor p a { color: #9fb4ce; }
+  body.viendo { overflow: hidden; }
+  body.viendo #girar, body.viendo #volver { display: none; }
   #estado { margin: 20px 0; text-align: center; color: #667085; font-size: 14px; }
   footer { margin-top: 10px; text-align: center; font-size: 11px; color: #8593a8; }
   /* Ordenador: el mismo diseño, ampliado */
@@ -78,15 +79,11 @@
     #formaciones, #videos { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 22px; }
     #videos { padding: 0; }
     .vid { margin: 0; }
-    a.vid, #videos > .vid { transition: transform .15s, box-shadow .15s; }
-    a.vid:hover, #videos > .vid:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(12,45,87,.18); }
-    #videos a.vid:hover { transform: none; }
+    a.vid { transition: transform .15s, box-shadow .15s; }
+    a.vid:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(12,45,87,.18); }
     .vid b { font-size: 16px; }
     .vid small { font-size: 13px; }
     .pr { font-size: 13px; }
-    #anadir { width: 260px; margin: 0 auto 20px; }
-    #anadir[hidden] { display: none; }
-    #form { max-width: 560px; margin: 0 auto 22px; }
   }
 </style>
 </head>
@@ -127,14 +124,6 @@
   </section>
 
   <section id="umivale" hidden>
-    <button type="button" id="anadir" hidden>➕ Añadir vídeo</button>
-    <form id="form" hidden novalidate>
-      <p id="error" role="alert"></p>
-      <label>Enlace de YouTube<input name="enlace" type="url" placeholder="https://youtu.be/…"></label>
-      <label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Manipulación de cargas"></label>
-      <button id="guardar">Guardar vídeo</button>
-      <button type="button" class="gris" id="cancelar">Cancelar</button>
-    </form>
     <div id="videos"></div>
     <p id="estado">Cargando vídeos…</p>
   </section>
@@ -143,11 +132,6 @@
 <script>
   const API = 'https://script.google.com/macros/s/AKfycbxLVUIGWLwPJCFMaX8_Xl2skQ96dOtmPVRnGH74DkjUtr-s0Omq1kGG3HH3Z8McSuim/exec';
   const $ = id => document.getElementById(id);
-  let sesion = null;
-  try { sesion = JSON.parse(localStorage.getItem('portal_sesion')); } catch (e) {}
-  // Solo Prevención añade o quita (la hoja lo vuelve a comprobar)
-  const prevencion = !!sesion && sesion.usuario.tipo === 'Prevención';
-  $('anadir').hidden = !prevencion;
 
   function ver(cual) {
     $('intro').hidden = !!cual;
@@ -173,26 +157,47 @@
     $('videos').textContent = '';
     videos.forEach(v => {
       if (!/^[\w-]{11}$/.test(v.id)) return;
-      const tarjeta = document.createElement('div');
+      const tarjeta = document.createElement('a');
       tarjeta.className = 'vid';
-      tarjeta.innerHTML = '<a class="vid" style="margin:0;box-shadow:none" target="_blank" rel="noopener"><div class="min"><img alt="" loading="lazy"><s></s></div><b></b><small>Umivale · YouTube</small></a>';
-      tarjeta.querySelector('a').href = 'https://www.youtube.com/watch?v=' + v.id;
+      tarjeta.href = 'https://www.youtube.com/watch?v=' + v.id;
+      tarjeta.innerHTML = '<div class="min"><img alt="" loading="lazy"><s></s></div><b></b><small>Vídeo de Umivale</small>';
       tarjeta.querySelector('img').src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
       tarjeta.querySelector('b').textContent = v.titulo;
-      if (prevencion) {
-        const quitar = document.createElement('button');
-        quitar.type = 'button'; quitar.className = 'quitar'; quitar.textContent = '✕ Quitar';
-        quitar.onclick = async () => {
-          if (!confirm('¿Quitar "' + v.titulo + '" del aula?')) return;
-          quitar.disabled = true; quitar.textContent = 'Quitando…';
-          try { mostrar((await pedir({ accion: 'videoBorrar', token: sesion.token, id: v.id })).videos); }
-          catch (x) { alert(x.message); quitar.disabled = false; quitar.textContent = '✕ Quitar'; }
-        };
-        tarjeta.appendChild(quitar);
-      }
+      tarjeta.onclick = e => { e.preventDefault(); reproducir(v); };
       $('videos').appendChild(tarjeta);
     });
   }
+
+  // El vídeo se ve aquí mismo y empieza solo
+  let visor = null;
+  function quitarVisor() {
+    if (!visor) return;
+    visor.remove();
+    visor = null;
+    document.body.classList.remove('viendo');
+  }
+  function reproducir(v) {
+    quitarVisor();
+    visor = document.createElement('div');
+    visor.id = 'visor';
+    visor.setAttribute('role', 'dialog');
+    visor.setAttribute('aria-modal', 'true');
+    visor.innerHTML = '<div><div class="barra"><b></b><button type="button" aria-label="Cerrar">✕</button></div>' +
+      '<div class="marco"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<p><a target="_blank" rel="noopener">¿No se ve? Ábrelo en YouTube</a></p></div>';
+    visor.querySelector('b').textContent = v.titulo;
+    visor.querySelector('iframe').title = v.titulo;
+    visor.querySelector('iframe').src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&playsinline=1&rel=0';
+    visor.querySelector('p a').href = 'https://www.youtube.com/watch?v=' + v.id;
+    visor.querySelector('button').onclick = () => history.back();
+    document.body.appendChild(visor);
+    document.body.classList.add('viendo');
+    // Así el botón "atrás" del móvil cierra el vídeo y no la página
+    history.pushState({ visor: 1 }, '');
+  }
+  addEventListener('popstate', quitarVisor);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && visor) history.back(); });
+
   function mostrar(videos) {
     pintar(videos);
     $('estado').textContent = videos.length ? '' : 'Todavía no hay vídeos.';
@@ -204,21 +209,6 @@
   pedir({ accion: 'videos' }).then(r => mostrar(r.videos)).catch(x => {
     if (!$('videos').children.length) $('estado').textContent = 'No se han podido cargar los vídeos.';
   });
-
-  const abrirForm = si => { $('form').hidden = !si; $('anadir').hidden = si || !prevencion; $('error').textContent = ''; };
-  $('anadir').onclick = () => abrirForm(true);
-  $('cancelar').onclick = () => abrirForm(false);
-  $('form').onsubmit = async e => {
-    e.preventDefault();
-    const datos = Object.fromEntries(new FormData($('form')));
-    $('guardar').disabled = true; $('guardar').textContent = 'Guardando…';
-    try {
-      mostrar((await pedir({ accion: 'videoNuevo', token: sesion.token, enlace: datos.enlace, titulo: datos.titulo })).videos);
-      $('form').reset();
-      abrirForm(false);
-    } catch (x) { $('error').textContent = x.message; }
-    $('guardar').disabled = false; $('guardar').textContent = 'Guardar vídeo';
-  };
 </script>
 <script src="comun.js"></script>
 </body>
