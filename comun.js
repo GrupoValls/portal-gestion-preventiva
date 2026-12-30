@@ -809,3 +809,16 @@
     abrir(enlace.getAttribute('href'));
   }, true);
 })();
+
+/* Chat: el logo pequeño de la conversación, entero y centrado */
+(function () {
+  const sello = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="138 138 240 240">' +
+    '<circle cx="258" cy="258" r="112" fill="#fff" stroke="#0b4f9c" stroke-width="13"/>' +
+    '<g transform="translate(0 8)"><path fill="#1b2f86" fill-rule="evenodd" d="M167 217h38c24 0 24 30 9 33 20 5 17 33-9 33h-38zM184 231v13h17c9 0 9-13 0-13zM184 257v13h19c10 0 10-13 0-13z' +
+    'M235 217h18v66h-18zM302 217h18v49h28v17h-46z"/>' +
+    '<path fill="#9db4ff" stroke="#fff" stroke-width="2.5" d="M255 217h13c34 0 34 44 0 44h-13v-15h12c11 0 11-14 0-14h-14zM167 217h16v5c0 6-4 9-9 9h-7zM299 269h7c6 0 9 4 9 9v5h-16z"/></g></svg>';
+  const estilo = document.createElement('style');
+  estilo.textContent = '#chat-caja header i,.chat-msg::before{background:url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sello) + '") center/100% 100% no-repeat!important}' +
+    '#chat-caja header i{border:0!important;box-shadow:0 0 0 3px #fff;margin:0 3px}';
+  document.head.appendChild(estilo);
+})();
