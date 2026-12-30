@@ -113,7 +113,9 @@
   // 1440 × 860 en ordenador y 390 × 822 en móvil
   function ajustar() {
     const lienzo = ola.querySelector('.lienzo');
+    const titulo = ola.querySelector('.titulo'), rotulo = ola.querySelector('.lienzo h2');
     if (pc.matches) {
+      [titulo, rotulo].forEach(e => e.removeAttribute('style'));
       const w = document.documentElement.clientWidth, s = Math.min(w / 1440, innerHeight / 860);
       ola.style.height = '';
       lienzo.style.transform = 'translateX(' + (w - 1440 * s) / 2 + 'px) scale(' + s + ')';
@@ -129,6 +131,11 @@
       ola.style.height = 800 * s + 'px';
       lienzo.style.transform = 'translateX(' + (w - 390 * s) / 2 + 'px) scale(' + s + ')';
       ola.querySelector('.fondo.movil').style.height = 378 * s + 'px';
+      // En móvil, los rótulos van pegados al borde izquierdo, como en el Aula
+      const izq = (20 - (w - 390 * s) / 2) / s + 'px';
+      titulo.style.left = rotulo.style.left = izq;
+      titulo.style.width = 'auto';
+      titulo.style.textAlign = 'left';
     }
   }
   addEventListener('resize', ajustar);
