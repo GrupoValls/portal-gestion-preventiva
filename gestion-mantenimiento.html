@@ -136,6 +136,7 @@
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const sinTildes = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let misCentros = [];
+  const NOMBRE_DE = { montesano: 'Frimancha / Montesano La Esperanza', ortigal: 'Frimancha La Laguna El Ortigal', grancanaria: 'Frimancha Gran Canaria', lanzarote: 'Frimancha / Roper Lanzarote' };
   let codigo = '', miCentro = '', avisos = [], vista = 'bandeja', estado = '', pagina = 0, abierto = '', fotoCierre = '', tope = 20;
   // Móvil: pantalla estrecha, o táctil y tumbada
   const esMovil = matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
@@ -169,6 +170,13 @@
       a.t = momento(a.alta, a.enviado);
       return a;
     });
+    // Si en la portada se eligió un centro, se ve solo ese
+    const elegido = NOMBRE_DE[new URLSearchParams(location.search).get('centro')];
+    if (elegido) {
+      avisos = avisos.filter(a => a.centro === elegido);
+      miCentro = elegido;
+      misCentros = [elegido];
+    }
   }
 
   const cuando = t => t ? new Date(t).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';

@@ -179,20 +179,20 @@
 /* Uso interno: las mismas filas, iconos y desplegables que "Instalar" */
 #pc-menu .portal .caja.gris { padding: 0; background: none; }
 #pc-menu .portal details { margin: 0; }
-#pc-menu .portal .fila > summary, #pc-menu #panel-bpl a { display: flex; gap: 13px; align-items: center; justify-content: flex-start; box-sizing: border-box; margin: 0; padding: 12px; border: 0; border-radius: 12px; background: none; color: #0c2d57; font: 800 16px/1.3 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
-#pc-menu .portal .fila > summary:hover, #pc-menu .portal .fila[open] > summary, #pc-menu #panel-bpl a:hover { background: #eef5fd; }
+#pc-menu .portal .fila > summary, #pc-menu #panel-bpl a, #pc-menu #panel-mant a { display: flex; gap: 13px; align-items: center; justify-content: flex-start; box-sizing: border-box; margin: 0; padding: 12px; border: 0; border-radius: 12px; background: none; color: #0c2d57; font: 800 16px/1.3 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+#pc-menu .portal .fila > summary:hover, #pc-menu .portal .fila[open] > summary, #pc-menu #panel-bpl a:hover, #pc-menu #panel-mant a:hover { background: #eef5fd; }
 #pc-menu .portal .fila > summary::after { content: none; }
-#pc-menu .portal .fila > summary > i, #pc-menu #panel-bpl a > i { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #eef3f9; }
-#pc-menu .portal .fila > summary small, #pc-menu #panel-bpl a small { display: block; font-size: 13px; font-weight: 400; color: #667085; }
+#pc-menu .portal .fila > summary > i, #pc-menu #panel-bpl a > i, #pc-menu #panel-mant a > i { display: flex; flex: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #eef3f9; }
+#pc-menu .portal .fila > summary small, #pc-menu #panel-bpl a small, #pc-menu #panel-mant a small { display: block; font-size: 13px; font-weight: 400; color: #667085; }
 #pc-menu .portal .envio { margin: 8px 0 6px; padding: 0 12px; }
 #pc-menu .portal .envio input { border: 1px solid #c6d6ec; border-radius: 12px; }
 #pc-menu .portal .envio button { border-radius: 30px; background: #0c2d57; }
-#pc-menu .portal .fila > summary > span, #pc-menu #panel-bpl a > span { font-size: inherit; }
-#pc-menu .portal .fila > summary svg, #pc-menu #panel-bpl a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-#pc-menu #panel-bpl { margin: 4px 0 0 16px; }
-#pc-menu #panel-bpl a { font-size: 15px; padding: 8px 12px; }
-#pc-menu #panel-bpl a > i { width: 36px; height: 36px; }
-#pc-menu #panel-bpl a svg { width: 19px; height: 19px; }
+#pc-menu .portal .fila > summary > span, #pc-menu #panel-bpl a > span, #pc-menu #panel-mant a > span { font-size: inherit; }
+#pc-menu .portal .fila > summary svg, #pc-menu #panel-bpl a svg, #pc-menu #panel-mant a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#pc-menu #panel-bpl, #pc-menu #panel-mant { margin: 4px 0 0 16px; }
+#pc-menu #panel-bpl a, #pc-menu #panel-mant a { font-size: 15px; padding: 8px 12px; }
+#pc-menu #panel-bpl a > i, #pc-menu #panel-mant a > i { width: 36px; height: 36px; }
+#pc-menu #panel-bpl a svg, #pc-menu #panel-mant a svg { width: 19px; height: 19px; }
 #pc-menu .portal #pasos { margin: 0; }
 #pc-ventana { box-sizing: border-box; width: min(480px, 92vw); max-height: 86vh; padding: 0; border: 0; border-radius: 18px; box-shadow: 0 20px 60px rgba(8,31,63,.35); }
 #pc-ventana::backdrop { background: rgba(8,31,63,.55); }
@@ -303,6 +303,10 @@
     ['accion-formativa', 'firma', 'Registro de acción formativa'], ['gestion-mantenimiento', 'vista', 'Mantenimiento · vista global']].forEach(([pagina, k, titulo]) => {
     const enlace = interno.querySelector('a[href="' + pagina + '.html"]');
     if (enlace) enlace.innerHTML = fila(k, titulo);
+  });
+  interno.querySelectorAll('#panel-mant a').forEach(a => {
+    const nombre = a.textContent.replace('📍', '').trim();
+    a.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg></i><span>' + nombre + '</span>';
   });
   // Como en "Instalar", solo hay un apartado abierto a la vez
   interno.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {

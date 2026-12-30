@@ -51,7 +51,7 @@
     .portal .pronto { margin: 0 0 12px 20px; color: #667; }
     .portal .interno { margin-top: -4px; font-size: .85rem; }
     .portal .interno > summary { justify-content: flex-end; gap: 6px; margin: 0; padding: 4px 6px; border: 0; background: none; color: #667; }
-    .portal details > a, .portal details > details, .portal .envio, .portal #panel-bpl > a { margin-left: 20px; }
+    .portal details > a, .portal details > details, .portal .envio, .portal #panel-bpl > a, .portal #panel-mant > a { margin-left: 20px; }
     #panel-bpl[hidden], .portal .envio[hidden] { display: none; }
     .portal #avisos { margin-top: 18px; }
     .portal .envio { margin-bottom: 14px; }
@@ -150,6 +150,13 @@
       <h2>Uso interno · personal autorizado</h2>
       <details class="fila" id="mantenimiento">
         <summary><span>🔧</span>Dept. de Mantenimiento</summary>
+        <div id="panel-mant">
+          <a href="gestion-mantenimiento.html?centro=montesano" data-centro="montesano">📍 Montesano</a>
+          <a href="gestion-mantenimiento.html?centro=ortigal" data-centro="ortigal">📍 El Ortigal</a>
+          <a href="gestion-mantenimiento.html?centro=grancanaria" data-centro="grancanaria">📍 Gran Canaria</a>
+          <a href="gestion-mantenimiento.html?centro=lanzarote" data-centro="lanzarote">📍 Lanzarote</a>
+          <p id="sin-permiso" role="alert"></p>
+        </div>
       </details>
       <details class="fila" id="prevencion">
         <summary><span>🦺</span>Dept. de Prevención</summary>

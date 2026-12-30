@@ -111,7 +111,7 @@
     '#acceso .candado{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:#fbe6e7;font-size:30px;line-height:64px}' +
     '#pc .pc-arriba button.perfil{justify-content:center;width:34px;height:34px;margin-top:-3px;padding:0;border:1.5px solid #fff;border-radius:50%}' +
     '#pc .pc-arriba button.perfil.dentro{border-color:#fff;background:#e34234;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
-    '#acceso .h b.correo{overflow:hidden;white-space:nowrap}[data-oculto]{display:none!important}' +
+    '#acceso .h b.correo{overflow:hidden;white-space:nowrap}[data-oculto]{display:none!important}#panel-mant a.cerrado{opacity:.4}#sin-permiso{margin:4px 12px;color:#b8202a;font-weight:700;font-size:14px}#sin-permiso:empty{display:none}' +
     '@media (max-width:370px){#pc .pc-arriba div{gap:12px}}';
   document.head.appendChild(estilo);
 
@@ -279,7 +279,13 @@
       ocultar(prl.closest('section'));
       ocultar(document.querySelector('#pc [data-ver="interno"]'));
     }
-    mant.querySelector('summary').addEventListener('click', e => { e.preventDefault(); location.href = 'gestion-mantenimiento.html'; });
+    // Prevención entra directo (el centro lo elige dentro); Mantenimiento elige centro y solo se le abre el suyo
+    if (llaves.prl) mant.querySelector('summary').addEventListener('click', e => { e.preventDefault(); location.href = 'gestion-mantenimiento.html'; });
+    else mant.querySelectorAll('a[data-centro]').forEach(a => {
+      if (puede(a.dataset.centro)) return;
+      a.classList.add('cerrado');
+      a.addEventListener('click', e => { e.preventDefault(); document.getElementById('sin-permiso').textContent = '🔒 No tienes acceso a ' + CENTROS[a.dataset.centro] + '.'; });
+    });
   }
 
   // ---------- Portada: icono de perfil y aviso de la primera vez ----------
