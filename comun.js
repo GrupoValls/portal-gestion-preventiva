@@ -133,6 +133,9 @@
     '#acceso .l.gris{color:#667085;text-decoration:none}' +
     '#acceso p{margin:0 0 14px;font-size:14.5px;line-height:1.5}#acceso .nota{margin:12px 0 0;font-size:11.5px;color:#7a8699}' +
     '#acceso .err{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#8f1d15;font-size:13.5px;font-weight:700;text-align:left}#acceso .err:empty{display:none}' +
+    '#acceso .mi{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 12px;padding:16px;border:0;border-bottom:4px solid #f2b705;border-radius:18px;background:linear-gradient(135deg,#0c2d57,#15508f);color:#fff;text-align:left;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;box-shadow:0 8px 20px rgba(12,45,87,.35);cursor:pointer}' +
+    '#acceso .mi svg{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}#acceso .mi span{flex:1}' +
+    '#acceso .mi b{display:block;font-size:20px}#acceso .mi small{display:block;margin-top:2px;font-size:12.500px;color:#c4d8f3}#acceso .mi i{font-size:26px;font-style:normal}' +
     '#acceso .candado{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:#fbe6e7;font-size:30px;line-height:64px}' +
     '#pc .pc-arriba button.perfil{justify-content:center;width:34px;height:34px;margin-top:-3px;padding:0;border:1.5px solid #fff;border-radius:50%}' +
     '#pc .pc-arriba button.perfil.dentro{border-color:#fff;background:#e34234;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
@@ -238,10 +241,22 @@
       abrir('', '', '<div class="candado">✅</div><p>Contraseña cambiada.</p><button type="button" class="btn" data-ir="luego">Aceptar</button>');
     });
   }
+  // Prevención abre su panel y Mantenimiento sus averías
+  function miPanel(u) {
+    const l = u.llaves || {};
+    if (!l.prl && !l.gm) return '';
+    return '<button type="button" class="mi" data-ir="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg>' +
+      '<span><b>Mi panel</b><small>' + (l.prl ? 'Panel de Prevención' : suyos(u).length > 1 || u.todosCentros ? 'Averías de tus centros' : 'Averías de tu centro') + '</small></span><i>›</i></button>';
+  }
+  function irPanel() {
+    if (!(usuario().llaves || {}).prl) location.href = 'gestion-mantenimiento.html';
+    else if (window.abrirPanel) { cerrar(); window.abrirPanel(); }
+  }
   function perfil() {
     const u = usuario();
     if (!u) return entrar('');
     abrir(escapar(u.email), u.todosCentros ? 'Acceso a todos los centros' : (suyos(u).length > 1 ? 'Centros: ' : 'Centro: ') + (nombres(u) || 'sin asignar'),
+      miPanel(u) +
       '<button type="button" class="btn o" data-ir="cambiar">🔑 Cambiar contraseña</button>' +
       '<button type="button" class="btn o" data-ir="salir">🚪 Cerrar sesión</button>' + enlace('luego', 'Cerrar', true));
     // El correo se encoge hasta caber en una línea
@@ -283,6 +298,7 @@
     const email = escrito ? escrito.value : (ventana.querySelector('form').dataset.email || '');
     const ir = b.dataset.ir;
     if (ir === 'luego') { guardar('portal_mas_tarde', 1); destino = ''; cerrar(); }
+    else if (ir === 'panel') irPanel();
     else if (ir === 'micentro') { cerrar(); location.hash = usuario().centro; }
     else ({ registro, entrar, recuperar, cambiar, salir })[ir](email);
   }, true);
@@ -302,8 +318,9 @@
     if (!llaves.prl) ocultar(prl);
     if (!llaves.gm && !llaves.prl) {
       ocultar(prl.closest('section'));
-      ocultar(document.querySelector('#pc [data-ver="interno"]'));
     }
+    // En la portada no hay "Uso interno": se entra desde el perfil, en "Mi panel"
+    ocultar(document.querySelector('#pc [data-ver="interno"]'));
     // Prevención entra directo (el centro lo elige dentro); Mantenimiento elige centro y solo se le abre el suyo
     if (llaves.prl) mant.querySelector('summary').addEventListener('click', e => { e.preventDefault(); location.href = 'gestion-mantenimiento.html'; });
     else mant.querySelectorAll('a[data-centro]').forEach(a => {

@@ -350,5 +350,6 @@
     e.stopPropagation();
     abrir();
   }, true);
+  window.abrirPanel = abrir;
   if (location.hash === '#panel') abrir();
 })();
