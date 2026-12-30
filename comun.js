@@ -649,8 +649,8 @@
 #panel-prl .a>*{font-family:Inter,system-ui,sans-serif;font-weight:600}
 #panel-prl .a i{width:50px;height:50px;background:#fff!important;border:1px solid #dbe3ee;box-shadow:0 5px 14px rgba(12,45,87,.16)}
 #panel-prl .a i svg{width:84%;height:84%;fill:initial;stroke:none}
-#panel-prl .a .reg{background:#0c2d57;color:#fff}
-#panel-prl .a .reg:hover{background:#15508f}
+#panel-prl .a .reg{background:#e4effd;color:#0c2d57}
+#panel-prl .a .reg:hover{background:#d5e6fb}
 #panel-prl .m.rg{font-family:Inter,system-ui,sans-serif;color:#0c2d57;overflow-y:auto}
 #panel-prl .rg-fila{display:flex;flex:none;justify-content:flex-end}
 #panel-prl .rg-pdf{padding:10px 18px;border:0;border-radius:22px;background:linear-gradient(135deg,#0c2d57,#15508f);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
@@ -756,4 +756,56 @@
     if (panel) montar(panel);
     if (panel || ++intentos > 100) clearInterval(espera);
   }, 100);
+})();
+
+/* Reunión y Acción formativa se abren encima del panel: al cerrarlas no se recarga la portada */
+(function () {
+  let marco = null, salirDelPanel = false;
+  const panel = () => document.getElementById('panel-prl');
+
+  function quitar() {
+    if (!marco) return;
+    marco.remove();
+    marco = null;
+    const p = panel();
+    p.querySelector('.v').style.visibility = '';
+    if (salirDelPanel) p.querySelector('.x:not(.atras)').click();
+    salirDelPanel = false;
+  }
+  addEventListener('popstate', quitar);
+
+  function abrir(pagina) {
+    marco = document.createElement('iframe');
+    marco.title = 'Registro';
+    marco.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:2147482000;opacity:0;background:transparent';
+    marco.onload = () => {
+      const w = marco.contentWindow, d = w.document;
+      // Si la página de dentro intenta ir a la portada, solo se cierra la ventana
+      if (/(index\.html|\/)$/.test(w.location.pathname)) return history.back();
+      const estilo = d.createElement('style');
+      estilo.textContent = 'html,html body.panel-forma{background:transparent!important}#volver{display:none!important}';
+      d.head.appendChild(estilo);
+      w.addEventListener('click', e => {
+        const enlace = e.target.closest('a[href^="index.html"]');
+        if (!enlace) return;
+        e.preventDefault();
+        e.stopPropagation();
+        salirDelPanel = enlace.getAttribute('href') === 'index.html';
+        history.back();
+      }, true);
+      marco.style.opacity = '1';
+      panel().querySelector('.v').style.visibility = 'hidden';
+    };
+    history.pushState(null, '', '#panel');
+    marco.src = pagina;
+    document.body.appendChild(marco);
+  }
+
+  document.addEventListener('click', e => {
+    const enlace = e.target.closest('#panel-prl a[href="registro-reunion.html"], #panel-prl a[href="accion-formativa.html"]');
+    if (!enlace || marco) return;
+    e.preventDefault();
+    e.stopPropagation();
+    abrir(enlace.getAttribute('href'));
+  }, true);
 })();
