@@ -301,7 +301,7 @@
       f.textContent = 'Documentos consultados: ' + r.fuentes.join(', ');
       burbuja.appendChild(f);
     }
-    if (centro) opcion(burbuja, 'Cambiar de centro', () => {
+    if (centro && !fijo) opcion(burbuja, 'Cambiar de centro', () => {
       centro = '';
       $('chat-centro').textContent = '';
       mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
@@ -339,7 +339,23 @@
     $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
   }
 
+  // Solo con sesión; quien no tiene todos los centros consulta únicamente el suyo
+  const NOMBRES = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
+  let fijo = false;
+  function permitido() {
+    if (!window.Portal) return true;
+    const u = window.Portal.usuario();
+    if (!u) { window.Portal.bloqueo('Chat'); return false; }
+    fijo = !u.todosCentros;
+    if (!fijo) return true;
+    if (!NOMBRES[u.centro]) { window.Portal.bloqueo('Chat', ''); return false; }
+    centro = u.centro.toUpperCase();
+    $('chat-centro').textContent = 'Centro: ' + NOMBRES[u.centro];
+    return true;
+  }
+
   function abrir(si) {
+    if (si && !permitido()) return;
     $('chat-caja').hidden = !si;
     $('chat-boton').hidden = si;
     sujetar(si);
