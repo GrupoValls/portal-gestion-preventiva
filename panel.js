@@ -182,7 +182,8 @@
     const caja = q('[data-lista="videos"]');
     if (!lista.length) return nada('videos', 'Todavía no hay vídeos.');
     caja.textContent = '';
-    lista.forEach(v => {
+    // El último que se sube, el primero
+    lista.slice().reverse().forEach(v => {
       if (!/^[\w-]{11}$/.test(v.id)) return;
       const linea = document.createElement('div');
       linea.className = 'r';

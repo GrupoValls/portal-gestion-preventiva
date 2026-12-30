@@ -36,6 +36,8 @@
   .tabs.libres i { opacity: 1; }
   .tabs.libres button { color: #0c2d57; }
   [hidden] { display: none !important; }
+  #buscar { display: block; box-sizing: border-box; width: calc(100% - 36px); max-width: 520px; height: 46px; margin: 16px auto 0; padding: 0 18px 0 44px; border: 1px solid #cfdbec; border-radius: 30px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238593a8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 16px center / 20px no-repeat; color: #0c2d57; font: 400 16px system-ui, Arial, sans-serif; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
+  #nada { margin: 20px 18px; text-align: center; color: #667085; font-size: 14px; }
   .vid { position: relative; display: block; margin-bottom: 13px; overflow: hidden; border-radius: 18px; background: #fff; color: #0c2d57; text-decoration: none; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
   .min { position: relative; aspect-ratio: 354 / 150; background: #dcebfb; }
   .min svg, .min img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -72,6 +74,7 @@
     .tabs i { width: 160px; height: 160px; border-width: 11px; transition: transform .15s; }
     .tabs button:hover i { transform: scale(1.06); }
     .tabs i svg { width: 74px; height: 74px; }
+    #buscar { margin-top: 26px; }
     section { max-width: 1120px; margin: 0 auto; padding: 22px 24px; }
     #intro { max-width: 760px; margin: 28px auto 0; padding: 28px 40px; }
     #intro h2 { font-size: 26px; }
@@ -101,6 +104,8 @@
     <button type="button" role="tab" data-ver="umivale"><i style="background:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l6 3.500-6 3.500z"/></svg></i>Vídeos Umivale</button>
   </nav>
 
+  <input type="search" id="buscar" placeholder="Buscar vídeo" aria-label="Buscar vídeo" hidden>
+
   <section id="intro">
     <h2>Tu seguridad empieza aquí</h2>
     <p>En <b>Formaciones PRL</b> tienes los cursos de Frimancha: mira el vídeo, responde el test y recibe tu certificado.</p>
@@ -127,6 +132,7 @@
     <div id="videos"></div>
     <p id="estado">Cargando vídeos…</p>
   </section>
+  <p id="nada" hidden>No hay ningún vídeo con ese nombre.</p>
   <footer>© 2027 Frimancha Canarias</footer>
 </main>
 <script>
@@ -139,8 +145,25 @@
     ['formaciones', 'umivale'].forEach(id => $(id).hidden = id !== cual);
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.ver === cual));
     // El nombre no coincide con ningún id, para que la página no salte
+    $('buscar').hidden = !cual;
+    $('buscar').value = '';
+    filtrar();
     history.replaceState(null, '', cual === 'umivale' ? '#videos-umivale' : location.pathname);
   }
+  // Buscador: filtra el apartado abierto, sin mirar mayúsculas ni tildes
+  const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function filtrar() {
+    const q = simple($('buscar').value.trim());
+    const abierto = ['formaciones', 'umivale'].find(id => !$(id).hidden);
+    let vistos = 0, total = 0;
+    if (abierto) $(abierto).querySelectorAll('.vid').forEach(t => {
+      t.hidden = !simple(t.querySelector('b').textContent).includes(q);
+      total++;
+      if (!t.hidden) vistos++;
+    });
+    $('nada').hidden = !q || !total || vistos > 0;
+  }
+  $('buscar').oninput = filtrar;
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => ver(b.dataset.ver));
   // Al entrar no hay nada elegido: se ve la explicación
   ver(location.hash === '#videos-umivale' ? 'umivale' : '');
@@ -155,7 +178,8 @@
 
   function pintar(videos) {
     $('videos').textContent = '';
-    videos.forEach(v => {
+    // El último que se sube, el primero
+    videos.slice().reverse().forEach(v => {
       if (!/^[\w-]{11}$/.test(v.id)) return;
       const tarjeta = document.createElement('a');
       tarjeta.className = 'vid';
@@ -166,6 +190,7 @@
       tarjeta.onclick = e => { e.preventDefault(); reproducir(v); };
       $('videos').appendChild(tarjeta);
     });
+    filtrar();
   }
 
   // El vídeo se ve aquí mismo y empieza solo
