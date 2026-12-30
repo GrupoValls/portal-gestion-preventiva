@@ -23,8 +23,16 @@
       setTimeout(fin, 4000);
     })();
   </script>
+  <script>
+    // La portada se enseña de una vez, ya terminada (sin el saltito al volver)
+    document.documentElement.classList.add('preparando');
+    setTimeout(() => document.documentElement.classList.remove('preparando'), 4000);
+  </script>
   <style>
+    html { background: linear-gradient(180deg, #081f3f, #15508f 150px, #f5f7fb 150px) #f5f7fb fixed; }
+    html.preparando body { visibility: hidden; }
     body { margin: 0; padding: 0; background: #dfe5ec; }
+    html.preparando body { background: none; }
     /* La portada antigua no se enseña mientras carga la nueva (solo si la nueva fallara) */
     html:not(.sin-pc) body > main.portal { display: none; }
     html.volviendo::after { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9400; background: #081f3f; }
@@ -338,5 +346,6 @@
     };
   </script>
 <script src="comun.js"></script>
+<script>document.documentElement.classList.remove('preparando');</script>
 </body>
 </html>
