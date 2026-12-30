@@ -381,3 +381,35 @@
     });
   }
 })();
+
+/* Ajustes de diseño: letra más fina, alineación, esquina de la portada y logo del chat nítido */
+(function () {
+  const fuente = document.createElement('link');
+  fuente.rel = 'stylesheet';
+  fuente.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap';
+  document.head.appendChild(fuente);
+
+  // El logo del chat dibujado (no es una foto), para que se vea definido a cualquier tamaño
+  const logo = '<svg xmlns="http://www.w3.org/2000/svg" width="384" height="376" viewBox="0 0 384 376">' +
+    '<g fill="#fff" stroke="#0b4f9c" stroke-width="8"><rect x="4" y="4" width="376" height="96" rx="48"/>' +
+    '<circle cx="258" cy="250" r="115" stroke-width="13"/></g><path fill="#0b4f9c" d="M130 100h42v40z"/>' +
+    '<text x="192" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="bold" fill="#0b4f9c">¿Te ayudamos?</text>' +
+    '<g transform="translate(0 8)"><path fill="#1b2f86" fill-rule="evenodd" d="M167 217h38c24 0 24 30 9 33 20 5 17 33-9 33h-38zM184 231v13h17c9 0 9-13 0-13zM184 257v13h19c10 0 10-13 0-13z' +
+    'M235 217h18v66h-18zM302 217h18v49h28v17h-46z"/>' +
+    '<path fill="#9db4ff" stroke="#fff" stroke-width="2.5" d="M255 217h13c34 0 34 44 0 44h-13v-15h12c11 0 11-14 0-14h-14zM167 217h16v5c0 6-4 9-9 9h-7zM299 269h7c6 0 9 4 9 9v5h-16z"/></g></svg>';
+  const imagen = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(logo) + '")';
+
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    // Letra: nada de negrita muy gruesa
+    'body,#pc,#ola,#acceso{font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif!important}' +
+    'h1,h2,h3,h4,b,strong,th,summary,button,#volver,#pc .pc-cir span,#pc .pc-urg span,#ola .circulo b,#ola .mancha b,.tabs button{font-weight:600!important}' +
+    // Logo del chat
+    '#chat-boton,#chat-caja header i,.chat-msg::before,.pc-chat em,.barra #ir-chat i{background-image:' + imagen + '!important}' +
+    '@media (min-width:1000px){' +
+    // Biblioteca: "Selecciona tu centro" a la misma altura que el título
+    '#ola h2{left:40px!important}' +
+    // Portada: Instalar y usuario, arriba en la esquina
+    '#pc .pc-arriba{min-height:34px}#pc .pc-arriba>div{position:fixed;top:12px;right:20px;z-index:20}}';
+  document.head.appendChild(estilo);
+})();
