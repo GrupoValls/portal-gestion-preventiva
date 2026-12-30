@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Probar aviso</title>
+<style>
+  body { margin: 0; background: #f5f7fb; color: #0c2d57; font: 15px/1.45 system-ui, "Segoe UI", Arial, sans-serif; }
+  header { padding: 16px; background: linear-gradient(120deg, #081f3f, #15508f); border-bottom: 3px solid #b8202a; color: #fff; font-size: 18px; font-weight: 600; }
+  main { max-width: 460px; margin: 0 auto; padding: 14px; }
+  p { margin: 0 0 8px; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px rgba(12,45,87,.09); }
+  button, a { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 30px; background: #0c2d57; color: #fff; font: 600 15px system-ui, Arial, sans-serif; text-align: center; text-decoration: none; }
+  a { background: #fff; color: #0c2d57; border: 1px solid #c6d6ec; }
+</style>
+</head>
+<body>
+<header>Probar aviso privado</header>
+<main>
+  <div id="pasos"></div>
+  <button type="button" id="probar">Enviar aviso de prueba</button>
+  <a href="index.html">Volver al portal</a>
+</main>
+<script>
+(function () {
+  const SERVICIO = 'https://avisos-prevencion.frimanchaprl.workers.dev';
+  const pasos = document.getElementById('pasos'), boton = document.getElementById('probar');
+  const decir = (bien, texto) => {
+    const p = document.createElement('p');
+    p.textContent = (bien ? '✅ ' : '❌ ') + texto;
+    pasos.appendChild(p);
+    return bien;
+  };
+  async function probar(prueba) {
+    pasos.textContent = '';
+    let usuario = null;
+    try { usuario = (JSON.parse(localStorage.getItem('portal_sesion')) || {}).usuario; } catch (e) {}
+    if (!decir(!!usuario, usuario ? 'Sesión iniciada: ' + usuario.email : 'No has iniciado sesión en el portal (en este móvil y en esta app).')) return;
+    const codigo = (usuario.llaves || {}).avisos;
+    if (!decir(!!codigo, codigo ? 'Tu usuario puede enviar avisos' : 'Tu sesión no tiene la llave de avisos. Cierra sesión en el perfil y vuelve a entrar con un usuario de Prevención.')) return;
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+      return decir(false, 'Este navegador no admite avisos. En iPhone, instala la app y ábrela desde su icono.');
+    if (!decir(Notification.permission === 'granted', Notification.permission === 'granted' ? 'Notificaciones permitidas'
+      : 'Las notificaciones no están permitidas. Pulsa "Activar avisos" en la portada o actívalas en los ajustes del móvil.')) return;
+    const registro = await navigator.serviceWorker.getRegistration();
+    const suscripcion = registro && await registro.pushManager.getSubscription();
+    if (!decir(!!suscripcion, suscripcion ? 'Avisos activados en este móvil' : 'Faltan por activar: ve a la portada y pulsa "Activar avisos".')) return;
+    let r;
+    try {
+      r = await (await fetch(SERVICIO + '/mio/alta', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo: codigo, email: usuario.email, suscripcion: suscripcion.toJSON(), prueba: prueba }) })).json();
+    } catch (e) { return decir(false, 'No se ha podido conectar con el servicio de avisos.'); }
+    if (!r.ok) return decir(false, r.error === 'No encontrado' ? 'Cloudflare sigue con el código antiguo: pega el nuevo y pulsa "Implementar".'
+      : 'El servicio responde: ' + r.error);
+    if (!decir(r.apuntado, r.apuntado ? 'Este móvil está apuntado para los avisos de permisos'
+      : 'El correo ' + usuario.email + ' no está en la lista de responsables. Dile a Claude que es este.')) return;
+    if (!prueba) return;
+    if (r.prueba === undefined) return decir(false, 'Cloudflare no tiene la última versión: pega el código nuevo y pulsa "Implementar".');
+    decir(r.prueba === 201 || r.prueba === 200, r.prueba === 201 || r.prueba === 200
+      ? 'Aviso enviado. Mira la barra de notificaciones del móvil.' : 'El móvil ha rechazado el envío (error ' + r.prueba + ').');
+  }
+  const lanzar = prueba => { boton.disabled = true; probar(prueba).catch(e => decir(false, e.message)).then(() => { boton.disabled = false; }); };
+  boton.onclick = () => lanzar(true);
+  lanzar(false);
+})();
+</script>
+</body>
+</html>
