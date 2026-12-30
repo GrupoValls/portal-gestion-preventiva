@@ -4,6 +4,8 @@
   const oscura = /(registro-reunion|accion-formativa)/.test(location.pathname);
   const estilo = document.createElement('style');
   estilo.textContent = 'html.armando{background:' + (oscura ? '#0c2d57' : '#dfe5ec') + '!important}html.armando body{opacity:0!important}';
+  // El "Volver al inicio" antiguo no se ve nunca: queda solo el botón flotante
+  estilo.textContent += 'main header a[href="index.html"]:not(.x),main>p>a[href="index.html"]{visibility:hidden!important}';
   document.head.appendChild(estilo);
   raiz.classList.add('armando');
   const listo = () => raiz.classList.remove('armando');
