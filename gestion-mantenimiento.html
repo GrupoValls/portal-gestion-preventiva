@@ -4,123 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Gestión de mantenimiento</title>
+<title>Mantenimiento</title>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; color: #222; background: #f4f6f8; }
-  input, select, textarea, button { font: inherit; border: 1px solid #bbc; border-radius: 8px; background: #fff; padding: 9px 12px; color: #222; }
-  button { cursor: pointer; }
-  button.s, .on.chip { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
-  #puerta { max-width: 340px; margin: 10vh auto; padding: 20px; text-align: center; }
-  .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #0b4f9c; color: #fff; padding: 10px 14px; }
-  .top b { font-size: 17px; margin-right: auto; }
-  .top a { color: #fff; }
-  .w { display: flex; align-items: flex-start; }
-  nav { width: 150px; flex: none; padding: 10px; }
-  nav button { display: block; width: 100%; text-align: left; border: 0; background: none; margin-bottom: 4px; }
-  nav button.on { background: #fff; color: #0b4f9c; font-weight: bold; }
-  main { flex: 1; min-width: 0; padding: 12px; }
-  .k { display: flex; gap: 8px; margin-bottom: 10px; }
-  .k button, .k div { flex: 1; text-align: left; background: #fff; border: 0; border-top: 4px solid #0b4f9c; border-radius: 10px; padding: 8px 12px; }
-  .k b { display: block; font-size: 24px; }
-  .k .on { box-shadow: 0 0 0 2px #0b4f9c; }
-  .f { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .f input { flex: 1; min-width: 180px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; }
-  th { text-align: left; font-size: 11px; color: #667; padding: 8px; border-bottom: 2px solid #0b4f9c; text-transform: uppercase; }
-  td { padding: 9px 8px; border-bottom: 1px solid #e5e8ee; }
-  tr[data-id] { cursor: pointer; }
-  tr.sel { background: #eef5fd; }
-  small { color: #667; font-size: 12px; }
-  .p { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: bold; white-space: nowrap; }
-  .Pendiente { background: #fde7ea; color: #b00020; }
-  .Vista { background: #fff3d6; color: #8a5700; }
-  .Resuelta { background: #e1f3e5; color: #1b7a34; }
-  .pag { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
-  aside { width: 300px; flex: none; background: #fff; border-left: 1px solid #dde; padding: 14px; }
-  aside textarea, aside input, aside button.a { display: block; width: 100%; margin-top: 8px; }
-  aside img { width: 100%; border-radius: 8px; margin-top: 8px; }
-  aside h3 { margin: 8px 0; }
-  .g { display: flex; flex-wrap: wrap; gap: 10px; }
-  .box { flex: 1; min-width: 260px; background: #fff; border-radius: 10px; padding: 14px; }
-  .bar { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
-  .bar span { width: 150px; flex: none; }
-  .bar i { height: 12px; background: #0b4f9c; border-radius: 4px; }
-  #mensaje { padding: 0 14px; color: #a00; font-weight: bold; }
-  /* Móvil: todo grande, una pantalla cada vez */
-  body.movil { font-size: 18px; }
-  .movil nav, .movil #cuentas, .movil #fgrupo, .movil #ffecha, .movil #excel { display: none; }
-  .movil .top { font-size: 15px; }
-  .movil .top b { width: 100%; }
-  .movil .top span { margin-right: auto; }
-  .movil main { padding: 12px; }
-  .movil .f { flex-direction: column; }
-  .movil .f select, .movil .f input { width: 100%; flex: none; font-size: 18px; padding: 14px; }
-  .grande, .volver, .tarjeta { display: block; width: 100%; text-align: left; margin-bottom: 12px; border-radius: 14px; }
-  .grande { display: flex; align-items: center; justify-content: space-between; padding: 22px 18px; border: 0; border-left: 10px solid; font-size: 21px; font-weight: bold; }
-  .grande b { font-size: 38px; }
-  .volver { text-align: center; padding: 14px; color: #0b4f9c; border-color: #0b4f9c; font-weight: bold; }
-  .tarjeta { padding: 16px; border: 1px solid #ccd; border-left: 8px solid #bbc; line-height: 1.4; }
-  .tarjeta.urge { border-left-color: #b00020; }
-  .tarjeta small { display: block; font-size: 15px; margin: 4px 0 8px; }
-  .movil .p { font-size: 15px; }
-  .movil aside { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: auto; overflow: auto; z-index: 5; padding: 16px; box-shadow: none; }
-  .movil aside #cerrar { float: none !important; display: block; width: 100%; margin-bottom: 14px; padding: 14px; color: #0b4f9c; border-color: #0b4f9c; font-weight: bold; }
-  .movil aside h3 { font-size: 23px; }
-  .movil aside textarea, .movil aside input, .movil aside button.a { font-size: 18px; padding: 16px; margin-top: 12px; }
-  .movil aside small { font-size: 15px; }
-  .movil .box { min-width: 100%; }
-  .movil #vista .k { flex-direction: column; }
-  @media (max-width: 1000px) {
-    nav { width: 112px; padding: 6px; }
-    nav button { padding: 8px 4px; font-size: 13px; }
-    main { padding: 8px; }
-    body:not(.movil) aside { position: fixed; top: 0; right: 0; bottom: 0; overflow: auto; box-shadow: -4px 0 14px rgba(0,0,0,.25); z-index: 5; }
+  html, body { height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; height: 100vh; height: 100dvh; font: 13px/1.35 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #0c2d57; background: linear-gradient(160deg, #081f3f, #0c2d57); }
+  #volver { display: none !important; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  small { color: #667085; font-size: 11.5px; }
+  #puerta { max-width: 340px; margin: 20px; padding: 24px; border-radius: 20px; background: #fff; text-align: center; }
+  #puerta h2 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+  #puerta p { margin-bottom: 14px; }
+  #app { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; background: #f5f7fb; }
+  .cab { display: flex; flex: none; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 3px solid #b8202a; background: linear-gradient(120deg, #081f3f, #15508f); color: #fff; }
+  .cab > div { flex: 1; min-width: 0; }
+  .cab h1 { font-size: 18px; font-weight: 600; }
+  .cab small { display: block; color: #c4d8f3; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .x { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 17px; }
+  .cuerpo { display: flex; flex: 1; flex-direction: column; gap: 9px; min-height: 0; padding: 10px; }
+  .sw { display: flex; flex: none; gap: 8px; }
+  .sw button { display: flex; flex: 1; align-items: center; gap: 10px; padding: 6px; border: 0; border-radius: 40px; background: #fff; box-shadow: 0 3px 12px rgba(12,45,87,.09); color: #667085; font-size: 13.5px; font-weight: 600; text-align: left; }
+  .sw button.on { background: #e4effd; color: #0c2d57; box-shadow: inset 0 0 0 1.5px #9fc0ee; }
+  .sw small { display: block; font-weight: 400; }
+  .ic { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #dbe3ee; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(12,45,87,.14); }
+  .ic svg { width: 84%; height: 84%; }
+  .barra { display: flex; flex: none; gap: 8px; align-items: center; }
+  .barra input, .barra select, .chip { height: 38px; padding: 0 13px; border: 1px solid #dbe3ee; border-radius: 22px; background: #fff; white-space: nowrap; }
+  .barra input { flex: 1; min-width: 0; }
+  .barra select { max-width: 172px; padding: 0 8px; }
+  .herr { display: flex; flex: none; flex-direction: column; gap: 9px; }
+  .chip { display: flex; align-items: center; cursor: pointer; }
+  .chip.on { background: #0c2d57; border-color: #0c2d57; color: #fff; }
+  .chip.fijo { background: #e4effd; border-color: #9fc0ee; cursor: default; }
+  .solo-pc { display: none !important; }
+  .acciones { display: flex; flex: none; gap: 6px; }
+  .acciones .chip { flex: 1; justify-content: center; height: 34px; font-size: 12.5px; }
+  .kpis { display: grid; flex: none; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .kpis button { display: flex; flex-direction: column; align-items: center; padding: 6px 1px; border: 0; border-top: 4px solid var(--c); border-radius: 14px; background: #fff; box-shadow: 0 3px 10px rgba(12,45,87,.09); }
+  .kpis button.on { background: #e4effd; }
+  .kpis b { color: var(--c); font-size: 22px; font-weight: 600; }
+  .kpis span { color: #667085; font-size: 10.5px; white-space: nowrap; }
+  .ley { display: flex; flex: none; justify-content: center; gap: 12px; color: #667085; font-size: 11px; }
+  .ley span { display: flex; align-items: center; gap: 5px; }
+  .ley .dot { width: 10px; height: 10px; }
+  .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .ex { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 16px; height: 16px; margin-right: 6px; border: 1.5px solid #b8202a; border-radius: 50%; color: #b8202a; font-size: 10px; font-weight: 600; vertical-align: -3px; }
+  .zona { display: flex; flex: 1; flex-direction: column; min-height: 0; gap: 12px; }
+  .card { border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(12,45,87,.08); }
+  .lista { flex: 1; min-height: 0; overflow-y: auto; }
+  .li { font-weight: 400 !important; display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 14px; border: 0; border-bottom: 1px solid #eef2f8; background: none; text-align: left; }
+  .li.sel { background: #eef5fd; }
+  .li > div { flex: 1; min-width: 0; }
+  .li p { font-size: 13.5px; }
+  .li small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .li .p { display: none; }
+  .fl { color: #98a2b3; font-size: 18px; }
+  .p { display: inline-block; padding: 3px 10px; border-radius: 14px; font-size: 11px; white-space: nowrap; }
+  .urg { background: #b8202a; color: #fff; }
+  .vacio { padding: 22px; text-align: center; color: #667085; }
+  .mas { display: block; margin: 10px auto; }
+  .det { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; padding: 16px; }
+  .det > * { flex: none; }
+  .det h3 { font-size: 19px; font-weight: 600; }
+  .fila { display: flex; gap: 8px; align-items: center; }
+  .foto { display: flex; align-items: center; justify-content: center; min-height: 90px; overflow: hidden; border-radius: 14px; background: #e9eef6; color: #667085; }
+  .foto img { display: block; width: 100%; max-height: 260px; object-fit: contain; cursor: zoom-in; }
+  .pasos { display: flex; gap: 6px; }
+  .pasos span { flex: 1; padding: 5px 2px; border-bottom: 5px solid #e3e8ef; color: #98a2b3; text-align: center; font-size: 12px; }
+  .pasos span.ok { border-color: #15508f; color: #0c2d57; }
+  .pasos small { display: block; min-height: 15px; font-size: 10.5px; }
+  .campo { width: 100%; padding: 12px; border: 1px solid #dbe3ee; border-radius: 12px; background: #fff; font-size: 16px; }
+  textarea.campo { resize: vertical; min-height: 62px; }
+  .botones { position: sticky; bottom: -16px; display: flex; gap: 8px; margin: auto 0 -16px; padding: 8px 0 16px; background: #fff; }
+  .btn { flex: 1; padding: 12px 8px; border: 1px solid #0c2d57; border-radius: 26px; background: #0c2d57; color: #fff; font-weight: 600; }
+  .btn.sec { border-color: #c6d6ec; background: #fff; color: #0c2d57; }
+  .btn.ok { border-color: #1b8a45; background: #1b8a45; color: #fff; }
+  .btn:disabled { opacity: .55; }
+  .sube { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sube label { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 6px; border: 1.5px dashed #9fb4d6; border-radius: 14px; background: #f8fafd; text-align: center; cursor: pointer; }
+  .sube b { font-size: 26px; font-weight: 400; }
+  .sube input { display: none; }
+  .previa { position: relative; overflow: hidden; border-radius: 14px; background: #e9eef6; }
+  .previa img { display: block; width: 100%; max-height: 240px; object-fit: contain; }
+  .previa button { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(8,31,63,.75); color: #fff; }
+  .datos { flex: 1; min-height: 0; overflow-y: auto; }
+  .datos .k { display: flex; gap: 8px; margin-bottom: 10px; }
+  .datos .k > div { flex: 1; padding: 10px; border-top: 4px solid #15508f; border-radius: 14px; background: #fff; color: #667085; font-size: 11.5px; }
+  .datos .k b { display: block; color: #0c2d57; font-size: 20px; font-weight: 600; }
+  .datos .g { display: flex; flex-wrap: wrap; gap: 10px; }
+  .datos .box { flex: 1; min-width: 260px; padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(12,45,87,.08); }
+  .datos .box > b { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+  .datos .bar { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  .datos .bar span { flex: none; width: 110px; }
+  .datos .bar i { height: 12px; border-radius: 12px; background: linear-gradient(90deg, #b45309, #f0a35e); }
+  .datos .box p { margin-top: 6px; }
+  .prox { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .prox b { font-size: 18px; font-weight: 600; }
+  #toast { position: absolute; left: 14px; right: 14px; top: 72px; pointer-events: none; z-index: 9; padding: 13px 16px; border-radius: 14px; background: #0c2d57; color: #fff; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  #toast:empty { display: none; }
+  #grande { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(4,14,30,.94); cursor: zoom-out; }
+  #grande img { max-width: 100%; max-height: 100%; }
+  #informe { display: none; }
+  @media (min-width: 1000px) {
+    body { padding: 16px; }
+    #app { max-width: 1100px; max-height: 680px; border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .cab { padding: 14px 24px; }
+    .cab h1 { font-size: 21px; }
+    .cuerpo { gap: 11px; padding: 14px 24px 18px; }
+    .sw button { flex: none; padding-right: 26px; font-size: 15px; }
+    .solo-pc { display: flex !important; }
+    select.solo-pc { display: block !important; }
+    .solo-movil, .ley { display: none !important; }
+    .kpis { gap: 12px; }
+    .kpis button { flex-direction: row; gap: 12px; padding: 6px 16px; border-top: 0; border-left: 6px solid var(--c); }
+    .kpis b { font-size: 28px; }
+    .kpis span { font-size: 12px; }
+    .herr { flex-direction: row; gap: 8px; }
+    .herr .barra { flex: 1; min-width: 0; }
+    .acciones .chip { flex: none; height: 38px; }
+    .foto img { max-height: 160px; }
+    .previa img { max-height: 150px; }
+    .zona { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 100%; }
+    .zona.una { grid-template-columns: 1fr; }
+    .li .p { display: inline-block; }
+    .li .fl, .li .ex { display: none; }
+  }
+  @media print {
+    html, body { display: block; height: auto; overflow: visible; background: #fff; padding: 0; }
+    body > *:not(#informe) { display: none !important; }
+    #informe { display: block; font-size: 11px; }
+    #informe h1 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    #informe table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+    #informe th, #informe td { padding: 5px; border-bottom: 1px solid #ccd; text-align: left; vertical-align: top; }
   }
 </style>
 </head>
 <body>
 <div id="puerta" hidden>
-  <h2>Gestión de mantenimiento</h2>
+  <h2>Mantenimiento</h2>
   <p id="error" role="alert"></p>
-  <a href="index.html">Volver al inicio</a>
+  <a href="index.html">Ir al inicio</a>
 </div>
 
 <div id="app" hidden>
-  <div class="top">
-    <b>Gestión de mantenimiento</b>
-    <span id="quien"></span>
-    <button type="button" id="actualizar">↻ Actualizar</button>
-    <button type="button" id="salir">Salir</button>
+  <div class="cab">
+    <button type="button" class="x" id="atras" aria-label="Volver">‹</button>
+    <div><h1>Mantenimiento</h1><small id="quien"></small></div>
+    <button type="button" class="x" id="actualizar" aria-label="Actualizar">↻</button>
+    <button type="button" class="x" id="salir" aria-label="Cerrar">✕</button>
   </div>
-  <p id="mensaje" role="status"></p>
-  <div class="w">
-    <nav>
-      <button type="button" data-vista="bandeja">📥 Bandeja</button>
-      <button type="button" data-vista="panel">📊 Panel</button>
-      <button type="button" data-vista="historial">🗂️ Historial</button>
-    </nav>
-    <main>
-      <div class="k" id="cuentas"></div>
-      <div class="f" id="filtros">
-        <input id="buscar" type="search" placeholder="🔍 Buscar: fallo, zona, persona, nota...">
-        <select id="fcentro" aria-label="Centro"></select>
-        <select id="fgrupo" aria-label="Grupo"></select>
-        <select id="ffecha" aria-label="Fechas">
-          <option value="0">Cualquier fecha</option>
-          <option value="7">Últimos 7 días</option>
-          <option value="30">Últimos 30 días</option>
-          <option value="90">Últimos 3 meses</option>
-          <option value="365">Último año</option>
-        </select>
-        <button type="button" id="excel">⬇ Excel</button>
-      </div>
-      <div id="vista"></div>
-    </main>
-    <aside id="ficha" hidden></aside>
+  <div class="cuerpo">
+    <div class="sw" id="pestanas">
+      <button type="button" data-tipo="correctivo" class="on"><span class="ic" id="ic-co"></span><span>Correctivo<small id="abiertas">Averías avisadas</small></span></button>
+      <button type="button" data-tipo="preventivo"><span class="ic" id="ic-pr"></span><span>Preventivo<small>Próximamente</small></span></button>
+    </div>
+    <div class="herr">
+    <div class="barra" id="filtros">
+      <input id="buscar" type="search" placeholder="🔍 Buscar fallo, zona, persona…">
+      <span class="chip fijo" id="fijo" hidden></span>
+      <select id="fcentro" aria-label="Centro"></select>
+      <select id="fgrupo" class="solo-pc" aria-label="Tipo de fallo"></select>
+      <select id="ffecha" class="solo-pc" aria-label="Fechas">
+        <option value="0">Cualquier fecha</option>
+        <option value="7">Últimos 7 días</option>
+        <option value="30">Últimos 30 días</option>
+        <option value="90">Últimos 3 meses</option>
+        <option value="365">Último año</option>
+      </select>
+    </div>
+    <div class="acciones" id="acciones">
+      <button type="button" class="chip" id="b-historial">🗂️ Historial</button>
+      <button type="button" class="chip" id="b-datos">📊 Datos</button>
+      <button type="button" class="chip" id="b-pdf">⬇ PDF</button>
+      <button type="button" class="chip" id="excel" hidden>⬇ Excel</button>
+    </div>
+    </div>
+    <div class="kpis" id="cuentas"></div>
+    <div class="ley" id="leyenda"><span><i class="dot" style="--c:#b8202a"></i>Nueva</span><span><i class="dot" style="--c:#a86b00"></i>Vista/pend.</span><span><i class="dot" style="--c:#1b7f3b"></i>Resuelta</span><span><i class="ex" style="margin:0">!</i>Urgente</span></div>
+    <div class="zona" id="zona">
+      <div class="card lista" id="lista"></div>
+      <div class="card det" id="ficha" hidden></div>
+    </div>
+    <div class="datos" id="datos" hidden></div>
+    <div class="card prox" id="prox" hidden><span class="ic" id="ic-px" style="width:74px;height:74px"></span><b>Mantenimiento preventivo</b><small>Próximamente</small></div>
   </div>
+  <p id="toast" role="status"></p>
 </div>
+<div id="grande" hidden><img alt="Foto ampliada"></div>
+<div id="informe"></div>
 <script>
   const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec';
   const CENTROS = {
@@ -135,9 +208,12 @@
   const sinTildes = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let misCentros = [];
   const NOMBRE_DE = { montesano: 'Frimancha / Montesano La Esperanza', ortigal: 'Frimancha La Laguna El Ortigal', grancanaria: 'Frimancha Gran Canaria', lanzarote: 'Frimancha / Roper Lanzarote' };
-  let codigo = '', miCentro = '', avisos = [], vista = 'bandeja', estado = '', pagina = 0, abierto = '', fotoCierre = '', tope = 20;
-  // Móvil: pantalla estrecha, o táctil y tumbada
-  const esMovil = matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
+  let codigo = '', miCentro = '', avisos = [], estado = '', abierto = '', fotoCierre = '', tope = 30;
+  let tipo = 'correctivo', datos = false, resolviendo = false;
+  const fotos = {};
+  const pantallaPC = matchMedia('(min-width: 1000px)');
+  const COLOR = { Pendiente: ['#b8202a', '#fdecee', 'Nueva'], Vista: ['#a86b00', '#fff3d6', 'Vista / pendiente'], Resuelta: ['#1b7f3b', '#e3f4e7', 'Resuelta'] };
+  const color = a => COLOR[a.estado] || COLOR.Pendiente;
 
   // Quien lleva varios centros tiene una llave por centro, separadas por comas
   async function pedir(datos, llave) {
@@ -178,33 +254,18 @@
   }
 
   const cuando = t => t ? new Date(t).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
-  const nombreEstado = e => e === 'Pendiente' ? 'Nueva' : e === 'Vista' ? '✓ Vista' : 'Resuelta';
-  const etiqueta = a => '<span class="p ' + esc(a.estado) + '">' + nombreEstado(a.estado) + '</span>';
+  const corto = t => t ? new Date(t).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' }) : '';
+  const fecha = v => v ? new Date(v).getTime() : 0;
   const urgente = a => a.urgencia === 'Urgente';
+  const etiqueta = a => '<span class="p" style="background:' + color(a)[1] + ';color:' + color(a)[0] + '">' + color(a)[2] + '</span>';
+  const etiquetaUrgente = a => urgente(a) ? '<span class="p urg">Urgente</span>' : '';
+  const centro = a => CENTROS[a.centro] || a.centro;
 
   // Filtros de centro, grupo, fecha y texto
   function filtrados() {
     const c = $('fcentro').value, g = $('fgrupo').value, dias = Number($('ffecha').value), q = sinTildes($('buscar').value);
     return avisos.filter(a => (!c || a.centro === c) && (!g || a.grupo === g) && (!dias || Date.now() - a.t <= dias * DIA) &&
       (!q || sinTildes([a.fallo, a.donde, a.nombre, a.detalle, a.nota, a.externo, a.porQuien, CENTROS[a.centro]].join(' ')).includes(q)));
-  }
-
-  function lista() {
-    const todos = filtrados();
-    let filas = todos.filter(a => vista === 'historial' ? a.estado === 'Resuelta' :
-      estado === 'Urgente' ? urgente(a) && a.estado !== 'Resuelta' : estado ? a.estado === estado : a.estado !== 'Resuelta');
-    // Urgentes abiertas arriba; después, las más recientes
-    filas.sort((a, b) => vista === 'historial' ? b.t - a.t : (urgente(b) - urgente(a)) || b.t - a.t);
-    const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
-    pagina = Math.min(pagina, paginas - 1);
-    return '<table><tr><th></th><th>Qué y dónde</th><th>Centro</th><th>Fecha</th><th>Estado</th></tr>' +
-      filas.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA).map(a =>
-        '<tr data-id="' + esc(a.id) + '" class="' + (a.id === abierto ? 'sel' : '') + '"><td>' + (urgente(a) ? '🔴' : '') + '</td><td><b>' + esc(a.que) +
-        '</b><br><small>' + esc(a.donde) + '</small></td><td>' + esc(CENTROS[a.centro] || a.centro) + '</td><td><small>' + cuando(a.t) +
-        '</small></td><td>' + etiqueta(a) + '</td></tr>').join('') +
-      '</table>' + (filas.length ? '' : '<p style="text-align:center">No hay avisos.</p>') +
-      '<div class="pag"><button type="button" data-pag="-1">‹</button><small>Página ' + (pagina + 1) + ' de ' + paginas + ' · ' + filas.length +
-      ' avisos</small><button type="button" data-pag="1">›</button></div>';
   }
 
   function duracion(lista, campo) {
@@ -245,76 +306,118 @@
         Math.floor((Date.now() - a.t) / DIA) + ' días</p>').join('') || '<p>Ninguna.</p>') + '</div></div>';
   }
 
-  // Pantallas del móvil: inicio con botones, lista de avisos y panel
-  const BOTONES = [['Pendiente', 'Nuevas', '#b00020', a => a.estado === 'Pendiente'], ['Vista', 'Vistas / pendientes', '#e0a100', a => a.estado === 'Vista'],
-    ['Urgente', 'Urgentes / pendientes', '#d9480f', a => urgente(a) && a.estado !== 'Resuelta'], ['Resuelta', 'Resueltas', '#1b7a34', a => a.estado === 'Resuelta']];
+  // Iconos con aro, como los de la portada
+  const aro = (c, dibujo) => '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#fff" stroke="' + c + '" stroke-width="7"/><g fill="' + c + '">' + dibujo + '</g></svg>';
+  const LLAVE = '<g transform="translate(25 25) scale(2.1)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></g>';
+  const CALENDARIO = '<path d="M28 33h44v42H28z"/><path d="M28 45h44" stroke="#fff" stroke-width="4"/><path d="M38 26v12M62 26v12" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/><path d="M39 60l8 8 15-15" fill="none" stroke="#fff" stroke-width="6"/>';
+  $('ic-co').innerHTML = aro('#b45309', LLAVE);
+  $('ic-pr').innerHTML = $('ic-px').innerHTML = aro('#2e7d32', CALENDARIO);
 
-  function pintarMovil() {
-    const todos = filtrados(), elegido = BOTONES.find(b => b[0] === estado), volver = '<button type="button" class="volver" data-volver>‹ Volver</button>';
-    $('buscar').hidden = !elegido;
-    $('fcentro').hidden = !!elegido || !!miCentro;
-    $('filtros').hidden = vista === 'panel' || (!elegido && !!miCentro);
-    if (vista === 'panel') {
-      $('vista').innerHTML = volver + panel();
-    } else if (!elegido) {
-      $('vista').innerHTML = BOTONES.map(([k, texto, color, f]) => '<button type="button" class="grande" data-estado="' + k + '" style="border-left-color:' + color +
-        '"><span>' + texto + '</span><b style="color:' + color + '">' + todos.filter(f).length + '</b></button>').join('') +
-        '<button type="button" class="volver" data-panel>📊 Ver panel</button>';
-    } else {
-      const filas = todos.filter(elegido[3]).sort((a, b) => (estado === 'Resuelta' ? 0 : urgente(b) - urgente(a)) || b.t - a.t);
-      $('vista').innerHTML = volver + '<h2>' + elegido[1] + ' (' + filas.length + ')</h2>' + filas.slice(0, tope).map(a =>
-        '<button type="button" class="tarjeta' + (urgente(a) ? ' urge' : '') + '" data-id="' + esc(a.id) + '"><b>' + (urgente(a) ? '🔴 ' : '') + esc(a.que) +
-        '</b><small>' + esc(a.donde) + ' · ' + esc(CENTROS[a.centro] || a.centro) + '<br>' + cuando(a.t) + '</small>' + etiqueta(a) + '</button>').join('') +
-        (filas.length ? '' : '<p style="text-align:center">No hay avisos.</p>') +
-        (filas.length > tope ? '<button type="button" class="volver" data-mas>Ver más</button>' : '');
-    }
+  // Lo que se ve en la lista: las abiertas, o el estado que se haya pulsado
+  function visibles() {
+    const filas = filtrados().filter(a => estado === 'Urgente' ? urgente(a) && a.estado !== 'Resuelta' : estado ? a.estado === estado : a.estado !== 'Resuelta');
+    const orden = { Pendiente: 0, Vista: 1, Resuelta: 2 };
+    return filas.sort((a, b) => estado === 'Resuelta' ? b.t - a.t : (orden[a.estado] - orden[b.estado]) || (urgente(b) - urgente(a)) || b.t - a.t);
   }
 
-  function pintar() {
-    document.body.classList.toggle('movil', esMovil.matches);
-    if (esMovil.matches) return pintarMovil();
-    $('filtros').hidden = false;
-    $('buscar').hidden = false;
-    $('fcentro').hidden = !!miCentro;
-    const todos = filtrados(), cuenta = f => todos.filter(f).length;
-    $('cuentas').hidden = vista !== 'bandeja';
-    $('cuentas').innerHTML = [['Pendiente', 'Nuevas', '#b00020', cuenta(a => a.estado === 'Pendiente')], ['Vista', 'Vistas', '#e0a100', cuenta(a => a.estado === 'Vista')],
-      ['Urgente', 'Urgentes', '#d9480f', cuenta(a => urgente(a) && a.estado !== 'Resuelta')], ['Resuelta', 'Resueltas', '#1b7a34', cuenta(a => a.estado === 'Resuelta')]]
-      .map(([k, texto, color, n]) => '<button type="button" data-estado="' + k + '" class="' + (estado === k ? 'on' : '') + '" style="border-top:4px solid ' + color + '"><b>' + n + '</b>' + texto + '</button>').join('');
-    $('excel').hidden = vista !== 'historial';
-    $('vista').innerHTML = vista === 'panel' ? panel() : lista();
-    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.vista === vista));
+  function pintarLista() {
+    const filas = visibles();
+    $('lista').innerHTML = (filas.slice(0, tope).map(a =>
+      '<button type="button" class="li' + (a.id === abierto && pantallaPC.matches ? ' sel' : '') + '" data-id="' + esc(a.id) + '"><i class="dot" style="--c:' + color(a)[0] + '" title="' + color(a)[2] + '"></i>' +
+      '<div><p>' + (urgente(a) ? '<i class="ex">!</i>' : '') + esc(a.que) + '</p><small>' + esc(a.donde) + ' · ' + esc(centro(a)) + ' · ' + corto(a.t) + '</small></div>' +
+      etiqueta(a) + etiquetaUrgente(a) + '<span class="fl">›</span></button>').join('') || '<p class="vacio">No hay averías.</p>') +
+      (filas.length > tope ? '<button type="button" class="chip mas" data-mas>Ver más</button>' : '');
   }
 
   const actual = () => avisos.find(a => a.id === abierto);
 
-  function abrirFicha(id) {
-    abierto = id;
-    fotoCierre = '';
+  // Las fotos se piden una sola vez
+  async function ponerFoto(a, cual, hueco) {
+    const clave = a.id + cual;
+    try {
+      if (!fotos[clave]) fotos[clave] = (await pedir({ tipo: 'gm_foto', id: a.id, cual })).foto;
+      const imagen = new Image();
+      imagen.alt = cual === 'cierre' ? 'Foto del arreglo' : 'Foto de la avería';
+      imagen.src = fotos[clave];
+      hueco.textContent = '';
+      hueco.appendChild(imagen);
+    } catch (e) { hueco.textContent = 'No se ha podido cargar la foto.'; }
+  }
+
+  function pintarFicha() {
     const a = actual(), f = $('ficha');
     f.hidden = !a;
     if (!a) return;
-    f.scrollTop = 0;
-    f.innerHTML = '<button type="button" id="cerrar" style="float:right">' + (esMovil.matches ? '‹ Volver' : '✕') + '</button>' + etiqueta(a) + '<h3>' + (urgente(a) ? '🔴 ' : '') + esc(a.que) + '</h3>' +
-      '<p>' + esc(a.donde) + ' · ' + esc(CENTROS[a.centro] || a.centro) + '<br><small>' + esc(a.grupo) + '</small></p>' +
-      '<p>Avisa: ' + esc(a.nombre) + '<br>' + cuando(a.t) + '</p><p>' + esc(a.detalle) + '</p>' +
-      (a.foto ? '<button type="button" class="a" data-foto="aviso">📷 Ver foto del aviso</button>' : '') +
-      (a.fotoCierre ? '<button type="button" class="a" data-foto="cierre">📷 Ver foto del arreglo</button>' : '') +
-      '<textarea id="nota" rows="3" placeholder="Nota (opcional)">' + esc(a.nota) + '</textarea>' +
-      '<input id="externo" placeholder="Taller externo (opcional)" value="' + esc(a.externo) + '">' +
-      '<input id="porQuien" placeholder="Nombre de quien lo arregla (opcional)" value="' + esc(a.porQuien) + '">' +
-      '<p style="margin-bottom:0"><small>Foto del arreglo (opcional)</small></p><input id="fotoNueva" type="file" accept="image/*">' +
-      (a.estado === 'Pendiente' ? '<button type="button" class="a" data-guardar="Vista">✓ Marcar como vista</button>' : '') +
-      (a.estado !== 'Resuelta' ? '<button type="button" class="a s" data-guardar="Resuelta">Resuelta</button>' : '<button type="button" class="a" data-guardar="Vista">Volver a abrir</button>') +
-      '<button type="button" class="a" data-guardar="' + esc(a.estado) + '">Guardar cambios</button>' +
-      (a.visto ? '<p><small>Vista: ' + cuando(new Date(a.visto).getTime()) + '</small></p>' : '') +
-      (a.resuelto ? '<p><small>Resuelta: ' + cuando(new Date(a.resuelto).getTime()) + '</small></p>' : '') +
-      '<p id="aviso" role="status"></p>';
-    $('fotoNueva').onchange = () => reducir($('fotoNueva').files[0]);
+    const campo = (id, texto, valor) => '<input class="campo" id="' + id + '" placeholder="' + texto + '" value="' + esc(valor) + '">';
+    const nota = '<textarea class="campo" id="nota" rows="2" placeholder="' + (resolviendo ? '¿Qué se ha hecho?' : 'Nota de mantenimiento…') + '">' + esc(a.nota) + '</textarea>';
+    if (resolviendo) {
+      f.innerHTML = '<div><h3>Resolver avería</h3><small>' + esc(a.que) + ' · ' + esc(a.donde) + ' · ' + esc(centro(a)) + '</small></div><small>Foto del arreglo (opcional)</small>' +
+        '<div class="sube" id="sube"><label class="solo-movil"><b>📷</b>Hacer foto<input type="file" accept="image/*" capture="environment"></label>' +
+        '<label class="solo-movil"><b>🖼️</b>Elegir de la galería<input type="file" accept="image/*"></label>' +
+        '<label class="solo-pc" style="grid-column:1/-1"><b>📎</b>Adjuntar foto<input type="file" accept="image/*"></label></div>' +
+        '<div class="previa" id="previa" hidden><img alt="Foto del arreglo"><button type="button" data-quitar aria-label="Quitar foto">✕</button></div>' +
+        nota + campo('porQuien', 'Quién lo arregla (opcional)', a.porQuien) + campo('externo', 'Taller externo (opcional)', a.externo) +
+        '<div class="botones"><button type="button" class="btn sec" data-cancelar>Cancelar</button><button type="button" class="btn ok" data-guardar="Resuelta">✓ Confirmar resuelta</button></div>';
+      f.querySelectorAll('input[type=file]').forEach(i => i.onchange = () => reducir(i.files[0], () => {
+        $('previa').querySelector('img').src = fotoCierre;
+        $('previa').hidden = false;
+        $('sube').hidden = true;
+      }));
+      return;
+    }
+    const resuelta = a.estado === 'Resuelta';
+    const paso = (texto, hecho, t) => '<span class="' + (hecho ? 'ok' : '') + '">' + texto + '<small>' + (hecho ? corto(t) : '') + '</small></span>';
+    f.innerHTML = '<div class="fila">' + etiqueta(a) + etiquetaUrgente(a) + '<small style="margin-left:auto">' + cuando(a.t) + '</small></div><h3>' + esc(a.que) + '</h3>' +
+      '<small>' + esc(a.donde) + ' · ' + esc(centro(a)) + ' · ' + esc(a.grupo) + '<br>Avisa: ' + esc(a.nombre) + '</small>' +
+      (a.detalle ? '<p>' + esc(a.detalle) + '</p>' : '') +
+      (a.foto ? '<div class="foto" data-hueco="aviso">Cargando foto…</div>' : '') +
+      '<div class="pasos">' + paso('Avisada', true, a.t) + paso('Vista / pendiente', a.estado !== 'Pendiente', fecha(a.visto)) + paso('Resuelta', resuelta, fecha(a.resuelto)) + '</div>' +
+      (a.fotoCierre ? '<small>Foto del arreglo</small><div class="foto" data-hueco="cierre">Cargando foto…</div>' : '') +
+      nota + (resuelta ? campo('porQuien', 'Quién lo arregla (opcional)', a.porQuien) + campo('externo', 'Taller externo (opcional)', a.externo) : '') +
+      '<div class="botones">' + (resuelta ?
+        '<button type="button" class="btn sec" data-guardar="Vista">Volver a abrir</button><button type="button" class="btn" data-guardar="Resuelta">Guardar cambios</button>' :
+        '<button type="button" class="btn sec" data-guardar="Vista">' + (a.estado === 'Pendiente' ? '👁 Vista / pendiente' : 'Guardar nota') + '</button><button type="button" class="btn ok" data-resolver>✓ Resolver</button>') + '</div>';
+    f.querySelectorAll('[data-hueco]').forEach(h => ponerFoto(a, h.dataset.hueco, h));
+  }
+
+  // Coloca cada parte según la pantalla. La ficha solo se repinta al cambiar de avería, para no borrar lo escrito
+  function pintar(conFicha = true) {
+    const pc = pantallaPC.matches, prev = tipo === 'preventivo';
+    const todos = filtrados(), cuenta = f => todos.filter(f).length, filas = visibles();
+    if (pc && !filas.some(a => a.id === abierto) && !(resolviendo && actual())) { abierto = filas.length ? filas[0].id : ''; resolviendo = false; conFicha = true; }
+    const enFicha = !pc && !!actual();
+    $('pestanas').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tipo === tipo));
+    $('abiertas').textContent = avisos.filter(a => a.estado !== 'Resuelta').length + (avisos.filter(a => a.estado !== 'Resuelta').length === 1 ? ' abierta' : ' abiertas');
+    ['pestanas', 'filtros', 'acciones'].forEach(id => { $(id).hidden = enFicha || (prev && id !== 'pestanas'); });
+    $('cuentas').hidden = enFicha || prev || datos;
+    $('leyenda').hidden = enFicha || prev || datos;
+    $('zona').hidden = prev || datos;
+    $('datos').hidden = prev || !datos;
+    $('prox').hidden = !prev;
+    $('b-historial').classList.toggle('on', estado === 'Resuelta' && !datos);
+    $('b-datos').classList.toggle('on', datos);
+    $('excel').hidden = datos || estado !== 'Resuelta';
+    $('cuentas').innerHTML = [['Pendiente', 'Nuevas', 'Nuevas', '#b8202a', a => a.estado === 'Pendiente'], ['Urgente', 'Urgentes', 'Urgentes', '#d9480f', a => urgente(a) && a.estado !== 'Resuelta'],
+      ['Vista', 'Vistas / pendientes', 'Vista/pend.', '#a86b00', a => a.estado === 'Vista'], ['Resuelta', 'Resueltas', 'Resueltas', '#1b7f3b', a => a.estado === 'Resuelta']]
+      .map(([k, largo, breve, c, f]) => '<button type="button" data-estado="' + k + '" class="' + (estado === k ? 'on' : '') + '" style="--c:' + c + '"><b>' + cuenta(f) + '</b><span>' + (pc ? largo : breve) + '</span></button>').join('');
+    if (datos) $('datos').innerHTML = panel();
+    $('zona').classList.toggle('una', pc && !actual());
+    $('lista').hidden = enFicha;
+    pintarLista();
+    if (conFicha) pintarFicha();
+    $('ficha').hidden = !actual();
+  }
+
+  function abrir(id) {
+    abierto = id;
+    resolviendo = false;
+    fotoCierre = '';
+    pintar();
+    $('ficha').scrollTop = 0;
   }
 
   // La foto se reduce para que se envíe rápido
-  function reducir(archivo) {
+  function reducir(archivo, listo) {
     fotoCierre = '';
     if (!archivo) return;
     const imagen = new Image();
@@ -326,67 +429,116 @@
       lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
       fotoCierre = lienzo.toDataURL('image/jpeg', 0.8);
       URL.revokeObjectURL(imagen.src);
+      listo();
     };
     imagen.src = URL.createObjectURL(archivo);
   }
 
+  let reloj;
+  function decir(texto, fijo) {
+    clearTimeout(reloj);
+    $('toast').textContent = texto;
+    if (!fijo) reloj = setTimeout(() => { $('toast').textContent = ''; }, 3500);
+  }
+
   $('ficha').onclick = async e => {
+    if (e.target.tagName === 'IMG' && e.target.closest('.foto')) {
+      $('grande').querySelector('img').src = e.target.src;
+      $('grande').hidden = false;
+      return;
+    }
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.id === 'cerrar') { abrirFicha(''); pintar(); return; }
-    const id = abierto;
+    if ('resolver' in b.dataset || 'cancelar' in b.dataset) {
+      const nota = $('nota').value;
+      resolviendo = 'resolver' in b.dataset;
+      fotoCierre = '';
+      pintarFicha();
+      $('nota').value = nota;
+      $('ficha').scrollTop = 0;
+      return;
+    }
+    if ('quitar' in b.dataset) {
+      fotoCierre = '';
+      $('previa').hidden = true;
+      $('sube').hidden = false;
+      $('sube').querySelectorAll('input').forEach(i => { i.value = ''; });
+      return;
+    }
+    if (!b.dataset.guardar) return;
+    const id = abierto, a = actual(), valor = (campo, antes) => $(campo) ? $(campo).value : antes || '';
     b.disabled = true;
+    decir('Guardando…', true);
     try {
-      if (b.dataset.foto) {
-        $('aviso').textContent = 'Cargando foto…';
-        const r = await pedir({ tipo: 'gm_foto', id, cual: b.dataset.foto });
-        if (abierto !== id) return;
-        const imagen = new Image();
-        imagen.src = r.foto;
-        b.replaceWith(imagen);
-        $('aviso').textContent = '';
-        return;
-      }
-      $('aviso').textContent = 'Guardando…';
-      const r = await pedir({ tipo: 'gm_guardar', id, estado: b.dataset.guardar, nota: $('nota').value, externo: $('externo').value, porQuien: $('porQuien').value, fotoCierre });
+      const r = await pedir({ tipo: 'gm_guardar', id, estado: b.dataset.guardar, nota: valor('nota', a.nota), externo: valor('externo', a.externo), porQuien: valor('porQuien', a.porQuien), fotoCierre });
+      if (fotoCierre) delete fotos[id + 'cierre'];
+      fotoCierre = '';
+      resolviendo = false;
       await cargar();
-      if (abierto === id) abrirFicha(id);
+      // Al resolver, se sigue viendo esa avería hasta que se pase a otra
+      if (b.dataset.guardar === 'Resuelta' && abierto === id) estado = 'Resuelta';
       pintar();
-      if (abierto === id) $('aviso').textContent = '✅ Guardado' + (r.correo ? '. Se ha avisado por correo.' : '.');
+      decir('✅ Guardado' + (r.correo ? '. Se ha avisado por correo.' : '.'));
     } catch (error) {
       b.disabled = false;
-      $('aviso').textContent = 'No se ha podido: ' + error.message;
+      decir('No se ha podido: ' + error.message);
     }
   };
 
-  $('vista').onclick = e => {
-    const b = e.target.closest('button, tr[data-id]');
-    if (!b) return;
-    const d = b.dataset;
-    if (d.id) abrirFicha(d.id);
-    if (d.pag) pagina = Math.max(0, pagina + Number(d.pag));
-    if (d.estado) { estado = d.estado; tope = 20; }
-    if ('volver' in d) { estado = ''; vista = 'bandeja'; $('buscar').value = ''; }
-    if ('panel' in d) vista = 'panel';
-    if ('mas' in d) tope += 20;
-    pintar();
-    if (d.estado || 'volver' in d || 'panel' in d) scrollTo(0, 0);
+  $('grande').onclick = () => { $('grande').hidden = true; };
+  $('lista').onclick = e => {
+    if (e.target.closest('[data-mas]')) { tope += 30; pintarLista(); return; }
+    const b = e.target.closest('[data-id]');
+    if (b) abrir(b.dataset.id);
   };
-  esMovil.addEventListener('change', () => { if (!$('app').hidden) { estado = ''; vista = 'bandeja'; abrirFicha(''); pintar(); } });
+  const filtrar = nuevo => {
+    estado = nuevo;
+    datos = false;
+    abierto = '';
+    resolviendo = false;
+    tope = 30;
+    pintar();
+  };
   $('cuentas').onclick = e => {
     const b = e.target.closest('[data-estado]');
+    if (b) filtrar(estado === b.dataset.estado ? '' : b.dataset.estado);
+  };
+  $('b-historial').onclick = () => filtrar(estado === 'Resuelta' && !datos ? '' : 'Resuelta');
+  $('b-datos').onclick = () => { datos = !datos; pintar(); };
+  $('pestanas').onclick = e => {
+    const b = e.target.closest('[data-tipo]');
     if (!b) return;
-    estado = estado === b.dataset.estado ? '' : b.dataset.estado;
-    pagina = 0;
+    tipo = b.dataset.tipo;
     pintar();
   };
-  document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-    vista = b.dataset.vista;
-    pagina = 0;
-    abrirFicha('');
-    pintar();
-  });
-  $('filtros').oninput = () => { pagina = 0; pintar(); };
+  $('filtros').oninput = () => { tope = 30; pintar(false); };
+  pantallaPC.addEventListener('change', () => { if (!$('app').hidden) { if (!pantallaPC.matches) { abierto = ''; resolviendo = false; } pintar(); } });
+
+  // La flecha: desde la ficha vuelve a la lista; desde la lista, al panel o a la portada
+  $('atras').onclick = () => {
+    if (resolviendo) { resolviendo = false; fotoCierre = ''; pintarFicha(); return; }
+    if (!pantallaPC.matches && actual()) return abrir('');
+    if (datos) { datos = false; pintar(); return; }
+    let delPanel = false;
+    try { delPanel = !!sessionStorage.getItem('desde_panel'); } catch (e) {}
+    location.href = delPanel ? 'index.html#panel' : 'index.html';
+  };
+  $('salir').onclick = () => { location.href = 'index.html'; };
+  $('actualizar').onclick = async () => {
+    decir('Actualizando…', true);
+    try { await cargar(); pintar(!resolviendo); decir(''); }
+    catch (error) { decir('No se ha podido actualizar: ' + error.message); }
+  };
+
+  // PDF: se abre la ventana de imprimir, donde se elige "Guardar como PDF"
+  $('b-pdf').onclick = () => {
+    const filas = datos ? filtrados().slice().sort((a, b) => b.t - a.t) : visibles();
+    $('informe').innerHTML = '<h1>Mantenimiento correctivo</h1><p>' + esc($('quien').textContent) + ' · ' + cuando(Date.now()) + ' · ' + filas.length + ' averías</p>' +
+      '<table><tr><th>Fecha</th><th>Centro</th><th>Avería</th><th>Dónde</th><th>Urgencia</th><th>Estado</th><th>Nota</th></tr>' +
+      filas.map(a => '<tr><td>' + cuando(a.t) + '</td><td>' + esc(centro(a)) + '</td><td>' + esc(a.que) + '</td><td>' + esc(a.donde) + '</td><td>' + esc(a.urgencia) +
+        '</td><td>' + color(a)[2] + '</td><td>' + esc(a.nota) + '</td></tr>').join('') + '</table>';
+    window.print();
+  };
 
   // Descarga del historial para abrir en Excel
   $('excel').onclick = () => {
@@ -404,15 +556,18 @@
     codigo = nuevo;
     // Se enseña la gestión directamente, sin página previa
     $('app').hidden = false;
-    $('mensaje').textContent = 'Cargando…';
+    decir('Cargando…', true);
     try {
       await cargar();
       try { sessionStorage.setItem('gm_codigo', codigo); } catch (e) {}
       $('quien').textContent = misCentros.length ? misCentros.map(c => CENTROS[c]).join(' · ') : 'Todos los centros';
+      // Con un solo centro no hay desplegable
       $('fcentro').hidden = !!miCentro;
+      $('fijo').hidden = !miCentro;
+      $('fijo').textContent = '📍 ' + (CENTROS[miCentro] || miCentro);
       $('fcentro').innerHTML = '<option value="">' + (misCentros.length ? 'Mis centros' : 'Todos los centros') + '</option>' + Object.entries(CENTROS).filter(([v]) => !misCentros.length || misCentros.includes(v)).map(([v, t]) => '<option value="' + esc(v) + '">' + t + '</option>').join('');
-      $('fgrupo').innerHTML = '<option value="">Todos los grupos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
-      $('mensaje').textContent = '';
+      $('fgrupo').innerHTML = '<option value="">Todos los fallos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
+      decir('');
       pintar();
     } catch (error) {
       try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
@@ -422,12 +577,6 @@
     }
   }
 
-  $('actualizar').onclick = async () => {
-    $('mensaje').textContent = 'Actualizando…';
-    try { await cargar(); pintar(); $('mensaje').textContent = ''; }
-    catch (error) { $('mensaje').textContent = 'No se ha podido actualizar: ' + error.message; }
-  };
-  $('salir').onclick = () => { location.href = 'index.html'; };
   // Sin claves: se entra con la sesión del portal (comun.js deja la llave preparada)
   addEventListener('DOMContentLoaded', () => {
     let guardado = '';
