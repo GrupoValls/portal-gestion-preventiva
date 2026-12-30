@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Mantenimiento</title>
 <style>
@@ -102,6 +102,30 @@
   .datos .box p { margin-top: 6px; }
   .prox { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
   .prox b { font-size: 18px; font-weight: 600; }
+  
+  .det { overflow: hidden; }
+  .cont { display: flex; flex: 1 1 0 !important; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+  .cont > * { flex: none; }
+  .det .botones { position: static; margin: 0; padding: 0; }
+  textarea.campo { flex: none; height: 110px; min-height: 0; resize: none; }
+  .pie { display: flex; flex: none; flex-direction: column; gap: 10px; }
+  .pie textarea.campo { height: 92px; }
+  .kpis button, .kpis span, .chip { font-weight: 400 !important; }
+  .donde { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .donde p { font-size: 15px; }
+  .donde small { font-size: 13px; }
+  .cat { padding: 4px 12px; border-radius: 14px; background: #e4effd; font-size: 13px; }
+  .dicho { padding: 12px 14px; border-left: 5px solid #e0a100; border-radius: 12px; background: #fff6dc; }
+  .dicho p { margin-top: 4px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 999px) {
+    #app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; height: auto; }
+    .det h3 { font-size: 23px; line-height: 1.2; }
+    .donde p { font-size: 17px; }
+    .donde small, .cat { font-size: 14.5px; }
+    .dicho p { font-size: 16.5px; }
+    textarea.campo { font-size: 16.5px; }
+    .pie textarea.campo { height: 110px; }
+  }
   #toast { position: absolute; left: 14px; right: 14px; top: 72px; pointer-events: none; z-index: 9; padding: 13px 16px; border-radius: 14px; background: #0c2d57; color: #fff; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
   #toast:empty { display: none; }
   #grande { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(4,14,30,.94); cursor: zoom-out; }
@@ -130,6 +154,21 @@
     .zona.una { grid-template-columns: 1fr; }
     .li .p { display: inline-block; }
     .li .fl, .li .ex { display: none; }
+  }
+  /* PC: la ficha más compacta para que el aviso se lea entero */
+  @media (min-width: 1000px) {
+    .det { gap: 8px; padding: 12px 16px; }
+    .cont { gap: 8px; }
+    .det h3 { font-size: 17px; }
+    .donde { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+    .donde p { width: 100%; font-size: 14px; }
+    .donde small, .cat { font-size: 12px; }
+    .cat { padding: 2px 10px; }
+    .dicho { padding: 8px 12px; }
+    .dicho p { margin-top: 2px; font-size: 14.5px; line-height: 1.35; }
+    .pie { gap: 8px; }
+    .pie textarea.campo { height: 58px; padding: 8px 12px; font-size: 14px; }
+    .det .btn { padding: 9px 8px; }
   }
   @media print {
     html, body { display: block; height: auto; overflow: visible; background: #fff; padding: 0; }
@@ -349,7 +388,7 @@
     f.hidden = !a;
     if (!a) return;
     const campo = (id, texto, valor) => '<input class="campo" id="' + id + '" placeholder="' + texto + '" value="' + esc(valor) + '">';
-    const nota = '<textarea class="campo" id="nota" rows="2" placeholder="' + (resolviendo ? '¿Qué se ha hecho?' : 'Nota de mantenimiento…') + '">' + esc(a.nota) + '</textarea>';
+    const nota = '<textarea class="campo" id="nota" rows="3" placeholder="' + (resolviendo ? '¿Qué se ha hecho?' : 'Nota de mantenimiento…') + '">' + esc(a.nota) + '</textarea>';
     if (resolviendo) {
       f.innerHTML = '<div><h3>Resolver avería</h3><small>' + esc(a.que) + ' · ' + esc(a.donde) + ' · ' + esc(centro(a)) + '</small></div><small>Foto del arreglo (opcional)</small>' +
         '<div class="sube" id="sube"><label class="solo-movil"><b>📷</b>Hacer foto<input type="file" accept="image/*" capture="environment"></label>' +
@@ -358,6 +397,7 @@
         '<div class="previa" id="previa" hidden><img alt="Foto del arreglo"><button type="button" data-quitar aria-label="Quitar foto">✕</button></div>' +
         nota + campo('porQuien', 'Quién lo arregla (opcional)', a.porQuien) + campo('externo', 'Taller externo (opcional)', a.externo) +
         '<div class="botones"><button type="button" class="btn sec" data-cancelar>Cancelar</button><button type="button" class="btn ok" data-guardar="Resuelta">✓ Confirmar resuelta</button></div>';
+      fijarBotones(f);
       f.querySelectorAll('input[type=file]').forEach(i => i.onchange = () => reducir(i.files[0], () => {
         $('previa').querySelector('img').src = fotoCierre;
         $('previa').hidden = false;
@@ -368,8 +408,8 @@
     const resuelta = a.estado === 'Resuelta';
     const paso = (texto, hecho, t) => '<span class="' + (hecho ? 'ok' : '') + '">' + texto + '<small>' + (hecho ? corto(t) : '') + '</small></span>';
     f.innerHTML = '<div class="fila">' + etiqueta(a) + etiquetaUrgente(a) + '<small style="margin-left:auto">' + cuando(a.t) + '</small></div><h3>' + esc(a.que) + '</h3>' +
-      '<small>' + esc(a.donde) + ' · ' + esc(centro(a)) + ' · ' + esc(a.grupo) + '<br>Avisa: ' + esc(a.nombre) + '</small>' +
-      (a.detalle ? '<p>' + esc(a.detalle) + '</p>' : '') +
+      '<div class="donde"><p>📍 ' + esc(centro(a)) + ' · ' + esc(a.donde) + '</p><span class="cat">' + esc(a.grupo) + '</span><small>Avisa: ' + esc(a.nombre) + '</small></div>' +
+      (a.detalle ? '<div class="dicho"><small>Lo que ha escrito el trabajador</small><p>' + esc(a.detalle) + '</p></div>' : '') +
       (a.foto ? '<div class="foto" data-hueco="aviso">Cargando foto…</div>' : '') +
       '<div class="pasos">' + paso('Avisada', true, a.t) + paso('Vista / pendiente', a.estado !== 'Pendiente', fecha(a.visto)) + paso('Resuelta', resuelta, fecha(a.resuelto)) + '</div>' +
       (a.fotoCierre ? '<small>Foto del arreglo</small><div class="foto" data-hueco="cierre">Cargando foto…</div>' : '') +
@@ -377,7 +417,28 @@
       '<div class="botones">' + (resuelta ?
         '<button type="button" class="btn sec" data-guardar="Vista">Volver a abrir</button><button type="button" class="btn" data-guardar="Resuelta">Guardar cambios</button>' :
         '<button type="button" class="btn sec" data-guardar="Vista">' + (a.estado === 'Pendiente' ? '👁 Vista / pendiente' : 'Guardar nota') + '</button><button type="button" class="btn ok" data-resolver>✓ Resolver</button>') + '</div>';
+    fijarBotones(f, !resuelta);
     f.querySelectorAll('[data-hueco]').forEach(h => ponerFoto(a, h.dataset.hueco, h));
+  }
+
+  // El contenido se desliza y los botones se quedan siempre abajo
+  function fijarBotones(f, notaAbajo) {
+    const botones = f.querySelector('.botones'), cont = document.createElement('div'), pie = document.createElement('div');
+    cont.className = 'cont';
+    pie.className = 'pie';
+    // La nota se queda entera justo encima de los botones
+    if (notaAbajo) pie.appendChild($('nota'));
+    while (f.firstChild !== botones) cont.appendChild(f.firstChild);
+    pie.appendChild(botones);
+    f.append(cont, pie);
+    crecer($('nota'));
+  }
+
+  // El cuadro de texto solo crece si lo escrito no cabe
+  function crecer(cuadro) {
+    if (!cuadro) return;
+    cuadro.style.height = '';
+    if (cuadro.scrollHeight > cuadro.clientHeight + 2) cuadro.style.height = Math.min(cuadro.scrollHeight + 2, innerHeight * .35) + 'px';
   }
 
   // Coloca cada parte según la pantalla. La ficha solo se repinta al cambiar de avería, para no borrar lo escrito
@@ -455,6 +516,7 @@
       fotoCierre = '';
       pintarFicha();
       $('nota').value = nota;
+      crecer($('nota'));
       $('ficha').scrollTop = 0;
       return;
     }
@@ -485,6 +547,7 @@
     }
   };
 
+  $('ficha').oninput = e => { if (e.target.id === 'nota') crecer(e.target); };
   $('grande').onclick = () => { $('grande').hidden = true; };
   $('lista').onclick = e => {
     if (e.target.closest('[data-mas]')) { tope += 30; pintarLista(); return; }
