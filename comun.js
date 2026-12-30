@@ -455,3 +455,34 @@
     '}';
   document.head.appendChild(estilo);
 })();
+
+/* PC: sin logo de Frimancha en cuestionarios y centros, y cambios en accidente, avería y EPIs */
+(function () {
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (min-width:1000px){' +
+    '.ac-arriba img,.ep-arriba img,.pm-arriba img,img.logo,#pc-cab .marca-agua{visibility:hidden!important}' +
+    '.ac-izq .ac-ultima{flex:none!important}.ac-der .ac-donde{flex:1 0 auto}' +
+    '.ac-lado .ac-umivale{display:block!important;flex:none;width:100%;aspect-ratio:260/80;border-radius:16px;' +
+    'background:url(fichas/umivale/accidente-1.jpg) 96.15% 1.24%/350% auto no-repeat}}';
+  document.head.appendChild(estilo);
+
+  // Accidente y avería: se intercambian el cuadro de abajo a la izquierda y el de abajo a la derecha
+  const abajoIzq = document.querySelector('.ac-izq .ac-donde'), abajoDer = document.querySelector('.ac-der .ac-ultima');
+  if (abajoIzq && abajoDer) {
+    const izq = abajoIzq.parentNode, der = abajoDer.parentNode;
+    der.appendChild(abajoIzq);
+    izq.appendChild(abajoDer);
+  }
+  // Accidente: el logo de Umivale en el sitio del dibujo
+  const foto = document.querySelector('.ac-foto');
+  if (foto && /accidente/.test(location.pathname)) {
+    const umivale = document.createElement('div');
+    umivale.className = 'ac-umivale';
+    umivale.setAttribute('role', 'img');
+    umivale.setAttribute('aria-label', 'Umivale Activa');
+    foto.replaceWith(umivale);
+  }
+  // EPIs: fuera el cuadro "Ir a"
+  const irA = document.querySelector('.ep-ir');
+  if (irA) irA.parentNode.remove();
+})();
