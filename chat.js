@@ -11,21 +11,28 @@
   estilo.textContent =
     '#chat-boton,#chat-caja{position:fixed;right:16px;z-index:9000;font-family:Arial,sans-serif}' +
     '#chat-boton{bottom:16px;margin:0;width:96px;height:94px;padding:0;border:0;background:url(boton-chat.png) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}' +
-    '#chat-caja{bottom:16px;display:flex;flex-direction:column;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28)}' +
+    '#chat-caja{bottom:16px;display:flex;flex-direction:column;width:390px;max-width:calc(100vw - 32px);height:600px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:#f6f8fb;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(8,31,63,.35);font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif}' +
     '#chat-caja[hidden],#chat-boton[hidden]{display:none}' +
-    '#chat-caja header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#0b4f9c;color:#fff}' +
-    '#chat-caja header b{display:block;font-size:1rem}#chat-caja header small{opacity:.85}' +
-    '#chat-cerrar{width:auto;margin:0;border:0;background:none;color:#fff;font-size:22px;cursor:pointer;padding:4px 8px}' +
-    '#chat-lista{flex:1;overflow-y:auto;padding:12px;background:#f4f7fb}' +
-    '.chat-msg{max-width:88%;margin:0 0 10px;padding:9px 12px;border-radius:14px;line-height:1.45;font-size:.92rem;white-space:pre-wrap;overflow-wrap:break-word;background:#fff;border:1px solid #dce5f1;color:#222}' +
-    '.chat-mio{margin-left:auto;background:#0b4f9c;border-color:#0b4f9c;color:#fff}' +
+    '#chat-caja header{display:flex;align-items:center;gap:12px;margin:0;padding:14px 14px 14px 16px;background:linear-gradient(120deg,#081f3f,#15508f);border-bottom:4px solid #b8202a;border-radius:0;color:#fff;text-align:left}' +
+    '#chat-caja header i{flex:none;width:48px;height:48px;border:3px solid #fff;border-radius:50%;background:#fff url(boton-chat.png) -26.8px -25.2px/75.5px 74px no-repeat}' +
+    '#chat-caja header div{flex:1;min-width:0}' +
+    '#chat-caja header b{display:block;font-size:17px;font-weight:800}#chat-caja header small{display:block;font-size:12.5px;color:#c4d8f3}' +
+    '#chat-cerrar{flex:none;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:17px;cursor:pointer}' +
+    '#chat-lista{flex:1;overflow-y:auto;padding:16px 14px 6px}' +
+    '.chat-msg{position:relative;box-sizing:border-box;width:fit-content;max-width:calc(100% - 52px);margin:0 0 12px 38px;padding:11px 14px;border-radius:4px 18px 18px 18px;line-height:1.5;font-size:15px;white-space:pre-wrap;overflow-wrap:break-word;background:#fff;color:#14243b;box-shadow:0 2px 8px rgba(12,45,87,.1)}' +
+    '.chat-msg::before{content:"";position:absolute;left:-38px;top:0;width:30px;height:30px;border-radius:50%;background:#fff url(boton-chat.png) -17.9px -16.8px/50.4px 49.3px no-repeat;box-shadow:0 1px 4px rgba(12,45,87,.25)}' +
+    '.chat-mio{margin-left:auto;margin-right:0;border-radius:18px 4px 18px 18px;background:#0c2d57;color:#fff}' +
+    '.chat-mio::before{display:none}' +
     '.chat-fuente{display:block;margin-top:6px;font-size:.75rem;color:#667}' +
-    '.chat-opcion{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid #0b4f9c;border-radius:8px;background:#fff;color:#0b4f9c;font:inherit;cursor:pointer}' +
-    '#chat-form{display:flex;align-items:center;margin:0;gap:8px;padding:10px;border-top:1px solid #dce5f1}' +
-    '#chat-texto{flex:1;margin:0;width:auto;min-width:0;padding:10px 12px;border:1px solid #bbb;border-radius:20px;font:16px Arial,sans-serif}' +
-    '#chat-enviar{flex:none;margin:0;padding:0;border:0;border-radius:50%;width:42px;height:42px;background:#0b4f9c;color:#fff;font-size:18px;cursor:pointer}' +
+    '.chat-opcion{display:block;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid #c6d6ec;border-radius:30px;background:#f2f7fd;color:#0c2d57;font:700 14px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}' +
+    '.chat-opcion:hover{background:#e3eefb}' +
+    '#chat-ideas{margin:4px 0 8px 38px}#chat-ideas p{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#667085}' +
+    '#chat-ideas button{display:block;width:fit-content;max-width:100%;margin:0 0 7px;padding:9px 14px;border:1px solid #c6d6ec;border-radius:18px;background:#fff;color:#0c2d57;font:600 13.5px/1.35 system-ui,"Segoe UI",Arial,sans-serif;text-align:left;cursor:pointer}' +
+    '#chat-form{display:flex;align-items:center;gap:8px;margin:0 12px;padding:5px 5px 5px 6px;border:1px solid #cfdbec;border-radius:30px;background:#fff;box-shadow:0 4px 14px rgba(12,45,87,.1)}' +
+    '#chat-texto{flex:1;margin:0;width:auto;min-width:0;height:auto;padding:10px 12px;border:0;outline:0;background:none;font:16px system-ui,"Segoe UI",Arial,sans-serif}' +
+    '#chat-enviar{flex:none;margin:0;padding:0;border:0;border-radius:50%;width:44px;height:44px;background:#b8202a;color:#fff;font-size:18px;cursor:pointer}' +
     '#chat-enviar:disabled{background:#aaa}' +
-    '#chat-caja footer{padding:0 12px 8px;font-size:.7rem;color:#777;text-align:center}' +
+    '#chat-caja footer{margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border:0;font-size:11.5px;line-height:1.4;color:#7a8699;text-align:center}' +
     '.chat-ficha{display:block;width:130px;margin:8px 0 2px;padding:4px;border:1px solid #dce5f1;border-radius:8px;background:#fff;color:#0b4f9c;font:inherit;font-size:.75rem;line-height:1.3;white-space:normal;text-align:center;cursor:zoom-in}' +
     '.chat-ficha img{display:block;width:100%;height:auto;margin-bottom:4px;border-radius:4px}' +
     '#chat-visor{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9100;display:flex;flex-direction:column;background:#1b2430;font-family:Arial,sans-serif}' +
@@ -38,15 +45,15 @@
     // En el ordenador: ventana apaisada en el centro, con el fondo oscurecido
     '#chat-fondo{display:none}' +
     '@media (min-width:1000px) and (pointer:fine){' +
-    '#chat-caja{top:0;right:0;bottom:0;left:0;margin:auto;width:60vw;height:72vh;min-height:460px;max-width:none;max-height:calc(100vh - 32px);border-radius:18px;box-shadow:0 20px 60px rgba(8,31,63,.35)}' +
+    '#chat-caja{top:0;right:0;bottom:0;left:0;margin:auto;width:60vw;height:76vh;min-height:460px;max-width:none;max-height:calc(100vh - 32px);border-radius:24px;box-shadow:0 24px 70px rgba(8,31,63,.4)}' +
     '#chat-caja:not([hidden]) ~ #chat-fondo{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:8999;background:rgba(8,31,63,.55)}' +
-    '#chat-caja header{padding:14px 20px;background:#0c2d57}' +
-    '#chat-caja header b{font-size:1.15rem}' +
-    '#chat-lista{padding:18px 22px}' +
-    '.chat-msg{width:fit-content;max-width:75%;font-size:1rem}' +
-    '.chat-mio{margin-left:auto}' +
+    '#chat-caja header{padding:16px 22px}' +
+    '#chat-caja header b{font-size:20px}' +
+    '#chat-lista{padding:22px 26px 6px}' +
+    '.chat-msg{max-width:72%;font-size:15.5px}' +
     '.chat-opcion{min-width:280px}' +
-    '#chat-form{width:auto;max-width:none;padding:14px 22px}' +
+    '#chat-ideas{display:flex;flex-wrap:wrap;gap:8px}#chat-ideas p{width:100%}#chat-ideas button{margin:0}' +
+    '#chat-form{width:auto;max-width:none;margin:0 26px}' +
     '#chat-texto{max-width:none}' +
     '}';
   document.head.appendChild(estilo);
@@ -54,7 +61,7 @@
   document.body.insertAdjacentHTML('beforeend',
     '<button type="button" id="chat-boton" aria-label="Abrir el asistente de prevención"></button>' +
     '<section id="chat-caja" role="dialog" aria-label="Asistente de prevención" hidden>' +
-    '<header><div><b>Asistente de prevención</b><small id="chat-centro"></small><small id="chat-quedan" style="display:block"></small></div>' +
+    '<header><i aria-hidden="true"></i><div><b>Asistente de prevención</b><small id="chat-centro"></small><small id="chat-quedan"></small></div>' +
     '<button type="button" id="chat-cerrar" aria-label="Cerrar">✕</button></header>' +
     '<div id="chat-lista" aria-live="polite"></div>' +
     '<form id="chat-form"><input id="chat-texto" maxlength="500" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Tu pregunta">' +
@@ -85,6 +92,22 @@
     b.textContent = texto;
     b.onclick = accion;
     caja.appendChild(b);
+  }
+
+  // Preguntas de ejemplo al abrir
+  const IDEAS = ['¿Qué EPIs necesito con la sierra de cinta?', '¿Qué hago si hay una fuga de amoniaco?', '¿Cómo levanto una caja sin hacerme daño?'];
+  function proponer() {
+    const caja = document.createElement('div');
+    caja.id = 'chat-ideas';
+    caja.innerHTML = '<p>Por ejemplo</p>';
+    IDEAS.forEach(idea => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = idea;
+      b.onclick = () => { $('chat-texto').value = idea; $('chat-form').requestSubmit(); };
+      caja.appendChild(b);
+    });
+    $('chat-lista').appendChild(caja);
   }
 
   // Cuenta las preguntas de hoy en este dispositivo
@@ -323,7 +346,10 @@
     if (si) {
       cargarFichas();
       pintarQuedan();
-      if (!$('chat-lista').children.length) mensaje('Hola. Puedo ayudarte a buscar en la normativa y los documentos de prevención. ¿Qué quieres saber?');
+      if (!$('chat-lista').children.length) {
+        mensaje('Hola 👋 Puedo ayudarte a buscar en la normativa y los documentos de prevención. ¿Qué quieres saber?');
+        proponer();
+      }
       // En el móvil no se enfoca: así el teclado no tapa el chat al abrirlo
       if (!tactil) $('chat-texto').focus();
       ajustar();
@@ -403,6 +429,8 @@
     if (quedan() <= 0) { mensaje('Has llegado al máximo de preguntas de hoy. Vuelve mañana.'); return; }
     cuenta.n++;
     guardar(cuenta);
+    const ideas = $('chat-ideas');
+    if (ideas) ideas.remove();
     $('chat-texto').value = '';
     historial.push({ rol: 'usuario', texto });
     mensaje(texto, true);

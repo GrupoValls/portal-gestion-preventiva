@@ -10,10 +10,10 @@
   const parte = CUERPO[nCuerpo][0], mito = MITOS[nMito], senal = SENALES[nSenal];
   const pic = c => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(PICTOS[c]);
   // ..., posición y tamaño en ordenador, posición y tamaño en móvil
-  const CIRCULOS = [['montesano', '🏭', 'Montesano', 'La Esperanza', '#0c2d57', '#2b5d9e', 60, 330, 260, 24, 212, 160],
-    ['ortigal', '🥩', 'El Ortigal', 'La Laguna', '#8f1d24', '#d0434c', 400, 265, 240, 212, 198, 154],
-    ['grancanaria', '🌴', 'Gran Canaria', 'Las Palmas', '#0b5a52', '#169b8b', 750, 230, 285, 30, 378, 166],
-    ['lanzarote', '🌋', 'Lanzarote', 'Arrecife', '#8c3f08', '#d9731f', 1120, 150, 240, 214, 360, 148]];
+  const CIRCULOS = [['montesano', '🏭', 'Montesano', 'La Esperanza', '#0c2d57', '#2b5d9e', 60, 330, 260, 24, 188, 160],
+    ['ortigal', '🥩', 'El Ortigal', 'La Laguna', '#8f1d24', '#d0434c', 400, 265, 240, 212, 174, 154],
+    ['grancanaria', '🌴', 'Gran Canaria', 'Las Palmas', '#0b5a52', '#169b8b', 750, 230, 285, 30, 354, 166],
+    ['lanzarote', '🌋', 'Lanzarote', 'Arrecife', '#8c3f08', '#d9731f', 1120, 150, 240, 214, 336, 148]];
   // Puntos de la figura: parte, x, y
   const PUNTOS = [['mente', 95, 24], ['oidos', 68, 42], ['espalda', 95, 125], ['manos', 34, 168], ['pies', 78, 272]];
   const figura = (activa, todos) => '<svg viewBox="0 0 190 290" aria-hidden="true"><g fill="#8fb3e3"><circle cx="95" cy="36" r="28"/><path d="M62 72h66c14 0 22 10 24 24l12 74c2 13-16 16-19 3l-14-62v77l-6 90c-1 14-24 14-24 0l-3-78h-6l-3 78c0 14-23 14-24 0l-6-90v-77l-14 62c-3 13-21 10-19-3l12-74c2-14 10-24 24-24z"/></g>' +
@@ -24,8 +24,9 @@
   ola.id = 'ola';
   ola.innerHTML = '<svg class="fondo pc" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V250C1200 190 1000 320 720 360S220 300 0 440Z" fill="#0e3565"/><path d="M0 440C220 300 440 396 720 360S1200 190 1440 250" fill="none" stroke="#b8202a" stroke-width="6"/></svg>' +
     '<svg class="fondo movil" viewBox="0 0 390 430" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V205C320 185 280 275 190 292S60 275 0 345Z" fill="#0e3565"/><path d="M0 345C60 275 100 309 190 292S320 185 390 205" fill="none" stroke="#b8202a" stroke-width="4"/></svg>' +
+    '<img class="marca-agua" src="marca.png" alt="Frimancha Canarias">' +
     '<div class="lienzo">' +
-    '<div class="titulo"><img src="logo.png" alt="Frimancha Canarias"><div><h1>Biblioteca Digital</h1><p>Prevención siempre a mano</p></div></div>' +
+    '<div class="titulo"><div><h1>Biblioteca Digital</h1><p>Prevención siempre a mano</p></div></div>' +
     '<a class="portal" href="index.html">‹ Portal</a>' +
     '<h2>Selecciona tu centro</h2>' +
     CIRCULOS.map(([id, icono, nombre, lugar, c1, c2, x, y, w, mx, my, mw]) => '<a class="circulo" href="#' + id + '" style="--x:' + x + 'px;--y:' + y + 'px;--w:' + w + 'px;--mx:' + mx + 'px;--my:' + my + 'px;--mw:' + mw +
@@ -56,8 +57,9 @@
   // Consejo de una parte: el actual o el último que le tocó
   const consejo = p => { for (let i = 0; i < CUERPO.length; i++) { const c = CUERPO[(nCuerpo - i + CUERPO.length) % CUERPO.length]; if (c[0] === p) return c[1]; } return ''; };
   function cuerpo(p) {
-    abrir('<h3>Protege tu cuerpo</h3><div class="dos">' + figura(p, true) + '<div><div class="chips">' +
-      Object.entries(PARTES).map(([id, [n]]) => '<button type="button" data-parte="' + id + '"' + (id === p ? ' class="activo"' : '') + '>' + n + '</button>').join('') +
+    // Solo la parte que toca ahora: cambia sola cada pocos días
+    abrir('<h3>Protege tu cuerpo</h3><div class="dos">' + figura(p) + '<div><div class="chips">' +
+      '<button type="button" data-parte="' + p + '" class="activo">' + PARTES[p][0] + '</button>' +
       '</div><p class="consejo-parte">' + consejo(p) + '</p><div class="mini"></div></div></div>');
     pedir().then(lista => {
       const caja = dentro.querySelector('.mini');
@@ -115,7 +117,7 @@
       const w = document.documentElement.clientWidth, s = Math.min(w / 1440, innerHeight / 860);
       ola.style.height = '';
       lienzo.style.transform = 'translateX(' + (w - 1440 * s) / 2 + 'px) scale(' + s + ')';
-      ola.querySelector('.fondo.pc').style.height = 560 * s + 'px';
+      ola.querySelector('.fondo.pc').style.height = 500 * s + 'px';
     } else {
       // Cabe entera en la pantalla: se ajusta al ancho y también al alto (contando el pie)
       const w = main.clientWidth;
@@ -123,10 +125,10 @@
         const e = getComputedStyle(el);
         return t + el.offsetHeight + (el.offsetHeight ? parseFloat(e.marginTop) + parseFloat(e.marginBottom) : 0);
       }, 0);
-      const s = Math.max(0.65, Math.min(w / 390, (innerHeight - pie) / 822, 1.3));
-      ola.style.height = 822 * s + 'px';
+      const s = Math.max(0.65, Math.min(w / 390, (innerHeight - pie) / 800, 1.3));
+      ola.style.height = 800 * s + 'px';
       lienzo.style.transform = 'translateX(' + (w - 390 * s) / 2 + 'px) scale(' + s + ')';
-      ola.querySelector('.fondo.movil').style.height = 430 * s + 'px';
+      ola.querySelector('.fondo.movil').style.height = 378 * s + 'px';
     }
   }
   addEventListener('resize', ajustar);

@@ -178,6 +178,7 @@
       #ola .fondo { position: absolute; left: 0; top: 0; width: 100%; }
       #ola .lienzo { position: absolute; left: 0; top: 0; width: 1440px; height: 860px; transform-origin: 0 0; }
       #ola .lienzo > * { position: absolute; }
+      #ola > .marca-agua { position: absolute; left: 0; top: 12px; width: 100%; transform: rotate(-8deg); opacity: .085; pointer-events: none; }
       #ola .titulo { left: 40px; top: 26px; display: flex; gap: 18px; align-items: center; color: #fff; }
       #ola .titulo img { width: 128px; padding: 7px; background: #fff; border-radius: 14px; box-sizing: border-box; }
       #ola h1 { margin: 0; font-size: 36px; font-weight: 900; }
@@ -243,13 +244,14 @@
       #ola ~ .lema { margin: 4px 14px 0; font-size: 13px; }
       #ola ~ footer { padding-top: 2px; padding-bottom: 6px; font-size: 11px; line-height: 1.4; }
       #ola .fondo.pc { display: none; } #ola .fondo.movil { display: block; }
-      #ola .lienzo { width: 390px; height: 822px; }
+      #ola .lienzo { width: 390px; height: 800px; }
+      #ola > .marca-agua { left: -2%; top: 34px; width: 104%; transform: rotate(-12deg); }
       #ola .portal { left: 16px; right: auto; top: 14px; font-size: 14px; }
-      #ola .titulo { left: 0; width: 390px; top: 38px; justify-content: center; gap: 12px; }
+      #ola .titulo { left: 0; width: 390px; top: 56px; text-align: center; justify-content: center; gap: 12px; }
       #ola .titulo img { width: 82px; padding: 5px; border-radius: 10px; }
-      #ola h1 { font-size: 22px; }
-      #ola .titulo p { margin: 2px 0 0; font-size: 12.5px; }
-      #ola h2 { left: 22px; top: 132px; font-size: 22px; }
+      #ola h1 { font-size: 31px; }
+      #ola .titulo p { margin: 2px 0 0; font-size: 13.5px; }
+      #ola h2 { left: 22px; top: 128px; font-size: 21px; }
       #ola h2::after { width: 42px; margin-top: 6px; }
       #ola .circulo { left: var(--mx); top: var(--my); width: var(--mw); height: var(--mw); border-width: 6px; }
       #ola .circulo span { font-size: calc(var(--mw) / 3); }
@@ -257,11 +259,11 @@
       #ola .circulo small { font-size: 11px; }
       #ola .mancha { gap: 10px; padding: 8px; font-size: 13px; }
       #ola .mancha b { font-size: 16px; }
-      #ola .cuerpo { left: 14px; top: 568px; width: 178px; height: 128px; }
+      #ola .cuerpo { left: 14px; top: 544px; width: 178px; height: 128px; }
       #ola .cuerpo svg { width: 62px; height: 94px; flex: none; }
-      #ola .senal { left: 204px; top: 552px; width: 172px; height: 156px; gap: 4px; }
+      #ola .senal { left: 204px; top: 528px; width: 172px; height: 156px; gap: 4px; }
       #ola .senal img { width: 82px; height: 74px; }
-      #ola .mito { left: 20px; top: 712px; width: 350px; height: 106px; gap: 0; }
+      #ola .mito { left: 20px; top: 690px; width: 350px; height: 106px; gap: 0; }
       #ola .mito p { margin: 3px 14px 6px; font-size: 11.5px; line-height: 1.3; }
       #ola .mito button { padding: 5px 16px; font-size: 13px; }
       #ola .ayuda { display: none; }
@@ -275,6 +277,7 @@
     }
     /* ORDENADOR: portada de la ola y centro con menú a la izquierda */
     @media (min-width: 1000px) {
+      #pc-cab > img.marca-agua { position: absolute; left: 50%; top: 4px; width: auto; height: calc(100% - 34px); padding: 0; background: none; transform: translateX(-50%); opacity: .12; pointer-events: none; }
       main { grid-template-columns: 340px minmax(0, 1040px); column-gap: 44px; }
       #inicio { display: none !important; }
       main { box-sizing: border-box; padding: 0 22px; }
@@ -478,7 +481,7 @@
       document.querySelector('main').style.setProperty('--c', color);
       el('pc-cab').innerHTML = '<svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V76C1150 34 980 134 660 124S220 79 0 136Z" fill="' + color + '"/>' +
         '<path d="M0 136C220 79 340 114 660 124S1150 34 1440 76" fill="none" stroke="' + (centro === 'montesano' ? '#b8202a' : '#0c2d57') + '" stroke-width="6" vector-effect="non-scaling-stroke"/></svg>' +
-        '<div><img src="logo.png" alt="Frimancha Canarias"><section><h1>' + c[2] + '</h1><p>Biblioteca Digital · ' + c[3] + '</p></section><a href="#">‹ Cambiar de centro</a></div>';
+        '<img class="marca-agua" src="marca.png" alt="Frimancha Canarias"><div><section><h1>' + c[2] + '</h1><p>Biblioteca Digital · ' + c[3] + '</p></section><a href="#">‹ Cambiar de centro</a></div>';
       el('lateral').innerHTML = Object.entries(APARTADOS).map(([id, [icono, nombre]]) =>
         '<a class="menu' + (id === apartado ? ' activo" aria-current="page" style="background:' + COLOR_AP[id] : '') + '" href="#' + centro + '/' + id + '"><span>' + icono + '</span>' + nombre + '</a>').join('');
     }
@@ -535,5 +538,6 @@
   <script src="senales.js"></script>
   <script src="retos.js"></script>
   <script src="biblioteca-pc.js"></script>
+<script src="comun.js"></script>
 </body>
 </html>
