@@ -1,3 +1,16 @@
+// Sin saltos: la página se enseña cuando ya está montada con su diseño
+(function () {
+  const raiz = document.documentElement;
+  const oscura = /(registro-reunion|accion-formativa)/.test(location.pathname);
+  const estilo = document.createElement('style');
+  estilo.textContent = 'html.armando{background:' + (oscura ? '#0c2d57' : '#dfe5ec') + '!important}html.armando body{opacity:0!important}';
+  document.head.appendChild(estilo);
+  raiz.classList.add('armando');
+  const listo = () => raiz.classList.remove('armando');
+  document.addEventListener('DOMContentLoaded', listo);
+  setTimeout(listo, 5000);   // por si algo tarda demasiado en cargar
+})();
+
 // Rueda de espera: aparece en todos los formularios mientras se envía o se carga
 (function () {
   const pedir = window.fetch.bind(window);
