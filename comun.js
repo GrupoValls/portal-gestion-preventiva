@@ -413,3 +413,30 @@
     '#pc .pc-arriba{min-height:34px}#pc .pc-arriba>div{position:fixed;top:12px;right:20px;z-index:20}}';
   document.head.appendChild(estilo);
 })();
+
+/* Ajustes según la pantalla: título de la Biblioteca y tamaño de la portada en PC */
+(function () {
+  const estilo = document.createElement('style');
+  // Medidas fijas en PC: después se escala todo junto según la pantalla
+  estilo.textContent = '@media (min-width:1000px){#ola h1{font-size:44px!important}#ola h2{font-size:31px!important}' +
+    'body.con-pc #pc{zoom:var(--z,1)}#pc .pc-cab{height:390px!important;padding:32px 70px 0!important}#pc .pc-titulo{padding-top:30px!important}' +
+    '#pc .pc-titulo h1{font-size:48px!important}#pc .pc-urgentes{width:410px!important;gap:12px!important}#pc .pc-cir i{width:176px!important}}';
+  document.head.appendChild(estilo);
+
+  const pc = document.getElementById('pc');
+  if (!pc) return;
+  // La portada entera crece o encoge para caber justa en cualquier pantalla
+  const ajustar = () => {
+    if (innerWidth < 1000) return;
+    pc.style.setProperty('--z', 1);
+    pc.style.minHeight = '0';
+    const alto = pc.getBoundingClientRect().height;
+    const z = Math.max(0.6, Math.min(2, innerWidth / 1340, innerHeight / alto));
+    pc.style.setProperty('--z', z.toFixed(3));
+    pc.style.minHeight = (innerHeight / z) + 'px';
+  };
+  const luego = () => { ajustar(); setTimeout(ajustar, 200); };
+  addEventListener('resize', luego);
+  addEventListener('load', luego);
+  luego();
+})();
