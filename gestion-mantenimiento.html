@@ -212,9 +212,19 @@
     #informe table { width: 100%; margin-top: 12px; border-collapse: collapse; }
     #informe th, #informe td { padding: 5px; border-bottom: 1px solid #ccd; text-align: left; vertical-align: top; }
   }
+  /* Rueda de espera, igual que al enviar un cuestionario */
+  #espera { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: rgba(255,255,255,.93); color: #0b4f9c; font-family: Arial, sans-serif; text-align: center; }
+  #espera[hidden] { display: none; }
+  #espera i { width: 72px; height: 72px; border: 8px solid #cfdcee; border-top-color: #0b4f9c; border-radius: 50%; animation: girar 1s linear infinite; }
+  #espera strong { margin-top: 22px; font-size: 1.3rem; font-weight: 600; }
+  #espera span { margin-top: 8px; color: #444; }
+  .foto.carga::before { content: ""; flex: none; width: 26px; height: 26px; margin-right: 10px; border: 4px solid #cfdcee; border-top-color: #0b4f9c; border-radius: 50%; animation: girar 1s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
+<div id="espera" role="status" hidden><i></i><strong></strong><span></span></div>
+
 <div id="puerta" hidden>
   <h2>Mantenimiento</h2>
   <p id="error" role="alert"></p>
@@ -418,8 +428,9 @@
       imagen.alt = cual === 'cierre' ? 'Foto del arreglo' : 'Foto de la avería';
       imagen.src = fotos[clave];
       hueco.textContent = '';
+      hueco.classList.remove('carga');
       hueco.appendChild(imagen);
-    } catch (e) { hueco.textContent = 'No se ha podido cargar la foto.'; }
+    } catch (e) { hueco.classList.remove('carga'); hueco.textContent = 'No se ha podido cargar la foto.'; }
   }
 
   function pintarFicha() {
@@ -450,10 +461,10 @@
     f.innerHTML = '<div class="fila">' + etiqueta(a) + etiquetaUrgente(a) + '<small style="margin-left:auto">' + cuando(a.t) + '</small></div><h3>' + esc(a.que) + '</h3>' +
       '<div class="donde"><p>📍 ' + esc(centro(a)) + ' · ' + esc(a.donde) + '</p><span class="cat">' + esc(a.grupo) + '</span><small>Avisa: ' + esc(a.nombre) + '</small></div>' +
       (a.detalle ? '<div class="dicho"><small>Lo que ha escrito el trabajador</small><p>' + esc(a.detalle) + '</p></div>' : '') +
-      (a.foto ? '<div class="foto" data-hueco="aviso">Cargando foto…</div>' : '') +
+      (a.foto ? '<div class="foto carga" data-hueco="aviso">Cargando foto…</div>' : '') +
       (a.nota ? '<div class="nota-g"><small>📝 Nota de mantenimiento</small><p>' + esc(a.nota) + '</p></div>' : '') +
       '<div class="pasos">' + paso('Avisada', true, a.t) + paso('Vista / pendiente', a.estado !== 'Pendiente', fecha(a.visto)) + paso('Resuelta', resuelta, fecha(a.resuelto)) + '</div>' +
-      (a.fotoCierre ? '<small>Foto del arreglo</small><div class="foto" data-hueco="cierre">Cargando foto…</div>' : '') +
+      (a.fotoCierre ? '<small>Foto del arreglo</small><div class="foto carga" data-hueco="cierre">Cargando foto…</div>' : '') +
       (resuelta ? campo('porQuien', 'Quién lo arregla (opcional)', a.porQuien) + campo('externo', 'Taller externo (opcional)', a.externo) : '') +
       '<div class="botones">' + (resuelta ?
         '<button type="button" class="btn sec" data-guardar="Vista">Volver a abrir</button>' + botonNota + '<button type="button" class="btn ancho" data-guardar="Resuelta">Guardar cambios</button>' :
@@ -538,7 +549,14 @@
   let reloj;
   function decir(texto, fijo) {
     clearTimeout(reloj);
-    $('toast').textContent = texto;
+    // Mientras carga o guarda se ve la rueda; el resultado sale en el aviso de abajo
+    const esperando = /…$/.test(texto);
+    $('espera').hidden = !esperando;
+    if (esperando) {
+      $('espera').querySelector('strong').textContent = texto;
+      $('espera').querySelector('span').textContent = texto === 'Guardando…' ? 'Puede tardar unos segundos. No cierres esta página.' : 'Espera unos segundos.';
+    }
+    $('toast').textContent = esperando ? '' : texto;
     if (!fijo) reloj = setTimeout(() => { $('toast').textContent = ''; }, 3500);
   }
 
@@ -696,6 +714,7 @@
       pintar();
     } catch (error) {
       try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
+      decir('');
       $('app').hidden = true;
       $('puerta').hidden = false;
       $('error').textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
