@@ -15,6 +15,28 @@
   boton.id = 'volver'; boton.href = '#'; boton.textContent = '‹ Volver'; boton.hidden = true;
   document.body.append(boton);
 
+  // Si se ha entrado desde el panel de Prevención, la flecha vuelve al panel
+  let delPanel = false;
+  try {
+    if (/\/(index\.html)?$/.test(location.pathname) && location.hash !== '#panel') sessionStorage.removeItem('desde_panel');
+    delPanel = !!sessionStorage.getItem('desde_panel') && /(gestion-mantenimiento|registro-reunion|accion-formativa)/.test(location.pathname);
+  } catch (e) {}
+  const alPanel = () => { location.href = 'index.html#panel'; };
+  if (delPanel) {
+    boton.textContent = '‹';
+    boton.setAttribute('aria-label', 'Volver al panel');
+    boton.className = 'redondo';
+    estilo.textContent += '#volver.redondo{left:10px;right:auto;width:42px;height:42px;padding:0 2px 4px 0;border-radius:50%;font-size:28px;line-height:1}' +
+      '#volver.redondo:not([hidden]){display:flex;align-items:center;justify-content:center}#salir{display:none}' +
+      (/gestion-mantenimiento/.test(location.pathname) ? '.top{padding-left:64px!important}' : '');
+    // Cualquier enlace a la portada lleva también al panel
+    document.addEventListener('click', e => {
+      if (!e.target.closest('a[href="index.html"]')) return;
+      e.preventDefault();
+      alPanel();
+    }, true);
+  }
+
   let destino = null;
   function revisar() {
     destino = null;
@@ -25,10 +47,13 @@
       // Solo cuenta el que está en la parte de la página que se está viendo
       if (!e.closest('[hidden]') && e.parentElement.getClientRects().length) destino = e;
     });
-    const ocultar = !destino || fuera;
+    const ocultar = (!destino && !delPanel) || fuera;
     if (boton.hidden !== ocultar) boton.hidden = ocultar;
   }
-  boton.onclick = e => { e.preventDefault(); if (destino) destino.click(); };
+  boton.onclick = e => {
+    e.preventDefault();
+    if (destino) destino.click(); else if (delPanel) alPanel();
+  };
   let pendiente = false;
   const pronto = () => {
     if (pendiente) return;

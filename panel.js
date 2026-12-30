@@ -11,6 +11,7 @@
     if (!r.ok) throw new Error(r.error);
     return r;
   };
+  const TITULOS = ['🚨 Simulacro de evacuación', '⚠️ Riesgo detectado', '🦺 Recordatorio de EPIs', '🎓 Formación', '🌧️ Alerta meteorológica'];
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const DIBUJOS = {
@@ -25,7 +26,7 @@
   // dibujo, color, nombre, página (o acción)
   const ACCESOS = [
     ['llave', '#b45309', 'Averías', 'gestion-mantenimiento.html'],
-    ['campana', '#d18b00', 'Enviar aviso', 'enviar-avisos.html'],
+    ['campana', '#d18b00', 'Enviar aviso', 'aviso'],
     ['video', '#0f766e', 'Añadir vídeo', 'videos'],
     ['libro', '#c2483a', 'Biblioteca', '!Subir documentos desde aquí llegará en el siguiente paso.'],
     ['juego', '#2e7d32', 'Juegos', '!La gestión de los juegos llegará más adelante.'],
@@ -45,9 +46,18 @@
 #panel-prl .h b{display:block;font-size:20px;font-weight:900;line-height:1.15}#panel-prl .h small{display:block;font-size:13px;color:#c4d8f3}
 #panel-prl .h .tit{flex:1}#panel-prl [hidden]{display:none!important}
 #panel-prl .k button{display:flex;align-items:center;gap:10px;padding:8px 12px;border:0;border-left:5px solid;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(12,45,87,.09);color:#0c2d57;font:inherit;text-align:left;cursor:pointer}
+#panel-prl button{width:auto;margin:0;transition:none}
 #panel-prl form{padding:14px}#panel-prl label{display:block;margin-bottom:11px;font-size:12.5px;font-weight:800}
 #panel-prl input{display:block;width:100%;height:46px;margin-top:5px;padding:0 13px;border:1px solid #cfdbec;border-radius:12px;background:#fff;color:#0c2d57;font:400 16px system-ui,Arial,sans-serif}
 #panel-prl .btn{display:block;width:100%;padding:13px;border:0;border-radius:30px;background:#0c2d57;color:#fff;font:800 15px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}#panel-prl .btn:disabled{opacity:.6}
+#panel-prl textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border:1px solid #cfdbec;border-radius:12px;background:#fff;color:#0c2d57;font:400 16px/1.4 system-ui,Arial,sans-serif;resize:vertical}
+#panel-prl .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 11px}
+#panel-prl .chips button{padding:8px 13px;border:1px solid #c6d6ec;border-radius:20px;background:#fff;color:#0c2d57;font:800 12.500px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#panel-prl .chips button[aria-pressed="true"]{border-color:#0c2d57;background:#0c2d57;color:#fff}
+#panel-prl .chips.mini button{padding:6px 10px;font-weight:600;font-size:12px}
+#panel-prl .t button{border:0;padding:0;background:none;color:#15508f;font:900 12px system-ui,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+#panel-prl .m[data-vista="aviso"]{overflow-y:auto}#panel-prl .m[data-vista="aviso"] .pub{flex:none;min-height:auto;overflow:visible}
+#panel-prl [data-lista="enviados"] p{overflow:visible;white-space:normal}
 #panel-prl .error{margin:0 0 10px;color:#b8202a;font-size:13px;font-weight:700}#panel-prl .error:empty{display:none}
 #panel-prl .pub{flex:1;min-height:0;overflow-y:auto}
 #panel-prl .r img{flex:none;width:72px;height:45px;border-radius:8px;object-fit:cover;background:#dcebfb}
@@ -85,8 +95,9 @@
 #panel-prl .t{padding:13px 16px 5px;font-size:16px}#panel-prl .r{padding:9px 16px;font-size:14px}#panel-prl .r small{font-size:12.500px}
 #panel-prl .a{grid-template-columns:repeat(8,1fr);gap:12px}#panel-prl .a>*{font-size:12px;padding:11px 4px}#panel-prl .a i{width:42px;height:42px}
 #panel-prl .a>*:hover,#panel-prl .k>*:hover{background:#eef5fd}
-#panel-prl [data-vista="videos"]{display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:100%}
-#panel-prl [data-vista="videos"] form{align-self:start;padding:20px}
+#panel-prl .m.dos{display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:100%;overflow:hidden}
+#panel-prl .dos form{align-self:start;max-height:100%;overflow-y:auto;padding:20px}
+#panel-prl .m[data-vista="aviso"] .pub{min-height:0;overflow-y:auto}
 }`;
   document.head.appendChild(estilo);
 
@@ -99,18 +110,24 @@
   panel.innerHTML = '<div class="v"><div class="h"><button type="button" class="x atras" data-va="inicio" aria-label="Volver al panel" hidden>‹</button><div class="tit"><b>Hola, Prevención</b><small>Esto es lo que hay hoy</small></div><button type="button" class="x" aria-label="Cerrar">✕</button></div>' +
     '<div class="m" data-vista="inicio"><div class="k">' +
     [['pend', '#b45309', 'Averías pendientes', 'gestion-mantenimiento.html'], ['urg', '#b8202a', 'Urgentes', 'gestion-mantenimiento.html'],
-      ['mes', '#d18b00', 'Avisos este mes', 'enviar-avisos.html'], ['vid', '#0f766e', 'Vídeos publicados', 'videos']]
+      ['mes', '#d18b00', 'Avisos este mes', 'aviso'], ['vid', '#0f766e', 'Vídeos publicados', 'videos']]
       .map(([id, color, texto, va]) => {
       const dentro = '<b data-n="' + id + '" style="color:' + color + '">…</b><span>' + texto + '</span>', estilo = ' style="border-left-color:' + color + '"';
       return /\.html/.test(va) ? '<a href="' + va + '"' + estilo + '>' + dentro + '</a>' : '<button type="button" data-va="' + va + '"' + estilo + '>' + dentro + '</button>';
     }).join('') +
     '</div><div class="l"><div class="c"><div class="t">Averías por atender<a href="gestion-mantenimiento.html">Ver todas ›</a></div><div data-lista="averias"><p class="nada">Cargando…</p></div></div>' +
-    '<div class="c"><div class="t">Últimos avisos<a href="enviar-avisos.html">Ver todos ›</a></div><div data-lista="avisos"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="c"><div class="t">Últimos avisos<button type="button" data-va="aviso">Ver todos ›</button></div><div data-lista="avisos"><p class="nada">Cargando…</p></div></div></div>' +
     '<div class="a">' + ACCESOS.map(([d, color, nombre, va]) => {
       const dentro = '<i style="background:' + color + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + DIBUJOS[d] + '</svg></i><span>' + nombre + '</span>';
       return /\.html/.test(va) ? '<a href="' + va + '">' + dentro + '</a>' : '<button type="button" data-va="' + esc(va) + '">' + dentro + '</button>';
     }).join('') + '</div></div>' +
-    '<div class="m" data-vista="videos" hidden><form class="c" novalidate><label>Enlace de YouTube<input name="enlace" type="url" placeholder="Pega aquí el enlace"></label>' +
+    '<div class="m dos" data-vista="aviso" hidden><form class="c" data-form="aviso" novalidate><label>Enviar a</label><div class="chips" data-grupo="centro">' +
+    [['', 'Todos']].concat(Object.entries(CENTROS)).map(([v, n], i) => '<button type="button" data-centro="' + v + '" aria-pressed="' + !i + '">' + n + '</button>').join('') +
+    '</div><label>Título</label><div class="chips mini">' + TITULOS.map(t => '<button type="button" data-titulo="' + t + '">' + t + '</button>').join('') +
+    '</div><input name="titulo" maxlength="80" placeholder="Elige uno o escríbelo" aria-label="Título"><label>Mensaje<textarea name="mensaje" rows="4" maxlength="300" placeholder="Escribe el aviso…"></textarea></label>' +
+    '<p class="error" role="alert"></p><button class="btn">Enviar aviso</button></form>' +
+    '<div class="c pub"><div class="t">Enviados</div><div data-lista="enviados"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="m dos" data-vista="videos" hidden><form class="c" data-form="video" novalidate><label>Enlace de YouTube<input name="enlace" type="url" placeholder="Pega aquí el enlace"></label>' +
     '<label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Manipulación de cargas"></label><p class="error" role="alert"></p><button class="btn">Publicar vídeo</button></form>' +
     '<div class="c pub"><div class="t">Publicados</div><div data-lista="videos"><p class="nada">Cargando…</p></div></div></div>' +
     '<p class="aviso" aria-live="polite"></p></div>';
@@ -166,6 +183,29 @@
     const hoy = new Date();
     numero('mes', avisos.filter(a => { const f = new Date(a.f); return f.getMonth() === hoy.getMonth() && f.getFullYear() === hoy.getFullYear(); }).length);
     if (!avisos.length) nada('avisos', 'Todavía no hay avisos.');
+    pintarEnviados();
+  }
+
+  // Avisos: se envían, se ven y se borran desde aquí
+  function pintarEnviados() {
+    if (!avisos.length) return nada('enviados', 'Todavía no hay avisos.');
+    const caja = q('[data-lista="enviados"]');
+    caja.textContent = '';
+    avisos.forEach(a => {
+      const linea = document.createElement('div');
+      linea.className = 'r';
+      linea.innerHTML = '<div><small>' + esc(new Date(a.f).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' +
+        (a.centro ? CENTROS[a.centro] || a.centro : 'Todos') + (a.enviados == null ? '' : ' · ' + a.enviados + ' móviles')) + '</small><p><strong>' + esc(a.titulo) + '</strong></p><p>' + esc(a.mensaje) +
+        '</p></div><button type="button">✕ Borrar</button>';
+      const boton = linea.querySelector('button');
+      boton.onclick = async () => {
+        if (!confirm('¿Borrar este aviso del historial? La notificación ya enviada no se puede retirar.')) return;
+        boton.disabled = true;
+        try { await enviar(AVISOS + '/borrar', { codigo: clave('avisos_codigo'), id: a.id }); await cargarAvisos(); pintar(); }
+        catch (x) { decir(x.message); boton.disabled = false; }
+      };
+      caja.appendChild(linea);
+    });
   }
 
   let hoja = '', fallo = '', reloj = 0;
@@ -175,7 +215,7 @@
     reloj = setTimeout(() => { q('.aviso').textContent = ''; }, 3500);
   }
   // Vídeos de Umivale: se publican y se quitan desde aquí
-  const formulario = q('form'), publicar = q('form .btn');
+  const formulario = q('[data-form="video"]'), publicar = formulario.querySelector('.btn');
   function pintarVideos(lista) {
     numero('vid', lista.length);
     try { localStorage.setItem('aula_videos', JSON.stringify(lista)); } catch (e) {}
@@ -202,7 +242,7 @@
     .catch(() => { numero('vid', '–'); nada('videos', 'No se han podido cargar.'); });
   formulario.onsubmit = async e => {
     e.preventDefault();
-    const datos = Object.fromEntries(new FormData(formulario)), error = q('.error');
+    const datos = Object.fromEntries(new FormData(formulario)), error = formulario.querySelector('.error');
     if (publicar.disabled) return;
     error.textContent = '';
     publicar.disabled = true; publicar.textContent = 'Publicando…';
@@ -214,19 +254,53 @@
     publicar.disabled = false; publicar.textContent = 'Publicar vídeo';
   };
 
+  const nuevo = q('[data-form="aviso"]'), mandar = nuevo.querySelector('.btn');
+  nuevo.addEventListener('click', e => {
+    const c = e.target.closest('[data-centro]'), t = e.target.closest('[data-titulo]');
+    if (c) nuevo.querySelectorAll('[data-centro]').forEach(b => b.setAttribute('aria-pressed', b === c));
+    if (t) nuevo.elements.titulo.value = t.dataset.titulo;
+  });
+  nuevo.addEventListener('input', () => { nuevo.querySelector('.error').textContent = ''; });
+  nuevo.onsubmit = async e => {
+    e.preventDefault();
+    const error = nuevo.querySelector('.error'), centro = nuevo.querySelector('[data-centro][aria-pressed="true"]').dataset.centro;
+    const datos = { codigo: clave('avisos_codigo'), centro, titulo: nuevo.elements.titulo.value.trim(), mensaje: nuevo.elements.mensaje.value.trim() };
+    if (mandar.disabled) return;
+    error.textContent = '';
+    if (!datos.titulo || !datos.mensaje) { error.textContent = 'Rellena el título y el mensaje.'; return; }
+    if (!confirm('¿Enviar este aviso a ' + (centro ? CENTROS[centro] : 'TODOS los centros') + '?')) return;
+    mandar.disabled = true; mandar.textContent = 'Enviando…';
+    let enviados = 0, fallidos = 0;
+    try {
+      // Se envía por tandas hasta llegar a todos
+      do {
+        const r = await enviar(AVISOS + '/enviar', datos);
+        enviados += r.enviados;
+        fallidos += r.fallidos;
+        datos.cursor = r.cursor;
+        datos.id = r.id;
+        datos.previos = enviados;
+      } while (datos.cursor);
+      decir('✅ Enviado a ' + enviados + (enviados === 1 ? ' móvil' : ' móviles') + (fallidos ? ' (' + fallidos + ' han fallado)' : ''));
+      nuevo.elements.titulo.value = nuevo.elements.mensaje.value = '';
+      cargarAvisos().then(pintar).catch(() => {});
+    } catch (x) { error.textContent = 'No se ha podido enviar: ' + x.message + (enviados ? '. Ya había llegado a ' + enviados + '.' : ''); }
+    mandar.disabled = false; mandar.textContent = 'Enviar aviso';
+  };
+
+  const TEXTOS = { inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos Umivale', 'Publicar en el Aula'], aviso: ['Enviar aviso', 'Notificaciones al móvil'] };
   function ver(cual) {
-    const videos = cual === 'videos';
     panel.querySelectorAll('[data-vista]').forEach(v => { v.hidden = v.dataset.vista !== cual; });
-    q('.atras').hidden = !videos;
-    q('.tit b').textContent = videos ? 'Vídeos Umivale' : 'Hola, Prevención';
-    q('.tit small').textContent = videos ? 'Publicar en el Aula' : 'Esto es lo que hay hoy';
-    q('.error').textContent = '';
-    if (!videos) pintar();
+    q('.atras').hidden = cual === 'inicio';
+    q('.tit b').textContent = TEXTOS[cual][0];
+    q('.tit small').textContent = TEXTOS[cual][1];
+    panel.querySelectorAll('.error').forEach(x => { x.textContent = ''; });
+    if (cual === 'inicio') pintar();
   }
 
   function cargar() {
     cargarAverias().catch(() => { numero('pend', '–'); numero('urg', '–'); nada('averias', 'No se han podido cargar.'); }).then(pintar);
-    cargarAvisos().catch(() => { numero('mes', '–'); nada('avisos', 'No se han podido cargar.'); }).then(pintar);
+    cargarAvisos().catch(() => { numero('mes', '–'); nada('avisos', 'No se han podido cargar.'); nada('enviados', 'No se han podido cargar.'); }).then(pintar);
     cargarVideos();
     // El enlace de la hoja solo se lo da el script a Prevención; no está escrito en la página
     if (!hoja) enviar(USUARIOS, { accion: 'enlaceHoja', token: token() }).then(r => { hoja = r.url; fallo = ''; }).catch(x => {
@@ -243,6 +317,7 @@
     cargar();
   }
   function cerrar() {
+    try { sessionStorage.removeItem('desde_panel'); } catch (e) {}
     panel.hidden = true;
     document.body.style.overflow = '';
     history.replaceState(null, '', location.pathname + location.search);
@@ -251,10 +326,12 @@
   panel.addEventListener('click', e => {
     e.stopPropagation();
     if (e.target === panel) return cerrar();
+    // Para que la flecha de la otra página vuelva al panel
+    if (e.target.closest('a[href$=".html"]')) { try { sessionStorage.setItem('desde_panel', '1'); } catch (x) {} }
     const b = e.target.closest('[data-va]');
     if (!b) return;
     const va = b.dataset.va;
-    if (va === 'videos' || va === 'inicio') ver(va);
+    if (TEXTOS[va]) ver(va);
     else if (va[0] === '!') decir(va.slice(1));
     else if (hoja) {
       const w = window.open(hoja, '_blank');
