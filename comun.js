@@ -440,3 +440,18 @@
   addEventListener('load', luego);
   luego();
 })();
+
+/* Biblioteca en PC: los apartados de cada centro con los círculos de la portada */
+(function () {
+  if (!document.getElementById('lateral')) return;
+  const colores = { emergencias: '#b42318', puesto: '#0b4f9c', quimicos: '#5b3a9c', equipos: '#10756b', normas: '#1f5f99', estudios: '#b5530b' };
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (min-width:1000px){' +
+    '#lateral a.menu{--d:clamp(50px,9.5vh,82px);gap:16px!important;margin-bottom:clamp(6px,1.4vh,14px)!important;padding:4px 14px 4px 4px!important;border-radius:60px!important;background:transparent;box-shadow:none!important;font-size:16.5px!important}' +
+    '#lateral a.menu span{box-sizing:border-box;width:var(--d)!important;height:var(--d)!important;border:1px solid #dbe3ee;border-radius:50%;background:#fff!important;' +
+    'box-shadow:inset 0 0 0 calc(var(--d)*.07) #fff,inset 0 0 0 calc(var(--d)*.13) var(--a),0 6px 16px rgba(12,45,87,.16);font-size:calc(var(--d)*.42)!important;line-height:1;transition:transform .15s}' +
+    '#lateral a.menu:hover span{transform:translateY(-3px)}#lateral a.menu:not(.activo):hover{background:#fff}' +
+    Object.entries(colores).map(([id, c]) => '#lateral a.menu[href$="/' + id + '"]{--a:' + c + '}').join('') +
+    '}';
+  document.head.appendChild(estilo);
+})();
