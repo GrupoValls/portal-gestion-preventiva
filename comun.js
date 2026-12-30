@@ -288,6 +288,13 @@
     });
   }
 
+  // Prevención tiene su panel en la portada
+  if (llaves.prl && mant && prl) {
+    const panel = document.createElement('script');
+    panel.src = 'panel.js';
+    document.body.appendChild(panel);
+  }
+
   // ---------- Portada: icono de perfil y aviso de la primera vez ----------
   const zona = document.querySelector('#pc .pc-arriba div');
   if (zona) {
