@@ -213,7 +213,7 @@
     #informe th, #informe td { padding: 5px; border-bottom: 1px solid #ccd; text-align: left; vertical-align: top; }
   }
   /* Rueda de espera, igual que al enviar un cuestionario */
-  #espera { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: rgba(255,255,255,.93); color: #0b4f9c; font-family: Arial, sans-serif; text-align: center; }
+  #espera { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: rgba(255,255,255,.93); color: #0b4f9c; font-family: Arial, sans-serif; text-align: center; }
   #espera[hidden] { display: none; }
   #espera i { width: 72px; height: 72px; border: 8px solid #cfdcee; border-top-color: #0b4f9c; border-radius: 50%; animation: girar 1s linear infinite; }
   #espera strong { margin-top: 22px; font-size: 1.3rem; font-weight: 600; }
@@ -223,8 +223,6 @@
 </style>
 </head>
 <body>
-<div id="espera" role="status" hidden><i></i><strong></strong><span></span></div>
-
 <div id="puerta" hidden>
   <h2>Mantenimiento</h2>
   <p id="error" role="alert"></p>
@@ -232,6 +230,7 @@
 </div>
 
 <div id="app" hidden>
+  <div id="espera" role="status" hidden><i></i><strong></strong><span></span></div>
   <div class="cab">
     <button type="button" class="x" id="atras" aria-label="Volver">‹</button>
     <div><h1>Mantenimiento</h1><small id="quien"></small></div>
@@ -665,6 +664,8 @@
     if (datos) { datos = false; pintar(); return; }
     let delPanel = false;
     try { delPanel = !!sessionStorage.getItem('desde_panel'); } catch (e) {}
+    // Abierta encima del panel: solo se cierra, sin recargar la portada
+    if (window.parent !== window) return window.parent.history.back();
     location.href = delPanel ? 'index.html#panel' : 'index.html';
   };
   $('actualizar').onclick = async () => {

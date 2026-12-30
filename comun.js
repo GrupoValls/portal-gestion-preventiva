@@ -758,7 +758,7 @@
   }, 100);
 })();
 
-/* Reunión y Acción formativa se abren encima del panel: al cerrarlas no se recarga la portada */
+/* Reunión, Acción formativa y Mantenimiento se abren encima del panel: al cerrarlas no se recarga la portada */
 (function () {
   let marco = null, salirDelPanel = false;
   const panel = () => document.getElementById('panel-prl');
@@ -784,6 +784,8 @@
       if (/(index\.html|\/)$/.test(w.location.pathname)) return history.back();
       const estilo = d.createElement('style');
       estilo.textContent = 'html,html body.panel-forma{background:transparent!important}#volver{display:none!important}';
+      // Mantenimiento deja ver la portada alrededor de su ventana
+      if (/gestion-mantenimiento/.test(w.location.pathname)) estilo.textContent += 'html,body{background:transparent!important}';
       d.head.appendChild(estilo);
       w.addEventListener('click', e => {
         const enlace = e.target.closest('a[href^="index.html"]');
@@ -802,7 +804,7 @@
   }
 
   document.addEventListener('click', e => {
-    const enlace = e.target.closest('#panel-prl a[href="registro-reunion.html"], #panel-prl a[href="accion-formativa.html"]');
+    const enlace = e.target.closest('#panel-prl a[href="registro-reunion.html"], #panel-prl a[href="accion-formativa.html"], #panel-prl a[href^="gestion-mantenimiento.html"]');
     if (!enlace || marco) return;
     e.preventDefault();
     e.stopPropagation();
