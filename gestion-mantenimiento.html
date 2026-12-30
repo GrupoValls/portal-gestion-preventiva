@@ -108,8 +108,6 @@
   .cont > * { flex: none; }
   .det .botones { position: static; margin: 0; padding: 0; }
   textarea.campo { flex: none; height: 110px; min-height: 0; resize: none; }
-  .pie { display: flex; flex: none; flex-direction: column; gap: 10px; }
-  .pie textarea.campo { height: 92px; }
   .kpis button, .kpis span, .chip { font-weight: 400 !important; }
   .donde { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .donde p { font-size: 15px; }
@@ -124,7 +122,6 @@
     .donde small, .cat { font-size: 14.5px; }
     .dicho p { font-size: 16.5px; }
     textarea.campo { font-size: 16.5px; }
-    .pie textarea.campo { height: 110px; }
   }
   #toast { position: absolute; left: 14px; right: 14px; top: 72px; pointer-events: none; z-index: 9; padding: 13px 16px; border-radius: 14px; background: #0c2d57; color: #fff; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
   #toast:empty { display: none; }
@@ -166,10 +163,47 @@
     .cat { padding: 2px 10px; }
     .dicho { padding: 8px 12px; }
     .dicho p { margin-top: 2px; font-size: 14.5px; line-height: 1.35; }
-    .pie { gap: 8px; }
-    .pie textarea.campo { height: 58px; padding: 8px 12px; font-size: 14px; }
     .det .btn { padding: 9px 8px; }
   }
+  /* La foto y el aviso se reparten el hueco */
+  .det .botones { flex-wrap: wrap; }
+  .botones .ancho { flex: 1 0 100%; }
+  .cont > .dicho { flex: 0 1 auto; min-height: 92px; overflow-y: auto; }
+  .mas-texto::after { content: "▼ desliza para leer más"; position: sticky; bottom: -12px; display: block; margin: 0 -14px -12px -12px; padding: 14px 0 5px; background: linear-gradient(transparent, #fff6dc 45%); color: #8a5a00; text-align: center; font-size: 12px; }
+  .cont > .foto { position: relative; flex: 1 1 150px; min-height: 100px; }
+  .foto img { position: absolute; width: 100%; height: 100%; max-height: 100%; }
+  .nota-g { padding: 10px 14px; border-left: 5px solid #15508f; border-radius: 12px; background: #e4effd; }
+  .cont > .nota-g { flex: 0 1 auto; min-height: 60px; overflow-y: auto; }
+  .nota-g p { margin-top: 3px; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pasos { margin-top: auto; }
+  .donde { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+  .donde p:first-child { width: 100%; }
+  .det .cont { gap: 8px; }
+  @media (min-width: 1000px) {
+    .det .cont { gap: 6px; }
+    .cont > .dicho { min-height: 62px; }
+    .cont > .foto { flex-basis: 80px; min-height: 44px; }
+    .cont > .nota-g { flex: none; max-height: 66px; padding: 6px 12px; }
+    .nota-g p { font-size: 14px; margin-top: 1px; }
+    .det .botones { flex-wrap: nowrap; }
+    .det .botones .ancho { flex: 1 1 0; }
+    .det .botones .btn { flex-basis: auto; padding-right: 8px; padding-left: 8px; white-space: nowrap; }
+    /* En PC la foto y la nota van una al lado de la otra */
+    .det .cont:has(> .foto + .nota-g) { display: grid; grid-template-columns: 2fr 3fr; grid-auto-rows: max-content; align-content: start; }
+    .cont:has(> .foto + .nota-g) > * { grid-column: 1 / -1; }
+    .cont:has(> .foto + .nota-g) > .dicho { min-height: 0; max-height: 96px; }
+    .cont > .foto:has(+ .nota-g) { grid-column: 1; height: 84px; }
+    .cont > .foto + .nota-g { grid-column: 2; height: 84px; max-height: 84px; }
+  }
+  @media (max-height: 700px) {
+    .cont > .dicho { min-height: 76px; }
+    .cont > .foto { min-height: 70px; }
+  }
+  .ven { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(8,31,63,.6); }
+  .ven > div { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .ven > div > * { flex: none; }
+  .ven h3 { font-size: 19px; font-weight: 600; }
+  .ven textarea.campo { height: 190px; height: min(190px, 30dvh); border: 1.5px solid #15508f; }
   @media print {
     html, body { display: block; height: auto; overflow: visible; background: #fff; padding: 0; }
     body > *:not(#informe) { display: none !important; }
@@ -192,7 +226,6 @@
     <button type="button" class="x" id="atras" aria-label="Volver">‹</button>
     <div><h1>Mantenimiento</h1><small id="quien"></small></div>
     <button type="button" class="x" id="actualizar" aria-label="Actualizar">↻</button>
-    <button type="button" class="x" id="salir" aria-label="Cerrar">✕</button>
   </div>
   <div class="cuerpo">
     <div class="sw" id="pestanas">
@@ -231,6 +264,12 @@
   </div>
   <p id="toast" role="status"></p>
 </div>
+<div class="ven" id="ventana" hidden><div>
+  <h3>Nota de mantenimiento</h3>
+  <small id="ven-que"></small>
+  <textarea class="campo" id="notaVen" placeholder="Escribe la nota…"></textarea>
+  <div class="fila"><button type="button" class="btn sec" id="ven-cancelar">Cancelar</button><button type="button" class="btn" id="ven-guardar">Guardar nota</button></div>
+</div></div>
 <div id="grande" hidden><img alt="Foto ampliada"></div>
 <div id="informe"></div>
 <script>
@@ -406,31 +445,32 @@
       return;
     }
     const resuelta = a.estado === 'Resuelta';
+    const botonNota = '<button type="button" class="btn sec" data-nota>📝 ' + (a.nota ? 'Editar nota' : 'Dejar nota') + '</button>';
     const paso = (texto, hecho, t) => '<span class="' + (hecho ? 'ok' : '') + '">' + texto + '<small>' + (hecho ? corto(t) : '') + '</small></span>';
     f.innerHTML = '<div class="fila">' + etiqueta(a) + etiquetaUrgente(a) + '<small style="margin-left:auto">' + cuando(a.t) + '</small></div><h3>' + esc(a.que) + '</h3>' +
       '<div class="donde"><p>📍 ' + esc(centro(a)) + ' · ' + esc(a.donde) + '</p><span class="cat">' + esc(a.grupo) + '</span><small>Avisa: ' + esc(a.nombre) + '</small></div>' +
       (a.detalle ? '<div class="dicho"><small>Lo que ha escrito el trabajador</small><p>' + esc(a.detalle) + '</p></div>' : '') +
       (a.foto ? '<div class="foto" data-hueco="aviso">Cargando foto…</div>' : '') +
+      (a.nota ? '<div class="nota-g"><small>📝 Nota de mantenimiento</small><p>' + esc(a.nota) + '</p></div>' : '') +
       '<div class="pasos">' + paso('Avisada', true, a.t) + paso('Vista / pendiente', a.estado !== 'Pendiente', fecha(a.visto)) + paso('Resuelta', resuelta, fecha(a.resuelto)) + '</div>' +
       (a.fotoCierre ? '<small>Foto del arreglo</small><div class="foto" data-hueco="cierre">Cargando foto…</div>' : '') +
-      nota + (resuelta ? campo('porQuien', 'Quién lo arregla (opcional)', a.porQuien) + campo('externo', 'Taller externo (opcional)', a.externo) : '') +
+      (resuelta ? campo('porQuien', 'Quién lo arregla (opcional)', a.porQuien) + campo('externo', 'Taller externo (opcional)', a.externo) : '') +
       '<div class="botones">' + (resuelta ?
-        '<button type="button" class="btn sec" data-guardar="Vista">Volver a abrir</button><button type="button" class="btn" data-guardar="Resuelta">Guardar cambios</button>' :
-        '<button type="button" class="btn sec" data-guardar="Vista">' + (a.estado === 'Pendiente' ? '👁 Vista / pendiente' : 'Guardar nota') + '</button><button type="button" class="btn ok" data-resolver>✓ Resolver</button>') + '</div>';
-    fijarBotones(f, !resuelta);
+        '<button type="button" class="btn sec" data-guardar="Vista">Volver a abrir</button>' + botonNota + '<button type="button" class="btn ancho" data-guardar="Resuelta">Guardar cambios</button>' :
+        (a.estado === 'Pendiente' ? '<button type="button" class="btn sec" data-guardar="Vista">👁 Vista / pendiente</button>' : '') + botonNota +
+        '<button type="button" class="btn ok' + (a.estado === 'Pendiente' ? ' ancho' : '') + '" data-resolver>✓ Resolver</button>') + '</div>';
+    fijarBotones(f);
+    const aviso = f.querySelector('.dicho');
+    if (aviso) requestAnimationFrame(() => aviso.classList.toggle('mas-texto', aviso.scrollHeight > aviso.clientHeight + 4));
     f.querySelectorAll('[data-hueco]').forEach(h => ponerFoto(a, h.dataset.hueco, h));
   }
 
   // El contenido se desliza y los botones se quedan siempre abajo
-  function fijarBotones(f, notaAbajo) {
-    const botones = f.querySelector('.botones'), cont = document.createElement('div'), pie = document.createElement('div');
+  function fijarBotones(f) {
+    const botones = f.querySelector('.botones'), cont = document.createElement('div');
     cont.className = 'cont';
-    pie.className = 'pie';
-    // La nota se queda entera justo encima de los botones
-    if (notaAbajo) pie.appendChild($('nota'));
     while (f.firstChild !== botones) cont.appendChild(f.firstChild);
-    pie.appendChild(botones);
-    f.append(cont, pie);
+    f.insertBefore(cont, botones);
     crecer($('nota'));
   }
 
@@ -511,13 +551,18 @@
     const b = e.target.closest('button');
     if (!b) return;
     if ('resolver' in b.dataset || 'cancelar' in b.dataset) {
-      const nota = $('nota').value;
       resolviendo = 'resolver' in b.dataset;
       fotoCierre = '';
       pintarFicha();
-      $('nota').value = nota;
-      crecer($('nota'));
       $('ficha').scrollTop = 0;
+      return;
+    }
+    if ('nota' in b.dataset) {
+      const a = actual();
+      $('ven-que').textContent = a.que + ' · ' + centro(a);
+      $('notaVen').value = a.nota || '';
+      $('ventana').hidden = false;
+      $('notaVen').focus();
       return;
     }
     if ('quitar' in b.dataset) {
@@ -548,6 +593,24 @@
   };
 
   $('ficha').oninput = e => { if (e.target.id === 'nota') crecer(e.target); };
+  // Dejar una nota en una avería nueva la pasa a vista / pendiente
+  $('ven-cancelar').onclick = () => { $('ventana').hidden = true; };
+  $('ven-guardar').onclick = async () => {
+    const a = actual();
+    if (!a) return;
+    $('ven-guardar').disabled = true;
+    decir('Guardando…', true);
+    try {
+      const r = await pedir({ tipo: 'gm_guardar', id: a.id, estado: a.estado === 'Pendiente' ? 'Vista' : a.estado, nota: $('notaVen').value, externo: $('externo') ? $('externo').value : a.externo || '', porQuien: $('porQuien') ? $('porQuien').value : a.porQuien || '', fotoCierre: '' });
+      $('ventana').hidden = true;
+      await cargar();
+      pintar();
+      decir('✅ Nota guardada' + (r.correo ? '. Se ha avisado por correo.' : '.'));
+    } catch (error) {
+      decir('No se ha podido: ' + error.message);
+    }
+    $('ven-guardar').disabled = false;
+  };
   $('grande').onclick = () => { $('grande').hidden = true; };
   $('lista').onclick = e => {
     if (e.target.closest('[data-mas]')) { tope += 30; pintarLista(); return; }
@@ -586,7 +649,6 @@
     try { delPanel = !!sessionStorage.getItem('desde_panel'); } catch (e) {}
     location.href = delPanel ? 'index.html#panel' : 'index.html';
   };
-  $('salir').onclick = () => { location.href = 'index.html'; };
   $('actualizar').onclick = async () => {
     decir('Actualizando…', true);
     try { await cargar(); pintar(!resolviendo); decir(''); }
