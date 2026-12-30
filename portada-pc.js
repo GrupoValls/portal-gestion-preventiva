@@ -270,6 +270,7 @@
     },
     interno: () => desplegar('interno', () => llevar(principal.querySelector('.caja.gris'))),
     aula: () => {
+      if (!ancha.matches) { location.href = 'aula.html'; return; }   // móvil: su propia página
       const lista = document.createElement('div');
       lista.innerHTML = document.getElementById('menu-aula').innerHTML;
       abrir('Aula de prevención', lista);

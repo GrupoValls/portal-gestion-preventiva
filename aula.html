@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081f3f">
+<title>Aula de prevención</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dfe5ec; font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif; color: #0c2d57; }
+  main { position: relative; max-width: 600px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding-bottom: 24px; overflow: hidden; background: #f6f8fb; }
+  .cab { position: relative; height: 218px; overflow: hidden; color: #fff; }
+  .cab > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .marca { position: absolute; left: 0; top: 14px; width: 100%; transform: rotate(-8deg); opacity: .1; pointer-events: none; }
+  h1 { position: absolute; left: 20px; top: 66px; margin: 0; font-size: 29px; font-weight: 900; }
+  .cab p { position: absolute; left: 20px; top: 108px; margin: 0; font-size: 14px; opacity: .85; }
+  .portal { position: absolute; left: 14px; top: 14px; color: #fff; }
+  .tabs { position: relative; display: flex; justify-content: center; gap: 46px; margin-top: -52px; }
+  .tabs button { border: 0; padding: 0; background: none; color: #8593a8; font: 800 14px/1.3 Inter, system-ui, "Segoe UI", Arial, sans-serif; cursor: pointer; }
+  .tabs i { display: flex; align-items: center; justify-content: center; width: 100px; height: 100px; margin: 0 auto 7px; border: 8px solid #fff; border-radius: 50%; box-shadow: 0 8px 22px rgba(12,45,87,.22); opacity: .45; }
+  .tabs i svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs button[aria-selected="true"] { color: #0c2d57; }
+  .tabs button[aria-selected="true"] i { opacity: 1; }
+  .tabs button::after { content: ""; display: block; width: 36px; height: 4px; margin: 6px auto 0; border-radius: 4px; }
+  .tabs button[aria-selected="true"]::after { background: #b8202a; }
+  section { padding: 14px 18px; }
+  #intro { margin: 18px 18px 0; padding: 22px 20px 18px; border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
+  #intro h2 { margin: 0 0 14px; font-size: 20px; font-weight: 900; }
+  #intro h2::after { content: ""; display: block; width: 44px; height: 4px; margin: 10px auto 0; border-radius: 4px; background: #b8202a; }
+  #intro p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: #44536c; }
+  #intro p b { color: #0c2d57; }
+  #intro .elige { margin: 16px 0 0; font-weight: 800; color: #0c2d57; }
+  /* Sin elegir nada, los dos círculos se ven a todo color */
+  .tabs.libres i { opacity: 1; }
+  .tabs.libres button { color: #0c2d57; }
+  [hidden] { display: none !important; }
+  .vid { position: relative; display: block; margin-bottom: 13px; overflow: hidden; border-radius: 18px; background: #fff; color: #0c2d57; text-decoration: none; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
+  .min { position: relative; aspect-ratio: 354 / 150; background: #dcebfb; }
+  .min svg, .min img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .min s { position: absolute; left: 10px; bottom: 10px; width: 44px; height: 31px; border-radius: 9px; background: #e62117; }
+  .min s::after { content: ""; position: absolute; left: 17px; top: 8px; border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .min s.mio { width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; background: #0c2d57; }
+  .min s.mio::after { left: 13px; top: 11px; }
+  .pr { position: absolute; right: 10px; top: 10px; padding: 5px 12px; border-radius: 20px; background: #0c2d57; color: #fff; font-size: 12px; font-weight: 800; }
+  .vid b { display: block; padding: 9px 14px 1px; font-size: 14.5px; }
+  .vid small { display: block; padding: 0 14px 11px; color: #667085; font-size: 12px; }
+  .quitar { position: absolute; right: 8px; top: 8px; z-index: 1; border: 0; border-radius: 20px; padding: 7px 13px; background: #fff; color: #b8202a; font: 800 12.5px/1.3 Inter, system-ui, "Segoe UI", Arial, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; }
+  #anadir, #form button { display: block; width: 100%; padding: 13px; border: 0; border-radius: 30px; background: #0c2d57; color: #fff; font: 800 15px/1.3 Inter, system-ui, "Segoe UI", Arial, sans-serif; cursor: pointer; }
+  #anadir { margin-bottom: 14px; }
+  #form { margin: 0 0 14px; padding: 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(12,45,87,.09); }
+  #form label { display: block; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; }
+  #form input { display: block; width: 100%; height: 46px; margin-top: 5px; padding: 0 13px; border: 1px solid #cfdbec; border-radius: 12px; color: #0c2d57; font: 400 16px system-ui, Arial, sans-serif; }
+  #form button:disabled { opacity: .6; }
+  #form .gris { margin-top: 8px; background: none; color: #667085; }
+  #error { margin: 0 0 10px; color: #b8202a; font-size: 13.5px; font-weight: 700; }
+  #error:empty { display: none; }
+  #estado { margin: 20px 0; text-align: center; color: #667085; font-size: 14px; }
+  footer { margin-top: 10px; text-align: center; font-size: 11px; color: #8593a8; }
+</style>
+</head>
+<body>
+<main>
+  <header class="cab">
+    <svg viewBox="0 0 390 218" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="azul" x2="1" y2="1"><stop stop-color="#081f3f"/><stop offset="1" stop-color="#15508f"/></linearGradient></defs><path fill="url(#azul)" d="M0 0H390V150C320 135 270 195 180 200S60 180 0 210Z"/><path fill="none" stroke="#b8202a" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 210C60 180 90 205 180 200S320 135 390 150"/></svg>
+    <img class="marca" src="marca.png" alt="Frimancha Canarias">
+    <a class="portal" href="index.html">‹ Portal</a>
+    <h1>Aula de prevención</h1>
+    <p>Aprende a trabajar seguro</p>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-ver="formaciones"><i style="background:#5b3a99"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/></svg></i>Formaciones PRL</button>
+    <button type="button" role="tab" data-ver="umivale"><i style="background:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l6 3.500-6 3.500z"/></svg></i>Vídeos Umivale</button>
+  </nav>
+
+  <section id="intro">
+    <h2>Tu seguridad empieza aquí</h2>
+    <p>En <b>Formaciones PRL</b> tienes los cursos de Frimancha: mira el vídeo, responde el test y recibe tu certificado.</p>
+    <p>En <b>Vídeos Umivale</b> encontrarás recomendaciones de salud y prevención para el día a día.</p>
+    <p class="elige">Elige por dónde empezar.</p>
+  </section>
+
+  <section id="formaciones" hidden>
+      <a class="vid" href="https://grupovalls.github.io/Bienvenida-frimancha-canarias/">
+        <div class="min"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fbcd6f5" x2="1" y2="1"><stop stop-color="#bcd6f5"/><stop offset="1" stop-color="#eaf3fd"/></linearGradient></defs><rect width="354" height="150" fill="url(#fbcd6f5)"/><circle cx="315" cy="34" r="18" fill="#ffd66b"/><rect y="122" width="354" height="28" fill="#9fb4ce"/><path d="M24 122V62l34 18V62l34 18V44h80v78z" fill="#0c2d57"/><rect x="108" y="56" width="14" height="14" fill="#ffd66b"/><rect x="138" y="56" width="14" height="14" fill="#ffd66b"/><rect x="112" y="88" width="36" height="34" rx="3" fill="#fff"/><path d="M130 88v34" stroke="#9fb4ce" stroke-width="2"/><g transform="translate(232,66)"><path d="M-22 62C-22 34-12 26 0 26S22 34 22 62Z" fill="#b8202a"/><circle cy="10" r="14" fill="#f0c29b"/><path d="M-16 6a16 16 0 0 1 32 0z" fill="#f2b705"/><rect x="-19" y="4" width="38" height="5" rx="2.500" fill="#f2b705"/></g><g transform="translate(286,70)"><path d="M-22 62C-22 34-12 26 0 26S22 34 22 62Z" fill="#fff"/><circle cy="10" r="14" fill="#f0c29b"/><path d="M-14 4c-3-16 31-16 28 0z" fill="#fff" stroke="#c6d6ec"/></g><rect x="221" y="100" width="17" height="13" rx="2" fill="#fff"/><rect x="224" y="104" width="11" height="2" fill="#15508f"/></svg><s class="mio"></s></div>
+        <b>Bienvenida / Normas de acceso</b><small>Vídeo y test</small>
+      </a>
+      <a class="vid" href="aula-pvd.html">
+        <div class="min"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fcfe9e3" x2="1" y2="1"><stop stop-color="#cfe9e3"/><stop offset="1" stop-color="#eef8f6"/></linearGradient></defs><rect width="354" height="150" fill="url(#fcfe9e3)"/><rect x="34" y="20" width="70" height="56" rx="4" fill="#fff"/><path d="M69 20v56M34 48h70" stroke="#b9dcd6" stroke-width="3"/><rect x="246" y="40" width="10" height="66" rx="4" fill="#32475f" transform="rotate(8 251 73)"/><rect x="200" y="103" width="52" height="9" rx="4" fill="#32475f"/><path d="M226 112v26M208 140h36" stroke="#32475f" stroke-width="5" stroke-linecap="round"/><path d="M234 48c-22 0-28 20-28 56h34c8-24 8-56-6-56z" fill="#0f766e"/><path d="M220 66c-10 14-20 24-44 26" fill="none" stroke="#0f766e" stroke-width="13" stroke-linecap="round"/><circle cx="224" cy="32" r="15" fill="#f0c29b"/><path d="M211 30c0-20 34-20 28 4-4-10-16-12-28-4z" fill="#3b2a22"/><path d="M208 108h-46v32" fill="none" stroke="#1f3650" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="92" y="96" width="102" height="8" rx="3" fill="#8a5a34"/><path d="M102 104v38M184 104v38" stroke="#8a5a34" stroke-width="6"/><rect x="104" y="42" width="52" height="40" rx="4" fill="#0c2d57"/><rect x="109" y="47" width="42" height="30" rx="2" fill="#7fc4ff"/><path d="M130 82v14M116 95h28" stroke="#0c2d57" stroke-width="5"/><rect x="160" y="91" width="26" height="5" rx="2" fill="#32475f"/></svg><s class="mio"></s></div>
+        <b>Ergonomía de oficina. PVD</b><small>Vídeo y test</small>
+      </a>
+      <div class="vid">
+        <div class="min"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ff6ddc0" x2="1" y2="1"><stop stop-color="#f6ddc0"/><stop offset="1" stop-color="#fdf3e6"/></linearGradient></defs><rect width="354" height="150" fill="url(#ff6ddc0)"/><rect y="118" width="354" height="32" fill="#8a5a34"/><rect y="118" width="354" height="6" fill="#a8713f"/><g transform="translate(236,14)"><path d="M0 0h74v104H0z" fill="#c9d3de"/><path d="M12 14h50v66H12z" fill="#eef2f7"/><circle cx="37" cy="22" r="11" fill="#8593a8"/><circle cx="37" cy="72" r="11" fill="#8593a8"/><path d="M26 22v50M48 22v50" stroke="#55657d" stroke-width="3"/><rect x="-14" y="82" width="102" height="12" rx="3" fill="#55657d"/><rect x="56" y="98" width="10" height="10" rx="5" fill="#b8202a"/></g><path d="M36 104c30-34 84-52 122-54 2 24-30 46-72 52z" fill="#e8edf3" stroke="#8593a8" stroke-width="3"/><rect x="28" y="98" width="62" height="20" rx="9" fill="#0c2d57" transform="rotate(-9 59 108)"/><g transform="translate(166,58)"><path d="M6 18C6 8 14 6 20 8V2c0-6 10-6 10 0v8-12c0-6 10-6 10 0v12-10c0-6 10-6 10 0v14c0 0 6-10 12-6S52 34 46 48H16C10 40 6 30 6 18z" fill="#3f7fc4" stroke="#15508f" stroke-width="2.500" stroke-linejoin="round"/><rect x="16" y="48" width="30" height="14" rx="3" fill="#15508f"/></g></svg><span class="pr">Próximamente</span></div>
+        <b>Cuchillos y sierra de cinta</b><small>Vídeo y test</small>
+      </div>
+  </section>
+
+  <section id="umivale" hidden>
+    <button type="button" id="anadir" hidden>➕ Añadir vídeo</button>
+    <form id="form" hidden novalidate>
+      <p id="error" role="alert"></p>
+      <label>Enlace de YouTube<input name="enlace" type="url" placeholder="https://youtu.be/…"></label>
+      <label>Título<input name="titulo" maxlength="80" placeholder="Ej.: Manipulación de cargas"></label>
+      <button id="guardar">Guardar vídeo</button>
+      <button type="button" class="gris" id="cancelar">Cancelar</button>
+    </form>
+    <div id="videos"></div>
+    <p id="estado">Cargando vídeos…</p>
+  </section>
+  <footer>© 2027 Frimancha Canarias</footer>
+</main>
+<script>
+  const API = 'https://script.google.com/macros/s/AKfycbxLVUIGWLwPJCFMaX8_Xl2skQ96dOtmPVRnGH74DkjUtr-s0Omq1kGG3HH3Z8McSuim/exec';
+  const $ = id => document.getElementById(id);
+  let sesion = null;
+  try { sesion = JSON.parse(localStorage.getItem('portal_sesion')); } catch (e) {}
+  // Solo Prevención añade o quita (la hoja lo vuelve a comprobar)
+  const prevencion = !!sesion && sesion.usuario.tipo === 'Prevención';
+  $('anadir').hidden = !prevencion;
+
+  function ver(cual) {
+    $('intro').hidden = !!cual;
+    document.querySelector('.tabs').classList.toggle('libres', !cual);
+    ['formaciones', 'umivale'].forEach(id => $(id).hidden = id !== cual);
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.ver === cual));
+    // El nombre no coincide con ningún id, para que la página no salte
+    history.replaceState(null, '', cual === 'umivale' ? '#videos-umivale' : location.pathname);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => ver(b.dataset.ver));
+  // Al entrar no hay nada elegido: se ve la explicación
+  ver(location.hash === '#videos-umivale' ? 'umivale' : '');
+
+  async function pedir(datos) {
+    let r;
+    try { r = await (await fetch(API, { method: 'POST', body: JSON.stringify(datos) })).json(); }
+    catch (e) { throw new Error('No hay conexión. Inténtalo de nuevo.'); }
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  }
+
+  function pintar(videos) {
+    $('videos').textContent = '';
+    videos.forEach(v => {
+      if (!/^[\w-]{11}$/.test(v.id)) return;
+      const tarjeta = document.createElement('div');
+      tarjeta.className = 'vid';
+      tarjeta.innerHTML = '<a class="vid" style="margin:0;box-shadow:none" target="_blank" rel="noopener"><div class="min"><img alt="" loading="lazy"><s></s></div><b></b><small>Umivale · YouTube</small></a>';
+      tarjeta.querySelector('a').href = 'https://www.youtube.com/watch?v=' + v.id;
+      tarjeta.querySelector('img').src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+      tarjeta.querySelector('b').textContent = v.titulo;
+      if (prevencion) {
+        const quitar = document.createElement('button');
+        quitar.type = 'button'; quitar.className = 'quitar'; quitar.textContent = '✕ Quitar';
+        quitar.onclick = async () => {
+          if (!confirm('¿Quitar "' + v.titulo + '" del aula?')) return;
+          quitar.disabled = true; quitar.textContent = 'Quitando…';
+          try { mostrar((await pedir({ accion: 'videoBorrar', token: sesion.token, id: v.id })).videos); }
+          catch (x) { alert(x.message); quitar.disabled = false; quitar.textContent = '✕ Quitar'; }
+        };
+        tarjeta.appendChild(quitar);
+      }
+      $('videos').appendChild(tarjeta);
+    });
+  }
+  function mostrar(videos) {
+    pintar(videos);
+    $('estado').textContent = videos.length ? '' : 'Todavía no hay vídeos.';
+    try { localStorage.setItem('aula_videos', JSON.stringify(videos)); } catch (e) {}
+  }
+
+  // Primero la última lista vista, y luego la de la hoja
+  try { const antes = JSON.parse(localStorage.getItem('aula_videos')); if (antes && antes.length) { pintar(antes); $('estado').textContent = ''; } } catch (e) {}
+  pedir({ accion: 'videos' }).then(r => mostrar(r.videos)).catch(x => {
+    if (!$('videos').children.length) $('estado').textContent = 'No se han podido cargar los vídeos.';
+  });
+
+  const abrirForm = si => { $('form').hidden = !si; $('anadir').hidden = si || !prevencion; $('error').textContent = ''; };
+  $('anadir').onclick = () => abrirForm(true);
+  $('cancelar').onclick = () => abrirForm(false);
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    const datos = Object.fromEntries(new FormData($('form')));
+    $('guardar').disabled = true; $('guardar').textContent = 'Guardando…';
+    try {
+      mostrar((await pedir({ accion: 'videoNuevo', token: sesion.token, enlace: datos.enlace, titulo: datos.titulo })).videos);
+      $('form').reset();
+      abrirForm(false);
+    } catch (x) { $('error').textContent = x.message; }
+    $('guardar').disabled = false; $('guardar').textContent = 'Guardar vídeo';
+  };
+</script>
+<script src="comun.js"></script>
+</body>
+</html>
