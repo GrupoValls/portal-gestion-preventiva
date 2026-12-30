@@ -824,3 +824,19 @@
     '#chat-caja header i{border:0!important;box-shadow:0 0 0 3px #fff;margin:0 3px}';
   document.head.appendChild(estilo);
 })();
+
+/* Avisos privados: el móvil de un responsable de Prevención queda apuntado al entrar en el portal */
+(async function () {
+  const SERVICIO = 'https://avisos-prevencion.frimanchaprl.workers.dev';
+  try {
+    const usuario = (JSON.parse(localStorage.getItem('portal_sesion')) || {}).usuario;
+    const codigo = usuario && (usuario.llaves || {}).avisos;
+    if (!codigo || !('serviceWorker' in navigator) || sessionStorage.getItem('privado_ok')) return;
+    const registro = await navigator.serviceWorker.getRegistration();
+    const suscripcion = registro && await registro.pushManager.getSubscription();
+    if (!suscripcion) return;   // primero hay que "Activar avisos" en la portada
+    const r = await (await fetch(SERVICIO + '/mio/alta', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ codigo: codigo, email: usuario.email, suscripcion: suscripcion.toJSON() }) })).json();
+    if (r.ok) sessionStorage.setItem('privado_ok', '1');
+  } catch (error) {}
+})();

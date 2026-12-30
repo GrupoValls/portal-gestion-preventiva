@@ -17,11 +17,12 @@ self.addEventListener('push', e => {
   ]));
 });
 
-// Al tocar el aviso se abre el historial (sin cerrar un formulario a medio rellenar)
+// Al tocar el aviso se abre su pantalla (sin cerrar un formulario a medio rellenar)
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ventanas => {
-    const abierta = ventanas.find(v => v.url.includes('/avisos.html'));
-    return abierta ? abierta.focus() : self.clients.openWindow(e.notification.data.url);
+    const destino = e.notification.data.url;
+    const abierta = destino.includes('/avisos.html') && ventanas.find(v => v.url.includes('/avisos.html'));
+    return abierta ? abierta.focus() : self.clients.openWindow(destino);
   }));
 });
