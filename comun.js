@@ -590,3 +590,18 @@
   new MutationObserver(onda).observe(cabecera, { childList: true });
   onda();
 })();
+
+/* Portada: el menú de "Instalar" se abría fuera de la pantalla si no se veía "Uso interno" */
+(function () {
+  const menu = document.getElementById('pc-menu'), pc = document.getElementById('pc');
+  if (!menu || !pc) return;
+  const colocar = () => {
+    if (menu.hidden) return;
+    const interno = pc.querySelector('[data-ver="interno"]');
+    const boton = interno && interno.getClientRects().length ? interno : pc.querySelector('[data-ver="instalar"]');
+    const r = boton.getBoundingClientRect();
+    menu.style.top = r.bottom + scrollY + 10 + 'px';
+    menu.style.right = innerWidth >= 1000 ? Math.max(12, document.documentElement.clientWidth - r.right) + 'px' : '12px';
+  };
+  new MutationObserver(colocar).observe(menu, { attributes: true, attributeFilter: ['hidden'], childList: true });
+})();
