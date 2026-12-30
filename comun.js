@@ -605,3 +605,15 @@
   };
   new MutationObserver(colocar).observe(menu, { attributes: true, attributeFilter: ['hidden'], childList: true });
 })();
+
+/* Registros de reunión y de formación en PC: la ventana del mismo tamaño que las del panel */
+(function () {
+  if (!/registro-reunion|accion-formativa/.test(location.pathname)) return;
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (min-width:1000px){' +
+    'html body.panel-forma{box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:100vh;height:100dvh;min-height:0;padding:16px;overflow:hidden}' +
+    'html body.panel-forma main{flex:none;width:100%;max-width:1100px;height:100%;min-height:0!important;max-height:680px;margin:0;overflow-x:hidden!important;overflow-y:auto!important}' +
+    'html body.panel-forma form>.dis-tarjeta.primera{top:90px}' +
+    'html body.panel-forma main{padding-bottom:0!important}html body.panel-forma form>.dis-barra{margin-bottom:0!important}}';
+  document.head.appendChild(estilo);
+})();
