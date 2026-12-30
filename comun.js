@@ -555,3 +555,38 @@
   };
   logo.src = 'umivale.png';
 })();
+
+/* Biblioteca en PC: cada centro con el mismo encuadre y tamaño de letra que los cuestionarios */
+(function () {
+  const cabecera = document.getElementById('pc-cab');
+  if (!cabecera) return;
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (min-width:1000px){' +
+    'main{display:grid!important;grid-template-columns:minmax(250px,330px) minmax(0,978px)!important;grid-template-rows:165px minmax(0,1fr) auto!important;justify-content:center!important;gap:8px 28px!important;padding:0 30px 8px!important}' +
+    '#pc-cab{grid-column:1/-1!important;grid-row:1!important;margin:0 calc(50% - 50vw)!important;padding:30px max(30px,calc(50vw - 668px)) 0!important}' +
+    '#pc-cab h1{font-size:clamp(30px,2.6vw,46px)!important}#pc-cab p{font-size:16px!important}' +
+    'main>.lema{display:none!important}main>footer{grid-column:1/-1!important;grid-row:3!important;margin:0!important;padding:0!important;font-size:12px!important}' +
+    '#lateral,#pagina{box-sizing:border-box;min-height:0;background:#fff!important;border-radius:16px;box-shadow:0 6px 18px rgba(12,45,87,.08)!important}' +
+    '#lateral{grid-column:1!important;grid-row:2!important;justify-content:flex-start;padding:14px!important;overflow:auto}' +
+    '#pagina{grid-column:2!important;grid-row:2!important;padding:18px 22px!important}' +
+    '#lateral a.menu{--d:clamp(40px,6.6vh,52px)!important;flex:none;gap:12px!important;margin:0 0 clamp(4px,1.2vh,10px)!important;padding:5px 14px 5px 5px!important;font-size:14.5px!important}' +
+    '#lateral a.menu.activo{margin-right:0!important}' +
+    '#pagina h2{margin:0 0 4px!important;padding:0!important;font-size:20px!important}#pagina .texto{padding:0!important;font-size:14px!important}' +
+    '#lista{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:16px!important;padding:12px 0 0!important}' +
+    '#lista .doc img,#lista .doc .sin{height:180px!important}#lista .doc b{font-size:13.5px!important;font-weight:600!important}#lista .doc small{font-size:12px}' +
+    '.bienvenida{box-shadow:none!important}.bienvenida b{font-size:28px!important}.bienvenida p{font-size:15px!important}}';
+  document.head.appendChild(estilo);
+
+  // La cabecera, con la misma onda que los cuestionarios y el color de cada centro
+  const onda = () => {
+    const svg = cabecera.querySelector(':scope > svg');
+    if (!svg || svg.dataset.igual) return;
+    svg.dataset.igual = '1';
+    svg.setAttribute('viewBox', '0 0 1440 300');
+    svg.innerHTML = '<path d="M0 0H1440V205C1150 285 900 160 620 220S180 300 0 250Z" style="fill:var(--c)"/>' +
+      '<path d="M0 266C180 316 340 296 620 236S1150 301 1440 221" fill="none" stroke="' + (location.hash.indexOf('#montesano') === 0 ? '#b8202a' : '#0c2d57') +
+      '" stroke-width="4" vector-effect="non-scaling-stroke"/>';
+  };
+  new MutationObserver(onda).observe(cabecera, { childList: true });
+  onda();
+})();
