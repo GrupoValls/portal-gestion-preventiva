@@ -521,3 +521,37 @@
   new MutationObserver(dibujar).observe(menu, { childList: true });
   dibujar();
 })();
+
+/* PC: títulos de cuestionarios más arriba, "Selecciona tu centro" más cerca, centros más grandes y logo de Umivale */
+(function () {
+  let css = '.ac-arriba,.ep-arriba,.pm-arriba{visibility:hidden;height:0;overflow:hidden}' +
+    '.ac-cab,.ep-cab,.pm-cab{height:165px!important;padding-top:30px!important}' +
+    '.ac-cab h1,.ep-cab h1,.pm-cab h1{font-size:clamp(30px,2.6vw,46px)!important;margin:0 0 4px!important}';
+  if (document.getElementById('lateral')) {
+    css += '#ola h2{top:116px!important}' +
+      'main{grid-template-columns:clamp(320px,27vw,520px) minmax(0,1400px)!important}' +
+      '#pc-cab h1{font-size:clamp(30px,2.8vw,54px)!important}#pc-cab p{font-size:clamp(15px,1.25vw,23px)!important}' +
+      '#lateral a.menu{--d:clamp(44px,8.6vh,96px)!important;font-size:clamp(17px,1.4vw,27px)!important}#lateral a.menu::after{font-size:1.3em}' +
+      '#pagina h2{font-size:clamp(28px,2.2vw,42px)!important}#pagina .texto{font-size:clamp(16px,1.25vw,23px)}' +
+      '.bienvenida b{font-size:clamp(34px,2.8vw,54px)!important}.bienvenida p{font-size:clamp(18px,1.4vw,27px)!important;max-width:30em!important}' +
+      '#lista .doc b{font-size:clamp(15px,1.1vw,21px)!important}';
+  }
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (min-width:1000px){' + css + '}';
+  document.head.appendChild(estilo);
+
+  // Logo de Umivale: solo el original. Sale cuando se suba umivale.png al repositorio
+  const hueco = document.querySelector('.ac-umivale');
+  if (!hueco) return;
+  hueco.style.setProperty('display', 'none', 'important');
+  const logo = new Image();
+  logo.alt = 'Umivale Activa';
+  logo.onload = () => {
+    const caja = document.createElement('div');
+    caja.className = 'ac-caja';
+    logo.style.cssText = 'display:block;width:100%;max-height:100px;object-fit:contain';
+    caja.appendChild(logo);
+    hueco.replaceWith(caja);
+  };
+  logo.src = 'umivale.png';
+})();
