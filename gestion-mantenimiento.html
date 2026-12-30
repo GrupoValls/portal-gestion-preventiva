@@ -13,7 +13,6 @@
   button { cursor: pointer; }
   button.s, .on.chip { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
   #puerta { max-width: 340px; margin: 10vh auto; padding: 20px; text-align: center; }
-  #puerta img { width: 220px; max-width: 100%; }
   .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #0b4f9c; color: #fff; padding: 10px 14px; }
   .top b { font-size: 17px; margin-right: auto; }
   .top a { color: #fff; }
@@ -82,8 +81,7 @@
 </style>
 </head>
 <body>
-<div id="puerta">
-  <img src="logo.png" alt="Frimancha Canarias">
+<div id="puerta" hidden>
   <h2>Gestión de mantenimiento</h2>
   <p id="error" role="alert"></p>
   <a href="index.html">Volver al inicio</a>
@@ -404,7 +402,9 @@
 
   async function entrar(nuevo) {
     codigo = nuevo;
-    $('error').textContent = 'Comprobando…';
+    // Se enseña la gestión directamente, sin página previa
+    $('app').hidden = false;
+    $('mensaje').textContent = 'Cargando…';
     try {
       await cargar();
       try { sessionStorage.setItem('gm_codigo', codigo); } catch (e) {}
@@ -412,11 +412,12 @@
       $('fcentro').hidden = !!miCentro;
       $('fcentro').innerHTML = '<option value="">' + (misCentros.length ? 'Mis centros' : 'Todos los centros') + '</option>' + Object.entries(CENTROS).filter(([v]) => !misCentros.length || misCentros.includes(v)).map(([v, t]) => '<option value="' + esc(v) + '">' + t + '</option>').join('');
       $('fgrupo').innerHTML = '<option value="">Todos los grupos</option>' + [...new Set(avisos.map(a => a.grupo))].map(g => '<option>' + esc(g) + '</option>').join('');
-      $('puerta').hidden = true;
-      $('app').hidden = false;
+      $('mensaje').textContent = '';
       pintar();
     } catch (error) {
       try { sessionStorage.removeItem('gm_codigo'); } catch (e) {}
+      $('app').hidden = true;
+      $('puerta').hidden = false;
       $('error').textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo otra vez.' : error.message;
     }
   }
@@ -432,7 +433,7 @@
     let guardado = '';
     try { guardado = sessionStorage.getItem('gm_codigo') || ''; } catch (e) {}
     if (guardado) entrar(guardado);
-    else $('error').textContent = 'No tienes acceso. Inicia sesión en la portada con un usuario de Mantenimiento o de Prevención.';
+    else $('puerta').hidden = false, $('error').textContent = 'No tienes acceso. Inicia sesión en la portada con un usuario de Mantenimiento o de Prevención.';
   });
 </script>
 <script src="comun.js"></script>
