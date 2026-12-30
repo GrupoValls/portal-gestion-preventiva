@@ -63,3 +63,264 @@
     vertical();
   }
 })();
+
+/* Registro, sesión y acceso a la biblioteca y al chat */
+(function () {
+  const API = 'https://script.google.com/macros/s/AKfycbxLVUIGWLwPJCFMaX8_Xl2skQ96dOtmPVRnGH74DkjUtr-s0Omq1kGG3HH3Z8McSuim/exec';
+  const CENTROS = { montesano: 'Montesano', ortigal: 'El Ortigal', grancanaria: 'Gran Canaria', lanzarote: 'Lanzarote' };
+
+  // La sesión se queda guardada hasta que se cierre desde el perfil
+  let memoria = {};
+  function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return memoria[k] || null; } }
+  function guardar(k, v) {
+    memoria[k] = v;
+    try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+  const sesion = () => leer('portal_sesion');
+  const usuario = () => (sesion() || {}).usuario || null;
+  const puede = c => { const u = usuario(); return !!u && (u.todosCentros || u.centro === c); };
+
+  async function pedir(datos) {
+    let r;
+    try { r = await (await fetch(API, { method: 'POST', body: JSON.stringify(datos) })).json(); }
+    catch (e) { throw new Error('No hay conexión. Inténtalo de nuevo.'); }
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  }
+
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    '#acceso{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9600;display:flex;padding:16px;overflow-y:auto;background:rgba(8,31,63,.62);font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif}' +
+    '#acceso *{box-sizing:border-box}' +
+    '#acceso .c{width:100%;max-width:350px;margin:auto;overflow:hidden;border-radius:24px;background:#fff;color:#0c2d57;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}' +
+    '#acceso .h{padding:18px 20px;border-bottom:4px solid #b8202a;background:linear-gradient(120deg,#081f3f,#15508f);color:#fff}' +
+    '#acceso .h b{display:block;font-size:20px}#acceso .h small{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:#c4d8f3}' +
+    '#acceso form{margin:0;padding:18px 22px 20px}' +
+    '#acceso label{display:block;margin:0 0 12px;text-align:left;font-size:12.5px;font-weight:700}' +
+    '#acceso input,#acceso select{display:block;width:100%;height:46px;margin:5px 0 0;padding:0 13px;border:1px solid #cfdbec;border-radius:12px;background:#fff;color:#0c2d57;font:400 16px system-ui,Arial,sans-serif}' +
+    '#acceso .ojo{position:relative;display:block}#acceso .ojo input{padding-right:48px}' +
+    '#acceso .ojo button{position:absolute;right:4px;top:4px;width:38px;height:38px;margin:0;padding:0;border:0;background:none;line-height:0;text-align:center;cursor:pointer}' +
+    '#acceso .btn{display:block;width:100%;margin:4px 0 0;padding:13px;border:1px solid #0c2d57;border-radius:30px;background:#0c2d57;color:#fff;font:800 15px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}' +
+    '#acceso .btn.o{margin-top:10px;border-color:#c6d6ec;background:#fff;color:#0c2d57}#acceso .btn:disabled{opacity:.6}' +
+    '#acceso .l{display:block;width:100%;margin:13px 0 0;padding:0;border:0;background:none;color:#15508f;font:700 13.5px system-ui,"Segoe UI",Arial,sans-serif;text-decoration:underline;cursor:pointer}' +
+    '#acceso .l.gris{color:#667085;text-decoration:none}' +
+    '#acceso p{margin:0 0 14px;font-size:14.5px;line-height:1.5}#acceso .nota{margin:12px 0 0;font-size:11.5px;color:#7a8699}' +
+    '#acceso .err{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#8f1d15;font-size:13.5px;font-weight:700;text-align:left}#acceso .err:empty{display:none}' +
+    '#acceso .candado{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:#fbe6e7;font-size:30px;line-height:64px}' +
+    '#pc .pc-arriba button.perfil{justify-content:center;width:34px;height:34px;margin-top:-3px;padding:0;border:1.5px solid #fff;border-radius:50%}' +
+    '#pc .pc-arriba button.perfil.dentro{border-color:#fff;background:#e34234;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
+    '#acceso .h b.correo{overflow:hidden;white-space:nowrap}[data-oculto]{display:none!important}' +
+    '@media (max-width:370px){#pc .pc-arriba div{gap:12px}}';
+  document.head.appendChild(estilo);
+
+  // ---------- Ventanas ----------
+  let ventana = null;
+  function cerrar() { if (ventana) ventana.remove(); ventana = null; }
+  function abrir(titulo, sub, cuerpo) {
+    cerrar();
+    ventana = document.createElement('div');
+    ventana.id = 'acceso';
+    ventana.setAttribute('role', 'dialog');
+    ventana.setAttribute('aria-modal', 'true');
+    ventana.innerHTML = '<div class="c">' + (titulo ? '<div class="h"><b>' + titulo + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>' : '') +
+      '<form novalidate><div class="err" aria-live="polite"></div>' + cuerpo + '</form></div>';
+    document.body.appendChild(ventana);
+    ventana.querySelectorAll('.ojo button').forEach(b => b.onclick = () => {
+      const c = b.previousElementSibling; c.type = c.type === 'password' ? 'text' : 'password';
+    });
+    return ventana.querySelector('form');
+  }
+  const campoCorreo = v => '<label>Correo electrónico<input name="email" type="email" autocomplete="username" autocapitalize="none" value="' + escapar(v || '') + '" placeholder="tucorreo@ejemplo.com"></label>';
+  const campoClave = (n, t, auto) => '<label>' + t + '<span class="ojo"><input name="' + n + '" type="password" maxlength="15" autocomplete="' + auto + '" placeholder="De 8 a 15 caracteres"><button type="button" aria-label="Ver contraseña"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#667085" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>';
+  const boton = t => '<button class="btn">' + t + '</button>';
+  const enlace = (id, t, gris) => '<button type="button" class="l' + (gris ? ' gris' : '') + '" data-ir="' + id + '">' + t + '</button>';
+  const escapar = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Envía el formulario y muestra el error si lo hay
+  function alEnviar(form, accion) {
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const b = form.querySelector('.btn'), error = form.querySelector('.err'), texto = b.textContent;
+      if (b.disabled) return;
+      error.textContent = '';
+      b.disabled = true; b.textContent = 'Un momento…';
+      try { await accion(Object.fromEntries(new FormData(form))); }
+      catch (x) { error.textContent = x.message; }
+      b.disabled = false; b.textContent = texto;
+    };
+  }
+  function comprobar(clave) { if (clave.length < 8 || clave.length > 15) throw new Error('La contraseña debe tener de 8 a 15 caracteres'); }
+  let destino = '';   // centro de la biblioteca al que se quería entrar
+  function dentro(r) {
+    guardar('portal_sesion', { token: r.token, usuario: r.usuario });
+    if (destino && puede(destino)) location.hash = destino;
+    location.reload();
+  }
+
+  function registro(email) {
+    const f = abrir('Regístrate', 'Para acceder a todas las funcionalidades',
+      campoCorreo(email) + campoClave('clave', 'Contraseña', 'new-password') +
+      '<label>Tu centro<select name="centro"><option value="">Elige tu centro</option>' +
+      Object.entries(CENTROS).map(([k, n]) => '<option value="' + k + '">' + n + '</option>').join('') + '</select></label>' +
+      boton('Registrarme') + enlace('entrar', 'Ya tengo cuenta') + enlace('luego', 'Registrarme más adelante', true) +
+      '<p class="nota">Guardamos tu correo y tu centro solo para darte acceso al portal.</p>');
+    alEnviar(f, async d => {
+      comprobar(d.clave);
+      if (!d.centro) throw new Error('Elige tu centro');
+      const r = await pedir({ accion: 'registrar', email: d.email, clave: d.clave, centro: d.centro });
+      if (r.registrado) yaRegistrado(d.email); else dentro(r);
+    });
+  }
+  function yaRegistrado(email) {
+    const f = abrir('Regístrate', 'Para acceder a todas las funcionalidades',
+      campoCorreo(email) + boton('Entrar con mi contraseña') +
+      '<button type="button" class="btn o" data-ir="recuperar">Recuperar contraseña</button><p class="nota">Te enviaremos un código al correo para poner una nueva.</p>' +
+      enlace('luego', 'Cerrar', true));
+    f.querySelector('.err').textContent = 'Usuario ya registrado';
+    alEnviar(f, async d => entrar(d.email));
+  }
+  function entrar(email) {
+    const f = abrir('Iniciar sesión', '', campoCorreo(email) + campoClave('clave', 'Contraseña', 'current-password') +
+      boton('Entrar') + enlace('recuperar', 'He olvidado mi contraseña') + enlace('registro', 'Registrarme') + enlace('luego', 'Cerrar', true));
+    alEnviar(f, async d => dentro(await pedir({ accion: 'entrar', email: d.email, clave: d.clave })));
+  }
+  function recuperar(email) {
+    const f = abrir('Recuperar contraseña', 'Te enviaremos un código a tu correo', campoCorreo(email) + boton('Enviar código') + enlace(usuario() ? 'cambiar' : 'entrar', 'Volver', true));
+    alEnviar(f, async d => {
+      await pedir({ accion: 'recuperar', email: d.email });
+      nueva(d.email);
+    });
+  }
+  function nueva(email) {
+    const f = abrir('Nueva contraseña', 'Mira tu correo (también en spam)',
+      '<label>Código de 6 números<input name="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>' +
+      campoClave('clave', 'Contraseña nueva', 'new-password') + boton('Guardar y entrar') + enlace('recuperar', 'No me ha llegado', true));
+    f.dataset.email = email;
+    alEnviar(f, async d => {
+      comprobar(d.clave);
+      dentro(await pedir({ accion: 'nueva', email: email, codigo: d.codigo, clave: d.clave }));
+    });
+  }
+  function cambiar() {
+    const f = abrir('Cambiar contraseña', '', campoClave('actual', 'Contraseña actual', 'current-password') +
+      campoClave('clave', 'Contraseña nueva', 'new-password') + boton('Guardar') + enlace('recuperar', 'No me acuerdo de la actual') + enlace('luego', 'Cerrar', true));
+    f.dataset.email = usuario().email;
+    alEnviar(f, async d => {
+      comprobar(d.clave);
+      await pedir({ accion: 'cambiar', token: sesion().token, actual: d.actual, clave: d.clave });
+      abrir('', '', '<div class="candado">✅</div><p>Contraseña cambiada.</p><button type="button" class="btn" data-ir="luego">Aceptar</button>');
+    });
+  }
+  function perfil() {
+    const u = usuario();
+    if (!u) return entrar('');
+    abrir(escapar(u.email), u.todosCentros ? 'Acceso a todos los centros' : 'Centro: ' + (CENTROS[u.centro] || 'sin asignar'),
+      '<button type="button" class="btn o" data-ir="cambiar">🔑 Cambiar contraseña</button>' +
+      '<button type="button" class="btn o" data-ir="salir">🚪 Cerrar sesión</button>' + enlace('luego', 'Cerrar', true));
+    // El correo se encoge hasta caber en una línea
+    const t = ventana.querySelector('.h b');
+    t.className = 'correo';
+    let letra = 20;
+    while (t.scrollWidth > t.clientWidth && letra > 11) t.style.fontSize = --letra + 'px';
+    if (t.scrollWidth > t.clientWidth) { t.style.whiteSpace = 'normal'; t.style.overflowWrap = 'anywhere'; }
+  }
+  function salir() {
+    const s = sesion();
+    guardar('portal_sesion', null);
+    guardar('portal_mas_tarde', 1);
+    // Aunque no haya conexión, en este dispositivo queda cerrada
+    pedir({ accion: 'salir', token: s && s.token }).catch(() => {}).then(() => location.reload());
+  }
+
+  // Avisos de acceso: sin sesión, o centro que no es el suyo
+  function bloqueo(que, c) {
+    const u = usuario();
+    destino = c || '';
+    if (!u) {
+      abrir('', '', '<div class="candado">🔒</div><p style="font-size:19px;font-weight:800;margin-bottom:8px">' + que + ' para usuarios registrados</p>' +
+        '<p>Regístrate o inicia sesión para ' + (c === undefined ? 'usarlo' : 'ver la documentación de tu centro') + '.</p>' +
+        '<button type="button" class="btn" data-ir="registro">Registrarme o entrar</button>' + enlace('luego', 'Ahora no', true));
+    } else {
+      const mio = CENTROS[u.centro];
+      abrir('', '', '<div class="candado">🔒</div><p style="font-size:19px;font-weight:800;margin-bottom:8px">No tienes acceso a este centro</p>' +
+        (mio ? '<p>Tu usuario es de <b>' + mio + '</b>. Solo puedes ver la documentación de tu centro.</p><button type="button" class="btn" data-ir="micentro">Ir a mi centro</button>'
+          : '<p>Tu usuario no tiene centro asignado. Avisa a Prevención.</p>') + enlace('luego', 'Cerrar', true));
+    }
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#acceso [data-ir]');
+    if (!b) return;
+    e.stopPropagation();
+    const escrito = ventana.querySelector('[name="email"]');
+    const email = escrito ? escrito.value : (ventana.querySelector('form').dataset.email || '');
+    const ir = b.dataset.ir;
+    if (ir === 'luego') { guardar('portal_mas_tarde', 1); destino = ''; cerrar(); }
+    else if (ir === 'micentro') { cerrar(); location.hash = usuario().centro; }
+    else ({ registro, entrar, recuperar, cambiar, salir })[ir](email);
+  }, true);
+
+  window.Portal = { usuario, bloqueo };
+
+  // ---------- Uso interno: cada uno entra según su tipo, sin escribir claves ----------
+  // Las llaves las entrega la hoja de usuarios al iniciar sesión; no están escritas en la página
+  const llaves = (usuario() || {}).llaves || {};
+  [['gm_codigo', llaves.gm], ['bpl_codigo', llaves.prl], ['avisos_codigo', llaves.avisos]].forEach(([k, v]) => {
+    try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {}
+  });
+  const ocultar = e => { if (e) e.setAttribute('data-oculto', ''); };
+  const mant = document.getElementById('mantenimiento'), prl = document.getElementById('prevencion');
+  if (mant && prl) {
+    if (!llaves.gm || llaves.prl) ocultar(llaves.prl ? null : mant);
+    if (!llaves.prl) ocultar(prl);
+    if (!llaves.gm && !llaves.prl) {
+      ocultar(prl.closest('section'));
+      ocultar(document.querySelector('#pc [data-ver="interno"]'));
+    }
+    mant.querySelector('summary').addEventListener('click', e => { e.preventDefault(); location.href = 'gestion-mantenimiento.html'; });
+  }
+
+  // ---------- Portada: icono de perfil y aviso de la primera vez ----------
+  const zona = document.querySelector('#pc .pc-arriba div');
+  if (zona) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'perfil' + (usuario() ? ' dentro' : '');
+    b.setAttribute('aria-label', 'Perfil');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg>';
+    b.onclick = perfil;
+    zona.appendChild(b);
+    if (!usuario() && !leer('portal_mas_tarde')) registro('');
+  }
+
+  // ---------- Biblioteca: solo con sesión, y solo el centro propio ----------
+  if (document.getElementById('lateral') && document.getElementById('pagina')) {
+    const centroDe = hash => { const c = hash.slice(1).split('/')[0]; return CENTROS[c] ? c : ''; };
+    const vigilar = () => {
+      const c = centroDe(location.hash);
+      if (!c || puede(c)) return;
+      history.replaceState(null, '', location.pathname + location.search);
+      dispatchEvent(new HashChangeEvent('hashchange'));
+      bloqueo('Biblioteca', c);
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      const c = a && centroDe(a.getAttribute('href'));
+      if (c && !puede(c)) { e.preventDefault(); e.stopPropagation(); bloqueo('Biblioteca', c); }
+    }, true);
+    addEventListener('hashchange', vigilar);
+    vigilar();
+  }
+
+  // Se comprueba la sesión por si ha cambiado algo en la hoja (centro, permisos)
+  if (sesion()) {
+    pedir({ accion: 'sesion', token: sesion().token }).then(r => {
+      const s = sesion();
+      if (!s || JSON.stringify(s.usuario) === JSON.stringify(r.usuario)) return;
+      guardar('portal_sesion', { token: s.token, usuario: r.usuario });
+      location.reload();
+    }).catch(x => {
+      if (x.message === 'Sesión no válida') { guardar('portal_sesion', null); location.reload(); }
+    });
+  }
+})();
