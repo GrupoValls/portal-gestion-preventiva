@@ -521,7 +521,7 @@
         pagina.innerHTML = '<div class="bienvenida" style="background:' + COLORES[centro][1] + '"><span>' + c[0] + '</span><b>Bienvenido a ' + c[2] + '</b><p>Elige un apartado a la izquierda y aquí verás sus documentos.</p></div>' +
           '<a class="volver" href="#">‹ Cambiar de centro</a><h2 class="intro">' + c[1] + '</h2>' +
           '<p class="texto intro">Antes de empezar una tarea, consulta aquí cómo hacerla con seguridad.</p>' +
-          '<img class="foto" src="foto-' + centro + '.jpg" alt="" onerror="this.remove()">' +
+          '<img class="foto" src="foto-' + centro + '.jpg" alt="" hidden onload="this.hidden=false" onerror="this.remove()">' +
           '<div class="rejilla">' + Object.entries(APARTADOS).map(([id, [icono, nombre, resumen]]) =>
             '<a class="apartado" href="#' + centro + '/' + id + '"><span>' + icono + '</span><div>' + nombre + '<small>' + resumen + '</small></div></a>').join('') + '</div>';
         return;

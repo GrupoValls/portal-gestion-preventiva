@@ -13,8 +13,21 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Prevención">
   <meta name="theme-color" content="#0b4f9c">
+  <script>
+    // Al volver de otra página al panel, fondo azul hasta que el panel esté abierto (sin destellos)
+    if (location.hash === '#panel') (() => {
+      const raiz = document.documentElement, fin = () => { raiz.classList.remove('volviendo'); mira.disconnect(); };
+      const mira = new MutationObserver(() => { const p = document.getElementById('panel-prl'); if (p && !p.hidden) fin(); });
+      raiz.classList.add('volviendo');
+      mira.observe(raiz, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+      setTimeout(fin, 4000);
+    })();
+  </script>
   <style>
     body { margin: 0; padding: 0; background: #dfe5ec; }
+    /* La portada antigua no se enseña mientras carga la nueva (solo si la nueva fallara) */
+    html:not(.sin-pc) body > main.portal { display: none; }
+    html.volviendo::after { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9400; background: #081f3f; }
     .portal { box-sizing: border-box; max-width: 620px; min-height: 100vh; margin: 0 auto; padding-bottom: 84px; background: #fff; font-family: Arial, sans-serif; color: #222; }
     .portal header { background: linear-gradient(135deg, #0b4f9c, #1b7ad0); color: #fff; text-align: center; padding: 24px 16px; }
     .portal header img { width: 200px; max-width: 100%; height: auto; background: #fff; border-radius: 14px; padding: 8px; }
@@ -235,7 +248,7 @@
       };
     });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script>
     // Código QR de cada permiso, con su nombre dentro de la imagen
     const WEB = 'https://grupovalls.github.io/portal-gestion-preventiva/';
@@ -311,7 +324,7 @@
   </script>
   <script src="chat.js"></script>
   <script src="avisos.js"></script>
-  <script src="portada-pc.js"></script>
+  <script src="portada-pc.js" onerror="document.documentElement.classList.add('sin-pc')"></script>
   <script>
     // Barra de abajo
     const menuAula = document.getElementById('menu-aula'), botonAula = document.getElementById('ir-aula');
