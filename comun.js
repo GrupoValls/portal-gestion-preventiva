@@ -840,3 +840,107 @@
     if (r.ok) sessionStorage.setItem('privado_ok', '1');
   } catch (error) {}
 })();
+
+// ---------- Ventana de permisos de trabajo en la portada (móvil y PC) ----------
+(function () {
+  if (!/\/(index\.html)?$/.test(location.pathname)) return;
+  const WEB = 'https://grupovalls.github.io/portal-gestion-preventiva/';
+  const TIPOS = [['caliente', 'En caliente', '🔥', '#d9480f'], ['altura', 'En altura', '🪜', '#0b6e99'], ['confinado', 'Espacios confinados', '🕳️', '#5b3a9c'],
+    ['tension', 'En tensión', '⚡', '#b7791f'], ['frigorifico', 'Frigoríficas', '❄️', '#0e7490'], ['loto', 'Consignación (LOTO)', '🔒', '#b42318']];
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    '#pmv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#f5f7fb;color:#0c2d57;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;text-align:left}' +
+    '#pmv[hidden]{display:none}#pmv *{box-sizing:border-box;margin:0}' +
+    '#pmv .caja{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:#f5f7fb}' +
+    '#pmv .cab{display:flex;flex:none;align-items:center;gap:12px;padding:12px 14px;border-bottom:3px solid #b8202a;background:linear-gradient(120deg,#081f3f,#15508f);color:#fff}' +
+    '#pmv .cab h1{padding:0;border:0;color:#fff;font-size:18px;font-weight:600;text-align:left}#pmv .cab small{display:block;color:#c4d8f3;font-size:12px}' +
+    '#pmv .x{flex:none;width:38px;height:38px;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 22px/1 system-ui;cursor:pointer}' +
+    '#pmv .dentro{display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:14px}#pmv .dentro>*{flex:none}' +
+    '#pmv .tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+    '#pmv .op{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:16px 8px;border:1px solid #dbe3ee;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(12,45,87,.08);color:#0c2d57;font:400 15px/1.35 inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}' +
+    '#pmv .op i{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:4px solid var(--c);border-radius:50%;font-size:27px;font-style:normal}' +
+    '#pmv .quien{padding:22px 10px;font-size:18px}#pmv small{color:#667085;font-size:12.500px}' +
+    '#pmv .bloque{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(12,45,87,.08)}' +
+    '#pmv input{width:100%;padding:12px;border:1px solid #dbe3ee;border-radius:12px;background:#fff;color:#0c2d57;font:400 16px system-ui}' +
+    '#pmv .envia{width:100%;padding:13px;border:0;border-radius:30px;background:#0c2d57;color:#fff;font:400 15px system-ui;cursor:pointer}' +
+    '#pmv img{align-self:center;width:220px;max-width:100%}' +
+    '@media (min-width:1000px){#pmv{background:rgba(4,14,30,.6)}#pmv .caja{width:720px;height:auto;max-height:90vh;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}#pmv .tipos{grid-template-columns:repeat(3,1fr)}}';
+  document.head.appendChild(estilo);
+  const ventana = document.createElement('div');
+  ventana.id = 'pmv';
+  ventana.hidden = true;
+  ventana.innerHTML = '<div class="caja" role="dialog" aria-label="Permisos de trabajo"><div class="cab"><button type="button" class="x" aria-label="Volver">‹</button><div><h1></h1><small></small></div></div><div class="dentro"></div></div>';
+  document.body.appendChild(ventana);
+  const titulo = ventana.querySelector('h1'), sub = ventana.querySelector('small'), dentro = ventana.querySelector('.dentro');
+  let paso = 0, tipo = TIPOS[0];
+
+  function pintar(n) {
+    paso = n;
+    ventana.hidden = !n;
+    if (!n) return;
+    titulo.textContent = n === 1 ? 'Permisos de trabajo' : tipo[1];
+    sub.textContent = n === 1 ? 'Elige el tipo' : n === 2 ? '¿Quién hace el trabajo?' : 'Taller externo';
+    const pagina = 'permiso-' + tipo[0] + '.html';
+    dentro.innerHTML = n === 1 ? '<div class="tipos">' + TIPOS.map((t, i) => '<button type="button" class="op" data-t="' + i + '" style="--c:' + t[3] + '"><i>' + t[2] + '</i>' + t[1] + '</button>').join('') + '</div>'
+      : n === 2 ? '<a class="op quien" href="' + pagina + '?quien=propio">🔧 Mantenimiento<small>Lo relleno yo ahora</small></a><button type="button" class="op quien" data-externo>🏭 Taller externo<small>Lo rellena él: QR o correo</small></button>' +
+        (tipo[0] === 'loto' ? '<a class="op" href="loto-ficha.html">Ficha de consignación del equipo</a><a class="op" href="loto-retirada.html">Retirada excepcional de candado</a>' : '')
+      : '<form class="bloque" novalidate>Enviar por correo<input type="email" placeholder="Correo del taller externo" aria-label="Correo del taller externo"><button class="envia">Enviar permiso</button><small role="status"></small></form>' +
+        '<div class="bloque">O que escanee este código<div id="pmv-qr" style="display:flex;justify-content:center"><small>Creando el código…</small></div><small>Solo abre el permiso, sin acceso al portal.</small></div>';
+    dentro.scrollTop = 0;
+    if (n === 3) ponerQr(0);
+  }
+  // La librería del código QR ya la carga la portada; si aún no ha llegado, se espera un poco
+  function ponerQr(intento) {
+    const hueco = document.getElementById('pmv-qr');
+    if (!hueco) return;
+    if (!window.qrcode) {
+      if (intento < 20) setTimeout(() => ponerQr(intento + 1), 300);
+      else hueco.innerHTML = '<small>No se ha podido crear el código. Envíalo por correo.</small>';
+      return;
+    }
+    const qr = qrcode(0, 'M');
+    qr.addData(WEB + 'permiso-' + tipo[0] + '.html?externo');
+    qr.make();
+    hueco.innerHTML = '<img alt="Código QR del permiso" src="' + qr.createDataURL(6, 8) + '">';
+  }
+
+  // En el móvil, el botón Atrás del teléfono retrocede un paso
+  const avanzar = n => { history.pushState({ pmv: n }, ''); pintar(n); };
+  addEventListener('popstate', e => { if (paso || (e.state && e.state.pmv)) pintar((e.state && e.state.pmv) || 0); });
+  ventana.querySelector('.x').onclick = () => history.back();
+  ventana.addEventListener('click', e => { if (e.target === ventana) history.go(-paso); });
+  dentro.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.t) { tipo = TIPOS[b.dataset.t]; avanzar(2); }
+    else if ('externo' in b.dataset) avanzar(3);
+  };
+  dentro.onsubmit = async e => {
+    e.preventDefault();
+    const correo = e.target.querySelector('input'), boton = e.target.querySelector('button'), aviso = e.target.querySelector('small');
+    const email = correo.value.trim();
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email)) { aviso.textContent = 'Escribe un correo válido.'; return; }
+    boton.disabled = true;
+    aviso.textContent = 'Enviando…';
+    try {
+      const r = await (await fetch('https://script.google.com/macros/s/AKfycbwInD3j-JU_v755SwUoyo6F6kzRrph4c9ILJpxl_piyYOeTkrF00i5fh2E65ntUFbak/exec',
+        { method: 'POST', body: JSON.stringify({ tipo: 'invitar', clase: tipo[0], email }) })).json();
+      if (!r.ok) throw new Error(r.error);
+      aviso.textContent = '✅ Enviado a ' + email;
+      correo.value = '';
+    } catch (error) {
+      aviso.textContent = 'No se ha podido enviar. Inténtalo de nuevo.';
+    }
+    boton.disabled = false;
+  };
+
+  // Tocar "Permisos de trabajo" (en el móvil o en el PC) abre la ventana en vez del desplegable
+  document.addEventListener('click', e => {
+    const enMovil = e.target.closest('summary') && /Permisos de trabajo/.test(e.target.closest('summary').textContent);
+    const enPc = e.target.closest('[data-ver="permisos"]');
+    if (!enMovil && !enPc) return;
+    e.preventDefault();
+    e.stopPropagation();
+    avanzar(1);
+  }, true);
+})();
