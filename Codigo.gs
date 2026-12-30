@@ -558,17 +558,16 @@ function permisosApp(d) {
 
   if (d.tipo === 'gm_permiso_tiempo') {
     const minutos = [30, 60, 120].indexOf(d.minutos) > -1 ? d.minutos : 0;
-    const vigilado = JSON.parse(propiedades.getProperty('A_' + d.permiso) || 'null');
-    if (!minutos || !vigilado) throw new Error('Este permiso ya no está abierto');
+    if (!minutos) throw new Error('Petición no válida');
     const x = buscarPermiso(d.permiso);
     if (acceso.centro && x.acta.d.centro !== acceso.centro) throw new Error('No es de tu centro');
+    if (x.acta.estado !== 'ABIERTO') throw new Error('Este permiso ya no está abierto');
     // Si ya se había pasado la hora, se cuenta desde ahora
     const fin = String(x.acta.d.fin || '').slice(0, 16), ahora = ahoraCanarias();
     const base = new Date((fin > ahora ? fin : ahora) + ':00Z').getTime();
     x.acta.d.fin = new Date(base + minutos * 60000).toISOString().slice(0, 16);
     x.archivo.setContent(JSON.stringify(x.acta));
-    vigilado.nivel = 0;
-    propiedades.setProperty('A_' + d.permiso, JSON.stringify(vigilado));
+    propiedades.setProperty('A_' + d.permiso, JSON.stringify({ archivo: x.archivo.getId(), nivel: 0 }));
     avisarApp(x.acta.d.centro, 'Más tiempo en un permiso', resumenAviso(x.acta.d));
     return { ok: true };
   }
@@ -576,22 +575,34 @@ function permisosApp(d) {
   const clavePrl = String(propiedades.getProperty('CODIGO_AVISOS') || '').trim();
   const firmaPrl = !!clavePrl && String(d.prevencion || '').trim() === clavePrl;
   const todas = propiedades.getProperties();
+  const cache = CacheService.getScriptCache();
+  // Los cerrados se enseñan durante tres meses (los pendientes de firma, siempre)
+  const limite = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
   const permisos = [];
-  Object.keys(todas).filter(k => k.indexOf('A_') === 0).forEach(clave => {
+  Object.keys(todas).filter(k => k.indexOf('P_') === 0).forEach(clave => {
     // Si un permiso no se puede leer, se enseñan los demás
     try {
-      const acta = leer(JSON.parse(todas[clave]).archivo), p = acta.d;
-      if (acta.estado !== 'ABIERTO' || (acceso.centro && p.centro !== acceso.centro)) return;
-      const bpl = acta.personas.find(x => x.firma) || acta.personas[0];
-      const tipo = datosPermiso(p);
-      permisos.push({
-        id: clave.slice(2), pagina: tipo.pagina, tipo: tipo.corto, centro: p.centro, zona: p.zona,
-        trabajo: p.clase === 'loto' ? p.trabajo : (p.tipos || []).join(', '),
-        quien: p.ejecuta === 'externo' ? p.empresa : 'Mantenimiento',
-        fin: String(p.fin || '').slice(0, 16), avisado: acta.avisado || '',
-        firmado: !!(bpl && bpl.firma),
-        firmar: firmaPrl && bpl && !bpl.firma ? bpl.token : ''
-      });
+      const id = clave.slice(2);
+      let r = JSON.parse(cache.get('PM_' + id) || 'null'), token = '';
+      if (!r) {
+        const acta = leer(todas[clave]), p = acta.d, c = acta.cierre;
+        const bpl = acta.personas.find(x => x.firma) || acta.personas[0];
+        const tipo = datosPermiso(p);
+        r = {
+          id: id, pagina: tipo.pagina, tipo: tipo.corto, estado: acta.estado, centro: p.centro, zona: p.zona,
+          trabajo: p.clase === 'loto' ? p.trabajo : (p.tipos || []).join(', '),
+          quien: p.ejecuta === 'externo' ? p.empresa : 'Mantenimiento',
+          inicio: String(p.inicio || '').slice(0, 16), fin: String(p.fin || '').slice(0, 16),
+          finReal: c ? String(c.finReal || '').slice(0, 16) : '', avisado: acta.avisado || '',
+          firmado: !!(bpl && bpl.firma), pendiente: !!(bpl && !bpl.firma)
+        };
+        if (r.pendiente) token = bpl.token;
+        // Un permiso cerrado y sin nada pendiente ya no cambia: se guarda 6 horas para ir más rápido
+        else if (r.estado !== 'ABIERTO') cache.put('PM_' + id, JSON.stringify(r), 21600);
+      }
+      if (acceso.centro && r.centro !== acceso.centro) return;
+      if (r.estado !== 'ABIERTO' && !r.pendiente && r.fin.slice(0, 10) < limite) return;
+      permisos.push(Object.assign({}, r, { firmar: firmaPrl ? token : '' }));
     } catch (error) {
       console.error(clave + ': ' + error.message);
     }

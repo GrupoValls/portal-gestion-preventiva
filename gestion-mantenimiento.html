@@ -132,6 +132,8 @@
   .sw button { flex: 1; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 2px 9px; border-radius: 20px; font-size: 16px; font-weight: 500; text-align: center; }
   .sw .ic { width: 54px; height: 54px; }
   .sw small { font-size: 12.5px; }
+  #permisos { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; }
+  #permisos .btn { font-weight: 500; }
   .permisos { flex: 1; min-height: 0; overflow-y: auto; }
   .permisos .vacio { background: #fff; border-radius: 16px; }
   .pm { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; padding: 12px 14px; border-left: 6px solid var(--c); border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(12,45,87,.08); }
@@ -141,7 +143,7 @@
   .pm .firmado { color: #1b7f3b; }
   .pm .btn { padding: 11px 8px; font-weight: 500; }
   #hoja { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: flex; flex-direction: column; background: #f5f7fb; }
-  #hoja iframe { flex: 1; width: 100%; border: 0; }
+  #hoja iframe { flex: 1; width: 100%; max-width: 660px; margin: 0 auto; border: 0; }
   @media (min-width: 1000px) {
     body { padding: 16px; }
     #app { max-width: 1100px; max-height: 680px; border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
@@ -150,7 +152,7 @@
     .cuerpo { gap: 11px; padding: 14px 24px 18px; }
     .sw button { flex: none; width: 168px; gap: 4px; padding: 8px 2px 6px; }
     .sw .ic { width: 46px; height: 46px; }
-    .permisos { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; align-content: start; column-gap: 12px; }
+      .permisos { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: max-content; align-content: start; column-gap: 12px; }
     .permisos .vacio { grid-column: 1 / -1; }
     .solo-pc { display: flex !important; }
     select.solo-pc { display: block !important; }
@@ -287,7 +289,7 @@
       <div class="card det" id="ficha" hidden></div>
     </div>
     <div class="datos" id="datos" hidden></div>
-    <div class="permisos" id="permisos" hidden></div>
+    <div id="permisos" hidden><div class="kpis" id="pm-cuentas" style="grid-template-columns:repeat(3,1fr)"></div><div class="permisos" id="pm-lista"></div></div>
     <div class="card prox" id="prox" hidden><span class="ic" id="ic-px" style="width:74px;height:74px"></span><b>Mantenimiento preventivo</b><small>Próximamente</small></div>
   </div>
   <div id="hoja" hidden>
@@ -426,7 +428,10 @@
   $('ic-pm').innerHTML = aro('#15508f', '<path d="M31 24h28l12 12v40H31z"/><path d="M39 56l8 8 15-16" fill="none" stroke="#fff" stroke-width="6"/>');
 
   // ---------- PERMISOS ABIERTOS ----------
-  let permisos = null, falloPermisos = '';
+  let permisos = null, falloPermisos = '', verPermisos = 'abiertos';
+  const FILTROS = [['abiertos', 'Abiertos', 'Abiertos', '#1b7f3b', p => p.estado === 'ABIERTO'],
+    ['firma', 'Pendientes de firma', 'Pte. de firma', '#a86b00', p => p.pendiente],
+    ['cerrados', 'Cerrados', 'Cerrados', '#667085', p => p.estado !== 'ABIERTO']];
   // La firma como Prevención solo se ofrece a los usuarios de Prevención
   function llaveFirma() {
     try { return JSON.parse(localStorage.getItem('portal_sesion')).usuario.llaves.avisos || ''; } catch (e) { return ''; }
@@ -436,39 +441,66 @@
       const llaves = codigo.split(',');
       const listas = await Promise.all(llaves.map(k => pedir({ tipo: 'gm_permisos', prevencion: llaveFirma() }, k)));
       permisos = listas.flatMap((x, i) => (x.permisos || []).map(p => Object.assign(p, { llave: llaves[i] })))
-        .filter(p => !misCentros.length || misCentros.includes(p.centro)).sort((a, b) => a.fin < b.fin ? -1 : 1);
+        .filter(p => !misCentros.length || misCentros.includes(p.centro));
       falloPermisos = '';
     } catch (e) { permisos = null; falloPermisos = e.message; }
     pintarPermisos();
   }
   const hora = t => String(t || '').slice(11, 16);
+  const dia = t => String(t || '').slice(8, 10) + '/' + String(t || '').slice(5, 7);
   function pintarPermisos() {
-    $('npermisos').textContent = permisos ? permisos.length + (permisos.length === 1 ? ' abierto' : ' abiertos') : 'Abiertos';
+    const abiertos = permisos ? permisos.filter(FILTROS[0][4]).length : 0;
+    $('npermisos').textContent = permisos ? abiertos + (abiertos === 1 ? ' abierto' : ' abiertos') : 'Abiertos';
+    $('pm-cuentas').innerHTML = FILTROS.map(([k, largo, breve, c, f]) => '<button type="button" data-ver="' + k + '" class="' + (verPermisos === k ? 'on' : '') + '" style="--c:' + c + '"><b>' +
+      (permisos ? permisos.filter(f).length : '–') + '</b><span>' + (pantallaPC.matches ? largo : breve) + '</span></button>').join('');
     if (!permisos) {
-      $('permisos').innerHTML = '<p class="vacio">' + (falloPermisos ? 'No se han podido cargar los permisos: ' + esc(falloPermisos) : 'Cargando permisos…') + '</p>';
+      $('pm-lista').innerHTML = '<p class="vacio">' + (falloPermisos ? 'No se han podido cargar los permisos: ' + esc(falloPermisos) : 'Cargando permisos…') + '</p>';
       return;
     }
     const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Atlantic/Canary' });
     const ahora = hoy + 'T' + new Date().toLocaleTimeString('es-ES', { timeZone: 'Atlantic/Canary', hour: '2-digit', minute: '2-digit' });
-    $('permisos').innerHTML = permisos.map((p, i) => {
-      const tarde = p.fin < ahora, cuandoFin = hora(p.fin) + (p.fin.slice(0, 10) === hoy ? '' : ' del ' + p.fin.slice(8, 10) + '/' + p.fin.slice(5, 7));
-      return '<div class="pm" data-i="' + i + '" style="--c:' + (tarde ? '#b8202a;--f:#fdecee' : '#1b7f3b;--f:#e3f4e8') + '">' +
-        '<span class="tag">' + (tarde ? 'Fuera de plazo' : 'En plazo') + ' · ' + esc(p.tipo) + '</span><p>' + esc(p.trabajo) + '</p>' +
+    const filtro = FILTROS.find(f => f[0] === verPermisos);
+    // Abiertos: primero el que antes debe cerrarse. Los demás: primero el más reciente
+    const filas = permisos.filter(filtro[4]).sort((a, b) => (a.fin < b.fin ? -1 : 1) * (verPermisos === 'abiertos' ? 1 : -1));
+    $('pm-lista').innerHTML = filas.map(p => {
+      const abierto = p.estado === 'ABIERTO', tarde = abierto && p.fin < ahora;
+      const [color, etiquetaPm] = verPermisos === 'firma' ? ['#a86b00;--f:#fff3d6', 'Pendiente de firma']
+        : !abierto ? ['#667085;--f:#eef1f6', 'Cerrado'] : tarde ? ['#b8202a;--f:#fdecee', 'Fuera de plazo'] : ['#1b7f3b;--f:#e3f4e8', 'En plazo'];
+      const cuandoFin = hora(p.fin) + (p.fin.slice(0, 10) === hoy ? '' : ' del ' + dia(p.fin));
+      return '<div class="pm" data-id="' + esc(p.id) + '" style="--c:' + color + '"><span class="tag">' + etiquetaPm + ' · ' + esc(p.tipo) + '</span><p>' + esc(p.trabajo) + '</p>' +
         '<small>' + esc(CENTROS[p.centro] || p.centro) + ' · ' + esc(p.zona) + ' · ' + esc(p.quien) + '</small>' +
-        '<small>' + (tarde ? 'Debía cerrar a las ' : 'Cerrar antes de las ') + cuandoFin + '</small>' +
-        '<div class="prl">Dept. de Prevención avisado' + (p.avisado ? ' · ' + hora(p.avisado) : '') + '</div>' +
-        (p.firmado ? '<small class="firmado">✓ Firmado por Prevención</small>' : '') +
+        '<small>' + (abierto ? (tarde ? 'Debía cerrar a las ' : 'Cerrar antes de las ') + cuandoFin : dia(p.inicio) + ' · ' + hora(p.inicio) + ' a ' + hora(p.finReal || p.fin)) + '</small>' +
+        (abierto && verPermisos === 'abiertos' ? '<div class="prl">Dept. de Prevención avisado' + (p.avisado ? ' · ' + hora(p.avisado) : '') + '</div>' : '') +
+        (p.firmado ? '<small class="firmado">✓ Firmado por Prevención</small>' : p.pendiente && !p.firmar ? '<small style="color:#a86b00">Pendiente de firma de Prevención</small>' : '') +
         (p.firmar ? '<button type="button" class="btn" data-firmar>✍ Firmar como Prevención</button>' : '') +
-        '<div class="fila"><button type="button" class="btn sec" data-mas-tiempo>Más tiempo</button><button type="button" class="btn ok" data-cerrar>✓ Cerrar</button></div>' +
-        '<div class="fila" data-tiempos hidden><button type="button" class="btn sec" data-min="30">+30 min</button><button type="button" class="btn sec" data-min="60">+1 hora</button><button type="button" class="btn sec" data-min="120">+2 horas</button></div></div>';
-    }).join('') || '<p class="vacio">No hay permisos abiertos.</p>';
+        (abierto && verPermisos === 'abiertos' ? '<div class="fila"><button type="button" class="btn sec" data-mas-tiempo>Más tiempo</button><button type="button" class="btn ok" data-cerrar>✓ Cerrar</button></div>' +
+          '<div class="fila" data-tiempos hidden><button type="button" class="btn sec" data-min="30">+30 min</button><button type="button" class="btn sec" data-min="60">+1 hora</button><button type="button" class="btn sec" data-min="120">+2 horas</button></div>' : '') +
+        '</div>';
+    }).join('') || '<p class="vacio">' + (verPermisos === 'abiertos' ? 'No hay permisos abiertos.' : verPermisos === 'firma' ? 'No hay permisos pendientes de firma.' : 'Todavía no hay permisos cerrados.') + '</p>';
   }
-  function abrirHoja(titulo, p, url) {
+  $('pm-cuentas').onclick = e => {
+    const b = e.target.closest('[data-ver]');
+    if (b) { verPermisos = b.dataset.ver; pintarPermisos(); }
+  };
+  function abrirHoja(titulo, sub, url) {
     $('hoja-titulo').textContent = titulo;
-    $('hoja-sub').textContent = p.tipo + ' · ' + p.zona;
+    $('hoja-sub').textContent = sub;
     $('hoja').querySelector('iframe').src = url;
     $('hoja').hidden = false;
   }
+
+  // El formulario del permiso, sin su cabecera y con el aspecto de esta app
+  const ESTILO_HOJA = 'main > p:first-child, .logo, main > header, footer, .pm-cab, .pm-lado, #volver { display: none !important; }' +
+    'body { background: #f5f7fb !important; color: #0c2d57; font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif; }' +
+    'main { padding: 12px 14px 24px !important; } #f label, #f summary, #f b, #f button { font-weight: 500 !important; } #f h2 { font-weight: 500 !important; }' +
+    '#f input:not([type=checkbox]), #f select, #f textarea, #f canvas { border-color: #dbe3ee; border-radius: 12px; }' +
+    '#f details { border-color: #dbe3ee; border-radius: 16px; background: #fff; } #f button { border-radius: 26px; }';
+  $('hoja').querySelector('iframe').onload = e => {
+    const doc = e.target.contentDocument, estado = doc && doc.getElementById('estado'), form = doc && doc.getElementById('f');
+    if (!form || !estado) return;
+    doc.head.insertAdjacentHTML('beforeend', '<style>' + ESTILO_HOJA + '</style>');
+  };
+
   function cerrarHoja() {
     $('hoja').hidden = true;
     $('hoja').querySelector('iframe').src = 'about:blank';
@@ -477,10 +509,10 @@
   $('hoja-atras').onclick = cerrarHoja;
   $('permisos').onclick = async e => {
     const b = e.target.closest('button');
-    if (!b) return;
-    const caja = b.closest('.pm'), p = permisos[caja.dataset.i];
-    if ('firmar' in b.dataset) return abrirHoja('Firmar permiso', p, 'firmar.html?t=' + encodeURIComponent(p.firmar));
-    if ('cerrar' in b.dataset) return abrirHoja('Cerrar permiso', p, p.pagina + '?id=' + encodeURIComponent(p.id));
+    if (!b || !b.closest('.pm')) return;
+    const caja = b.closest('.pm'), p = permisos.find(x => x.id === caja.dataset.id), sub = p.tipo + ' · ' + p.zona;
+    if ('firmar' in b.dataset) return abrirHoja('Firmar permiso', sub, 'firmar.html?t=' + encodeURIComponent(p.firmar));
+    if ('cerrar' in b.dataset) return abrirHoja('Cerrar permiso', sub, p.pagina.split('/').pop() + '?id=' + encodeURIComponent(p.id));
     if ('masTiempo' in b.dataset) { const t = caja.querySelector('[data-tiempos]'); t.hidden = !t.hidden; return; }
     if (!b.dataset.min) return;
     b.disabled = true;
