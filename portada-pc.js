@@ -269,12 +269,7 @@
       abrir('Permisos de trabajo', fila);
     },
     interno: () => desplegar('interno', () => llevar(principal.querySelector('.caja.gris'))),
-    aula: () => {
-      if (!ancha.matches) { location.href = 'aula.html'; return; }   // móvil: su propia página
-      const lista = document.createElement('div');
-      lista.innerHTML = document.getElementById('menu-aula').innerHTML;
-      abrir('Aula de prevención', lista);
-    },
+    aula: () => { location.href = 'aula.html'; },
     avisos: () => {
       const acceso = document.querySelector('#avisos a.acceso');
       if (acceso) location.href = 'avisos.html';

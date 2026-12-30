@@ -58,6 +58,36 @@
   #error:empty { display: none; }
   #estado { margin: 20px 0; text-align: center; color: #667085; font-size: 14px; }
   footer { margin-top: 10px; text-align: center; font-size: 11px; color: #8593a8; }
+  /* Ordenador: el mismo diseño, ampliado */
+  @media (min-width: 900px) {
+    body { background: #f6f8fb; }
+    main { max-width: none; }
+    .cab { height: 300px; }
+    .marca { top: 20px; opacity: .085; }   /* a todo el ancho, como en la portada */
+    h1 { left: 0; right: 0; top: 56px; text-align: center; font-size: 44px; }
+    .cab p { left: 0; right: 0; top: 118px; text-align: center; font-size: 17px; }
+    .tabs { gap: 130px; margin-top: -96px; }
+    .tabs button { font-size: 18px; }
+    .tabs i { width: 160px; height: 160px; border-width: 11px; transition: transform .15s; }
+    .tabs button:hover i { transform: scale(1.06); }
+    .tabs i svg { width: 74px; height: 74px; }
+    section { max-width: 1120px; margin: 0 auto; padding: 22px 24px; }
+    #intro { max-width: 760px; margin: 28px auto 0; padding: 28px 40px; }
+    #intro h2 { font-size: 26px; }
+    #intro p { font-size: 17px; }
+    #formaciones, #videos { display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 22px; }
+    #videos { padding: 0; }
+    .vid { margin: 0; }
+    a.vid, #videos > .vid { transition: transform .15s, box-shadow .15s; }
+    a.vid:hover, #videos > .vid:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(12,45,87,.18); }
+    #videos a.vid:hover { transform: none; }
+    .vid b { font-size: 16px; }
+    .vid small { font-size: 13px; }
+    .pr { font-size: 13px; }
+    #anadir { width: 260px; margin: 0 auto 20px; }
+    #anadir[hidden] { display: none; }
+    #form { max-width: 560px; margin: 0 auto 22px; }
+  }
 </style>
 </head>
 <body>
