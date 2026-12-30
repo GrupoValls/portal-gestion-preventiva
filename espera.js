@@ -22,7 +22,8 @@
   }
 
   window.fetch = async function (url, opciones) {
-    if (String(url).indexOf('script.google.com') === -1) return pedir(url, opciones);
+    // Las comprobaciones de la sesión ("accion") van por detrás: sin rueda
+    if (String(url).indexOf('script.google.com') === -1 || /"accion":/.test((opciones && opciones.body) || '')) return pedir(url, opciones);
     const cargando = /"tipo":"(ver|permiso_ver)"/.test((opciones && opciones.body) || '');
     if (!capa) crear();
     capa.querySelector('b').textContent = cargando ? 'Cargando…' : 'Enviando…';
