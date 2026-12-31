@@ -50,7 +50,7 @@
   .pc-cab h1 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; font-weight: 500; }
   .pc-cab h1 i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; font-style: normal; }
   .pc-cab p { margin: 2px 0 0; font-size: 14px; color: #d6e4f7; }
-  .pc-cab > a { position: absolute; right: 30px; top: 18px; padding: 9px 18px; border-radius: 30px; background: #fff; color: #0c2d57; font-size: 15px; text-decoration: none; }
+  .pc-cab > a { position: absolute; z-index: 2; right: 30px; top: 18px; padding: 9px 18px; border-radius: 30px; background: #fff; color: #0c2d57; font-size: 15px; text-decoration: none; }
   .pc-cab > a::before { content: '‹ '; }
   body:not(.en-hoja) .cuerpo { flex: 1; min-height: 0; display: grid; justify-content: center; grid-template-columns: minmax(0, 720px) 330px;
     grid-template-rows: minmax(0, 1fr) auto; gap: 8px 26px; padding: 0 30px 8px; }
