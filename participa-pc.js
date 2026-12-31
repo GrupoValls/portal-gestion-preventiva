@@ -130,3 +130,47 @@
   foto.onload = () => { foto.alt = ''; document.querySelector('.ac-foto').replaceChildren(foto); };
   foto.src = 'foto-participa.jpg';
 })();
+
+// Portada de Participa: en PC, la imagen del móvil encima de los pasos; en móvil, todo ajustado a la pantalla
+(function () {
+  const portada = document.querySelector('main .cuerpo'), cabecera = document.querySelector('main > header');
+  if (!portada || !cabecera || document.getElementById('f')) return;
+
+  const imagen = document.createElement('div');
+  imagen.className = 'pa-imagen';
+  imagen.innerHTML = '<span>💡</span><strong>Proyecto Participa</strong><p>' + cabecera.querySelector('p').textContent + '</p>';
+  portada.prepend(imagen);
+
+  const estilo = document.createElement('style');
+  estilo.textContent = `
+.pa-imagen { display: none; }
+@media (min-width: 1000px) {
+  html body .ac-rejilla > .cuerpo { justify-content: flex-start; padding: 14px 24px; }
+  .pa-imagen { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 130px; margin-bottom: 12px; padding: 10px 16px; border-radius: 14px; background: linear-gradient(135deg, #03676b, #0a9298); color: #fff; text-align: center; }
+  .pa-imagen span { font-size: 60px; line-height: 1.1; }
+  .pa-imagen strong { font-size: 26px; font-weight: 500; }
+  .pa-imagen p { margin: 0; font-size: 15px; }
+  html body .ac-rejilla > .cuerpo .paso { flex: none; padding: 8px 12px; margin-bottom: 8px; }
+  html body .ac-rejilla > .cuerpo .boton { flex: none; margin-top: 8px !important; padding: 11px; }
+}
+@media (min-width: 1000px) and (max-height: 720px) {
+  .pa-imagen { min-height: 0; }
+  .pa-imagen span, .pa-imagen p { display: none; }
+}
+@media (max-width: 999px) and (min-height: 540px) {
+  html, body { height: 100%; overflow: hidden; }
+  html body main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; margin: 0 auto; padding: 0; }
+  html body main > header { flex: none; padding: 12px 18px 16px; }
+  html body main > header .icono { margin: 22px 0 0; font-size: 2.6rem; }
+  html body main > header h1 { font-size: 1.5rem; }
+  html body main > header p { margin-top: 4px; font-size: .92rem; }
+  html body main .ac-rejilla { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  html body main .cuerpo { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: 8px 14px; overflow-y: auto; }
+  html body main .cuerpo .paso { margin: 0; padding: 8px 12px; font-size: .9rem; }
+  html body main .cuerpo .paso span { font-size: 1.5rem; }
+  html body main .cuerpo .boton { margin: 0 !important; padding: 13px; font-size: 1.05rem; }
+  html body main footer { flex: none; margin: 0 14px; padding: 7px 0 9px; font-size: .72rem; line-height: 1.4; }
+}
+`;
+  document.head.appendChild(estilo);
+})();
