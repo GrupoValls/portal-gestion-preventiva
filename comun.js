@@ -847,6 +847,12 @@
   const WEB = 'https://grupovalls.github.io/portal-gestion-preventiva/';
   const TIPOS = [['caliente', 'En caliente', '🔥', '#d9480f'], ['altura', 'En altura', '🪜', '#0b6e99'], ['confinado', 'Espacios confinados', '🕳️', '#5b3a9c'],
     ['tension', 'En tensión', '⚡', '#b7791f'], ['frigorifico', 'Frigoríficas', '❄️', '#0e7490'], ['loto', 'Consignación (LOTO)', '🔒', '#b42318']];
+  // Círculos como los de la portada: aro y dibujo del mismo color
+  const circulo = (color, dibujo) => '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#fff" stroke="' + color + '" stroke-width="7"/>' +
+    '<g fill="' + color + '">' + dibujo + '</g></svg>';
+  // Mantenimiento: llave inglesa. Taller externo: nave con chimenea
+  const LLAVE = circulo('#0b4f9c', '<g transform="translate(50 50) rotate(45) scale(1.22) translate(-24 -24)"><path d="M19.5 4.5C14 6 11 10.5 11 15c0 4.5 3 8 7.5 9.5L20 27l-1.5 15a5.5 5.5 0 0 0 11 0L28 27l2-3c4.500-2 7-5.500 7-10 0-4-2.500-8-6.500-9.500L28.500 14h-7z"/><g fill="#fff"><rect x="18.5" y="17" width="11" height="4" rx="1"/><circle cx="24" cy="41.5" r="2.3"/></g></g>');
+  const NAVE = circulo('#b45309', '<path d="M24 72V46l17 11V46l17 11V27h13l4 45z"/><path fill="#fff" d="M32 62h8v6h-8zM46 62h8v6h-8zM60 62h8v6h-8z"/>');
   const estilo = document.createElement('style');
   estilo.textContent =
     '#pmv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#f5f7fb;color:#0c2d57;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;text-align:left}' +
@@ -859,7 +865,15 @@
     '#pmv .tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '#pmv .op{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:16px 8px;border:1px solid #dbe3ee;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(12,45,87,.08);color:#0c2d57;font:400 15px/1.35 inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}' +
     '#pmv .op i{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:4px solid var(--c);border-radius:50%;font-size:27px;font-style:normal}' +
-    '#pmv .quien{padding:22px 10px;font-size:18px}#pmv small{color:#667085;font-size:12.500px}' +
+    '#pmv .quien{gap:6px;padding:24px 12px;font-size:21px}#pmv .quien svg{width:124px;height:124px;margin-bottom:8px}#pmv .quien small{font-size:14.500px}' +
+    '#pmv .op,#pmv .op small,#pmv .botones button,#pmv .envia{font-weight:400!important}#pmv .quien{font-weight:500!important}' +
+    '#pmv .dos-quien{display:grid;grid-template-columns:1fr;gap:12px}' +
+    '#pmv .botones{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}' +
+    '#pmv .botones button{padding:12px 6px;border:1px solid #0c2d57;border-radius:30px;background:#fff;color:#0c2d57;font:400 15px system-ui;cursor:pointer}' +
+    '#pmv .botones button:first-child{background:#0c2d57;color:#fff}#pmv .botones button:disabled{opacity:.5}' +
+    '#pmv-dice{display:block;min-height:1em;text-align:center}' +
+    '@media (min-width:1000px){#pmv .dos-quien{grid-template-columns:1fr 1fr}#pmv .quien{padding:34px 12px}#pmv .quien svg{width:150px;height:150px}}' +
+    '#pmv small{color:#667085;font-size:12.500px}' +
     '#pmv .bloque{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(12,45,87,.08)}' +
     '#pmv input{width:100%;padding:12px;border:1px solid #dbe3ee;border-radius:12px;background:#fff;color:#0c2d57;font:400 16px system-ui}' +
     '#pmv .envia{width:100%;padding:13px;border:0;border-radius:30px;background:#0c2d57;color:#fff;font:400 15px system-ui;cursor:pointer}' +
@@ -882,10 +896,11 @@
     sub.textContent = n === 1 ? 'Elige el tipo' : n === 2 ? '¿Quién hace el trabajo?' : 'Taller externo';
     const pagina = 'permiso-' + tipo[0] + '.html';
     dentro.innerHTML = n === 1 ? '<div class="tipos">' + TIPOS.map((t, i) => '<button type="button" class="op" data-t="' + i + '" style="--c:' + t[3] + '"><i>' + t[2] + '</i>' + t[1] + '</button>').join('') + '</div>'
-      : n === 2 ? '<a class="op quien" href="' + pagina + '?quien=propio">🔧 Mantenimiento<small>Lo relleno yo ahora</small></a><button type="button" class="op quien" data-externo>🏭 Taller externo<small>Lo rellena él: QR o correo</small></button>' +
+      : n === 2 ? '<div class="dos-quien"><a class="op quien" href="' + pagina + '?quien=propio">' + LLAVE + 'Mantenimiento<small>Lo relleno yo ahora</small></a><button type="button" class="op quien" data-externo>' + NAVE + 'Taller externo<small>Lo rellena él: QR o correo</small></button></div>' +
         (tipo[0] === 'loto' ? '<a class="op" href="loto-ficha.html">Ficha de consignación del equipo</a><a class="op" href="loto-retirada.html">Retirada excepcional de candado</a>' : '')
       : '<form class="bloque" novalidate>Enviar por correo<input type="email" placeholder="Correo del taller externo" aria-label="Correo del taller externo"><button class="envia">Enviar permiso</button><small role="status"></small></form>' +
-        '<div class="bloque">O que escanee este código<div id="pmv-qr" style="display:flex;justify-content:center"><small>Creando el código…</small></div><small>Solo abre el permiso, sin acceso al portal.</small></div>';
+        '<div class="bloque">O que escanee este código<div id="pmv-qr" style="display:flex;justify-content:center"><small>Creando el código…</small></div><div class="botones"><button type="button" data-qr="copiar" disabled>Copiar código</button><button type="button" data-qr="enviar" disabled>Enviar código</button></div>' +
+        '<small id="pmv-dice" role="status"></small><small>Solo abre el permiso, sin acceso al portal.</small></div>';
     dentro.scrollTop = 0;
     if (n === 3) ponerQr(0);
   }
@@ -901,7 +916,50 @@
     const qr = qrcode(0, 'M');
     qr.addData(WEB + 'permiso-' + tipo[0] + '.html?externo');
     qr.make();
-    hueco.innerHTML = '<img alt="Código QR del permiso" src="' + qr.createDataURL(6, 8) + '">';
+    // La imagen lleva escrito de qué portal y de qué permiso es, para que se entienda al reenviarla
+    const lado = qr.getModuleCount(), punto = 10, ancho = lado * punto + 80, lienzo = document.createElement('canvas');
+    lienzo.width = ancho;
+    lienzo.height = ancho + 90;
+    const g = lienzo.getContext('2d');
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, ancho, ancho + 90);
+    g.fillStyle = '#0c2d57';
+    g.textAlign = 'center';
+    g.font = '20px system-ui, sans-serif';
+    g.fillText('Portal de Gestión Preventiva', ancho / 2, 34, ancho - 20);
+    g.fillText('Frimancha Canarias', ancho / 2, 60, ancho - 20);
+    for (let f = 0; f < lado; f++) for (let c = 0; c < lado; c++) if (qr.isDark(f, c)) g.fillRect(40 + c * punto, 80 + f * punto, punto, punto);
+    g.font = '22px system-ui, sans-serif';
+    g.fillText('Permiso: ' + tipo[1], ancho / 2, ancho + 72, ancho - 20);
+    const url = lienzo.toDataURL('image/png');
+    hueco.innerHTML = '<img alt="Código QR del permiso" src="' + url + '">';
+    const bytes = atob(url.split(',')[1]), datos = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) datos[i] = bytes.charCodeAt(i);
+    imagenQr = new File([datos], 'QR-permiso-' + tipo[0] + '.png', { type: 'image/png' });
+    dentro.querySelectorAll('[data-qr]').forEach(b => b.disabled = false);
+  }
+  let imagenQr = null;
+  function guardarQr(dice) {
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(imagenQr);
+    enlace.download = imagenQr.name;
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(enlace.href), 5000);
+    dice.textContent = 'Código descargado. Adjúntalo donde quieras enviarlo.';
+  }
+  async function usarQr(accion) {
+    const dice = document.getElementById('pmv-dice'), texto = 'Permiso de trabajo (' + tipo[1] + ') · Portal de Gestión Preventiva · Frimancha Canarias';
+    if (accion === 'copiar') {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': imagenQr })]);
+        dice.textContent = '✅ Código copiado. Pégalo en un correo o un mensaje.';
+      } catch (e) { guardarQr(dice); }
+      return;
+    }
+    if (navigator.canShare && navigator.canShare({ files: [imagenQr] })) {
+      try { await navigator.share({ files: [imagenQr], title: texto, text: texto }); }
+      catch (e) { if (e.name !== 'AbortError') guardarQr(dice); }
+    } else guardarQr(dice);
   }
 
   // En el móvil, el botón Atrás del teléfono retrocede un paso
@@ -912,7 +970,8 @@
   dentro.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.t) { tipo = TIPOS[b.dataset.t]; avanzar(2); }
+    if (b.dataset.qr) usarQr(b.dataset.qr);
+    else if (b.dataset.t) { tipo = TIPOS[b.dataset.t]; avanzar(2); }
     else if ('externo' in b.dataset) avanzar(3);
   };
   dentro.onsubmit = async e => {
@@ -943,4 +1002,182 @@
     e.stopPropagation();
     avanzar(1);
   }, true);
+})();
+
+// ---------- Cuestionarios en PC: cabecera azul igual en todos, fondo gris y dos columnas ----------
+(function () {
+  if (!/(accidente|aviso-mantenimiento|participa|participa-frimancha|entrega-epis|solicitud-epis)(\.html)?$/.test(location.pathname)) return;
+  const lados = [...document.querySelectorAll('aside[class*="-lado"]')];
+  if (!lados.length) return;
+  const cuerpo = lados[0].parentElement, accidente = /accidente(\.html)?$/.test(location.pathname);
+  const cajas = lados.flatMap(a => [...a.children]);
+  const tiene = texto => cajas.find(c => c.textContent.includes(texto));
+  const columna = document.createElement('aside');
+  columna.className = 'dc-lado';
+
+  const estilo = document.createElement('style');
+  estilo.textContent = '.dc-lado{display:none}@media (min-width:1000px){' +
+    'html body{background:#e8ebef!important}' +
+    'html body .ac-cab,html body .ep-cab{box-sizing:border-box!important;height:165px!important;padding-top:28px!important}' +
+    'html body .ac-cab h1,html body .ep-cab h1{margin:0!important;font-size:28px!important}' +
+    'html body .ac-cab h1 i,html body .ep-cab h1 i{width:38px!important;height:38px!important;font-size:20px!important}' +
+    'html body .ac-cab p,html body .ep-cab p{margin:2px 0 0!important;font-size:14px!important}' +
+    'html body .dc-cuerpo{justify-content:center!important;grid-template-columns:minmax(0,' + (accidente ? '660px) 420px' : '720px) 340px') + '!important}' +
+    'html body .dc-cuerpo>*:not(.dc-lado):not(footer){grid-column:1!important;grid-row:1!important}' +
+    'html body .dc-cuerpo>#f,html body .dc-cuerpo>#hecho{box-shadow:0 6px 18px rgba(12,45,87,.1)}' +
+    'html body .dc-lado p{margin:0;font-size:13px;line-height:1.45}' +
+    'html body .dc-lado{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1;min-height:0;overflow-y:auto;color:#0c2d57}' +
+    'html body .dc-lado>div{box-sizing:border-box;flex:none!important;min-height:0!important;margin:0!important;padding:14px 16px!important;border-radius:16px;box-shadow:0 6px 18px rgba(12,45,87,.1);justify-content:flex-start!important;gap:9px!important}' +
+    'html body .dc-lado>div:not([class*="-112"]){background:#fff}' +
+    'html body .dc-lado h3{margin:0 0 4px!important;font-size:15px!important}' +
+    'html body .dc-lado [class$="-paso"]{display:flex;align-items:center;gap:12px;font-size:13px}' +
+    'html body .dc-lado [class$="-paso"] span{display:none!important}' +
+    'html body .dc-lado [class$="-paso"] b{font-size:14px;font-weight:500!important}' +
+    // Accidente: la llamada al 112, los pasos en dos columnas y la caja de Umivale
+    'html body .dc-lado>[class$="-112"]{padding:10px 16px!important}' +
+    'html body .dc-pasos2{display:grid!important;grid-template-columns:1fr 1fr;gap:7px 10px!important}' +
+    'html body .dc-pasos2 h3,html body .dc-pasos2 p{grid-column:1/-1}' +
+    'html body .dc-pasos2 p{margin:0;font-size:12px;line-height:1.4;color:#475467}' +
+    'html body .dc-lado>.dc-umi{padding:0!important;gap:0!important;overflow:hidden}' +
+    '.dc-umi>img{display:block;width:130px;height:auto;margin:8px auto 5px}' +
+    'html body .dc-umi .ac-donde{margin:0;padding:0 16px;border:0;border-radius:0;box-shadow:none}' +
+    '.dc-umi .ac-donde>h3{display:none}.dc-umi .ac-donde>p{margin:0;padding:8px 0;border-top:1px solid #e3e8ef}' +
+    'html body .dc-umi .ac-sitio,.dc-mas .ac-sitio{margin:0;padding:4px 0;border-top:1px solid #e3e8ef;font-size:12px;line-height:1.3}' +
+    '.dc-umi .ac-sitio small,.dc-mas .ac-sitio small{font-size:10.500px}.dc-umi .ac-sitio b,.dc-mas .ac-sitio b{font-size:13px}' +
+    'html body .dc-pasos2,html body .dc-lado>[class$="-112"]{padding:8px 16px!important;gap:5px 10px!important}' +
+    '.dc-mas{padding:0 16px 4px}' +
+    '}';
+  document.head.appendChild(estilo);
+
+  if (accidente) {
+    const pasos = tiene('Qué hacer ahora'), donde = document.querySelector('.ac-donde');
+    pasos.classList.add('dc-pasos2');
+    pasos.insertAdjacentHTML('beforeend', '<p>A la mutua se acude el mismo día, en horario laboral y con autorización.</p>');
+    const umi = document.createElement('div');
+    umi.className = 'dc-umi';
+    const logo = new Image();
+    logo.alt = 'Umivale Activa';
+    logo.onerror = () => logo.remove();
+    logo.src = 'umivale.png';
+    const mas = document.createElement('div');
+    mas.className = 'dc-mas';
+    umi.append(logo, donde, mas);
+    // Las direcciones de Umivale salen siempre, sin repetir las que ya están por el centro elegido
+    const sitio = (tipo, nombre, direccion, datos) => '<div class="ac-sitio"><small>' + tipo + '</small><b>' + nombre + '</b>' + direccion + (direccion ? '<br>' : '') + datos +
+      (direccion ? ' <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nombre + ', ' + direccion) + '">Cómo llegar ›</a>' : '') + '</div>';
+    const completar = () => {
+      const ya = donde.textContent;
+      mas.innerHTML = (ya.includes('Tres de Mayo') ? '' : sitio('Umivale Tenerife · solo gestiones, no curas', 'Umivale', 'Av. Tres de Mayo 24, Santa Cruz', '922 595 453 · L-V 8 a 15 h')) +
+        (ya.includes('Presidente Alvear') ? '' : sitio('Umivale Gran Canaria', 'Clínica Umivale Activa', 'C/ Presidente Alvear 31, Las Palmas', '928 233 084')) +
+        (ya.includes('900 365 012') ? '' : sitio('Umivale 24 horas', '900 365 012', '', ''));
+    };
+    new MutationObserver(completar).observe(donde, { childList: true, subtree: true });
+    completar();
+    columna.append(cajas[0], pasos, umi);
+  } else {
+    // En este orden en la columna de la derecha; lo que no exista en la página se salta
+    ['¿Hay peligro', 'Qué hacer ahora', 'Mientras llega', 'Qué pasa con tu aviso',
+      'Sobre qué puedes', 'Una buena propuesta', 'accidente o una aver',
+      'Antes de firmar', 'Cómo pedirlos', 'Lo que recibes', 'Tu pedido', 'Falta algo', 'Recuerda']
+      .forEach(texto => { const c = tiene(texto); if (c && !columna.contains(c)) columna.appendChild(c); });
+  }
+  lados.forEach(a => a.remove());
+  cuerpo.classList.add('dc-cuerpo');
+  cuerpo.appendChild(columna);
+})();
+
+// ---------- Accidente enviado: dónde acudir, para pasárselo al trabajador por WhatsApp o con un QR ----------
+(function () {
+  if (!/accidente(\.html)?$/.test(location.pathname)) return;
+  const hecho = document.getElementById('hecho'), centro = document.getElementById('centro');
+  if (!hecho || !centro) return;
+  const AVISO = 'A la mutua se acude el mismo día, en horario laboral y con autorización.';
+  const mapa = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.nombre + ', ' + s.direccion);
+
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    '#um{box-sizing:border-box;max-width:440px;margin:14px auto;padding:14px 16px;border:1px solid #dbe3ee;border-radius:16px;background:#fff;color:#0c2d57;text-align:center}' +
+    '#um *{box-sizing:border-box}#um .um-logo{display:block;width:140px;height:auto;margin:0 auto 6px}' +
+    '#um .um-sitio{padding:10px 0;border-top:1px solid #e3e8ef}#um .um-sitio small{display:block;font-size:11px;color:#b42318;text-transform:uppercase}' +
+    '#um .um-sitio b{display:block;font-size:16px;font-weight:500!important}#um p{margin:2px 0 0;font-size:13.500px;line-height:1.45;color:#475467}' +
+    '#um .um-dos{display:flex;gap:8px;margin-top:8px}#um .um-dos a{flex:1;padding:9px 4px;border:1px solid #c6d6ec;border-radius:30px;color:#0c2d57;font-size:14px;text-decoration:none}' +
+    '#um .um-titulo{padding-top:12px;border-top:1px solid #e3e8ef;font-size:15px;color:#0c2d57}' +
+    '#um .um-wa{display:block;margin:8px 0 0;padding:12px;border-radius:30px;background:#128c4a;color:#fff;font-size:15px;text-decoration:none}' +
+    '#um .um-elige{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}' +
+    '#um .um-elige button{width:auto;margin:0;padding:7px 12px;border:1px solid #c6d6ec;border-radius:30px;background:#fff;color:#0c2d57;font:400 13px system-ui;cursor:pointer}' +
+    '#um .um-elige button[aria-pressed="true"]{border-color:#0c2d57;background:#0c2d57;color:#fff}' +
+    '#um .um-qr img{display:block;width:170px;height:170px;margin:4px auto 10px}' +
+    '#um summary{padding:10px 0 2px;border-top:1px solid #e3e8ef;font-size:14px;color:#0b4f9c;cursor:pointer}';
+  document.head.appendChild(estilo);
+
+  // Los sitios del centro salen de "Dónde acudir" (accidente-pc.js): las direcciones se cambian solo allí
+  function leer() {
+    return [...document.querySelectorAll('.ac-donde .ac-sitio')].map(caja => {
+      const texto = [...caja.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).filter(Boolean);
+      const hayDireccion = !!caja.querySelector('a');
+      const datos = texto[hayDireccion ? 1 : 0] || '';
+      const tel = (datos.match(/\d[\d ]{7,}\d/) || [''])[0];
+      return { tipo: caja.querySelector('small').textContent, nombre: caja.querySelector('b').textContent,
+        direccion: hayDireccion ? texto[0] : '', tel, horario: datos.replace(tel, '').replace(/^\s*·\s*/, '').trim() };
+    });
+  }
+  const tarjeta = s => '<div class="um-sitio"><small>' + s.tipo + '</small><b>' + s.nombre + '</b>' +
+    (s.direccion ? '<p>' + s.direccion + '</p>' : '') + (s.horario ? '<p>' + s.horario + '</p>' : '') +
+    '<div class="um-dos">' + (s.direccion ? '<a target="_blank" rel="noopener" href="' + mapa(s) + '">📍 Cómo llegar</a>' : '') +
+    (s.tel ? '<a href="tel:' + s.tel.replace(/ /g, '') + '">📞 ' + s.tel + '</a>' : '') + '</div></div>';
+
+  function conLibreria(hacer) {
+    if (window.qrcode) return hacer();
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+    s.onload = hacer;
+    document.head.appendChild(s);
+  }
+
+  function montar() {
+    const todos = leer();
+    // La oficina de Umivale que solo hace gestiones no es "dónde acudir": va con los otros centros
+    const aqui = todos.filter(s => !/solo gestiones/i.test(s.tipo));
+    if (!aqui.length) return;
+    const otros = [
+      { tipo: 'Umivale Tenerife · solo gestiones, no curas', nombre: 'Umivale', direccion: 'Av. Tres de Mayo 24, Santa Cruz', tel: '922 595 453', horario: 'L-V 8 a 15 h' },
+      { tipo: 'Umivale Gran Canaria', nombre: 'Clínica Umivale Activa', direccion: 'C/ Presidente Alvear 31, Las Palmas', tel: '928 233 084', horario: '' },
+      { tipo: 'Umivale 24 horas', nombre: 'Atención telefónica', direccion: '', tel: '900 365 012', horario: '' }
+    ].filter(o => !aqui.some(s => s.tel === o.tel));
+    const mensaje = 'Dónde acudir tras un accidente (' + centro.value + ')\n\n' + aqui.map(s =>
+      s.tipo + ': ' + s.nombre + (s.direccion ? '\n' + s.direccion : '') + (s.tel ? '\nTel. ' + s.tel : '') +
+      (s.horario ? ' · ' + s.horario : '') + (s.direccion ? '\n' + mapa(s) : '')).join('\n\n') + '\n\n' + AVISO;
+    const conMapa = aqui.filter(s => s.direccion);
+
+    let caja = document.getElementById('um');
+    if (caja) caja.remove();
+    caja = document.createElement('div');
+    caja.id = 'um';
+    caja.innerHTML = '<img class="um-logo" src="umivale.png" alt="Umivale Activa">' + aqui.map(tarjeta).join('') +
+      '<p>' + AVISO + '</p>' +
+      '<p class="um-titulo">Pásaselo al trabajador</p>' +
+      '<a class="um-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(mensaje) + '">Enviar por WhatsApp</a>' +
+      (conMapa.length ? '<p>o que escanee este código para llegar</p>' +
+        (conMapa.length > 1 ? '<div class="um-elige">' + conMapa.map((s, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + !i + '">' + s.nombre + '</button>').join('') + '</div>' : '') +
+        '<div class="um-qr"></div>' : '') +
+      '<details><summary>Otros centros de Umivale</summary>' + otros.map(tarjeta).join('') + '</details>';
+    caja.querySelector('.um-logo').onerror = e => e.target.remove();
+    const primero = hecho.querySelector('p');
+    if (primero) primero.after(caja); else hecho.prepend(caja);
+
+    const hueco = caja.querySelector('.um-qr');
+    if (!hueco) return;
+    const pintar = i => conLibreria(() => {
+      const qr = qrcode(0, 'M');
+      qr.addData(mapa(conMapa[i]));
+      qr.make();
+      hueco.innerHTML = '<img alt="Código QR para llegar a ' + conMapa[i].nombre + '" src="' + qr.createDataURL(6, 8) + '">';
+    });
+    caja.querySelectorAll('.um-elige button').forEach(b => b.onclick = () => {
+      caja.querySelectorAll('.um-elige button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      pintar(b.dataset.i);
+    });
+    pintar(0);
+  }
+  new MutationObserver(() => { if (!hecho.hidden) montar(); }).observe(hecho, { attributes: true, attributeFilter: ['hidden'] });
 })();
