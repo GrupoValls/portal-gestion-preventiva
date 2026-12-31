@@ -31,8 +31,8 @@
   // Iconos en color de los círculos: aro y dibujo del mismo tono, como el logo del chat
   const COLOR = {
     bib: ['#c8503d', '<path d="M22 28c10-5 20-4 26 2v44c-6-5-16-6-26-2zM78 28c-10-5-20-4-26 2v44c6-5 16-6 26-2z"/>'],
-    aula: ['#5b3a9c', '<path d="M50 28 14 42l36 14 36-14zM29 54v14c10 10 32 10 42 0V54L50 62z"/><path d="M80 45v24" stroke="#5b3a9c" stroke-width="4" stroke-linecap="round"/>'],
-    jue: ['#2e7d32', '<path d="M32 34h36c14 0 20 34 10 36-6 1-9-10-17-10H39c-8 0-11 11-17 10-10-2-4-36 10-36z"/><path d="M36 40v14M29 47h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="43" r="4" fill="#fff"/><circle cx="70" cy="51" r="4" fill="#fff"/>'],
+    aula: ['#2e7d32', '<path d="M50 28 14 42l36 14 36-14zM29 54v14c10 10 32 10 42 0V54L50 62z"/><path d="M80 45v24" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>'],
+    jue: ['#5b3a9c', '<path d="M32 34h36c14 0 20 34 10 36-6 1-9-10-17-10H39c-8 0-11 11-17 10-10-2-4-36 10-36z"/><path d="M36 40v14M29 47h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="63" cy="43" r="4" fill="#fff"/><circle cx="70" cy="51" r="4" fill="#fff"/>'],
     avi: ['#e39b0b', '<path d="M28 65c6-7 5-14 6-23 2-22 30-22 32 0 1 9 0 16 6 23zM42 71a8 8 0 0 0 16 0z"/><circle cx="50" cy="22" r="5"/>']
   };
   const dibujo = k => '<svg class="pc-color" viewBox="0 0 100 100" aria-hidden="true">' +
