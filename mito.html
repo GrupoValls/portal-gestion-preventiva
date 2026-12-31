@@ -84,6 +84,8 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
 .abajo{padding-top:8px}
 .nota{margin-top:clamp(4px,1.6vh,16px)}.nota b{font-size:clamp(46px,10vh,76px)}
 .prem{margin-top:clamp(7px,1.8vh,16px)}.prem div{padding:clamp(5px,1.2vh,10px)}.prem b{font-size:clamp(21px,3.6vh,28px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,#app{height:100vh;height:100dvh}
 </style>
 <style>a.ver{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;flex:none;margin-top:10px;padding:9px 16px;min-height:62px;border-radius:20px;border:2px solid #ffc93c;background:#4a2607;box-shadow:0 0 12px #ffc93c88;color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.3;text-align:left}a.ver i{width:42px;height:42px;flex:none;border-radius:50%;background:#ffc93c;color:#3a1a06;display:flex;align-items:center;justify-content:center}a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color:#ffd9b5}a.ver em{font-style:normal;font-size:28px;color:#ffc93c}</style>
 </head>
@@ -144,16 +146,27 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
   const SI = trazo('<path d="M4 12l5 5L20 6"/>'), NO = trazo('<path d="M6 6l12 12M18 6 6 18"/>');
 
   let partida = null, reloj = null;
-  // Si en algún móvil no cabe (pantalla baja o letra grande), se reduce todo lo justo para no tener que deslizar
+  // Ajusta la pantalla al alto real del móvil: si algo no cabe (pantalla baja o letra grande), se reduce todo junto
   const encajar = () => {
     const p = app.querySelector('.p');
-    if (!p || p.querySelector('.lista')) return;
-    const sobra = () => [p, ...p.querySelectorAll('.q')].some(e => e.scrollHeight > e.clientHeight + 1);
-    p.style.zoom = '';
-    for (let z = .96; z > .59 && sobra(); z -= .04) p.style.zoom = z;
+    if (!p) return;
+    app.style.height = window.innerHeight + 'px';
+    if (p.querySelector('.lista:not([hidden])')) return;
+    p.removeAttribute('style');
+    const ancho = p.offsetWidth, alto = p.offsetHeight;
+    const no_cabe = () => p.scrollHeight > p.clientHeight + 1 || [...p.querySelectorAll('.q')].some(q =>
+      [...q.children].reduce((t, e) => t + (e.offsetParent ? e.offsetHeight : 0), 0) > q.clientHeight + 1);
+    for (let z = .97; z > .55 && no_cabe(); z -= .03) {
+      const w = ancho / z, h = alto / z;
+      p.style.cssText = 'flex:none;max-width:none;align-self:flex-start;width:' + w + 'px;height:' + h + 'px;margin-right:' + (ancho - w) + 'px;margin-bottom:' + (alto - h) + 'px;transform:scale(' + z + ');transform-origin:0 0';
+    }
   };
+  // Se vuelve a ajustar cuando el móvil termina de colocar letras y barras
+  const reajustar = () => { encajar(); requestAnimationFrame(encajar); setTimeout(encajar, 250); setTimeout(encajar, 900); };
   addEventListener('resize', encajar);
-  const poner = html => { clearInterval(reloj); app.innerHTML = '<div class="p">' + html + '</div>'; encajar(); };
+  addEventListener('load', reajustar);
+  if (window.visualViewport) visualViewport.addEventListener('resize', encajar);
+  const poner = html => { clearInterval(reloj); app.innerHTML = '<div class="p">' + html + '</div>'; reajustar(); };
   function cabecera(sub, derecha) {
     const p = yo();
     return '<div class="arriba"><button type="button" class="atras" aria-label="Volver">‹</button><div class="quien">' + personaje(p.avatar, 36) + '<p>' + texto(p.apodo || '') + '<small>' + texto(sub) + '</small></p></div><span class="chip">' + derecha + '</span></div>';
