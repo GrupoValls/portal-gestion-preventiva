@@ -1502,3 +1502,49 @@ window.ICONO_PERMISO = (function () {
   if (document.body) empezar();
   else addEventListener('DOMContentLoaded', empezar);
 })();
+
+/* Biblioteca en el móvil: dentro de cada centro, el banner del ordenador y todo ajustado a la pantalla */
+(function () {
+  if (window.__bannerCentro || !/biblioteca(\.html)?$/i.test(location.pathname)) return;
+  window.__bannerCentro = true;
+  const e = document.createElement('style');
+  const b = 'html body.bib-centro ';
+  e.textContent = '@media (max-width:999px){' +
+    b + 'main{display:flex;flex-direction:column;box-sizing:border-box;height:100vh;height:100dvh;min-height:540px;padding-top:0;padding-bottom:0}' +
+    b + '#pc-cab{display:block;flex:none;position:relative;box-sizing:content-box;min-height:56px;margin:0;padding:calc(14px + env(safe-area-inset-top)) 18px 50px;border:0;background:none;color:#fff}' +
+    b + '#pc-cab>svg{position:absolute;left:0;top:0;width:100%;height:100%}' +
+    b + '#pc-cab>img.marca-agua{position:absolute;left:50%;top:6px;width:auto;height:calc(100% - 40px);padding:0;background:none;transform:translateX(-50%);opacity:.12;pointer-events:none}' +
+    b + '#pc-cab>div{position:relative;display:block}' +
+    b + '#pc-cab section{padding:2px 120px 0 0}' +
+    b + '#pc-cab h1{margin:0;padding:0;font-size:30px;line-height:1.15;color:#fff}' +
+    b + '#pc-cab p{margin:3px 0 0;font-size:14px;color:#e8edf5}' +
+    b + '#pc-cab a{display:none}' +
+    b + '#volver{left:auto;right:14px}' +
+    b + '#pagina{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}' +
+    b + '#pagina>.bienvenida,' + b + '#pagina>.volver,' + b + '#pagina>h2,' + b + '#pagina>.foto{display:none}' +
+    b + '#pagina>.texto{flex:none;margin:0;padding:12px 18px 12px;line-height:1.45}' +
+    b + '#pagina>.rejilla{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;min-height:0}' +
+    b + '#pagina .apartado{flex:1 1 0;min-height:48px;max-height:120px;box-sizing:border-box;margin:0 14px;padding-top:2px;padding-bottom:2px;line-height:1.2}' +
+    b + '.lema{flex:none;margin:10px 14px 2px}' +
+    b + 'footer{flex:none;padding:0 14px calc(8px + env(safe-area-inset-bottom));line-height:1.45;font-size:11.5px}' +
+    '}' +
+    /* pantallas bajas */
+    '@media (max-width:999px) and (max-height:740px){' +
+    b + '#pc-cab{min-height:48px;padding-bottom:36px}' +
+    b + '#pc-cab h1{font-size:25px}' +
+    b + '#pagina>.texto{font-size:14px;padding-top:10px;padding-bottom:8px}' +
+    b + '#pagina>.rejilla{gap:6px}' +
+    b + '#pagina .apartado{font-size:15px}' +
+    b + '#pagina .apartado>span{font-size:1.5rem}' +
+    b + '#pagina .apartado small{font-size:12px;margin-top:1px}' +
+    b + '.lema{margin-top:6px;font-size:14px}' +
+    b + 'footer{font-size:10.5px}' +
+    '}' +
+    '@media (max-width:999px) and (max-height:620px){' + b + '#pagina .apartado small,' + b + 'footer br+*,' + b + '.lema{display:none}}';
+  document.head.appendChild(e);
+  function mirar() {
+    document.body.classList.toggle('bib-centro', /^#(montesano|ortigal|grancanaria|lanzarote)$/.test(location.hash));
+  }
+  window.addEventListener('hashchange', mirar);
+  mirar();
+})();
