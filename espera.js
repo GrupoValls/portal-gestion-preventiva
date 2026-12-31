@@ -95,3 +95,13 @@
     campo.dataset.escrito = partes[2].length;
   }, true);
 })();
+
+// Android: la pantalla anterior se mantiene hasta que la nueva está montada y se funden (en iPhone no se toca nada)
+(function () {
+  if (!/Android/i.test(navigator.userAgent)) return;
+  const estilo = document.createElement('style');
+  estilo.textContent = '@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}';
+  const espera = document.createElement('link');
+  espera.rel = 'expect'; espera.href = '#fin-de-pagina'; espera.setAttribute('blocking', 'render');
+  document.head.append(estilo, espera);
+})();

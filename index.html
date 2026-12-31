@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+<script>
+// Android: la pantalla anterior se mantiene hasta que la nueva está montada y se funden (en iPhone no se toca nada)
+(function () {
+  if (!/Android/i.test(navigator.userAgent)) return;
+  const estilo = document.createElement('style');
+  estilo.textContent = '@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}';
+  const espera = document.createElement('link');
+  espera.rel = 'expect'; espera.href = '#fin-de-pagina'; espera.setAttribute('blocking', 'render');
+  document.head.append(estilo, espera);
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portal de Gestión Preventiva</title>
   <meta property="og:title" content="Portal de Gestión Preventiva">
