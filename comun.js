@@ -1224,3 +1224,30 @@ window.ICONO_PERMISO = (function () {
   const texto = document.querySelector('.cab > div');
   if (texto) texto.insertAdjacentHTML('beforebegin', dibujo.replace('class="ico-permiso"', 'class="ico-permiso ico-cab"'));
 })();
+
+// ---------- Biblioteca: el reporte de accidente lleva el mismo icono que en la portada ----------
+(function () {
+  if (!/biblioteca(\.html)?$/.test(location.pathname)) return;
+  const icono = '<i class="ico-accidente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></svg></i>';
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    '.ico-accidente{display:flex;flex:none;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#b42318}' +
+    '.ico-accidente svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}' +
+    '.doc .sin.con-icono{background:none}' +
+    '@media (min-width:1000px){.doc .ico-accidente{width:104px;height:104px}.doc .ico-accidente svg{width:56px;height:56px}}' +
+    '.urgente a.con-icono{display:flex;align-items:center;justify-content:center;gap:10px}' +
+    '.urgente a.con-icono .ico-accidente{width:34px;height:34px}.urgente a.con-icono .ico-accidente svg{width:19px;height:19px}';
+  document.head.appendChild(estilo);
+  function poner() {
+    document.querySelectorAll('a[href="accidente.html"]:not(.puesto)').forEach(a => {
+      a.classList.add('puesto');
+      const hueco = a.querySelector('.sin');
+      if (hueco) { hueco.innerHTML = icono; hueco.classList.add('con-icono'); return; }
+      if (!a.closest('.urgente')) return;
+      a.innerHTML = icono + '<span>' + a.textContent.replace('🚨', '').trim() + '</span>';
+      a.classList.add('con-icono');
+    });
+  }
+  new MutationObserver(poner).observe(document.body, { childList: true, subtree: true });
+  poner();
+})();
