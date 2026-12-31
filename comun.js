@@ -1296,3 +1296,129 @@ window.ICONO_PERMISO = (function () {
   const tema = document.querySelector('meta[name="theme-color"]');
   if (tema) tema.content = '#081f3f';
 })();
+
+// ---------- Firmas: el mismo cuadro (300 x 180) en toda la app, en móvil y en PC ----------
+(function () {
+  const estilo = document.createElement('style');
+  estilo.textContent = 'html body canvas[data-grande][data-grande][data-grande]{display:block;box-sizing:border-box;width:300px;max-width:100%;height:auto;margin-left:auto;margin-right:auto;border:1.500px dashed #9fb4d6;border-radius:12px;background:#fff;touch-action:none}' +
+    'html body canvas[data-grande].falta{border:2px solid #c00!important}';
+  document.head.appendChild(estilo);
+  // La firma se entrega con la misma forma de siempre, recortada a lo escrito, para que no salga deformada en el PDF
+  function exportar(canvas, anchoPdf, altoPdf) {
+    const original = HTMLCanvasElement.prototype.toDataURL;
+    return function () {
+      const ancho = canvas.width, alto = canvas.height, puntos = canvas.getContext('2d').getImageData(0, 0, ancho, alto).data;
+      let x1 = ancho, y1 = alto, x2 = -1, y2 = -1;
+      for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) {
+        if (!puntos[(y * ancho + x) * 4 + 3]) continue;
+        if (x < x1) x1 = x;
+        if (x > x2) x2 = x;
+        if (y < y1) y1 = y;
+        if (y > y2) y2 = y;
+      }
+      const hoja = document.createElement('canvas');
+      hoja.width = anchoPdf;
+      hoja.height = altoPdf;
+      if (x2 >= 0) {
+        const w = x2 - x1 + 1, h = y2 - y1 + 1, escala = Math.min((anchoPdf - 20) / w, (altoPdf - 16) / h, 1.5);
+        hoja.getContext('2d').drawImage(canvas, x1, y1, w, h, (anchoPdf - w * escala) / 2, (altoPdf - h * escala) / 2, w * escala, h * escala);
+      }
+      return original.call(hoja, 'image/png');
+    };
+  }
+  function agrandar() {
+    document.querySelectorAll('canvas:not([data-grande])').forEach(c => {
+      if (c.width !== 600) return;
+      c.dataset.grande = '1';
+      const altoPdf = c.height, ctx = c.getContext('2d'), grosor = ctx.lineWidth, punta = ctx.lineCap, color = ctx.strokeStyle;
+      c.height = 360;
+      // Cambiar el tamaño borra los ajustes del lápiz: se vuelven a poner
+      ctx.lineWidth = grosor;
+      ctx.lineCap = punta;
+      ctx.strokeStyle = color;
+      c.toDataURL = exportar(c, c.width, altoPdf);
+    });
+  }
+  new MutationObserver(agrandar).observe(document.body, { childList: true, subtree: true });
+  agrandar();
+})();
+
+// ---------- Fotos: "Sacar foto" (en el móvil) y "Subir archivo" ----------
+(function () {
+  if (!/(aviso-mantenimiento|participa-frimancha|loto-ficha|gestion-mantenimiento)(\.html)?$/.test(location.pathname)) return;
+  const tactil = matchMedia('(pointer: coarse)').matches;
+  const DIBUJOS = {
+    camara: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+    subir: '<path d="M12 15V4M7 9l5-5 5 5M4 16v4h16v-4"/>'
+  };
+  const icono = k => '<i><svg viewBox="0 0 24 24" aria-hidden="true">' + DIBUJOS[k] + '</svg></i>';
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    '.fo-oculto{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}' +
+    '.fo-dos{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:6px 0 4px}' +
+    'html body .fo-dos button,html body .sube label{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:auto;margin:0;padding:14px 8px;border:1px solid #dbe3ee!important;border-radius:16px;background:#fff!important;box-shadow:0 4px 14px rgba(12,45,87,.08);color:#0c2d57!important;font:400 15px/1.3 Inter,system-ui,sans-serif!important;text-align:center;cursor:pointer}' +
+    '.fo-dos i,.sube label i{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:50px;height:50px;border:4px solid #15508f;border-radius:50%;background:#fff}' +
+    '.fo-dos svg,.sube label svg{width:26px;height:26px;fill:none;stroke:#15508f;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}' +
+    '.fo-hay{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;font-size:13.500px;color:#0c7a3d;overflow-wrap:anywhere}' +
+    '.fo-hay[hidden]{display:none}html body .fo-hay button{flex:none;width:auto;margin:0;padding:6px 14px;border:1px solid #cdd8e8;border-radius:30px;background:#fff;color:#0c2d57;font:400 13px system-ui,sans-serif;cursor:pointer}' +
+    // En el PC, donde no hay cámara, solo "Subir archivo"
+    '@media (min-width:1000px){html body .sube label.solo-pc{display:flex!important}html body .sube label.solo-movil{display:none!important}}' +
+    '@media (max-width:999px){html body .sube label.solo-pc{display:none!important}}';
+  document.head.appendChild(estilo);
+
+  function dosBotones(entrada) {
+    entrada.dataset.fotos = '1';
+    entrada.classList.add('fo-oculto');
+    entrada.tabIndex = -1;
+    const fila = document.createElement('div'), hay = document.createElement('div');
+    fila.className = 'fo-dos';
+    hay.className = 'fo-hay';
+    hay.hidden = true;
+    const boton = (dibujo, texto, camara) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = icono(dibujo) + texto;
+      b.onclick = () => {
+        if (camara) entrada.setAttribute('capture', 'environment');
+        else entrada.removeAttribute('capture');
+        entrada.value = '';
+        entrada.click();
+      };
+      fila.appendChild(b);
+    };
+    if (tactil) boton('camara', 'Sacar foto', true);
+    boton('subir', 'Subir archivo', false);
+    entrada.after(fila, hay);
+    // La ficha de consignación ya enseña sus fotos y tiene su propio "Quitar fotos"
+    if (entrada.multiple) return;
+    const texto = document.createElement('span'), quitar = document.createElement('button');
+    quitar.type = 'button';
+    quitar.textContent = 'Quitar';
+    quitar.onclick = () => { entrada.value = ''; entrada.dispatchEvent(new Event('change', { bubbles: true })); };
+    hay.append(texto, quitar);
+    const pintar = () => {
+      const archivo = entrada.files[0];
+      hay.hidden = !archivo;
+      texto.textContent = archivo ? '✓ Foto añadida' : '';
+    };
+    entrada.addEventListener('change', pintar);
+    if (entrada.form) entrada.form.addEventListener('reset', () => setTimeout(pintar));
+  }
+
+  function preparar() {
+    // Mantenimiento ya tenía las dos opciones: se ponen con los mismos nombres y dibujos
+    document.querySelectorAll('.sube label:not([data-fotos])').forEach(l => {
+      l.dataset.fotos = '1';
+      const entrada = l.querySelector('input'), camara = entrada.hasAttribute('capture');
+      l.textContent = '';
+      l.insertAdjacentHTML('afterbegin', icono(camara ? 'camara' : 'subir') + (camara ? 'Sacar foto' : 'Subir archivo'));
+      l.appendChild(entrada);
+      if (l.classList.contains('solo-pc')) l.style.gridColumn = '1/-1';
+    });
+    document.querySelectorAll('input[type=file][accept^="image"]:not([data-fotos])').forEach(entrada => {
+      if (!entrada.closest('.sube')) dosBotones(entrada);
+    });
+  }
+  new MutationObserver(preparar).observe(document.body, { childList: true, subtree: true });
+  preparar();
+})();
