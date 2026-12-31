@@ -135,7 +135,7 @@
   const CARTAS = [
     ['reto', 'Reto semanal', 'Acaba el domingo', '#ff2d95'],
     ['fuego', 'Apaga el fuego', 'Elige el extintor correcto', '#ff9a00'],
-    ['mahjong', 'Mahjong PRL', 'Une cada riesgo con su protección', '#00e5ff'],
+    ['mahjong', 'Mahjong PRL', 'Partidas sin fin en 5 niveles', '#00e5ff'],
     ['senal', 'La señal', 'Adivina antes que nadie', '#ffd500'],
     ['mito', 'Mito o verdad', '10 preguntas contrarreloj', '#76ff03'],
     ['cuerpo', 'Tu cuerpo', 'Protege cada parte', '#40a9ff']
@@ -258,7 +258,7 @@
     uno('.grande').onclick = () => {
       const apodo = campo.value.trim();
       if (apodo.length < 3) return void (uno('.error').textContent = 'El apodo necesita al menos 3 letras.');
-      guardar(clave(), { avatar: elegido, apodo: apodo });
+      guardar(clave(), Object.assign({}, ya, { avatar: elegido, apodo: apodo }));
       seguir();
     };
   }
@@ -334,7 +334,7 @@
       '<button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
       '<div class="titulo"><h1>Tu mano de cartas</h1><p class="sub">' + (matchMedia('(min-width:900px)').matches ? 'Elige una carta' : 'Desliza a los lados') + '</p></div>' +
       '<div class="zona"><button type="button" class="flecha izq" aria-label="Carta anterior">‹</button><div class="pista">' +
-      CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="disco"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONOS[c[0]] + '</svg></span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">Muy pronto</span></span></button>').join('') +
+      CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="disco"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONOS[c[0]] + '</svg></span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">' + (c[0] === 'mahjong' ? '¡Ya disponible!' : 'Muy pronto') + '</span></span></button>').join('') +
       '</div><button type="button" class="flecha der" aria-label="Carta siguiente">›</button></div>' +
       '<div class="puntos">' + CARTAS.map(c => '<button type="button" aria-label="' + c[1] + '"></button>').join('') + '</div>' +
       '<button type="button" class="grande">Jugar</button></div>');
@@ -360,6 +360,7 @@
     };
     let espera;
     const jugar = () => {
+      if (CARTAS[donde][0] === 'mahjong') return void (location.href = 'mahjong.html');
       let g = uno('.globo');
       if (!g) { g = document.createElement('div'); g.className = 'globo'; g.setAttribute('role', 'status'); lienzo.appendChild(g); }
       g.textContent = CARTAS[donde][1] + ': muy pronto ⚡';
