@@ -80,7 +80,7 @@
   .pista{flex:1;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - var(--w)/2);--h:clamp(280px,calc(100vh - 330px),420px);--w:min(64vw,max(calc(var(--h)*.62),210px));-webkit-overflow-scrolling:touch}
   @supports (height:100dvh){.pista{--h:clamp(280px,calc(100dvh - 330px),420px)}}
   .pista::-webkit-scrollbar{display:none}
-  .carta{flex:none;width:var(--w);height:var(--h);scroll-snap-align:center;padding:3px;border:0;border-radius:26px;background:linear-gradient(160deg,var(--c),#7b2ff7,var(--c));box-shadow:0 0 12px var(--c);transform-origin:50% 100%;will-change:transform}
+  .carta{flex:none;width:var(--w);height:var(--h);scroll-snap-align:center;padding:3px;border:0;border-radius:26px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#0d0926),var(--c));box-shadow:0 0 12px var(--c);transform-origin:50% 100%;will-change:transform}
   .carta.centro{box-shadow:0 0 30px var(--c)}
   .carta>span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:14px;border-radius:23px;background:linear-gradient(#1b1246,#0d0926);text-align:center}
   .carta .disco{display:flex;align-items:center;justify-content:center;width:62%;aspect-ratio:1;border-radius:50%;background:#fffdf6;box-shadow:0 0 24px var(--c)}
@@ -133,9 +133,9 @@
     fuego: '<rect x="20" y="20" width="24" height="40" rx="8" fill="#c0392b"/><path d="M28 20v-9h12M28 13 14 20q-4 6-3 14" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/><path d="M32 30q-9 9-6 16 6 7 12 0 3-8-6-16z" fill="#ffc52e"/>'
   };
   const CARTAS = [
-    ['reto', 'Reto semanal', 'Acaba el domingo', '#ff2d95'],
+    ['reto', 'Reto PRL', 'Al estilo Kahoot: preguntas, imágenes y V o F', '#3b6bff'],
     ['fuego', 'Apaga el fuego', 'Elige el extintor correcto', '#ff9a00'],
-    ['mahjong', 'Mahjong PRL', 'Partidas sin fin en 5 niveles', '#00e5ff'],
+    ['mahjong', 'Mahjong PRL', 'Partidas sin fin en 5 niveles', '#00ffa3'],
     ['senal', 'La señal', 'Adivina antes que nadie', '#ffd500'],
     ['mito', 'Mito o verdad', '10 preguntas contrarreloj', '#76ff03'],
     ['cuerpo', 'Tu cuerpo', 'Protege cada parte', '#40a9ff']
@@ -334,7 +334,7 @@
       '<button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
       '<div class="titulo"><h1>Tu mano de cartas</h1><p class="sub">' + (matchMedia('(min-width:900px)').matches ? 'Elige una carta' : 'Desliza a los lados') + '</p></div>' +
       '<div class="zona"><button type="button" class="flecha izq" aria-label="Carta anterior">‹</button><div class="pista">' +
-      CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="disco"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONOS[c[0]] + '</svg></span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">' + (c[0] === 'mahjong' ? '¡Ya disponible!' : 'Muy pronto') + '</span></span></button>').join('') +
+      CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="disco"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONOS[c[0]] + '</svg></span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">' + (c[0] === 'mahjong' || c[0] === 'reto' ? '¡Ya disponible!' : 'Muy pronto') + '</span></span></button>').join('') +
       '</div><button type="button" class="flecha der" aria-label="Carta siguiente">›</button></div>' +
       '<div class="puntos">' + CARTAS.map(c => '<button type="button" aria-label="' + c[1] + '"></button>').join('') + '</div>' +
       '<button type="button" class="grande">Jugar</button></div>');
@@ -361,6 +361,7 @@
     let espera;
     const jugar = () => {
       if (CARTAS[donde][0] === 'mahjong') return void (location.href = 'mahjong.html');
+      if (CARTAS[donde][0] === 'reto') return void (location.href = 'reto.html');
       let g = uno('.globo');
       if (!g) { g = document.createElement('div'); g.className = 'globo'; g.setAttribute('role', 'status'); lienzo.appendChild(g); }
       g.textContent = CARTAS[donde][1] + ': muy pronto ⚡';

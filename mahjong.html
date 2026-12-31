@@ -36,15 +36,15 @@
   .nivel b{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;background:#0b4a35;border:2px solid #00ffa3;flex:none}
   .nivel p{flex:1;font-size:15px}.nivel small{display:block;font-size:12px;color:#a7e8cc;margin-top:3px}
   .nivel em{font-style:normal;font-size:12px;color:#b2ff59;white-space:nowrap}
-  .nivel.on{border-color:#00e5ff;box-shadow:0 0 20px rgba(0,229,255,.6),inset 0 0 14px rgba(0,229,255,.25)}.nivel.on b{background:#00e5ff;color:#04261b;border-color:#00e5ff;box-shadow:0 0 12px #00e5ff}
+  .nivel.on{border-color:#00ffa3;box-shadow:0 0 20px rgba(0,255,163,.6),inset 0 0 14px rgba(0,255,163,.25)}.nivel.on b{background:#00ffa3;color:#04261b;border-color:#00ffa3;box-shadow:0 0 12px #00ffa3}
   .nivel.no{opacity:.5}
   .abajo{margin-top:auto;width:100%;display:flex;flex-direction:column;align-items:center}
 
-  .huecos{flex:none;display:flex;justify-content:center;gap:12px;margin-top:10px;padding:8px 18px;border-radius:22px;border:2px solid #00e5ff;background:linear-gradient(#0a2f3f,#041a22);box-shadow:0 0 22px rgba(0,229,255,.55),inset 0 0 20px rgba(0,229,255,.22)}
+  .huecos{flex:none;display:flex;justify-content:center;gap:12px;margin-top:10px;padding:8px 18px;border-radius:22px;border:2px solid #00ffa3;background:linear-gradient(#0a3f30,#04221a);box-shadow:0 0 22px rgba(0,255,163,.55),inset 0 0 20px rgba(0,255,163,.22)}
   .huecos button,.huecos .ocupado{position:relative;flex:none;width:52px;height:58px;border-radius:13px;border:2px dashed rgba(255,255,255,.3);background:none;font-size:20px;color:rgba(255,255,255,.4)}
   .huecos .t{position:absolute;left:-1px;top:-1px;width:50px;height:54px}
   .huecos.llama{animation:llama .5s 2 alternate}
-  @keyframes llama{to{box-shadow:0 0 30px 8px #00e5ff}}
+  @keyframes llama{to{box-shadow:0 0 30px 8px #00ffa3}}
   .prog{flex:none;display:flex;align-items:center;gap:10px;width:100%;max-width:440px;margin-top:10px;font-size:11.5px;white-space:nowrap;padding:0 6px}
   .prog div{flex:1;height:12px;border-radius:10px;background:rgba(0,0,0,.45);padding:2px}
   .prog div i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#00e5ff,#b2ff59);box-shadow:0 0 12px #b2ff59;transition:width .3s}
@@ -76,7 +76,7 @@
   .combo{left:50%;font-size:32px;font-style:italic;white-space:nowrap;text-shadow:0 0 6px #ff2d95,0 0 18px #ff2d95,3px 3px 0 #6a0036;animation:combo 1s forwards}
   @keyframes combo{0%{opacity:0;transform:translateX(-50%) rotate(-4deg) scale(.4)}20%{opacity:1;transform:translateX(-50%) rotate(-4deg) scale(1.2)}35%,75%{opacity:1;transform:translateX(-50%) rotate(-4deg)}100%{opacity:0;transform:translateX(-50%) translateY(-30px) rotate(-4deg)}}
   .velo{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,13,20,.84)}
-  .caja{width:100%;max-width:360px;max-height:100%;overflow-y:auto;border:2px solid #00e5ff;border-radius:28px;background:#05262a;padding:22px 20px 14px;text-align:center;box-shadow:0 0 34px rgba(0,229,255,.5),inset 0 0 26px rgba(0,229,255,.15);display:flex;flex-direction:column;align-items:center}
+  .caja{width:100%;max-width:360px;max-height:100%;overflow-y:auto;border:2px solid #00ffa3;border-radius:28px;background:#05262a;padding:22px 20px 14px;text-align:center;box-shadow:0 0 34px rgba(0,255,163,.5),inset 0 0 26px rgba(0,255,163,.15);display:flex;flex-direction:column;align-items:center}
   .caja .boton{margin-top:16px}
   .premio{display:flex;gap:12px;width:100%;margin-top:16px}
   .premio div{flex:1;border:1.5px solid #00ffa3;border-radius:18px;padding:12px 4px;font-size:28px;box-shadow:0 0 12px rgba(0,255,163,.4)}
