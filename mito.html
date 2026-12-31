@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1204">
+<title>¿Mito o verdad?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#05030f;color:#fff;font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400}
+body,#app{height:100dvh;overflow:hidden}
+#app{max-width:480px;margin:0 auto;padding:8px;position:relative}
+.p{height:100%;overflow-y:auto;display:flex;flex-direction:column;border-radius:30px;border:2px solid #ff8a1f;box-shadow:0 0 14px #ff8a1f,inset 0 0 26px #ff8a1f55;background:radial-gradient(circle at 50% 0,#8a3a08,#2b1204 55%,#120702);padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+.p>*{flex:none}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.arriba{display:flex;align-items:center;gap:8px}
+.atras,.quien,.chip{border:1.5px solid #ff8a1f;background:#3a1a06;box-shadow:0 0 10px #ff8a1f}
+#app button{font-weight:400!important}#app .boton,#app .resp button{font-weight:500!important}
+.atras{width:38px;height:38px;flex:none;border-radius:50%;font-size:24px;line-height:1}
+.quien{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border-radius:30px;padding:3px 10px 3px 3px;font-size:13.5px}
+.quien svg{display:block;flex:none}.quien p{min-width:0}.quien small{display:block;font-size:11px;color:#ffc999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{border-radius:20px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.m{display:inline-block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle,#ffe082 55%,#ffb300 60%);vertical-align:-2px;margin-right:4px}
+h1{text-align:center;font-size:32px;font-weight:600;margin-top:clamp(10px,3vh,22px);text-shadow:0 0 14px #ff8a1f}h1 span{color:#ffb35c}
+.sub{text-align:center;font-size:13.5px;color:#ffd9b5;margin-top:5px}
+.bal{display:flex;justify-content:center;gap:16px;margin:clamp(12px,3vh,22px) 0 2px}
+.bal div{width:124px;height:clamp(76px,13vh,108px);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:500;gap:2px}
+.v{background:linear-gradient(#00c97b,#007a4a);box-shadow:0 0 16px #00c97b77}.f{background:linear-gradient(#ff4d5e,#a8102a);box-shadow:0 0 16px #ff4d5e77}
+.bal .v{transform:rotate(-6deg)}.bal .f{transform:rotate(6deg)}
+.boton{display:block;width:100%;border-radius:30px;background:linear-gradient(90deg,#f59a00,#e85d00);box-shadow:0 0 14px #ff8a1f;text-align:center;padding:14px;font-size:16px;font-weight:500;margin-top:16px}
+.caja{border:1px solid #ff8a1f66;background:#ffffff0c;border-radius:18px;padding:11px 14px;margin-top:13px;font-size:13px;line-height:1.5}
+.fil{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff14}.fil:last-child{border:0}.fil em{font-style:normal;color:#ffc36b;text-align:right}
+.enlace{display:block;text-align:center;font-size:13.5px;padding:8px;margin-top:8px;color:#ffe2c4;width:100%}
+.tm{width:72px;height:72px;margin:clamp(10px,2.5vh,18px) auto 0;border-radius:50%;background:conic-gradient(#ff8a1f calc(var(--p,100)*1%),#ffffff1c 0);display:flex;align-items:center;justify-content:center}
+.tm b{width:58px;height:58px;border-radius:50%;background:#2b1204;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500}
+.q{margin-top:14px;border-radius:22px;border:1.5px solid #ff8a1f;background:#ffffff10;padding:18px 16px;text-align:center;font-size:19px;line-height:1.4;min-height:clamp(130px,24vh,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.q.corta{min-height:0;font-size:16.5px;padding:14px}
+.et{font-size:12px;border:1px solid #ffb35c;color:#ffc98a;border-radius:20px;padding:4px 12px}
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.resp button{height:clamp(110px,21vh,168px);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:500}
+.pie{text-align:center;font-size:13px;color:#ffd9b5;margin-top:auto;padding-top:10px}
+.p .sello{align-self:center;margin-top:16px;transform:rotate(-7deg);border:4px solid var(--s);color:var(--s);border-radius:14px;padding:4px 24px;font-size:36px;font-weight:600;letter-spacing:4px;box-shadow:0 0 18px var(--s),inset 0 0 12px var(--s);animation:sello .35s ease-out}
+@keyframes sello{from{transform:rotate(-7deg) scale(2.2);opacity:0}}
+.res{text-align:center;font-size:17px;margin-top:14px}.res.ok{color:#5dffb4}.res.ko{color:#ff8b95}
+.p .abajo{margin-top:auto}
+.nota{text-align:center;margin-top:16px}.nota b{display:block;font-size:76px;font-weight:600;line-height:1;color:#ffb35c;text-shadow:0 0 18px #ff8a1f}.nota span{font-size:14px;color:#ffd9b5}
+.prem{display:flex;gap:12px;margin-top:16px}.prem div{flex:1;text-align:center;border-radius:18px;border:1px solid #ff8a1f;background:#ffffff0c;padding:10px;font-size:12.5px}.prem b{display:block;font-size:28px;font-weight:600;color:#ffc36b}
+.lista{list-style:none;margin-top:10px}.lista li{border:1px solid #ff8a1f44;background:#ffffff0a;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;line-height:1.45}.lista small{display:block;font-size:12px;color:#ffd9b5;margin-top:4px}.lista em{font-style:normal;color:#ffc36b}
+.velo{position:absolute;inset:8px;border-radius:30px;background:rgba(10,4,0,.86);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.velo div{text-align:center;width:100%}.velo h2{font-size:21px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="ranking.js"></script>
+<script>
+(function () {
+  'use strict';
+  let dibujos = 0;
+  const DK = '#12102a';
+  const PERSONAJES = [
+    ['#00e5ff', '#7b2ff7', (a, b, g) => `<path d="M22 100q4-22 28-22t28 22z" fill="#2a2752"/><path d="M27 46h46v16q-4 20-23 22-19-2-23-22z" fill="#3a366b"/><path d="M22 46Q22 17 50 16q28 1 28 30l-6 4H28z" fill="#e9ecff"/><path d="M45 16h10l-2 24h-6z" fill="${a}"/><path d="M25 50h50l-5 14-16 3-4-4-4 4-16-3z" fill="${a}" ${g}/><path d="M32 54h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M40 74h20" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`],
+    ['#ff2d95', '#ff9a00', (a, b, g) => `<path d="M30 40Q8 38 8 14q10 14 28 14zM70 40q22-2 22-26-10 14-28 14z" fill="#fff5d6"/><path d="M26 32l24-6 24 6-4 32-12 22H42L30 64z" fill="#3b1f4f"/><path d="M36 66h28l-6 18H42z" fill="#6b3a78"/><path d="M32 46l15 5-3 6-10-3zM68 46l-15 5 3 6 10-3z" fill="${b}" ${g}/><circle cx="45" cy="74" r="3" fill="${DK}"/><circle cx="55" cy="74" r="3" fill="${DK}"/><path d="M42 82q8 9 16 0" fill="none" stroke="${b}" stroke-width="3"/><path d="M50 30l-5 10h7l-3 9" fill="none" stroke="${b}" stroke-width="3" ${g}/>`],
+    ['#c6ff00', '#00c2a8', (a, b, g) => `<path d="M20 10l20 24h20l20-24 2 44-32 36-32-36z" fill="#ff7a1a"/><path d="M24 18l12 17-12 8zM76 18 64 35l12 8z" fill="${DK}"/><path d="M18 56l26 6 6 28-18-14zM82 56l-26 6-6 28 18-14z" fill="#fff"/><path d="M31 47l15 8-12 3zM69 47l-15 8 12 3z" fill="${a}" ${g}/><path d="M44 80h12l-6 8z" fill="${DK}"/>`],
+    ['#00f0ff', '#2962ff', (a, b, g) => `<path d="M50 24V12" stroke="#cfd6ff" stroke-width="4"/><circle cx="50" cy="11" r="6" fill="${a}" ${g}/><rect x="20" y="24" width="60" height="54" rx="18" fill="#dfe4ff"/><rect x="10" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="80" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="27" y="34" width="46" height="30" rx="13" fill="${DK}"/><path d="M34 50q6-9 12 0M54 50q6-9 12 0" fill="none" stroke="${a}" stroke-width="4.5" stroke-linecap="round" ${g}/><path d="M38 71h24" stroke="#8f97d6" stroke-width="4" stroke-linecap="round"/><path d="M30 100q4-16 20-16t20 16z" fill="#8f97d6"/>`],
+    ['#ffd500', '#ff3d00', (a, b, g) => `<path d="M18 100q6-20 32-20t32 20z" fill="#2a2752"/><path d="M22 34q4-20 28-20t28 20l-5 36-23 18-23-18z" fill="#2f2b55"/><path d="M27 36q4-14 23-14t23 14l-4 30-19 15-19-15z" fill="#4b4685"/><path d="M31 44h38v13H31z" fill="${DK}"/><path d="M35 50h30" stroke="${a}" stroke-width="6" stroke-linecap="round" ${g}/><path d="M50 20l-6 12h8l-4 9" fill="none" stroke="${a}" stroke-width="3" ${g}/><circle cx="24" cy="44" r="4" fill="${b}"/><circle cx="76" cy="44" r="4" fill="${b}"/>`],
+    ['#18ffff', '#304ffe', (a, b, g) => `<path d="M50 8q8 10 8 20-8-4-16 0 0-12 8-20z" fill="#5aa9e6"/><path d="M16 46q6-24 34-24t34 24q0 36-34 46-34-10-34-46z" fill="#5aa9e6"/><path d="M24 62q26-10 52 0-4 22-26 30-22-8-26-30z" fill="#eef8ff"/><path d="M30 66q20 12 40 0-6 14-20 14t-20-14z" fill="${DK}"/><path d="M33 67l4 6 4-4 4 6 5-5 5 5 4-6 4 4 4-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M26 44l16 6-4 5-10-3zM74 44l-16 6 4 5 10-3z" fill="${a}" ${g}/>`],
+    ['#e040fb', '#3d5afe', (a, b, g) => `<path d="M22 100q5-20 28-20t28 20z" fill="#2a2752"/><path d="M24 70Q12 18 50 16q42 0 28 60l-8-4V42H32v30z" fill="${a}"/><path d="M32 36h36v26q-4 18-18 19-14-1-18-19z" fill="#c98d64"/><path d="M30 42q8-20 44-14-4 14-22 14z" fill="${a}"/><path d="M27 47h46v10l-8 6-11-3-4-4-4 4-11 3-8-6z" fill="${DK}"/><path d="M33 51h11M56 51h11" stroke="#18ffff" stroke-width="4" stroke-linecap="round" ${g}/><path d="M43 71q7 5 14 0" fill="none" stroke="#5a2b1c" stroke-width="3" stroke-linecap="round"/><path d="M22 52q-2-42 28-42t28 42" fill="none" stroke="#fff" stroke-width="4"/><rect x="14" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/><rect x="74" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/>`],
+    ['#76ff03', '#00695c', (a, b, g) => `<path d="M18 100q4-24 32-24t32 24z" fill="#23232f"/><circle cx="20" cy="54" r="10" fill="#4a4a5e"/><circle cx="80" cy="54" r="10" fill="#4a4a5e"/><path d="M22 50q0-34 28-36 28 2 28 36 4 34-28 38-32-4-28-38z" fill="#3a3a4d"/><path d="M28 46q10-12 22-2 12-10 22 2 2 14-8 18 8 20-14 22-22-2-14-22-10-4-8-18z" fill="#8a8aa3"/><path d="M27 45l20 6M73 45l-20 6" stroke="#23232f" stroke-width="7" stroke-linecap="round"/><circle cx="39" cy="54" r="4" fill="${a}" ${g}/><circle cx="61" cy="54" r="4" fill="${a}" ${g}/><path d="M44 66l6 3 6-3M40 77h20" fill="none" stroke="#23232f" stroke-width="3.5" stroke-linecap="round"/><path d="M26 30q24-24 48 0z" fill="#ffd500"/><rect x="21" y="28" width="58" height="6" rx="3" fill="#ffd500"/>`],
+    ['#ff4081', '#7c4dff', (a, b, g) => `<path d="M18 16l18 12q14-6 28 0l18-12-4 30q4 40-28 46-32-6-28-46z" fill="#5b3fb5"/><circle cx="36" cy="48" r="16" fill="#efeaff"/><circle cx="64" cy="48" r="16" fill="#efeaff"/><circle cx="36" cy="48" r="9" fill="${a}" ${g}/><circle cx="64" cy="48" r="9" fill="${a}" ${g}/><circle cx="36" cy="48" r="4" fill="${DK}"/><circle cx="64" cy="48" r="4" fill="${DK}"/><path d="M44 60h12l-6 12z" fill="#ffb300"/><path d="M36 76l6 5 8-5 8 5 6-5" fill="none" stroke="#a78bfa" stroke-width="3"/>`],
+    // Carnicero: gorro, bigote, delantal de rayas y guante de malla
+    ['#ff5252', '#ffffff', (a, b, g) => `<path d="M16 100q3-24 34-24t34 24z" fill="#f4f6ff"/><path d="M34 80h32l4 20H30z" fill="#c62839"/><path d="M40 80v20M50 80v20M60 80v20" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="24" fill="#e8ad84"/><circle cx="25" cy="54" r="5" fill="#e8ad84"/><circle cx="75" cy="54" r="5" fill="#e8ad84"/><path d="M27 36q-2-22 23-24 25 2 23 24z" fill="#fff"/><rect x="26" y="31" width="48" height="8" rx="4" fill="#dfe3f5"/><path d="M35 45l12 3M65 45l-12 3" stroke="#3a2016" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="53" r="3.5" fill="${DK}"/><circle cx="59" cy="53" r="3.5" fill="${DK}"/><path d="M50 62q-8-5-19 4 10 8 19 1 9 7 19-1-11-9-19-4z" fill="#3a2016"/><path d="M76 70q0-5 4-4v-6q4-4 6 1v5q3-6 6-1l-1 7q6-4 6 1l-7 12q-8 6-14-1z" fill="#c3cbe0" ${g}/><path d="M78 72l14 6M79 78l10 5M84 65l-1 22M90 68l-3 18" stroke="#6d7590" stroke-width="1.2"/>`],
+    // Rubia: melena larga, cinta de neón y auricular
+    ['#ffea00', '#ff2d95', (a, b, g) => `<path d="M20 92Q10 60 20 38q7-24 30-24t30 24q10 22 0 54L66 82H34z" fill="#ffd84d"/><path d="M22 100q5-18 28-18t28 18z" fill="${b}"/><path d="M43 70h14v14q-7 7-14 0z" fill="#e9b08c"/><path d="M30 40q20-14 40 0v14q-3 22-20 23-17-1-20-23z" fill="#f7c4a0"/><path d="M28 46q2-30 26-28 20 2 20 28Q60 42 52 28q-8 16-24 18z" fill="#ffe57a"/><path d="M27 37q23-16 46 0" fill="none" stroke="${b}" stroke-width="5" ${g}/><path d="M36 52q5-5 10 0M54 52q5-5 10 0" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="54" r="3" fill="#2962ff"/><circle cx="59" cy="54" r="3" fill="#2962ff"/><path d="M43 67q7 7 14 0-7 2-14 0z" fill="#e91e63" stroke="#e91e63" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="60" r="4" fill="${a}" ${g}/><circle cx="73" cy="60" r="4" fill="${a}" ${g}/>`],
+    // Cerdo con gafas de protección
+    ['#ff80ab', '#00e5ff', (a, b, g) => `<path d="M22 100q5-18 28-18t28 18z" fill="#2a2752"/><path d="M24 36L14 10q20 0 28 16zM76 36l10-26q-20 0-28 16z" fill="#ff8fb0"/><path d="M24 30l-4-13q10 2 14 10zM76 30l4-13q-10 2-14 10z" fill="#d9557f"/><circle cx="50" cy="54" r="32" fill="#ffa6c1"/><path d="M19 46h62" stroke="#3a366b" stroke-width="5"/><rect x="25" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><rect x="52" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><path d="M31 46h8M58 46h8" stroke="${b}" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#ff7fa5"/><ellipse cx="44" cy="66" rx="3" ry="5" fill="#8d2b4c"/><ellipse cx="56" cy="66" rx="3" ry="5" fill="#8d2b4c"/><path d="M38 80q12 8 24 0" fill="none" stroke="#8d2b4c" stroke-width="3" stroke-linecap="round"/>`]
+  ];
+  function personaje(i, tam) {
+    const [a, b, cuerpo] = PERSONAJES[i] || PERSONAJES[0], u = 'p' + (++dibujos);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" style="--a:${a};width:${tam}px;height:${tam}px"><defs><radialGradient id="${u}b" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="#2b1a66"/><stop offset="1" stop-color="#0c0822"/></radialGradient><filter id="${u}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="${u}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${u}c)"><circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><path d="M-5 70 40-5M10 110 105 15M62 110l45-72" stroke="${a}" stroke-width="2" opacity=".35"/>${cuerpo(a, b, `filter="url(#${u}g)"`)}</g></svg>`;
+  }
+
+
+  // [tema, frase, es verdad, explicación, referencia]
+  const FRASES = [["Ley y normas","La formación en prevención la puede pagar el trabajador si es un curso corto",0,"El coste de la formación nunca recae sobre quien trabaja.","Ley 31/1995, art. 19"],["Ley y normas","La formación preventiva debe darse dentro de la jornada o descontando de ella el tiempo invertido",1,"Se imparte en tiempo de trabajo y, si es fuera, se descuenta de la jornada.","Ley 31/1995, art. 19"],["Ley y normas","Ante un riesgo grave e inminente puedes parar y abandonar el lugar de trabajo",1,"Es un derecho. No se puede sancionar, salvo mala fe o negligencia grave.","Ley 31/1995, art. 21"],["Ley y normas","La prevención es cosa solo de la empresa: el trabajador no tiene obligaciones",0,"Debes velar por tu seguridad y la de los demás, usar bien equipos y EPIs y avisar de los riesgos.","Ley 31/1995, art. 29"],["Ley y normas","Incumplir las obligaciones de prevención puede tener consecuencias disciplinarias",1,"El incumplimiento del trabajador se considera incumplimiento laboral.","Ley 31/1995, art. 29"],["Ley y normas","Se puede anular un dispositivo de seguridad si así se trabaja más rápido",0,"Los dispositivos de seguridad no se anulan ni se ponen fuera de funcionamiento.","Ley 31/1995, art. 29"],["Ley y normas","La empresa puede cobrarte las medidas de seguridad de tu puesto",0,"El coste de las medidas de seguridad y salud nunca recae sobre los trabajadores.","Ley 31/1995, art. 14"],["Ley y normas","La protección colectiva tiene preferencia sobre la individual",1,"Primero se actúa en el origen y con barreras colectivas; el EPI protege solo lo que queda.","Ley 31/1995, art. 15"],["Ley y normas","La evaluación de riesgos se hace una vez y ya sirve para siempre",0,"Se revisa cuando cambian las condiciones, los equipos o cuando ha habido daños a la salud.","Ley 31/1995, art. 16"],["Ley y normas","Tienes derecho a que te informen de los riesgos de tu puesto y de las medidas de emergencia",1,"La empresa debe informar de los riesgos, de las medidas de protección y de las de emergencia.","Ley 31/1995, art. 18"],["Ley y normas","Un trabajador de ETT tiene derecho al mismo nivel de protección que la plantilla",1,"Los temporales y los de empresas de trabajo temporal tienen la misma protección.","Ley 31/1995, art. 28"],["Ley y normas","El Comité de Seguridad y Salud es obligatorio a partir de 50 trabajadores",1,"Se constituye en empresas o centros con 50 o más trabajadores.","Ley 31/1995, art. 38"],["Ley y normas","Los Delegados de Prevención los elige libremente la dirección de la empresa",0,"Los designan los representantes de los trabajadores, entre ellos.","Ley 31/1995, art. 35"],["Ley y normas","Las empresas que coinciden en un mismo centro deben coordinarse en prevención",1,"Es la coordinación de actividades empresariales.","Ley 31/1995, art. 24 · RD 171/2004"],["Ley y normas","Una trabajadora embarazada puede ausentarse con sueldo para exámenes prenatales, previo aviso",1,"Si tienen que hacerse dentro de la jornada, avisando y justificando la necesidad.","Ley 31/1995, art. 26"],["Ley y normas","Un accidente yendo o volviendo del trabajo puede considerarse accidente laboral",1,"Es el accidente \"in itinere\".","Real Decreto Legislativo 8/2015, art. 156"],["Ley y normas","Si te ocurre un accidente leve sin baja, no hace falta comunicarlo",0,"Comunica siempre: se investiga la causa y se evita que se repita o que sea peor.","Ley 31/1995, art. 29"],["Ley y normas","En trabajos eléctricos, la regla general es trabajar sin tensión",1,"Se corta, se bloquea, se comprueba que no hay tensión, se pone a tierra cuando proceda y se señaliza.","RD 614/2001"],["Ley y normas","Los extintores solo se revisan cuando se usan",0,"Tienen revisiones cada tres meses, mantenimiento anual y retimbrado cada cinco años.","RD 513/2017"],["Ley y normas","La desconexión digital fuera del horario de trabajo es un derecho",1,"Se reconoce para respetar el descanso, las vacaciones y la intimidad.","Ley Orgánica 3/2018, art. 88"],["Vigilancia de la salud","El reconocimiento médico de la empresa es siempre obligatorio",0,"Como norma general es voluntario y requiere tu consentimiento. Hay excepciones justificadas.","Ley 31/1995, art. 22"],["Vigilancia de la salud","En algunos casos el reconocimiento médico puede ser obligatorio",1,"Por ejemplo, si una norma lo exige o si tu salud puede ser un peligro para ti o para otros.","Ley 31/1995, art. 22"],["Vigilancia de la salud","La empresa puede ver todos los resultados de tus análisis",0,"Los datos médicos son confidenciales. La empresa recibe solo las conclusiones sobre la aptitud.","Ley 31/1995, art. 22"],["Vigilancia de la salud","El reconocimiento médico de la empresa lo tiene que pagar el trabajador",0,"La vigilancia de la salud no supone ningún coste para quien trabaja.","Ley 31/1995, arts. 14 y 22"],["Vigilancia de la salud","La vigilancia de la salud debe estar relacionada con los riesgos de tu puesto",1,"Las pruebas se eligen según los riesgos del trabajo, con protocolos específicos.","Ley 31/1995, art. 22 · RD 39/1997"],["Vigilancia de la salud","Las pruebas médicas deben causar las menores molestias posibles y ser proporcionales al riesgo",1,"Se respetan la intimidad, la dignidad y la confidencialidad.","Ley 31/1995, art. 22"],["Vigilancia de la salud","Los datos de tu salud pueden usarse para discriminarte o perjudicarte",0,"Está expresamente prohibido.","Ley 31/1995, art. 22"],["Vigilancia de la salud","Tienes derecho a conocer los resultados de tu reconocimiento",1,"Se comunican a la persona trabajadora.","Ley 31/1995, art. 22"],["Vigilancia de la salud","Algunas exposiciones requieren vigilancia incluso después de terminar el contrato",1,"Cuando los efectos pueden aparecer años más tarde, como con el amianto.","Ley 31/1995, art. 22 · RD 396/2006"],["Vigilancia de la salud","La vigilancia de la salud la puede hacer cualquier persona de la empresa",0,"La hace personal sanitario con la competencia y capacitación acreditadas.","Ley 31/1995, art. 22 · RD 39/1997"],["Vigilancia de la salud","Si te reincorporas tras una baja larga por salud, puede haber una revisión médica",1,"Sirve para detectar si el trabajo necesita adaptarse.","RD 39/1997, art. 37"],["Vigilancia de la salud","Si eres especialmente sensible a un riesgo, la empresa debe tenerlo en cuenta",1,"Debe protegerte de forma específica y, si hace falta, adaptar el puesto.","Ley 31/1995, art. 25"],["Higiene industrial","El daño en el oído por ruido se recupera con unos días de descanso",0,"La pérdida auditiva por ruido es irreversible. Por eso hay que proteger antes.","RD 286/2006"],["Higiene industrial","A partir de 85 dB(A) de exposición diaria es obligatorio usar protección auditiva",1,"Desde 80 dB(A) la empresa la pone a disposición; desde 85 hay que usarla.","RD 286/2006"],["Higiene industrial","Si te acostumbras a un ruido fuerte, deja de hacerte daño",0,"La sensación cambia, el daño no. A veces \"acostumbrarse\" es estar oyendo menos.","RD 286/2006"],["Higiene industrial","En un local cerrado con trabajos ligeros, la temperatura debe estar entre 14 y 25 ºC",1,"Para oficinas y trabajos sedentarios el margen es de 17 a 27 ºC.","RD 486/1997, anexo III"],["Higiene industrial","Si un producto químico no huele, no es peligroso",0,"Muchos gases y vapores peligrosos no huelen o se dejan de oler.","RD 374/2001"],["Higiene industrial","El monóxido de carbono no se ve ni se huele",1,"Por eso son necesarios buena combustión, ventilación y detectores.","RD 374/2001"],["Higiene industrial","Se puede guardar un producto de limpieza en una botella de agua si la marcas con una cruz",0,"Nunca en envases de bebida. Envase original o uno adecuado y bien etiquetado.","RD 374/2001 · Reglamento CLP"],["Higiene industrial","Mezclar lejía con otros productos puede desprender gases tóxicos",1,"Con amoniaco o con ácidos, como algunos desincrustantes, genera gases peligrosos.","Ficha de datos de seguridad"],["Higiene industrial","La ficha de datos de seguridad explica cómo actuar en caso de contacto o derrame",1,"Tiene 16 apartados con peligros, primeros auxilios, EPIs, derrames y almacenamiento.","Reglamento REACH"],["Higiene industrial","Los guantes de cualquier tipo sirven para todos los productos químicos",0,"Cada material resiste unos productos y no otros. Mira la ficha de seguridad.","RD 773/1997"],["Higiene industrial","El CO2 es más pesado que el aire y puede acumularse en zonas bajas",1,"En sótanos, cámaras o fosos puede desplazar el oxígeno.","RD 374/2001"],["Higiene industrial","El amianto está prohibido, pero puede seguir en edificios e instalaciones antiguas",1,"Si sospechas que hay, no lo rompas ni lo taladres: avisa.","RD 396/2006"],["Higiene industrial","Beber alcohol ayuda a combatir el frío de la cámara",0,"Da sensación de calor, pero hace perder temperatura y reflejos.","Buenas prácticas"],["Higiene industrial","Con mucho calor hay que beber agua a menudo, aunque no se tenga sed",1,"La sed llega tarde. Poca cantidad y con frecuencia.","Buenas prácticas"],["Acoso y psicosociales","Un único hecho grave puede ser acoso sexual",1,"No hace falta que se repita.","Ley Orgánica 3/2007, art. 7"],["Acoso y psicosociales","Cualquier discusión puntual con un compañero es acoso laboral",0,"El acoso laboral implica conductas hostiles reiteradas. El conflicto puntual se gestiona de otra forma.","Criterio técnico de la Inspección"],["Acoso y psicosociales","Solo puede haber acoso de un jefe hacia un empleado",0,"También entre compañeros o hacia un superior.","Criterio técnico de la Inspección"],["Acoso y psicosociales","Las empresas deben tener un procedimiento frente al acoso sexual, sea cual sea su tamaño",1,"Deben prevenirlo y disponer de un cauce para denunciar.","Ley Orgánica 3/2007, art. 48"],["Acoso y psicosociales","El acoso también puede producirse por WhatsApp o redes sociales",1,"El ciberacoso ligado al trabajo cuenta.","Convenio 190 de la OIT"],["Acoso y psicosociales","Si denuncias un acoso, la empresa puede represaliarte legalmente",0,"Las represalias por denunciar están prohibidas y son nulas.","Ley 15/2022 · Ley Orgánica 3/2007"],["Acoso y psicosociales","Si presencias un caso de acoso, puedes ponerlo en conocimiento del canal previsto",1,"Los testigos ayudan a frenarlo. Se trata con confidencialidad.","Protocolo de acoso"],["Acoso y psicosociales","El estrés laboral es un problema personal en el que la empresa no tiene que intervenir",0,"Los riesgos psicosociales se evalúan y se previenen como cualquier otro.","Ley 31/1995, arts. 14 y 16"],["Acoso y psicosociales","La carga de trabajo, los turnos y la falta de apoyo son factores de riesgo psicosocial",1,"Se evalúan y se actúa sobre la organización del trabajo.","Ley 31/1995, art. 16"],["Acoso y psicosociales","La OMS reconoce el desgaste profesional (burnout) como un fenómeno ligado al trabajo",1,"Lo recoge en su Clasificación Internacional de Enfermedades.","OMS, CIE-11"],["Ergonomía","La ley fija en 25 kg el máximo que puede levantar cualquier persona",0,"El real decreto no fija un peso. 25 kg es la referencia de la guía del INSST en condiciones ideales.","RD 487/1997 · Guía del INSST"],["Ergonomía","Para levantar una carga es mejor doblar las piernas que la espalda",1,"Espalda recta, carga pegada al cuerpo y fuerza con las piernas.","Guía del INSST"],["Ergonomía","Una faja lumbar permite levantar más peso sin riesgo",0,"No sustituye la técnica ni las ayudas mecánicas y da falsa seguridad.","Guía del INSST"],["Ergonomía","Girar el tronco con una carga en las manos aumenta el riesgo de lesión",1,"Mueve los pies para girar todo el cuerpo.","Guía del INSST"],["Ergonomía","Es mejor hacer pausas cortas y frecuentes que una sola muy larga",1,"Ayudan a recuperar antes de acumular fatiga.","Buenas prácticas"],["Ergonomía","Las lesiones por movimientos repetidos solo aparecen en oficinas",0,"Son muy frecuentes en industria, despiece, envasado y cajas.","Buenas prácticas"],["Ergonomía","El borde superior de la pantalla debe quedar más o menos a la altura de los ojos",1,"Evita forzar el cuello.","RD 488/1997 · Guía del INSST"],["Ergonomía","Si trabajas con pantallas, la empresa tiene que pagarte tus gafas graduadas de uso diario",0,"Solo proporciona correctores especiales cuando los normales no sirven para ese trabajo.","RD 488/1997"],["Ergonomía","Estar de pie muchas horas sin moverse no tiene ningún efecto sobre la salud",0,"Produce fatiga y problemas de circulación y de espalda. Conviene alternar y moverse.","RD 486/1997 · Buenas prácticas"],["Ergonomía","Un cuchillo bien afilado reduce el esfuerzo de la muñeca y el brazo",1,"Se corta con menos fuerza y con más control.","Buenas prácticas"],["EPIs","Los EPIs necesarios para tu puesto los entrega la empresa gratis",1,"Y también los repone cuando hace falta.","Ley 31/1995, art. 17 · RD 773/1997"],["EPIs","Un EPI roto se puede seguir usando hasta que acabe la temporada",0,"Avisa y pide otro: deteriorado no protege.","RD 773/1997"],["EPIs","El guante de malla protege de los cortes de la sierra de cinta",0,"Es para el cuchillo. La sierra lo atraviesa y puede atrapar la mano.","Buenas prácticas"],["EPIs","Las gafas graduadas normales sirven como gafas de seguridad",0,"No están certificadas contra impactos ni salpicaduras.","RD 773/1997"],["EPIs","Los tapones mal colocados protegen mucho menos",1,"Hay que introducirlos bien, con las manos limpias.","RD 286/2006"],["EPIs","Un casco que ha recibido un golpe fuerte debe sustituirse",1,"Puede tener daños que no se ven.","RD 773/1997"],["EPIs","Un EPI debe llevar el marcado CE",1,"Indica que cumple los requisitos europeos.","Reglamento (UE) 2016/425"],["EPIs","Si la tarea dura solo un minuto, no hace falta el EPI",0,"El accidente no entiende de duración.","Ley 31/1995, art. 29"],["Señales y máquinas","Las señales redondas azules indican una obligación",1,"Por ejemplo, usar guantes o protección auditiva.","RD 485/1997"],["Señales y máquinas","Una señal triangular amarilla indica una prohibición",0,"Es una advertencia de peligro. Las prohibiciones son redondas con borde rojo.","RD 485/1997"],["Señales y máquinas","Las señales verdes indican salidas y equipos de socorro",1,"Salidas de emergencia, botiquín, lavaojos...","RD 485/1997"],["Señales y máquinas","Antes de limpiar o desatascar una máquina hay que pararla y bloquear su energía",1,"Es la consignación o bloqueo (LOTO).","RD 1215/1997"],["Señales y máquinas","Basta con pulsar la parada de emergencia para hacer mantenimiento con seguridad",0,"La seta detiene, pero no consigna. Hay que cortar la energía y bloquearla.","RD 1215/1997"],["Señales y máquinas","Puede llevar la carretilla elevadora quien tenga carné de coche",0,"Hace falta formación específica y autorización de la empresa.","RD 1215/1997"],["Señales y máquinas","Llevar anillos, cadenas o ropa suelta junto a partes móviles es peligroso",1,"Pueden engancharse y arrastrarte.","RD 1215/1997"],["Señales y máquinas","Las horquillas de una carretilla pueden usarse como ascensor para una persona",0,"Solo con equipos diseñados y previstos para elevar personas.","RD 1215/1997"],["Emergencias","En caso de hemorragia por la nariz hay que echar la cabeza hacia atrás",0,"Se inclina hacia delante y se presiona la parte blanda de la nariz.","Primeros auxilios"],["Emergencias","Sobre una quemadura conviene poner pasta de dientes o aceite",0,"Se enfría con agua abundante, sin hielo ni remedios caseros.","Primeros auxilios"],["Emergencias","A una persona con una convulsión hay que ponerle algo en la boca",0,"No se mete nada. Se protege la cabeza, se apartan objetos y se llama al 112.","Primeros auxilios"],["Emergencias","Un objeto clavado no se debe extraer",1,"Se sujeta sin moverlo y se pide ayuda.","Primeros auxilios"],["Emergencias","Ante una salpicadura química en los ojos hay que lavar con agua abundante varios minutos",1,"Usa el lavaojos, sin frotar, y acude a la atención médica con la ficha del producto.","Ficha de datos de seguridad"],["Emergencias","Ante un accidente, el orden es proteger, avisar y socorrer",1,"Es la conducta PAS.","Primeros auxilios"],["Emergencias","Un torniquete está prohibido en cualquier circunstancia",0,"En una hemorragia de brazo o pierna que amenaza la vida y no se controla, se aplica.","Guías ERC 2025"],["Emergencias","Un fuego en un cuadro eléctrico se apaga con agua",0,"Nunca agua. Cortar la corriente si es seguro y usar un extintor adecuado.","RD 513/2017"],["Emergencias","Una sartén o freidora ardiendo se apaga echando agua",0,"Provoca una llamarada. Se tapa o se usa un extintor para grasas.","Prevención de incendios"],["Emergencias","Con humo, se evacua agachado",1,"Abajo hay más aire limpio y mejor visibilidad.","Plan de emergencia"],["Emergencias","En una evacuación por incendio se puede usar el ascensor si hay prisa",0,"Siempre por las escaleras.","Plan de emergencia"],["Emergencias","Una vez evacuado, puedes volver a entrar a por tus cosas",0,"No se vuelve hasta que lo autorice quien dirige la emergencia.","Plan de emergencia"],["Buenas prácticas","Un suelo mojado se señaliza y se seca cuanto antes",1,"Las caídas al mismo nivel están entre los accidentes más frecuentes.","RD 486/1997"],["Buenas prácticas","Las salidas de emergencia pueden ocuparse un rato con mercancía",0,"Deben estar libres siempre.","RD 486/1997"],["Buenas prácticas","Avisar de un casi accidente ayuda a evitar uno de verdad",1,"Permite corregir la causa antes de que haya daños.","Buenas prácticas"],["Buenas prácticas","Un cuchillo que se cae hay que intentar cogerlo al vuelo",0,"Apártate y déjalo caer.","Buenas prácticas"],["Buenas prácticas","Correr por las zonas de paso de carretillas ahorra tiempo sin más riesgo",0,"Camina por los pasos peatonales y mira en los cruces.","RD 486/1997"],["Buenas prácticas","Lavarse las manos antes de comer o fumar protege frente a contaminantes",1,"Evita ingerir restos de productos o agentes biológicos.","RD 664/1997 · RD 374/2001"]];
+  const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const usuario = (leer('portal_sesion') || {}).usuario;
+  const correo = usuario && usuario.email ? usuario.email.toLowerCase() : '';
+  const CLAVE = 'portal_juego_' + correo, VISTAS = 'portal_mito_vistas_' + correo;
+  const revisar = /[?&]revisar/.test(location.search);
+  if (!revisar && (!correo || !leer(CLAVE))) return void location.replace('juegos.html');
+  const yo = () => Object.assign({ monedas: 0, puntos: 0 }, leer(CLAVE));
+
+  const app = document.getElementById('app');
+  const uno = s => app.querySelector(s);
+  const mezclar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const texto = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const M = '<span class="m"></span>';
+  const SEGUNDOS = 15;
+  const monedasDe = a => a >= 12 ? 3 : a >= 10 ? 2 : a >= 8 ? 1 : 0;
+  const generalDe = a => a >= 11 ? 5 : a >= 8 ? 3 : 0;
+  const trazo = d => '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const SI = trazo('<path d="M4 12l5 5L20 6"/>'), NO = trazo('<path d="M6 6l12 12M18 6 6 18"/>');
+
+  let partida = null, reloj = null;
+  const poner = html => { clearInterval(reloj); app.innerHTML = '<div class="p">' + html + '</div>'; };
+  function cabecera(sub, derecha) {
+    const p = yo();
+    return '<div class="arriba"><button type="button" class="atras" aria-label="Volver">‹</button><div class="quien">' + personaje(p.avatar, 36) + '<p>' + texto(p.apodo || '') + '<small>' + texto(sub) + '</small></p></div><span class="chip">' + derecha + '</span></div>';
+  }
+  const premios = '<div class="caja"><div class="fil"><span>12 aciertos</span><em>' + M + '3 monedas</em></div><div class="fil"><span>10 u 11</span><em>' + M + '2 monedas</em></div><div class="fil"><span>8 o 9</span><em>' + M + '1 moneda</em></div></div>';
+
+  // 12 frases sin repetir hasta haber visto todas, mezclando temas y con mitos y verdades
+  function preparar() {
+    let ya = (leer(VISTAS) || []).filter(i => i < FRASES.length);
+    let libres = mezclar(FRASES.map((_, i) => i).filter(i => !ya.includes(i)));
+    if (libres.length < 12) { ya = []; libres = libres.concat(mezclar(FRASES.map((_, i) => i).filter(i => !libres.includes(i)))); }
+    const salen = libres.slice(0, 12);
+    guardar(VISTAS, ya.concat(salen));
+    return salen.map(i => FRASES[i]);
+  }
+  const empezar = () => { partida = { lista: preparar(), i: 0, aciertos: 0, total: 0, fallos: [], epi: [0, 0] }; pregunta(); };
+
+  function portada() {
+    partida = null;
+    const p = yo(), r = p.mito || {};
+    poner(cabecera('Listo para jugar', M + p.monedas) + '<h1>¿MITO <span>o VERDAD?</span></h1><p class="sub">12 frases de prevención · ' + SEGUNDOS + ' segundos cada una</p>' +
+      '<div class="bal"><div class="v">' + SI + 'Verdad</div><div class="f">' + NO + 'Mito</div></div><button type="button" class="boton" id="jugar">Jugar</button>' + premios +
+      '<div class="caja">Ranking general: 11 o 12 aciertos, 5 puntos; de 8 a 10, 3 puntos.<br>En el ranking del juego, cuanto antes aciertes, más puntos.</div>' +
+      '<div class="caja"><div class="fil"><span>Tu récord</span><em>' + (r.record ? miles(r.record) : '—') + '</em></div></div>' +
+      '<a class="enlace abajo" href="ranking.html?juego=mito">🏆 Ver ranking</a>');
+    uno('.atras').onclick = () => { location.href = 'juegos.html'; };
+    uno('#jugar').onclick = empezar;
+  }
+
+  function pregunta() {
+    const q = partida.lista[partida.i];
+    poner(cabecera(q[0] + ' · ' + (partida.i + 1) + ' de 12', miles(partida.total)) + '<div class="tm"><b>' + SEGUNDOS + '</b></div><div class="q"><span class="et">' + texto(q[0]) + '</span>' + texto(q[1]) + '</div>' +
+      '<div class="resp"><button type="button" class="v" data-r="1">' + SI + 'Verdad</button><button type="button" class="f" data-r="0">' + NO + 'Mito</button></div><p class="pie">Cuanto antes aciertes, más puntos</p>');
+    uno('.atras').onclick = salir;
+    partida.contestada = false;
+    partida.llevado = 0;
+    partida.antes = Date.now();
+    app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => responder(b.dataset.r === '1'));
+    reloj = setInterval(tic, 100);
+  }
+  // El tiempo se para si la pantalla no está a la vista o hay una ventana abierta
+  function tic() {
+    const ahora = Date.now(), paso = ahora - partida.antes;
+    partida.antes = ahora;
+    if (document.hidden || app.querySelector('.velo')) return;
+    partida.llevado += Math.min(paso, 500);
+    const queda = Math.max(0, SEGUNDOS - partida.llevado / 1000);
+    uno('.tm b').textContent = Math.ceil(queda);
+    uno('.tm').style.setProperty('--p', queda / SEGUNDOS * 100);
+    if (queda === 0) responder(null);
+  }
+  function responder(dice) {
+    if (partida.contestada || app.querySelector('.velo')) return;
+    partida.contestada = true;
+    const q = partida.lista[partida.i], verdad = !!q[2], acierto = dice === verdad;
+    const s = Math.min(SEGUNDOS, partida.llevado / 1000);
+    const puntos = !acierto ? 0 : s < .5 ? 1000 : Math.round((1 - s / SEGUNDOS / 2) * 1000);
+    if (q[0] === 'EPIs') { partida.epi[0]++; if (!acierto) partida.epi[1]++; }
+    if (acierto) partida.aciertos++; else partida.fallos.push(q);
+    partida.total += puntos;
+    poner(cabecera(q[0] + ' · ' + (partida.i + 1) + ' de 12', miles(partida.total)) +
+      '<div class="sello" style="--s:' + (verdad ? '#35e39a' : '#ff6b7a') + '">' + (verdad ? 'VERDAD' : 'MITO') + '</div>' +
+      '<p class="res ' + (acierto ? 'ok' : 'ko') + '" role="status">' + (acierto ? '¡Correcto! +' + miles(puntos) : dice === null ? 'Se acabó el tiempo' : 'No has acertado') + '</p>' +
+      '<div class="q corta">' + texto(q[1]) + '</div><div class="caja" style="font-size:14px">' + texto(q[3]) + '<br><span style="color:#ffc36b">' + texto(q[4]) + '</span></div>' +
+      '<div class="abajo"><button type="button" class="boton">' + (partida.i < 11 ? 'Siguiente' : 'Ver resultado') + '</button></div>');
+    uno('.atras').onclick = salir;
+    uno('.boton').onclick = () => { partida.i++; partida.i < 12 ? pregunta() : fin(); };
+  }
+  function salir() {
+    const v = document.createElement('div');
+    v.className = 'velo';
+    v.innerHTML = '<div role="dialog"><h2>¿Salir de la partida?</h2><p class="sub">Esta partida no contará.</p><button type="button" class="boton">Seguir jugando</button><button type="button" class="enlace">Salir</button></div>';
+    app.appendChild(v);
+    v.querySelector('.boton').onclick = () => { v.remove(); if (partida) partida.antes = Date.now(); };
+    v.querySelector('.enlace').onclick = portada;
+  }
+
+  const fila = q => '<li>' + texto(q[1]) + '<small><em>' + (q[2] ? 'Verdad' : 'Mito') + '.</em> ' + texto(q[3]) + ' (' + texto(q[4]) + ')</small></li>';
+  function fin() {
+    const a = partida.aciertos, total = partida.total, fallos = partida.fallos, gana = monedasDe(a);
+    const p = yo(), r = p.mito || {}, record = total > (r.record || 0);
+    p.monedas += gana;
+    p.puntos += generalDe(a);
+    p.mito = { record: Math.max(total, r.record || 0), jugadas: (r.jugadas || 0) + 1 };
+    guardar(CLAVE, p);
+    if (window.Ranking) window.Ranking.partida({ juego: 'mito', aciertos: a, total: total, epi: partida.epi });
+    poner(cabecera('Partida terminada', M + p.monedas) + '<h1>' + (a === 12 ? '¡Perfecto!' : a >= 10 ? '¡Muy bien!' : a >= 8 ? '¡Bien!' : 'Sigue practicando') + '</h1>' +
+      '<div class="nota"><b>' + a + '</b><span>de 12 aciertos</span></div>' +
+      '<div class="prem"><div><b>+' + gana + '</b>' + (gana === 1 ? 'moneda' : 'monedas') + '</div><div><b>+' + generalDe(a) + '</b>puntos</div></div>' +
+      '<div class="caja"><div class="fil"><span>' + (record ? '¡Nuevo récord!' : 'Puntuación') + '</span><em>' + miles(total) + '</em></div><div class="fil"><span>Tu récord</span><em>' + miles(p.mito.record) + '</em></div></div>' +
+      '<button type="button" class="boton">Jugar otra</button>' +
+      (fallos.length ? '<button type="button" class="enlace" id="ver">Ver mis fallos</button><ul class="lista" hidden>' + fallos.map(fila).join('') + '</ul>' : '') +
+      '<a class="enlace" href="ranking.html?juego=mito">🏆 Ver ranking</a>');
+    uno('.atras').onclick = portada;
+    uno('.boton').onclick = empezar;
+    const ver = uno('#ver');
+    if (ver) ver.onclick = () => { const l = uno('.lista'); l.hidden = !l.hidden; if (!l.hidden) l.scrollIntoView(); };
+  }
+
+  // mito.html?revisar muestra las 100 frases con su respuesta
+  function repaso() {
+    const temas = [...new Set(FRASES.map(f => f[0]))];
+    poner('<h1>Las ' + FRASES.length + ' frases</h1>' + temas.map(t => { const l = FRASES.filter(f => f[0] === t); return '<div class="caja">' + texto(t) + ' (' + l.length + ')</div><ul class="lista">' + l.map(fila).join('') + '</ul>'; }).join(''));
+  }
+  revisar ? repaso() : portada();
+})();
+</script>
+<script src="comun.js"></script>
+</body>
+</html>

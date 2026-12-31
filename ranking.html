@@ -95,8 +95,10 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
   const nombreMes = k => MESES[Number(k.slice(5)) - 1].toLowerCase();
   const nivel = n => n >= 41 ? 'Experto' : n >= 26 ? 'Muy difícil' : n >= 11 ? 'Difícil' : n >= 6 ? 'Media' : 'Fácil';
 
+  const NOMBRES = { mahjong: 'Mahjong PRL', loro: '¡Al loro!', mito: '¿Mito o verdad?' };
+  const PAGINAS = { mahjong: 'mahjong.html', loro: 'al-loro.html', mito: 'mito.html' };
   const pedido = new URLSearchParams(location.search).get('juego');
-  let vista = pedido ? 'juego' : 'general', juego = pedido === 'loro' ? 'loro' : 'mahjong', datos = null, fallo = '';
+  let vista = pedido ? 'juego' : 'general', juego = ['loro', 'mito'].includes(pedido) ? pedido : 'mahjong', datos = null, fallo = '';
 
   const AV = (x, t) => '<span class="av' + (x.marco ? ' m' + x.marco : '') + '">' + personaje(x.avatar, t) + '</span>';
   const fila = (x, k, sub, v, unidad) => '<div class="f' + (x.yo ? ' yo' : '') + '"><span class="k">' + k + '</span>' + AV(x, 34) + '<span class="t">' + (x.yo ? 'Tú · ' : '') + texto(x.apodo) + (sub ? '<small>' + texto(sub) + '</small>' : '') + '</span><span class="v">' + v + '<small>' + unidad + '</small></span></div>';
@@ -118,13 +120,13 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
           : vacia('Todavía no hay puntos este mes.<br>Juega una partida y abre el marcador.')];
     },
     juego() {
-      const t = datos[juego];
-      let cuerpo = '<div class="tabs">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '<button type="button" disabled>Próximos…</button></div>';
+      const t = datos[juego] || { top: [] };
+      let cuerpo = '<div class="tabs">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!'], ['mito', 'Mito o verdad']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '</div>';
       if (!t.top.length) cuerpo += vacia('Nadie ha puntuado todavía.<br>¡Puedes ser el primero!');
-      else if (juego === 'loro') cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.aciertos + ' de 12', miles(x.v), 'récord')) + '<p class="nota">Cuenta tu mejor partida: aciertos y rapidez.</p>';
+      else if (juego !== 'mahjong') cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.aciertos + ' de 12', miles(x.v), 'récord')) + '<p class="nota">Cuenta tu mejor partida: aciertos y rapidez.</p>';
       else cuerpo += lista(t, 0, x => fila(x, x.pos + 'º', nivel(x.v) + ' · ' + tiempo(x.segundos), x.v, 'partida'));
       if (juego === 'mahjong') cuerpo += '<h2>Puntos al ganar, según dificultad</h2><div class="pts">' + [[2, 'Fácil'], [3, 'Media'], [4, 'Difícil'], [5, 'Muy difícil'], [6, 'Experto']].map(x => '<div><b>' + x[0] + '</b>' + x[1] + '</div>').join('') + '</div><p class="nota">Manda la partida más alta superada; a igualdad, el menor tiempo.</p>';
-      return ['Ranking por juego', juego === 'loro' ? '¡Al loro!' : 'Mahjong PRL', cuerpo];
+      return ['Ranking por juego', NOMBRES[juego], cuerpo];
     },
     centro() {
       const max = Math.max(1, ...datos.centros.map(c => c.media));
@@ -156,13 +158,13 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
 
   function pintar() {
     const v = datos ? VISTAS[vista]() : ['Ranking', 'Juegos del portal', fallo ? vacia(texto(fallo)) + '<button type="button" class="perfil" id="otra">Reintentar</button>' : vacia('Cargando…')];
-    app.style.setProperty('--c', vista === 'juego' ? (juego === 'loro' ? '#3b6bff' : '#00ffa3') : '#b14cff');
+    app.style.setProperty('--c', vista === 'juego' ? ({ loro: '#3b6bff', mito: '#ff8a1f', mahjong: '#00ffa3' })[juego] : '#b14cff');
     app.innerHTML = '<div class="tel"><div class="cab"><button type="button" id="atras" aria-label="Volver">‹</button><div><h1>' + v[0] + '</h1><div class="sub">' + v[1] + '</div></div></div>' +
       (datos && vista !== 'perfil' ? '<div class="tabs">' + [['general', 'General'], ['juego', 'Por juego'], ['centro', 'Por centro'], ['fama', 'Fama']].map(x => '<button type="button" data-vista="' + x[0] + '" class="' + (vista === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' : '') +
       v[2] + (datos && vista !== 'perfil' ? '<button type="button" class="perfil" data-vista="perfil">Mis medallas y premios</button><p class="nota">Solo se ven apodos.</p>' : '') + '</div>';
     app.querySelector('#atras').onclick = () => {
       if (vista === 'perfil') { vista = 'general'; return pintar(); }
-      location.href = pedido ? (pedido === 'loro' ? 'al-loro.html' : 'mahjong.html') : 'juegos.html';
+      location.href = PAGINAS[pedido] || 'juegos.html';
     };
     app.querySelectorAll('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; pintar(); });
     app.querySelectorAll('[data-juego]').forEach(b => b.onclick = () => { juego = b.dataset.juego; pintar(); });
