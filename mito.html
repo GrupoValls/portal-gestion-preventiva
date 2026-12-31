@@ -15,7 +15,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b1204">
-<title>¿Mito o verdad?</title>
+<title>¿Verdad o trola?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -85,6 +85,7 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
 .nota{margin-top:clamp(4px,1.6vh,16px)}.nota b{font-size:clamp(46px,10vh,76px)}
 .prem{margin-top:clamp(7px,1.8vh,16px)}.prem div{padding:clamp(5px,1.2vh,10px)}.prem b{font-size:clamp(21px,3.6vh,28px)}
 </style>
+<style>a.ver{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;flex:none;margin-top:10px;padding:9px 16px;min-height:62px;border-radius:20px;border:2px solid #ffc93c;background:#4a2607;box-shadow:0 0 12px #ffc93c88;color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.3;text-align:left}a.ver i{width:42px;height:42px;flex:none;border-radius:50%;background:#ffc93c;color:#3a1a06;display:flex;align-items:center;justify-content:center}a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color:#ffd9b5}a.ver em{font-style:normal;font-size:28px;color:#ffc93c}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -143,7 +144,16 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
   const SI = trazo('<path d="M4 12l5 5L20 6"/>'), NO = trazo('<path d="M6 6l12 12M18 6 6 18"/>');
 
   let partida = null, reloj = null;
-  const poner = html => { clearInterval(reloj); app.innerHTML = '<div class="p">' + html + '</div>'; };
+  // Si en algún móvil no cabe (pantalla baja o letra grande), se reduce todo lo justo para no tener que deslizar
+  const encajar = () => {
+    const p = app.querySelector('.p');
+    if (!p || p.querySelector('.lista')) return;
+    const sobra = () => [p, ...p.querySelectorAll('.q')].some(e => e.scrollHeight > e.clientHeight + 1);
+    p.style.zoom = '';
+    for (let z = .96; z > .59 && sobra(); z -= .04) p.style.zoom = z;
+  };
+  addEventListener('resize', encajar);
+  const poner = html => { clearInterval(reloj); app.innerHTML = '<div class="p">' + html + '</div>'; encajar(); };
   function cabecera(sub, derecha) {
     const p = yo();
     return '<div class="arriba"><button type="button" class="atras" aria-label="Volver">‹</button><div class="quien">' + personaje(p.avatar, 36) + '<p>' + texto(p.apodo || '') + '<small>' + texto(sub) + '</small></p></div><span class="chip">' + derecha + '</span></div>';
@@ -177,19 +187,19 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
   function portada() {
     partida = null;
     const p = yo(), r = p.mito || {};
-    poner(cabecera('Listo para jugar', M + p.monedas) + '<h1>¿MITO <span>o VERDAD?</span></h1><p class="sub">12 frases de prevención · ' + SEGUNDOS + ' segundos cada una</p>' +
-      '<div class="bal"><div class="v">' + SI + 'Verdad</div><div class="f">' + NO + 'Mito</div></div><button type="button" class="boton" id="jugar">Jugar</button>' + premios +
-      '<div class="caja">Ranking general: 11 o 12 aciertos, 5 puntos; de 8 a 10, 3 puntos.<br>En el ranking del juego, cuanto antes aciertes, más puntos.</div>' +
+    poner(cabecera('Listo para jugar', M + p.monedas) + '<h1>¿VERDAD <span>o TROLA?</span></h1><p class="sub">12 frases de prevención · ' + SEGUNDOS + ' segundos cada una</p>' +
+      '<div class="bal"><div class="v">' + SI + 'Verdad</div><div class="f">' + NO + 'Trola</div></div><button type="button" class="boton" id="jugar">Jugar</button>' + premios +
+      '<div class="caja"><div class="fil"><span>Ranking general</span></div><div class="fil"><span>11 o 12 aciertos</span><em>5 puntos</em></div><div class="fil"><span>De 8 a 10</span><em>3 puntos</em></div></div>' +
       '<div class="caja"><div class="fil"><span>Tu récord</span><em>' + (r.record ? miles(r.record) : '—') + '</em></div></div>' +
-      '<a class="enlace abajo" href="ranking.html?juego=mito">🏆 Ver ranking</a>');
+      '<a class="ver abajo" href="ranking.html?juego=mito"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M10 17h4v3h-4z"/></svg></i><span>Ranking<small>Suman tus 3 mejores del mes</small></span><em>›</em></a>');
     uno('.atras').onclick = () => { location.href = 'juegos.html'; };
     uno('#jugar').onclick = empezar;
   }
 
   function pregunta() {
     const q = partida.lista[partida.i];
-    poner(cabecera(q[1] + ' · ' + (partida.i + 1) + ' de 12', miles(partida.total)) + '<div class="tm"><b>' + SEGUNDOS + '</b></div><div class="q' + (q[5] ? ' con-dibujo' : '') + '"><span class="et">' + texto(q[1]) + '</span>' + dibujo(q) + '<span>' + texto(q[2]) + '</span></div>' +
-      '<div class="resp"><button type="button" class="v" data-r="1">' + SI + 'Verdad</button><button type="button" class="f" data-r="0">' + NO + 'Mito</button></div><p class="pie">Cuanto antes aciertes, más puntos</p>');
+    poner(cabecera('Frase ' + (partida.i + 1) + ' de 12', miles(partida.total)) + '<div class="tm"><b>' + SEGUNDOS + '</b></div><div class="q' + (q[5] ? ' con-dibujo' : '') + '">' + dibujo(q) + '<span>' + texto(q[2]) + '</span></div>' +
+      '<div class="resp"><button type="button" class="v" data-r="1">' + SI + 'Verdad</button><button type="button" class="f" data-r="0">' + NO + 'Trola</button></div><p class="pie">Cuanto antes aciertes, más puntos</p>');
     uno('.atras').onclick = salir;
     partida.contestada = false;
     partida.llevado = 0;
@@ -217,8 +227,8 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
     if (q[1] === 'EPIs') { partida.epi[0]++; if (!acierto) partida.epi[1]++; }
     if (acierto) partida.aciertos++; else partida.fallos.push(q);
     partida.total += puntos;
-    poner(cabecera(q[1] + ' · ' + (partida.i + 1) + ' de 12', miles(partida.total)) +
-      '<div class="sello" style="--s:' + (verdad ? '#35e39a' : '#ff6b7a') + '">' + (verdad ? 'VERDAD' : 'MITO') + '</div>' +
+    poner(cabecera('Frase ' + (partida.i + 1) + ' de 12', miles(partida.total)) +
+      '<div class="sello" style="--s:' + (verdad ? '#35e39a' : '#ff6b7a') + '">' + (verdad ? 'VERDAD' : 'TROLA') + '</div>' +
       '<p class="res ' + (acierto ? 'ok' : 'ko') + '" role="status">' + (acierto ? '¡Correcto! +' + miles(puntos) : dice === null ? 'Se acabó el tiempo' : 'No has acertado') + '</p>' +
       '<div class="q corta">' + dibujo(q) + '<span>' + texto(q[2]) + '</span></div><div class="caja">' + texto(q[4]) + '</div>' +
       '<div class="abajo"><button type="button" class="boton">' + (partida.i < 11 ? 'Siguiente' : 'Ver resultado') + '</button></div>');
@@ -234,7 +244,7 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
     v.querySelector('.enlace').onclick = portada;
   }
 
-  const fila = q => '<li>' + (q[5] ? '<div class="dib" style="height:64px;width:64px;margin-bottom:6px">' + DIBUJOS[q[5]] + '</div>' : '') + texto(q[2]) + '<small><em>' + (q[3] ? 'Verdad' : 'Mito') + '.</em> ' + texto(q[4]) + '</small></li>';
+  const fila = q => '<li>' + (q[5] ? '<div class="dib" style="height:64px;width:64px;margin-bottom:6px">' + DIBUJOS[q[5]] + '</div>' : '') + texto(q[2]) + '<small><em>' + (q[3] ? 'Verdad' : 'Trola') + '.</em> ' + texto(q[4]) + '</small></li>';
   function fin() {
     const a = partida.aciertos, total = partida.total, fallos = partida.fallos, gana = monedasDe(a);
     const p = yo(), r = p.mito || {}, record = total > (r.record || 0);
@@ -249,7 +259,7 @@ h1{font-size:clamp(25px,4.6vh,32px);margin-top:clamp(6px,2vh,20px)}
       '<div class="caja"><div class="fil"><span>' + (record ? '¡Nuevo récord!' : 'Puntuación') + '</span><em>' + miles(total) + '</em></div><div class="fil"><span>Tu récord</span><em>' + miles(p.mito.record) + '</em></div></div>' +
       '<button type="button" class="boton">Jugar otra</button>' +
       (fallos.length ? '<button type="button" class="enlace" id="ver">Ver mis fallos</button><ul class="lista" hidden>' + fallos.map(fila).join('') + '</ul>' : '') +
-      '<a class="enlace" href="ranking.html?juego=mito">🏆 Ver ranking</a>');
+      '<a class="ver" href="ranking.html?juego=mito"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M10 17h4v3h-4z"/></svg></i><span>Ranking<small>Suman tus 3 mejores del mes</small></span><em>›</em></a>');
     uno('.atras').onclick = portada;
     uno('.boton').onclick = empezar;
     const ver = uno('#ver');

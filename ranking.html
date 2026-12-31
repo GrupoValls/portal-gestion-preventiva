@@ -106,7 +106,7 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
   const nombreMes = k => MESES[Number(k.slice(5)) - 1].toLowerCase();
   const nivel = n => n >= 41 ? 'Experto' : n >= 26 ? 'Muy difícil' : n >= 11 ? 'Difícil' : n >= 6 ? 'Media' : 'Fácil';
 
-  const NOMBRES = { mahjong: 'Mahjong PRL', loro: '¡Al loro!', mito: '¿Mito o verdad?' };
+  const NOMBRES = { mahjong: 'Mahjong PRL', loro: '¡Al loro!', mito: '¿Verdad o trola?' };
   const PAGINAS = { mahjong: 'mahjong.html', loro: 'al-loro.html', mito: 'mito.html' };
   const pedido = new URLSearchParams(location.search).get('juego');
   let vista = pedido ? 'juego' : 'general', juego = ['loro', 'mito'].includes(pedido) ? pedido : 'mahjong', datos = null, fallo = '';
@@ -132,9 +132,9 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
     },
     juego() {
       const t = datos[juego] || { top: [] };
-      let cuerpo = '<div class="tabs">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!'], ['mito', 'Mito o verdad']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '</div>';
+      let cuerpo = '<div class="tabs">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!'], ['mito', 'Verdad o trola']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '</div>';
       if (!t.top.length) cuerpo += vacia('Nadie ha puntuado todavía.<br>¡Puedes ser el primero!');
-      else if (juego !== 'mahjong') cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.aciertos + ' de 12', miles(x.v), 'récord')) + '<p class="nota">Cuenta tu mejor partida: aciertos y rapidez.</p>';
+      else if (juego !== 'mahjong') cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.n ? x.n + (x.n === 1 ? ' partida' : ' partidas') : '', miles(x.v), 'puntos')) + '<p class="nota">Suman tus 3 mejores partidas del mes: aciertos y rapidez.<br>Máximo 36.000. Empieza de cero cada mes.</p>';
       else cuerpo += lista(t, 0, x => fila(x, x.pos + 'º', nivel(x.v) + ' · ' + tiempo(x.segundos), x.v, 'partida'));
       if (juego === 'mahjong') cuerpo += '<h2>Puntos al ganar, según dificultad</h2><div class="pts">' + [[2, 'Fácil'], [3, 'Media'], [4, 'Difícil'], [5, 'Muy difícil'], [6, 'Experto']].map(x => '<div><b>' + x[0] + '</b>' + x[1] + '</div>').join('') + '</div><p class="nota">Manda la partida más alta superada; a igualdad, el menor tiempo.</p>';
       return ['Ranking por juego', NOMBRES[juego], cuerpo];
