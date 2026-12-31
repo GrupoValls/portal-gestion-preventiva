@@ -377,7 +377,7 @@
       if (uno('.menu')) return void cerrar();
       const m = document.createElement('div');
       m.className = 'menu';
-      m.innerHTML = '<div class="saldo">' + MONEDA.repeat(1) + '<b>' + (yo.monedas || 0) + '</b><span>monedas<br>Sirven para desbloquear cosas</span></div>' +
+      m.innerHTML = '<div class="saldo">' + MONEDA.repeat(1) + '<b>' + (yo.monedas || 0) + '</b><span>monedas</span></div>' +
         '<button type="button" class="cambiar">Cambiar personaje o apodo<em>' + MONEDA + PRECIO + '</em></button>' +
         '<button type="button" class="pronto">Juegos y premios bloqueados<em>Muy pronto</em></button>';
       uno('.arriba').appendChild(m);
