@@ -1430,3 +1430,75 @@ window.ICONO_PERMISO = (function () {
   estilo.textContent = '@media (max-width:999px){html body #f textarea{box-sizing:border-box;width:100%;min-height:180px;font-size:16px;line-height:1.45}}';
   document.head.appendChild(estilo);
 })();
+
+// ---- Avisos en una ventana pequeña, cuadrada, centrada y semitransparente (móvil y PC) ----
+(function () {
+  if (window.__ventanaAviso) return;
+  window.__ventanaAviso = true;
+
+  var estilo = document.createElement('style');
+  estilo.textContent =
+    '#panel-prl .aviso,#toast{display:none!important}' +
+    '#va-caja{position:fixed;left:50%;top:50%;z-index:2147483647;transform:translate(-50%,-50%) scale(.94);width:190px;min-height:178px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 16px;border-radius:24px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(12,45,87,.15);box-shadow:0 14px 40px rgba(0,0,0,.28);color:#0c2d57;font-family:inherit;font-size:14px;font-weight:500;line-height:1.35;text-align:center;overflow-wrap:anywhere;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;cursor:pointer}' +
+    '#va-caja.ver{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}' +
+    '#va-caja i{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;background:rgba(27,138,69,.14);color:#1b8a45}' +
+    '#va-caja.mal i{background:rgba(209,139,0,.16);color:#a86f00}';
+  document.head.appendChild(estilo);
+
+  var caja, reloj = 0;
+  function mostrar(texto, mal) {
+    if (!caja) {
+      caja = document.createElement('div');
+      caja.id = 'va-caja';
+      caja.setAttribute('role', 'status');
+      caja.innerHTML = '<i></i><span></span>';
+      caja.onclick = function (e) { e.stopPropagation(); caja.classList.remove('ver'); };
+      document.body.appendChild(caja);
+    }
+    caja.querySelector('i').textContent = mal ? '!' : '✓';
+    caja.querySelector('span').textContent = texto;
+    caja.classList.toggle('mal', !!mal);
+    caja.classList.add('ver');
+    clearTimeout(reloj);
+    reloj = setTimeout(function () { caja.classList.remove('ver'); }, mal ? 4200 : 2800);
+  }
+
+  var MARCA = /^\s*(✅|📋)\s*/;
+  function revisar(el) {
+    if (!el || !el.closest || el.closest('#va-caja, script, style, textarea')) return;
+    // Avisos del panel y de mantenimiento: todos (también los errores)
+    var fijo = el.closest('#panel-prl .aviso, #toast');
+    if (fijo) {
+      var t = fijo.textContent.trim();
+      if (!t) return;
+      var bien = MARCA.test(t) || (/guardad|publicad|enviad|copiad|quitad|cread|borrad|anotad/i.test(t) && !/(^no |no se |error)/i.test(t));
+      mostrar(t.replace(MARCA, ''), !bien);
+      return;
+    }
+    // Formación propia creada: el enlace se queda en la pantalla y sale además la ventana
+    var hecho = el.closest('#panel-prl .hecho');
+    if (hecho) {
+      if (MARCA.test(hecho.textContent) && !hecho.hidden) mostrar('Formación creada', false);
+      return;
+    }
+    // Resto de la web: textos que empiezan por ✅ o 📋
+    var texto = el.textContent || '';
+    if (texto.length > 160 || !MARCA.test(texto) || !texto.replace(MARCA, '').trim()) return;
+    mostrar(texto.replace(MARCA, '').trim(), false);
+  }
+
+  function empezar() {
+    new MutationObserver(function (cambios) {
+      var vistos = [];
+      cambios.forEach(function (c) {
+        if (!c.addedNodes.length && c.type !== 'attributes') return;
+        var el = c.target.nodeType === 1 ? c.target : c.target.parentElement;
+        // Solo cuando se escribe texto, no cuando se monta una pantalla entera
+        var texto = c.type === 'attributes' || [].some.call(c.addedNodes, function (n) { return n.nodeType === 3; });
+        if (texto && vistos.indexOf(el) < 0) { vistos.push(el); revisar(el); }
+      });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+  if (document.body) empezar();
+  else addEventListener('DOMContentLoaded', empezar);
+})();
