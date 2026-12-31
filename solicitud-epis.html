@@ -42,7 +42,7 @@
   </header>
 
   <div id="hecho" hidden>
-    <p><b>Solicitud enviada correctamente.</b> Recibirás una copia en tu correo.</p>
+    <p><b>Solicitud enviada correctamente.</b><span id="copia" hidden> Recibirás una copia en tu correo.</span></p>
     <button type="button" onclick="location.reload()">Hacer otra solicitud</button>
   </div>
 
@@ -57,8 +57,8 @@
     </select>
     <label for="trabajador">Nombre y apellidos del trabajador/a <span class="ast">*</span></label>
     <input id="trabajador" required>
-    <label for="email">Tu email <span class="ast">*</span></label>
-    <input id="email" type="email" required>
+    <label for="email">Tu email (solo si quieres recibir una copia)</label>
+    <input id="email" type="email">
     <label for="motivo">Motivo <span class="ast">*</span></label>
     <select id="motivo" required>
       <option value="">Selecciona un motivo</option>
@@ -125,6 +125,9 @@
   // Devuelve lo que falta: datos, al menos un EPI (con su talla) y la firma
   function pendientes() {
     const faltan = [...form.querySelectorAll('[required]')].filter(c => !c.value.trim() || !c.checkValidity());
+    // El email es voluntario, pero si se escribe tiene que estar bien
+    const email = document.getElementById('email');
+    if (!email.checkValidity()) faltan.push(email);
     // En cada prenda empezada se marca solo lo que le falta
     let elegido = false;
     form.querySelectorAll('.epi').forEach(fila => {
@@ -149,7 +152,7 @@
     document.getElementById('enviar').classList.toggle('listo', !faltan.length);
     form.querySelectorAll('.falta').forEach(c => c.classList.remove('falta'));
     if (intentado) faltan.forEach(c => c.classList.add('falta'));
-    document.getElementById('aviso').textContent = intentado && faltan.length ? 'Faltan datos obligatorios: revisa lo marcado en rojo.' : '';
+    document.getElementById('aviso').textContent = intentado && faltan.length ? 'Revisa lo marcado en rojo.' : '';
   }
 
   function punto(e) {
@@ -203,10 +206,11 @@
       const r = await (await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(datos) })).json();
       if (!r.ok) throw new Error(r.error);
       form.hidden = true;
+      document.getElementById('copia').hidden = !datos.email;
       document.getElementById('hecho').hidden = false;
       scrollTo(0, 0);
     } catch (error) {
-      estado.textContent = 'No se ha podido confirmar el envío (' + error.message + '). Revisa tu correo y, si no ha llegado, pulsa Enviar otra vez.';
+      estado.textContent = 'No se ha podido confirmar el envío (' + error.message + '). Pulsa Enviar otra vez.';
       enviar.disabled = false;
     }
   };

@@ -18,10 +18,10 @@
     final: '<h3>¿Falta algo o está dañado?</h3><p>Pídelo desde la <a href="solicitud-epis.html">solicitud de EPIs ›</a></p>'
   } : {
     titulo: 'Solicitud de EPIs', lema: 'Pide lo que necesitas para trabajar protegido.',
-    pasos: ['Cómo pedirlos', paso(1, 'Elige centro y motivo', 'Y escribe tu nombre y tu email.') +
+    pasos: ['Cómo pedirlos', paso(1, 'Elige centro y motivo', 'Y escribe tu nombre.') +
       paso(2, 'Marca los equipos', 'Con su talla y sus unidades.') +
       paso(3, 'Firma y envía', 'El botón se pone azul cuando está todo.') +
-      paso(4, 'Guarda tu copia', 'Te llega al correo.')],
+      paso(4, 'Guarda tu copia', 'Si escribes tu email, te llega al correo.')],
     resumen: 'Tu pedido',
     final: '<h3>Recuerda</h3><p>Si un equipo está roto o ya no protege, <b>avisa a tu responsable y pide otro</b>. Los EPIs no te cuestan nada.</p>'
   };
