@@ -495,7 +495,7 @@
       document.querySelector('main').style.setProperty('--c', color);
       el('pc-cab').innerHTML = '<svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V76C1150 34 980 134 660 124S220 79 0 136Z" fill="' + color + '"/>' +
         '<path d="M0 136C220 79 340 114 660 124S1150 34 1440 76" fill="none" stroke="' + (centro === 'montesano' ? '#b8202a' : '#0c2d57') + '" stroke-width="6" vector-effect="non-scaling-stroke"/></svg>' +
-        '<img class="marca-agua" src="marca.png" alt="Frimancha Canarias"><div><section><h1>' + c[2] + '</h1><p>Biblioteca Digital · ' + c[3] + '</p></section><a href="#">‹ Cambiar de centro</a></div>';
+        '<div><section><h1>' + c[2] + '</h1><p>Biblioteca Digital · ' + c[3] + '</p></section><a href="#">‹ Cambiar de centro</a></div>';
       el('lateral').innerHTML = Object.entries(APARTADOS).map(([id, [icono, nombre]]) =>
         '<a class="menu' + (id === apartado ? ' activo" aria-current="page" style="background:' + COLOR_AP[id] : '') + '" href="#' + centro + '/' + id + '"><span>' + icono + '</span>' + nombre + '</a>').join('');
     }
