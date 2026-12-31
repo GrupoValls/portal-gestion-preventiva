@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c2a9c">
+<title>¡Al loro!</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#0a0c3d}
+  body{font-family:Inter,system-ui,sans-serif;font-weight:600;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+  #app{position:fixed;inset:0;display:flex;justify-content:center;background:radial-gradient(95% 60% at 50% 40%,#3157e8 0,#1c2a9c 45%,#0a0c3d 100%)}
+  #app::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(143,208,255,.09) 38px 40px)}
+  .p{position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;height:100%;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));overflow-y:auto}
+  .p>*{flex:none}
+  .arriba{display:flex;align-items:center;gap:8px}
+  .atras,.chip,.quien{border:1.5px solid #3b6bff;background:#141c66;box-shadow:0 0 12px #3b6bff,inset 0 0 10px rgba(59,107,255,.3)}
+  .atras{width:40px;height:40px;border-radius:50%;font-size:26px;line-height:1;padding-bottom:5px;flex:none}
+  .quien{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border-radius:30px;padding:3px 10px 3px 3px}
+  .quien svg{flex:none;border-radius:50%}
+  .quien p{min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quien small{display:block;font-size:11px;color:#d5f2ff;margin-top:2px}
+  .chip{display:flex;align-items:center;gap:7px;border-radius:30px;padding:9px 13px;font-size:14px;white-space:nowrap}
+  .m{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc400 55%,#c77800);box-shadow:0 0 8px #ffc400;display:inline-block;flex:none}
+  h1{text-align:center;font-size:42px;font-weight:600;letter-spacing:1px;margin-top:18px;text-shadow:0 0 8px #8fd0ff,0 0 24px #8fd0ff}h1 b{font-weight:600;color:#8fd0ff}
+  h1.peq{font-size:32px;margin-top:12px}
+  .sub{text-align:center;font-size:13px;color:#d5f2ff;margin:6px 0 4px}
+  .op{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:11px 14px;border-radius:24px;border:2px solid #3b6bff;background:#141c66;text-align:left;box-shadow:0 0 16px #3b6bff,inset 0 0 16px rgba(59,107,255,.22)}
+  .op i{width:48px;height:48px;border-radius:50%;background:#8fd0ff;color:#0a0c3d;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #3b6bff;flex:none}
+  .op span{flex:1;font-size:18px}.op small{display:block;font-size:12px;color:#c4e9ff;margin-top:3px}
+  .op em{font-style:normal;font-size:28px;color:#8fd0ff}
+  .op.pronto{opacity:.55;box-shadow:none}.op.pronto em{font-size:11.5px}
+  .caja{margin-top:14px;padding:12px 14px;border-radius:20px;background:#141c66;box-shadow:0 0 0 1.5px #3b6bff,0 0 18px #3b6bff}
+  .caja h4{font-weight:600;font-size:13px;text-align:center;color:#8fd0ff;margin-bottom:5px}
+  .caja p{font-size:11.5px;color:#c4e9ff;text-align:center;margin-top:6px;line-height:1.4}
+  .mo{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:12px;font-size:13.5px}
+  .mo em{display:flex;align-items:center;gap:3px;font-style:normal}.mo em .n{width:82px;text-align:right;font-size:12.5px}
+  .mo.on{background:#27369e;box-shadow:0 0 0 2px #fff,0 0 12px #3b6bff}
+  .fina{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:11px 16px;border-radius:18px;background:#141c66;box-shadow:0 0 12px rgba(59,107,255,.8);font-size:13.5px}
+  .fina b{font-weight:600;font-size:19px;color:#8fd0ff}
+  .tm{margin:12px auto 0;width:76px;height:76px;border-radius:50%;background:conic-gradient(#8fd0ff calc(var(--p,100)*1%),rgba(255,255,255,.14) 0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px #3b6bff}
+  .tm b{width:62px;height:62px;border-radius:50%;background:#141c66;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:27px}
+  .q{margin-top:14px;padding:20px 16px;border-radius:24px;background:#fff;color:#0d1250;font-size:18.5px;line-height:1.35;text-align:center;box-shadow:0 0 0 3px #3b6bff,0 0 28px #3b6bff}
+  .q.peq{font-size:14.5px;padding:11px;margin-top:12px}
+  .q.alto{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 18px 26px}
+  .q .et{font-size:12px;letter-spacing:1px;color:#fff;background:#1c2a9c;padding:5px 14px;border-radius:20px}
+  .resp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .r{min-height:98px;border:0;border-radius:20px;background:linear-gradient(var(--a),var(--b));box-shadow:0 6px 0 var(--b),0 0 16px var(--a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px;font-size:14.5px;line-height:1.25;text-align:center}
+  .r i{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;flex:none}
+  .con-foto .resp{margin-top:12px;gap:10px}.con-foto .r{min-height:66px;gap:4px;font-size:13px}.con-foto .r i{width:22px;height:22px;font-size:12px}
+  .vf{display:flex;gap:14px;margin-top:22px}
+  .vf .r{flex:1;height:150px;font-size:19px;gap:12px}.vf svg{width:52px;height:52px}
+  .resp .r:disabled,.vf .r:disabled{cursor:default}
+  .r.apagada{opacity:.35;box-shadow:none}
+  .r.bien{opacity:1;box-shadow:0 0 0 4px #fff,0 0 28px 8px #00e676;transform:scale(1.04);background:linear-gradient(#00e676,#007a3d)}
+  .r.mal{opacity:1;box-shadow:0 0 0 4px #fff,0 0 28px 8px #ff3d6e;background:linear-gradient(#ff3d6e,#a80036)}
+  .foto{position:relative;margin-top:12px;width:100%;aspect-ratio:34/25;border-radius:22px;overflow:hidden;background:#fff;border:3px solid #3b6bff;box-shadow:0 0 24px #3b6bff}
+  .foto>svg{display:block;width:100%;height:100%}
+  .foto.senal{display:flex;align-items:center;justify-content:center}.foto.senal>svg{width:64%;height:88%}
+  .tapa{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr)}
+  .tapa i{font-style:normal;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:8px;border:1px solid #3b6bff;background:linear-gradient(145deg,#3157e8,#141c66);transition:opacity .35s,transform .35s}
+  .tapa i.ab{opacity:0;transform:scale(.4)}
+  .pie{text-align:center;font-size:13px;color:#d5f2ff;margin-top:22px;min-height:20px}
+  .pie.ok{color:#7dffb4;font-size:17px}.pie.ko{color:#ff9db6;font-size:17px}
+  .nota{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:10px auto 0;width:132px;height:132px;border-radius:50%;background:#141c66;border:7px solid #3b6bff;box-shadow:0 0 28px #3b6bff}
+  .nota b{font-size:52px;font-weight:600;line-height:1}.nota span{font-size:12px;color:#c4e9ff}
+  .premio{display:flex;gap:12px;margin-top:14px}
+  .premio div{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#141c66;border-radius:18px;padding:11px;box-shadow:0 0 14px rgba(59,107,255,.8);font-size:12px}
+  .premio b{font-size:23px;font-weight:600}
+  .boton{width:100%;border:0;border-radius:40px;padding:15px;margin-top:14px;font-size:16.5px;color:#0a0c3d;background:linear-gradient(90deg,#8fd0ff,#e3f4ff);box-shadow:0 0 24px #3b6bff}
+  .enlace{border:0;background:none;text-decoration:underline;font-size:13px;margin-top:10px;color:#d5f2ff;padding:4px;align-self:center}
+  .repaso{margin-top:12px;list-style:none}.repaso li{margin-top:8px;padding:10px 12px;border-radius:14px;background:#141c66;font-size:12.5px;line-height:1.4}.repaso small{display:block;margin-top:4px;color:#7dffb4;font-size:12px}
+  .velo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,7,40,.85)}
+  .velo>div{width:100%;max-width:340px;border:2px solid #3b6bff;border-radius:26px;background:#141c66;padding:22px 20px 12px;text-align:center;box-shadow:0 0 34px #3b6bff;display:flex;flex-direction:column}
+  .velo h2{font-size:20px;font-weight:600}
+  .conf{position:fixed;top:-20px;width:8px;height:15px;border-radius:2px;z-index:40;pointer-events:none;animation:cae 2.4s ease-in forwards}
+  @keyframes cae{to{transform:translateY(110vh) rotate(540deg)}}
+  @media (max-height:660px){h1{font-size:32px;margin-top:8px}.op{padding:7px 12px;margin-top:7px}.op i{width:38px;height:38px}.caja{margin-top:9px;padding:8px 12px}.mo{padding:3px 10px}.tm{width:60px;height:60px;margin-top:8px}.tm b{width:48px;height:48px;font-size:21px}.q{padding:12px;font-size:16px;margin-top:9px}.q.alto{gap:8px;padding:12px}.q.alto svg{width:70px;height:70px}.r{min-height:76px}.vf{margin-top:14px}.vf .r{height:110px}.foto{aspect-ratio:34/19}.con-foto .r{min-height:52px}.con-foto .r i{display:none}.pie{margin-top:12px}.nota{width:108px;height:108px}.nota b{font-size:40px}}
+  @media (prefers-reduced-motion:reduce){.conf{display:none}.tapa i{transition:none}}
+a.enlace{display:block;text-align:center;color:inherit}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="ranking.js"></script>
+<script>
+(function () {
+  'use strict';
+  const SIGNOS = {"pe:Riesgo eléctrico": "<svg viewBox=\"0 0 100 100\"><path d=\"M50 6 97 90H3z\" fill=\"#ffd200\" stroke=\"#161616\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g color=\"#161616\" transform=\"translate(27 37) scale(.46)\"><path d=\"M58 4 26 54h18l-8 22-10-4 4 26 22-16-9-3 33-42H56L72 4z\" fill=\"currentColor\"/><\/g><\/svg>", "pe:Riesgo biológico": "<svg viewBox=\"0 0 100 100\"><path d=\"M50 6 97 90H3z\" fill=\"#ffd200\" stroke=\"#161616\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g color=\"#161616\" transform=\"translate(27 37) scale(.46)\"><circle cx=\"50\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><circle cx=\"30\" cy=\"66\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><circle cx=\"70\" cy=\"66\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><circle cx=\"50\" cy=\"55\" r=\"12\" fill=\"#ffd200\"/><circle cx=\"50\" cy=\"55\" r=\"6\" fill=\"currentColor\"/><\/g><\/svg>", "pe:Corrosivo": "<svg viewBox=\"0 0 100 100\"><path d=\"M50 6 97 90H3z\" fill=\"#ffd200\" stroke=\"#161616\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g color=\"#161616\" transform=\"translate(27 37) scale(.46)\"><path d=\"M10 12l28 14-6 10L6 22zM94 12 66 26l6 10 26-14z\" fill=\"currentColor\"/><path d=\"M36 38q6 10 0 14-6-4 0-14zM66 38q6 10 0 14-6-4 0-14z\" fill=\"currentColor\"/><path d=\"M8 76h14q2-10 12 0 6-12 14 0v20H8z\" fill=\"currentColor\"/><path d=\"M54 80q10-6 18-12 6-8 12 0l12 4v24H54z\" fill=\"currentColor\"/><\/g><\/svg>", "pe:Carretillas": "<svg viewBox=\"0 0 100 100\"><path d=\"M50 6 97 90H3z\" fill=\"#ffd200\" stroke=\"#161616\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g color=\"#161616\" transform=\"translate(27 37) scale(.46)\"><path d=\"M8 34h38v24h14l10 16v14H8z\" fill=\"currentColor\"/><path d=\"M74 14h8v64h16v8H74z\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"90\" r=\"11\" fill=\"currentColor\"/><circle cx=\"58\" cy=\"90\" r=\"11\" fill=\"currentColor\"/><path d=\"M18 42h20v16H18z\" fill=\"#ffd200\"/><\/g><\/svg>", "ob:Bloquear (LOTO)": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"48\" fill=\"#0a58a8\"/><g color=\"#fff\" transform=\"translate(13 13) scale(.74)\"><path d=\"M22 46h56v46H22z\" fill=\"currentColor\"/><path d=\"M32 46V30q0-20 18-20t18 20v16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"64\" r=\"8\" fill=\"#0a58a8\"/><path d=\"M50 66v14\" fill=\"none\" stroke=\"#0a58a8\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/svg>", "ob:Lavarse las manos": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"48\" fill=\"#0a58a8\"/><g color=\"#fff\" transform=\"translate(13 13) scale(.74)\"><path d=\"M16 62q14-16 30-10l18 8q8 6-2 9l-18-3 28 8q12 0 22-12 8 0 4 8-10 18-30 20l-28-4-12 8z\" fill=\"currentColor\"/><path d=\"M56 14h-14q-8 0-8 10v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 32q7 10 0 14-7-4 0-14zM48 36q6 9 0 12-6-3 0-12z\" fill=\"currentColor\"/><\/g><\/svg>", "em:Punto de reunión": "<svg viewBox=\"0 0 100 100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#0b8a4a\"/><g color=\"#fff\" transform=\"translate(13 13) scale(.74)\"><circle cx=\"50\" cy=\"34\" r=\"8\" fill=\"currentColor\"/><circle cx=\"33\" cy=\"42\" r=\"7\" fill=\"currentColor\"/><circle cx=\"67\" cy=\"42\" r=\"7\" fill=\"currentColor\"/><path d=\"M38 68V54q0-9 12-9t12 9v14zM22 66V56q1-7 11-7l5 2v15zM78 66V56q-1-7-11-7l-5 2v15z\" fill=\"currentColor\"/><path d=\"M6 6l18 18M24 10v14H10M94 6 76 24M76 10v14h14M6 94l18-18M10 76h14v14M94 94 76 76M90 76H76v14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/svg>", "em:Lavaojos": "<svg viewBox=\"0 0 100 100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#0b8a4a\"/><g color=\"#fff\" transform=\"translate(13 13) scale(.74)\"><path d=\"M8 50q42-34 84 0-42 34-84 0z\" fill=\"currentColor\"/><circle cx=\"50\" cy=\"50\" r=\"13\" fill=\"#0b8a4a\"/><circle cx=\"50\" cy=\"50\" r=\"6\" fill=\"currentColor\"/><path d=\"M28 92q2-18 14-22M72 92q-2-18-14-22M50 92V74M36 16l4 8M50 10v10M64 16l-4 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/svg>"};
+  let dibujos = 0;
+  const DK = '#12102a';
+  const PERSONAJES = [
+    ['#00e5ff', '#7b2ff7', (a, b, g) => `<path d="M22 100q4-22 28-22t28 22z" fill="#2a2752"/><path d="M27 46h46v16q-4 20-23 22-19-2-23-22z" fill="#3a366b"/><path d="M22 46Q22 17 50 16q28 1 28 30l-6 4H28z" fill="#e9ecff"/><path d="M45 16h10l-2 24h-6z" fill="${a}"/><path d="M25 50h50l-5 14-16 3-4-4-4 4-16-3z" fill="${a}" ${g}/><path d="M32 54h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M40 74h20" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`],
+    ['#ff2d95', '#ff9a00', (a, b, g) => `<path d="M30 40Q8 38 8 14q10 14 28 14zM70 40q22-2 22-26-10 14-28 14z" fill="#fff5d6"/><path d="M26 32l24-6 24 6-4 32-12 22H42L30 64z" fill="#3b1f4f"/><path d="M36 66h28l-6 18H42z" fill="#6b3a78"/><path d="M32 46l15 5-3 6-10-3zM68 46l-15 5 3 6 10-3z" fill="${b}" ${g}/><circle cx="45" cy="74" r="3" fill="${DK}"/><circle cx="55" cy="74" r="3" fill="${DK}"/><path d="M42 82q8 9 16 0" fill="none" stroke="${b}" stroke-width="3"/><path d="M50 30l-5 10h7l-3 9" fill="none" stroke="${b}" stroke-width="3" ${g}/>`],
+    ['#c6ff00', '#00c2a8', (a, b, g) => `<path d="M20 10l20 24h20l20-24 2 44-32 36-32-36z" fill="#ff7a1a"/><path d="M24 18l12 17-12 8zM76 18 64 35l12 8z" fill="${DK}"/><path d="M18 56l26 6 6 28-18-14zM82 56l-26 6-6 28 18-14z" fill="#fff"/><path d="M31 47l15 8-12 3zM69 47l-15 8 12 3z" fill="${a}" ${g}/><path d="M44 80h12l-6 8z" fill="${DK}"/>`],
+    ['#00f0ff', '#2962ff', (a, b, g) => `<path d="M50 24V12" stroke="#cfd6ff" stroke-width="4"/><circle cx="50" cy="11" r="6" fill="${a}" ${g}/><rect x="20" y="24" width="60" height="54" rx="18" fill="#dfe4ff"/><rect x="10" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="80" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="27" y="34" width="46" height="30" rx="13" fill="${DK}"/><path d="M34 50q6-9 12 0M54 50q6-9 12 0" fill="none" stroke="${a}" stroke-width="4.5" stroke-linecap="round" ${g}/><path d="M38 71h24" stroke="#8f97d6" stroke-width="4" stroke-linecap="round"/><path d="M30 100q4-16 20-16t20 16z" fill="#8f97d6"/>`],
+    ['#ffd500', '#ff3d00', (a, b, g) => `<path d="M18 100q6-20 32-20t32 20z" fill="#2a2752"/><path d="M22 34q4-20 28-20t28 20l-5 36-23 18-23-18z" fill="#2f2b55"/><path d="M27 36q4-14 23-14t23 14l-4 30-19 15-19-15z" fill="#4b4685"/><path d="M31 44h38v13H31z" fill="${DK}"/><path d="M35 50h30" stroke="${a}" stroke-width="6" stroke-linecap="round" ${g}/><path d="M50 20l-6 12h8l-4 9" fill="none" stroke="${a}" stroke-width="3" ${g}/><circle cx="24" cy="44" r="4" fill="${b}"/><circle cx="76" cy="44" r="4" fill="${b}"/>`],
+    ['#18ffff', '#304ffe', (a, b, g) => `<path d="M50 8q8 10 8 20-8-4-16 0 0-12 8-20z" fill="#5aa9e6"/><path d="M16 46q6-24 34-24t34 24q0 36-34 46-34-10-34-46z" fill="#5aa9e6"/><path d="M24 62q26-10 52 0-4 22-26 30-22-8-26-30z" fill="#eef8ff"/><path d="M30 66q20 12 40 0-6 14-20 14t-20-14z" fill="${DK}"/><path d="M33 67l4 6 4-4 4 6 5-5 5 5 4-6 4 4 4-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M26 44l16 6-4 5-10-3zM74 44l-16 6 4 5 10-3z" fill="${a}" ${g}/>`],
+    ['#e040fb', '#3d5afe', (a, b, g) => `<path d="M22 100q5-20 28-20t28 20z" fill="#2a2752"/><path d="M24 70Q12 18 50 16q42 0 28 60l-8-4V42H32v30z" fill="${a}"/><path d="M32 36h36v26q-4 18-18 19-14-1-18-19z" fill="#c98d64"/><path d="M30 42q8-20 44-14-4 14-22 14z" fill="${a}"/><path d="M27 47h46v10l-8 6-11-3-4-4-4 4-11 3-8-6z" fill="${DK}"/><path d="M33 51h11M56 51h11" stroke="#18ffff" stroke-width="4" stroke-linecap="round" ${g}/><path d="M43 71q7 5 14 0" fill="none" stroke="#5a2b1c" stroke-width="3" stroke-linecap="round"/><path d="M22 52q-2-42 28-42t28 42" fill="none" stroke="#fff" stroke-width="4"/><rect x="14" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/><rect x="74" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/>`],
+    ['#76ff03', '#00695c', (a, b, g) => `<path d="M18 100q4-24 32-24t32 24z" fill="#23232f"/><circle cx="20" cy="54" r="10" fill="#4a4a5e"/><circle cx="80" cy="54" r="10" fill="#4a4a5e"/><path d="M22 50q0-34 28-36 28 2 28 36 4 34-28 38-32-4-28-38z" fill="#3a3a4d"/><path d="M28 46q10-12 22-2 12-10 22 2 2 14-8 18 8 20-14 22-22-2-14-22-10-4-8-18z" fill="#8a8aa3"/><path d="M27 45l20 6M73 45l-20 6" stroke="#23232f" stroke-width="7" stroke-linecap="round"/><circle cx="39" cy="54" r="4" fill="${a}" ${g}/><circle cx="61" cy="54" r="4" fill="${a}" ${g}/><path d="M44 66l6 3 6-3M40 77h20" fill="none" stroke="#23232f" stroke-width="3.5" stroke-linecap="round"/><path d="M26 30q24-24 48 0z" fill="#ffd500"/><rect x="21" y="28" width="58" height="6" rx="3" fill="#ffd500"/>`],
+    ['#ff4081', '#7c4dff', (a, b, g) => `<path d="M18 16l18 12q14-6 28 0l18-12-4 30q4 40-28 46-32-6-28-46z" fill="#5b3fb5"/><circle cx="36" cy="48" r="16" fill="#efeaff"/><circle cx="64" cy="48" r="16" fill="#efeaff"/><circle cx="36" cy="48" r="9" fill="${a}" ${g}/><circle cx="64" cy="48" r="9" fill="${a}" ${g}/><circle cx="36" cy="48" r="4" fill="${DK}"/><circle cx="64" cy="48" r="4" fill="${DK}"/><path d="M44 60h12l-6 12z" fill="#ffb300"/><path d="M36 76l6 5 8-5 8 5 6-5" fill="none" stroke="#a78bfa" stroke-width="3"/>`],
+    // Carnicero: gorro, bigote, delantal de rayas y guante de malla
+    ['#ff5252', '#ffffff', (a, b, g) => `<path d="M16 100q3-24 34-24t34 24z" fill="#f4f6ff"/><path d="M34 80h32l4 20H30z" fill="#c62839"/><path d="M40 80v20M50 80v20M60 80v20" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="24" fill="#e8ad84"/><circle cx="25" cy="54" r="5" fill="#e8ad84"/><circle cx="75" cy="54" r="5" fill="#e8ad84"/><path d="M27 36q-2-22 23-24 25 2 23 24z" fill="#fff"/><rect x="26" y="31" width="48" height="8" rx="4" fill="#dfe3f5"/><path d="M35 45l12 3M65 45l-12 3" stroke="#3a2016" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="53" r="3.5" fill="${DK}"/><circle cx="59" cy="53" r="3.5" fill="${DK}"/><path d="M50 62q-8-5-19 4 10 8 19 1 9 7 19-1-11-9-19-4z" fill="#3a2016"/><path d="M76 70q0-5 4-4v-6q4-4 6 1v5q3-6 6-1l-1 7q6-4 6 1l-7 12q-8 6-14-1z" fill="#c3cbe0" ${g}/><path d="M78 72l14 6M79 78l10 5M84 65l-1 22M90 68l-3 18" stroke="#6d7590" stroke-width="1.2"/>`],
+    // Rubia: melena larga, cinta de neón y auricular
+    ['#ffea00', '#ff2d95', (a, b, g) => `<path d="M20 92Q10 60 20 38q7-24 30-24t30 24q10 22 0 54L66 82H34z" fill="#ffd84d"/><path d="M22 100q5-18 28-18t28 18z" fill="${b}"/><path d="M43 70h14v14q-7 7-14 0z" fill="#e9b08c"/><path d="M30 40q20-14 40 0v14q-3 22-20 23-17-1-20-23z" fill="#f7c4a0"/><path d="M28 46q2-30 26-28 20 2 20 28Q60 42 52 28q-8 16-24 18z" fill="#ffe57a"/><path d="M27 37q23-16 46 0" fill="none" stroke="${b}" stroke-width="5" ${g}/><path d="M36 52q5-5 10 0M54 52q5-5 10 0" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="54" r="3" fill="#2962ff"/><circle cx="59" cy="54" r="3" fill="#2962ff"/><path d="M43 67q7 7 14 0-7 2-14 0z" fill="#e91e63" stroke="#e91e63" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="60" r="4" fill="${a}" ${g}/><circle cx="73" cy="60" r="4" fill="${a}" ${g}/>`],
+    // Cerdo con gafas de protección
+    ['#ff80ab', '#00e5ff', (a, b, g) => `<path d="M22 100q5-18 28-18t28 18z" fill="#2a2752"/><path d="M24 36L14 10q20 0 28 16zM76 36l10-26q-20 0-28 16z" fill="#ff8fb0"/><path d="M24 30l-4-13q10 2 14 10zM76 30l4-13q-10 2-14 10z" fill="#d9557f"/><circle cx="50" cy="54" r="32" fill="#ffa6c1"/><path d="M19 46h62" stroke="#3a366b" stroke-width="5"/><rect x="25" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><rect x="52" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><path d="M31 46h8M58 46h8" stroke="${b}" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#ff7fa5"/><ellipse cx="44" cy="66" rx="3" ry="5" fill="#8d2b4c"/><ellipse cx="56" cy="66" rx="3" ry="5" fill="#8d2b4c"/><path d="M38 80q12 8 24 0" fill="none" stroke="#8d2b4c" stroke-width="3" stroke-linecap="round"/>`]
+  ];
+  function personaje(i, tam) {
+    const [a, b, cuerpo] = PERSONAJES[i] || PERSONAJES[0], u = 'p' + (++dibujos);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" style="--a:${a};width:${tam}px;height:${tam}px"><defs><radialGradient id="${u}b" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="#2b1a66"/><stop offset="1" stop-color="#0c0822"/></radialGradient><filter id="${u}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="${u}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${u}c)"><circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><path d="M-5 70 40-5M10 110 105 15M62 110l45-72" stroke="${a}" stroke-width="2" opacity=".35"/>${cuerpo(a, b, `filter="url(#${u}g)"`)}</g></svg>`;
+  }
+
+
+  // [tema, pregunta, [respuesta correcta, mala, mala, mala]]
+  const TEST = [
+    ['Ruido', '¿Desde qué nivel de ruido diario es obligatorio usar protección auditiva?', ['Por encima de 85 dB(A)', 'Por encima de 60 dB(A)', 'Solo por encima de 110 dB(A)', 'Nunca, es voluntario']],
+    ['EPIs', '¿Quién paga los equipos de protección individual del trabajo?', ['La empresa', 'El trabajador', 'A medias', 'La mutua']],
+    ['EPIs', 'Tu EPI está roto. ¿Qué haces?', ['Avisar y pedir otro', 'Usarlo hasta fin de mes', 'Arreglarlo con cinta', 'Trabajar sin él']],
+    ['Cortes', 'Al deshuesar, ¿en qué mano va sobre todo el guante de malla?', ['En la que no lleva el cuchillo', 'En la que lleva el cuchillo', 'En ninguna', 'Da igual']],
+    ['Cortes', 'Se te cae un cuchillo de las manos. ¿Qué haces?', ['Apartarme y dejarlo caer', 'Cogerlo al vuelo', 'Pararlo con el pie', 'Frenarlo con la pierna']],
+    ['Cortes', '¿Cómo se guarda el cuchillo cuando no lo usas?', ['En su funda o soporte', 'Clavado en la pieza de carne', 'Suelto en la mesa', 'En el bolsillo']],
+    ['Máquinas', 'En la sierra de cinta, ¿cómo acercas las piezas pequeñas?', ['Con el empujador', 'Con los dedos', 'Con el codo', 'Quitando la protección']],
+    ['Máquinas', 'Antes de limpiar o desatascar una máquina hay que…', ['Pararla, cortar la energía y bloquear', 'Dejarla en marcha lenta', 'Meter la mano con cuidado', 'Avisar solo después']],
+    ['Emergencias', '¿Cuál es el teléfono de emergencias en España y la Unión Europea?', ['112', '100', '900', '010']],
+    ['Emergencias', 'En primeros auxilios, ¿qué significa PAS?', ['Proteger, Avisar, Socorrer', 'Parar, Andar, Salir', 'Prevenir, Actuar, Seguir', 'Pedir, Asistir, Sacar']],
+    ['Emergencias', 'Suena la alarma de evacuación. ¿Adónde vas?', ['Al punto de reunión', 'Al vestuario', 'A mi coche', 'A terminar la tarea']],
+    ['Incendios', '¿Qué extintor es adecuado para un cuadro eléctrico?', ['El de CO₂', 'El de agua a chorro', 'El de espuma', 'Una manguera']],
+    ['Primeros auxilios', 'Ante una quemadura leve, lo primero es…', ['Enfriar con agua unos minutos', 'Poner hielo directamente', 'Untar pasta de dientes', 'Reventar las ampollas']],
+    ['Primeros auxilios', 'Un corte sangra mucho. ¿Qué haces mientras llega la ayuda?', ['Presionar sobre la herida', 'Lavar con lejía', 'Dejar que sangre', 'Poner tierra o serrín']],
+    ['Primeros auxilios', 'Te salpica un producto químico en el ojo. ¿Qué haces?', ['Lavar con mucha agua al menos 15 minutos', 'Frotar con fuerza', 'Tapar y seguir trabajando', 'Esperar a llegar a casa']],
+    ['Cargas', '¿Cómo se levanta una caja del suelo?', ['Doblando las rodillas y con la espalda recta', 'Doblando la espalda con las piernas estiradas', 'Girando el tronco', 'De un tirón rápido']],
+    ['Cargas', 'Al transportar una carga, ¿dónde la llevas?', ['Pegada al cuerpo', 'Con los brazos estirados', 'Por encima de la cabeza', 'A un solo lado']],
+    ['Caídas', 'Ves un charco en una zona de paso. ¿Qué haces?', ['Señalizarlo y limpiarlo o avisar', 'Saltarlo', 'Pasar rápido', 'Esperar a que se seque']],
+    ['Escaleras', 'Al subir una escalera de mano, ¿cuántos puntos de apoyo debes mantener?', ['Tres', 'Uno', 'Dos', 'Ninguno fijo']],
+    ['Señales', 'Una señal redonda azul indica…', ['Obligación', 'Prohibición', 'Peligro', 'Salida de emergencia']],
+    ['Señales', 'Una señal triangular amarilla indica…', ['Advertencia de peligro', 'Obligación', 'Equipo contra incendios', 'Vía libre']],
+    ['Señales', 'Una señal rectangular verde indica…', ['Salvamento o evacuación', 'Prohibición', 'Peligro', 'Obligación']],
+    ['Químicos', '¿Dónde miras los peligros de un producto químico?', ['En la etiqueta y la ficha de datos de seguridad', 'En el color del envase', 'En el olor', 'En el albarán']],
+    ['Químicos', '¿Se puede pasar un producto de limpieza a una botella de agua?', ['No, nunca', 'Sí, si es poco', 'Sí, si huele fuerte', 'Sí, durante el turno']],
+    ['Carretillas', '¿Quién puede conducir una carretilla elevadora?', ['Quien esté formado y autorizado', 'Quien tenga carné de coche', 'Cualquiera con cuidado', 'Quien llegue primero']],
+    ['Carretillas', '¿Cómo se circula con la carga en la carretilla?', ['Baja y con el mástil inclinado hacia atrás', 'Lo más alta posible', 'Inclinada hacia delante', 'Con alguien sujetándola']],
+    ['Frío', 'En una cámara frigorífica, la puerta debe poder…', ['Abrirse desde dentro', 'Abrirse solo desde fuera', 'Quedar siempre con llave', 'Bloquearse sola']],
+    ['Derechos', 'Ante un riesgo grave e inminente, el trabajador puede…', ['Interrumpir la actividad y ponerse a salvo', 'Seguir hasta acabar', 'Solo quejarse al día siguiente', 'Quitar la señalización']],
+    ['Accidentes', 'Tienes un accidente leve en el trabajo. ¿Qué haces primero?', ['Avisar a mi responsable', 'Callarlo', 'Contarlo la semana siguiente', 'Irme a casa sin decir nada']],
+    ['Ergonomía', 'Trabajando mucho rato ante una pantalla conviene…', ['Hacer pausas cortas y cambiar de postura', 'No moverse', 'Acercar la cara a la pantalla', 'Apagar las luces']]
+  ];
+  // [tema, frase, ¿es verdadera?]
+  const VF = [
+    ['Incendios', 'El agua a chorro es adecuada para apagar un cuadro eléctrico en tensión.', false],
+    ['Incendios', 'Un extintor se dirige a la base de las llamas.', true],
+    ['EPIs', 'Si la tarea es muy corta, puedo hacerla sin el EPI obligatorio.', false],
+    ['EPIs', 'Los tapones auditivos deben colocarse bien dentro del oído para proteger.', true],
+    ['Emergencias', 'En una evacuación por incendio se puede usar el ascensor.', false],
+    ['Emergencias', 'Si hay humo, conviene avanzar agachado.', true],
+    ['Máquinas', 'Puedo quitar un resguardo si me permite ir más rápido.', false],
+    ['Máquinas', 'La seta de emergencia sirve para detener la máquina ante un peligro.', true],
+    ['Cortes', 'Un cuchillo mal afilado obliga a hacer más fuerza y aumenta el riesgo.', true],
+    ['Cortes', 'El cuchillo se puede llevar en la mano al desplazarse por la sala.', false],
+    ['Primeros auxilios', 'Ante una hemorragia nasal hay que echar la cabeza hacia atrás.', false],
+    ['Primeros auxilios', 'A un accidentado con posible lesión de columna no se le mueve salvo peligro.', true],
+    ['Cargas', 'Girar el tronco con peso en las manos puede lesionar la espalda.', true],
+    ['Carretillas', 'En una carretilla se puede llevar a un compañero en las horquillas.', false],
+    ['Obligaciones', 'El trabajador debe avisar de inmediato de los riesgos que detecte.', true],
+    ['Accidentes', 'Un accidente al ir o volver del trabajo puede considerarse laboral.', true],
+    ['Orden', 'Dejar cajas delante de un extintor está permitido si es poco tiempo.', false],
+    ['Químicos', 'Mezclar lejía con otros productos puede desprender gases tóxicos.', true]
+  ];
+  // Imagen que se destapa: [tema, dibujo, pregunta, [correcta, mala, mala, mala]]
+  const IMAGEN = [
+    ['Carretillas', 'escena:carretilla', '¿Qué peligro hay en esta escena?', ['Caída de la carga', 'Riesgo eléctrico', 'Ruido', 'Contacto químico']],
+    ['Caídas', 'escena:charco', '¿Qué puede pasar aquí?', ['Un resbalón', 'Un atrapamiento', 'Una quemadura', 'Un contacto eléctrico']],
+    ['Electricidad', 'escena:cable', '¿Qué riesgo principal ves?', ['Contacto eléctrico', 'Cortes', 'Caída de objetos', 'Frío']],
+    ['Cargas', 'escena:caja', '¿Qué está haciendo mal?', ['Dobla la espalda con las piernas rectas', 'Dobla demasiado las rodillas', 'Lleva la caja pegada', 'Mira hacia delante']],
+    ['Señales', 'pe:Riesgo eléctrico', '¿Qué advierte esta señal?', ['Riesgo eléctrico', 'Riesgo biológico', 'Material tóxico', 'Superficie caliente']],
+    ['Señales', 'pe:Riesgo biológico', '¿Qué advierte esta señal?', ['Riesgo biológico', 'Riesgo de radiación', 'Material tóxico', 'Atrapamiento']],
+    ['Señales', 'pe:Corrosivo', '¿Qué advierte esta señal?', ['Sustancia corrosiva', 'Suelo resbaladizo', 'Cortes', 'Baja temperatura']],
+    ['Señales', 'pe:Carretillas', '¿Qué advierte esta señal?', ['Paso de carretillas', 'Prohibido aparcar', 'Carga suspendida', 'Salida de camiones']],
+    ['Señales', 'ob:Bloquear (LOTO)', '¿Qué obliga a hacer esta señal?', ['Bloquear la energía', 'Cerrar el almacén', 'Guardar las llaves', 'Usar contraseña']],
+    ['Señales', 'ob:Lavarse las manos', '¿Qué obliga a hacer esta señal?', ['Lavarse las manos', 'Usar guantes', 'Beber agua', 'Usar la ducha']],
+    ['Emergencias', 'em:Punto de reunión', '¿Qué indica esta señal?', ['Punto de reunión', 'Sala de descanso', 'Zona de fumar', 'Vestuario']],
+    ['Emergencias', 'em:Lavaojos', '¿Qué indica esta señal?', ['Lavaojos de emergencia', 'Fuente de agua potable', 'Uso de gafas', 'Ducha de vestuario']]
+  ];
+
+  const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const usuario = (leer('portal_sesion') || {}).usuario;
+  const correo = usuario && usuario.email ? usuario.email.toLowerCase() : '';
+  const CLAVE = 'portal_juego_' + correo, VISTAS = 'portal_reto_vistas_' + correo;
+  const revisar = /[?&]revisar/.test(location.search);
+  if (!revisar && (!correo || !leer(CLAVE))) return void location.replace('juegos.html');
+  const yo = () => Object.assign({ monedas: 0, puntos: 0 }, leer(CLAVE));
+
+  const app = document.getElementById('app');
+  const uno = s => app.querySelector(s);
+  const azar = n => Math.floor(Math.random() * n);
+  const mezclar = a => { for (let i = a.length - 1; i > 0; i--) { const j = azar(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const texto = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const M = '<span class="m"></span>';
+  const SEGUNDOS = 20;
+  const PREMIOS = [[12, 3, '12 aciertos'], [8, 2, 'De 8 a 11'], [5, 1, 'De 5 a 7']];
+  const monedasDe = a => (PREMIOS.find(p => a >= p[0]) || [0, 0])[1];
+  // Puntos para el ranking general de todos los juegos
+  const generalDe = a => a >= 10 ? 5 : a >= 6 ? 3 : 0;
+  const COLORES = [['#ff2d95', '#b0005c'], ['#00c8ff', '#0070a8'], ['#ffb300', '#b26a00'], ['#7ddc1f', '#3f8a00']];
+  const trazo = (d, w) => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.3) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+
+  /* ---------- Dibujos de las imágenes ocultas ---------- */
+  const persona = (x, y, ropa) => '<g transform="translate(' + x + ' ' + y + ')"><circle r="14" fill="#f0c19a"/><path d="M-15 14h30l6 46h-42z" fill="' + ropa + '"/><path d="M-9 60l-8 40M9 60l10 40" stroke="#263238" stroke-width="10"/></g>';
+  const fondo = d => '<svg viewBox="0 0 340 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="180" fill="#bfe3f5"/><rect y="180" width="340" height="70" fill="#8b929c"/>' + d + '</svg>';
+  const ESCENAS = {
+    carretilla: fondo('<path d="M0 225h340" stroke="#ffd600" stroke-width="8"/><g stroke="#5b6470" stroke-width="6" fill="none"><path d="M14 30v150M64 30v150M14 70h50M14 115h50"/></g><path d="M112 112h70l18 50h14v36H104v-44z" fill="#ffb300"/><path d="M122 112V62h52l14 50" stroke="#333" stroke-width="7" fill="none"/><circle cx="130" cy="200" r="20" fill="#222"/><circle cx="196" cy="200" r="20" fill="#222"/><circle cx="150" cy="104" r="13" fill="#f0c19a"/><path d="M136 100q14-24 28 0z" fill="#e53935"/><rect x="138" y="116" width="24" height="38" rx="8" fill="#1e88e5"/><path d="M226 32v170M214 200h62" stroke="#333" stroke-width="8"/><g fill="#d79b5b" stroke="#8a5a2b" stroke-width="3"><rect x="232" y="152" width="46" height="34"/><rect x="237" y="116" width="46" height="34" transform="rotate(7 260 133)"/><rect x="246" y="78" width="46" height="34" transform="rotate(17 269 95)"/><rect x="268" y="36" width="42" height="32" transform="rotate(34 289 52)"/></g>' + persona(308, 140, '#43a047')),
+    charco: fondo('<ellipse cx="185" cy="222" rx="95" ry="16" fill="#4fc3f7"/><ellipse cx="160" cy="219" rx="30" ry="5" fill="#e1f5fe"/><path d="M262 140h40l8 76h-56z" fill="#90a4ae"/><path d="M266 150h32" stroke="#546e7a" stroke-width="5"/><g transform="rotate(-28 130 160)">' + persona(120, 90, '#fb8c00') + '</g><path d="M60 120l26 10M52 150h28M62 180l24-8" stroke="#fff" stroke-width="5"/>'),
+    cable: fondo('<rect x="24" y="52" width="70" height="128" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="4"/><path d="M62 78l-20 34h16l-8 28 30-40H62l10-22z" fill="#ffd600" stroke="#333" stroke-width="3"/><path d="M94 160c50 0 30 60 90 60s50-30 100-20" fill="none" stroke="#212121" stroke-width="9"/><path d="M176 214l8-14M186 220l18-8M180 224l14 10" stroke="#ff6d00" stroke-width="5"/><ellipse cx="190" cy="232" rx="60" ry="10" fill="#4fc3f7"/>' + persona(268, 104, '#1e88e5')),
+    caja: fondo('<rect x="180" y="178" width="74" height="52" fill="#d79b5b" stroke="#8a5a2b" stroke-width="4"/><path d="M180 196h74" stroke="#8a5a2b" stroke-width="3"/><g stroke-linecap="round" fill="none"><path d="M108 228V142" stroke="#263238" stroke-width="16"/><path d="M108 142q30-40 86-14" stroke="#1e88e5" stroke-width="30"/><path d="M180 134l14 46" stroke="#1565c0" stroke-width="13"/></g><circle cx="216" cy="128" r="18" fill="#f0c19a"/><path d="M198 122q18-28 36 0z" fill="#ffd600"/>')
+  };
+
+  /* ---------- Partida ---------- */
+  let partida = null, reloj = null, espera = null;
+
+  // Reparte preguntas sin repetir hasta que se hayan visto todas
+  function sacar(tipo, lista, cuantas) {
+    const vistas = leer(VISTAS) || {};
+    let ya = (vistas[tipo] || []).filter(i => i < lista.length);
+    let libres = mezclar(lista.map((_, i) => i).filter(i => !ya.includes(i)));
+    if (libres.length < cuantas) { ya = []; libres = libres.concat(mezclar(lista.map((_, i) => i).filter(i => !libres.includes(i)))); }
+    const salen = libres.slice(0, cuantas);
+    vistas[tipo] = ya.concat(salen);
+    guardar(VISTAS, vistas);
+    return salen.map(i => lista[i]);
+  }
+  function preparar() {
+    const con = (tema, t, extra) => Object.assign({ tema: tema, texto: t }, extra);
+    const opciones = ops => mezclar(ops.map((o, i) => ({ t: o, bien: i === 0 })));
+    const lista = sacar('test', TEST, 6).map(p => con(p[0], p[1], { tipo: 'test', ops: opciones(p[2]) }))
+      .concat(sacar('vf', VF, 3).map(p => con(p[0], p[1], { tipo: 'vf', ops: [{ t: 'Verdadero', bien: p[2] }, { t: 'Falso', bien: !p[2] }] })))
+      .concat(sacar('imagen', IMAGEN, 3).map(p => con(p[0], p[2], { tipo: 'imagen', dibujo: p[1], ops: opciones(p[3]) })));
+    return mezclar(lista);
+  }
+
+  const parar = () => { clearInterval(reloj); clearTimeout(espera); };
+  const poner = (html, clase) => { parar(); app.innerHTML = '<div class="p ' + (clase || '') + '">' + html + '</div>'; uno('.p').scrollTop = 0; };
+  function cabecera(titulo, sub, derecha) {
+    const p = yo();
+    return '<div class="arriba"><button type="button" class="atras" aria-label="Volver">‹</button><div class="quien">' + personaje(p.avatar, 36) + '<p>' + texto(titulo === null ? p.apodo : titulo) + '<small>' + texto(sub) + '</small></p></div><span class="chip">' + derecha + '</span></div>';
+  }
+  const tablaPremios = gana => PREMIOS.map(p => '<div class="mo' + (gana === p[1] ? ' on' : '') + '"><span>' + p[2] + '</span><em>' + M.repeat(p[1]) + '<span class="n">' + p[1] + (p[1] === 1 ? ' moneda' : ' monedas') + '</span></em></div>').join('');
+
+  function portada() {
+    partida = null;
+    const p = yo(), r = p.reto || {};
+    const op = (id, ico, t, s, pronto) => '<button type="button" class="op' + (pronto ? ' pronto' : '') + '" id="' + id + '"><i>' + trazo(ico) + '</i><span>' + t + '<small>' + s + '</small></span><em>' + (pronto ? 'Muy pronto' : '›') + '</em></button>';
+    poner(cabecera(null, 'Listo para jugar', M + p.monedas) + '<h1>¡AL <b>LORO!</b></h1><p class="sub">Preguntas, imágenes ocultas y verdadero o falso</p>' +
+      op('solo', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', 'Jugar solo', '12 preguntas · ' + SEGUNDOS + ' segundos cada una') +
+      op('crear', '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M16 5a3.5 3.5 0 0 1 0 6.500M18 14c2 1 4 2 4 5"/>', 'Crear una partida', 'Para jugar todos a la vez', true) +
+      op('unir', '<path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/>', 'Unirme con código', 'Te lo da quien crea la partida', true) +
+      '<div class="caja"><h4>Jugando solo</h4>' + tablaPremios() + '<p>Ranking general: de 10 a 12 aciertos, 5 puntos; de 6 a 9, 3 puntos.<br>En el ranking de ¡Al loro!, cada acierto vale hasta 1.000: cuanto antes, más.</p></div>' +
+      '<div class="fina"><span>Tu récord</span><b>' + (r.record ? miles(r.record) : '—') + '</b></div><a class="enlace" href="ranking.html?juego=loro">🏆 Ver ranking</a>');
+    uno('.atras').onclick = () => { location.href = 'juegos.html'; };
+    uno('#solo').onclick = () => { partida = { lista: preparar(), i: 0, aciertos: 0, total: 0, fallos: [], epi: [0, 0] }; pregunta(); };
+  }
+
+  function pregunta() {
+    const q = partida.lista[partida.i];
+    const test = q.ops.map((o, k) => '<button type="button" class="r" data-k="' + k + '" style="--a:' + COLORES[k][0] + ';--b:' + COLORES[k][1] + '"><i>' + 'ABCD'[k] + '</i><span>' + texto(o.t) + '</span></button>').join('');
+    let cuerpo;
+    if (q.tipo === 'vf') {
+      const v = [['#00e676', '#007a3d', '<path d="M4 12l5 5L20 6"/>'], ['#ff3d6e', '#a80036', '<path d="M6 6l12 12M18 6 6 18"/>']];
+      cuerpo = '<div class="q alto"><span class="et">¿Verdadero o falso?</span>' + texto(q.texto) + '</div><div class="vf">' + q.ops.map((o, k) =>
+        '<button type="button" class="r" data-k="' + k + '" style="--a:' + v[k][0] + ';--b:' + v[k][1] + '">' + trazo(v[k][2], 3.4) + '<span>' + o.t + '</span></button>').join('') + '</div>';
+    } else if (q.tipo === 'imagen') {
+      const escena = q.dibujo.indexOf('escena:') === 0;
+      cuerpo = '<div class="foto' + (escena ? '' : ' senal') + '">' + (escena ? ESCENAS[q.dibujo.slice(7)] : SIGNOS[q.dibujo]) + '<div class="tapa">' + '<i>?</i>'.repeat(20) + '</div></div><div class="q peq">' + texto(q.texto) + '</div><div class="resp">' + test + '</div>';
+    } else cuerpo = '<div class="q">' + texto(q.texto) + '</div><div class="resp">' + test + '</div>';
+    poner(cabecera('Solo · ' + q.tema, 'Pregunta ' + (partida.i + 1) + ' de ' + partida.lista.length, miles(partida.total)) +
+      '<div class="tm"><b>' + SEGUNDOS + '</b></div>' + cuerpo + '<p class="pie" aria-live="polite">Cuanto antes aciertes, más puntos</p>', q.tipo === 'imagen' ? 'con-foto' : '');
+    uno('.atras').onclick = salir;
+    app.querySelectorAll('.r').forEach(b => b.onclick = () => responder(+b.dataset.k));
+    partida.contestada = false;
+    partida.llevado = 0;
+    partida.tapas = mezclar([...app.querySelectorAll('.tapa i')]);
+    partida.antes = Date.now();
+    reloj = setInterval(tic, 100);
+  }
+  // El tiempo se para si la pantalla no está a la vista o hay una ventana abierta
+  function tic() {
+    const ahora = Date.now(), paso = ahora - partida.antes;
+    partida.antes = ahora;
+    if (document.hidden || app.querySelector('.velo')) return;
+    partida.llevado += Math.min(paso, 500);
+    const s = partida.llevado / 1000, queda = Math.max(0, SEGUNDOS - s);
+    uno('.tm b').textContent = Math.ceil(queda);
+    uno('.tm').style.setProperty('--p', queda / SEGUNDOS * 100);
+    // La imagen se destapa poco a poco: entera cuando quedan 3 segundos
+    const n = Math.floor(s / (SEGUNDOS - 3) * partida.tapas.length);
+    partida.tapas.slice(0, n).forEach(t => t.classList.add('ab'));
+    if (queda === 0) responder(-1);
+  }
+  function responder(k) {
+    if (partida.contestada || app.querySelector('.velo')) return;
+    partida.contestada = true;
+    clearInterval(reloj);
+    const q = partida.lista[partida.i], acierto = k >= 0 && q.ops[k].bien;
+    const s = Math.min(SEGUNDOS, partida.llevado / 1000);
+    const puntos = !acierto ? 0 : s < .5 ? 1000 : Math.round((1 - s / SEGUNDOS / 2) * 1000);
+    if (q.tema === 'EPIs') { partida.epi[0]++; if (!acierto) partida.epi[1]++; }
+    if (acierto) partida.aciertos++;
+    else partida.fallos.push([q.texto, q.tipo === 'vf' ? (q.ops[0].bien ? 'Es verdadero' : 'Es falso') : q.ops.find(o => o.bien).t]);
+    partida.total += puntos;
+    app.querySelectorAll('.r').forEach(b => {
+      const i = +b.dataset.k;
+      b.disabled = true;
+      b.classList.add(q.ops[i].bien ? 'bien' : i === k ? 'mal' : 'apagada');
+    });
+    app.querySelectorAll('.tapa i').forEach(t => t.classList.add('ab'));
+    const pie = uno('.pie');
+    pie.className = 'pie ' + (acierto ? 'ok' : 'ko');
+    pie.textContent = acierto ? '¡Correcto! +' + miles(puntos) : k < 0 ? 'Se acabó el tiempo' : 'No es correcto';
+    uno('.arriba .chip').textContent = miles(partida.total);
+    pie.scrollIntoView({ block: 'nearest' });
+    espera = setTimeout(() => { partida.i++; partida.i < partida.lista.length ? pregunta() : fin(); }, acierto ? 1400 : 2400);
+  }
+
+  function salir() {
+    const v = document.createElement('div');
+    v.className = 'velo';
+    v.innerHTML = '<div role="dialog"><h2>¿Salir de la partida?</h2><p class="sub">Esta partida no contará.</p><button type="button" class="boton">Seguir jugando</button><button type="button" class="enlace">Salir</button></div>';
+    clearTimeout(espera);
+    app.appendChild(v);
+    v.querySelector('.boton').onclick = () => {
+      v.remove();
+      if (!partida.contestada) return;
+      partida.i++; partida.i < partida.lista.length ? pregunta() : fin();
+    };
+    v.querySelector('.enlace').onclick = portada;
+  }
+
+  function fin() {
+    const a = partida.aciertos, total = partida.total, fallos = partida.fallos, gana = monedasDe(a);
+    const p = yo(), r = p.reto || {}, record = total > (r.record || 0);
+    p.monedas += gana;
+    p.puntos += generalDe(a);
+    p.reto = { record: Math.max(total, r.record || 0), jugadas: (r.jugadas || 0) + 1 };
+    guardar(CLAVE, p);
+    if (window.Ranking) window.Ranking.partida({ juego: 'loro', aciertos: a, total: total, epi: partida.epi });
+    const faltan = 12 - a;
+    poner(cabecera(null, 'Partida terminada', M + p.monedas) +
+      '<h1 class="peq">' + (a === 12 ? '¡Perfecto!' : a >= 8 ? '¡Muy bien!' : a >= 5 ? '¡Bien!' : 'Sigue practicando') + '</h1>' +
+      '<div class="nota"><b>' + a + '</b><span>de 12 aciertos</span></div>' +
+      '<div class="premio"><div>' + M + '<b>+' + gana + '</b>' + (gana === 1 ? 'moneda' : 'monedas') + '</div><div><b>+' + generalDe(a) + '</b>puntos</div></div>' +
+      '<div class="caja">' + tablaPremios(gana) + (faltan ? '<p>' + (faltan === 1 ? 'Te ha faltado 1 acierto' : 'Te han faltado ' + faltan + ' aciertos') + ' para las 3 monedas.</p>' : '') + '</div>' +
+      '<div class="fina"><span>' + (record ? '¡Nuevo récord!' : 'Puntuación') + '</span><b>' + miles(total) + '</b></div>' +
+      '<button type="button" class="boton">Jugar otra</button>' +
+      (fallos.length ? '<button type="button" class="enlace">Ver mis fallos</button><ul class="repaso" hidden>' + fallos.map(f => '<li>' + texto(f[0]) + '<small>✓ ' + texto(f[1]) + '</small></li>').join('') + '</ul>' : ''));
+    uno('.atras').onclick = portada;
+    uno('.boton').onclick = () => { partida = { lista: preparar(), i: 0, aciertos: 0, total: 0, fallos: [], epi: [0, 0] }; pregunta(); };
+    const ver = uno('.enlace');
+    if (ver) ver.onclick = () => { const l = uno('.repaso'); l.hidden = !l.hidden; if (!l.hidden) l.scrollIntoView(); };
+    if (gana) for (let i = 0; i < 60; i++) {
+      const c = document.createElement('i');
+      c.className = 'conf';
+      c.style.cssText = 'left:' + azar(100) + 'vw;background:' + COLORES[i % 4][0] + ';animation-delay:' + azar(900) + 'ms';
+      app.appendChild(c);
+      setTimeout(() => c.remove(), 3500);
+    }
+  }
+
+  // al-loro.html?revisar muestra todas las preguntas con su respuesta
+  function repaso() {
+    const li = (t, r, tema) => '<li>' + texto(tema + ' · ' + t) + '<small>✓ ' + texto(r) + '</small></li>';
+    poner('<h1 class="peq">Preguntas</h1><p class="sub">' + (TEST.length + VF.length + IMAGEN.length) + ' en total</p>' +
+      '<div class="caja"><h4>De cuatro respuestas (' + TEST.length + ')</h4></div><ul class="repaso">' + TEST.map(p => li(p[1], p[2][0], p[0])).join('') + '</ul>' +
+      '<div class="caja"><h4>Verdadero o falso (' + VF.length + ')</h4></div><ul class="repaso">' + VF.map(p => li(p[1], p[2] ? 'Verdadero' : 'Falso', p[0])).join('') + '</ul>' +
+      '<div class="caja"><h4>Imagen que se destapa (' + IMAGEN.length + ')</h4></div><ul class="repaso">' + IMAGEN.map(p => li(p[2] + ' (' + p[1].split(':').pop() + ')', p[3][0], p[0])).join('') + '</ul>');
+  }
+
+  revisar ? repaso() : portada();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0720">
+<title>Ranking de juegos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#05030f;color:#fff;font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400}
+body,#app{height:100dvh;overflow:hidden}
+#app{--c:#b14cff;max-width:480px;margin:0 auto;padding:8px}
+.tel{height:100%;overflow-y:auto;border-radius:30px;border:2px solid var(--c);box-shadow:0 0 14px var(--c),inset 0 0 26px color-mix(in srgb,var(--c) 30%,transparent);background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 28%,#0b0720),#0b0720 62%);padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.cab{display:flex;align-items:center;gap:6px}.cab button{font-size:32px;line-height:1;opacity:.85;padding:0 8px 4px 2px}
+h1{font-size:21px;font-weight:600;letter-spacing:.4px}.sub{font-size:13px;color:#b9bce6;margin-top:2px}
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tabs button{flex:1;font-size:12.5px;padding:8px 2px;border-radius:20px;border:1px solid #ffffff2b;color:#c9ccf0;white-space:nowrap}
+.tabs button.on{border-color:var(--c);box-shadow:0 0 10px var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.av{display:inline-block;line-height:0;border-radius:50%}
+.av.m1,.av.m2,.av.m3{border:2px solid var(--m);box-shadow:0 0 10px var(--m);padding:1px}
+.m1{--m:#ffd54f}.m2{--m:#d5dcff}.m3{--m:#ff9e6d}
+.podio{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.p{flex:1;min-width:0;text-align:center;border-radius:16px 16px 10px 10px;border:1px solid var(--m);background:linear-gradient(color-mix(in srgb,var(--m) 22%,transparent),#ffffff08);padding:10px 2px 8px}
+.p .av{border:3px solid var(--m);box-shadow:0 0 12px var(--m);padding:2px}
+.p div{font-size:13px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p div.v{font-size:19px;color:var(--m);font-weight:600;margin-top:2px}.p div.pos{font-size:12px;color:var(--m);margin-top:0}
+.p.m1{padding-top:18px;padding-bottom:16px}.p.vacio{opacity:.35}
+.f{display:flex;align-items:center;gap:10px;background:#ffffff0c;border:1px solid #ffffff17;border-radius:14px;padding:7px 12px;margin-bottom:7px}
+.f .k{width:22px;flex:none;font-size:14px;color:#aeb2e0}
+.t{flex:1;min-width:0;font-size:14px;line-height:1.3}.t small{display:block;font-size:11.5px;color:#a7abd8}
+.f .v{font-size:15px;text-align:right}.f .v small{display:block;font-size:11px;color:#a7abd8}
+.f.yo{border-color:var(--c);box-shadow:0 0 12px var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.f.gan{padding:11px 12px;border-color:#ffd54f88}
+.gan em{display:block;font-style:normal;font-size:13px;color:#ffd54f}.gan strong{display:block;font-size:21px;font-weight:500;margin:1px 0}
+.nota{font-size:12px;color:#a7abd8;text-align:center;margin-top:10px;line-height:1.45}
+.vacia{text-align:center;font-size:14px;color:#c9ccf0;padding:34px 16px;line-height:1.5}
+h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
+.barra{height:7px;border-radius:5px;background:#ffffff14;margin-top:6px}.barra u{display:block;height:100%;border-radius:5px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.med{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.med div{text-align:center;background:#ffffff0c;border:1px solid #ffffff17;border-radius:14px;padding:9px 4px;font-size:11.5px;line-height:1.3}
+.med .no{opacity:.35}.med svg{width:40px;height:40px;display:block;margin:0 auto 5px}
+.pts{display:flex;gap:5px}.pts div{flex:1;text-align:center;border-radius:10px;border:1px solid #00ffa366;padding:6px 0;font-size:10px;color:#a7abd8}.pts b{display:block;font-size:17px;font-weight:600;color:#00ffa3}
+#app button{font-weight:400!important}#app button.on,#app .perfil{font-weight:500!important}
+.perfil{width:100%;margin-top:14px;padding:11px;border-radius:22px;border:1px solid var(--c);font-size:13.5px}
+.grande{text-align:center;margin:16px 0 4px}.grande .av{margin-bottom:12px}
+.marcos{display:flex;justify-content:space-around;text-align:center;font-size:12px}.marcos .av{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="ranking.js"></script>
+<script>
+(function () {
+  'use strict';
+  let dibujos = 0;
+  const DK = '#12102a';
+  const PERSONAJES = [
+    ['#00e5ff', '#7b2ff7', (a, b, g) => `<path d="M22 100q4-22 28-22t28 22z" fill="#2a2752"/><path d="M27 46h46v16q-4 20-23 22-19-2-23-22z" fill="#3a366b"/><path d="M22 46Q22 17 50 16q28 1 28 30l-6 4H28z" fill="#e9ecff"/><path d="M45 16h10l-2 24h-6z" fill="${a}"/><path d="M25 50h50l-5 14-16 3-4-4-4 4-16-3z" fill="${a}" ${g}/><path d="M32 54h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M40 74h20" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`],
+    ['#ff2d95', '#ff9a00', (a, b, g) => `<path d="M30 40Q8 38 8 14q10 14 28 14zM70 40q22-2 22-26-10 14-28 14z" fill="#fff5d6"/><path d="M26 32l24-6 24 6-4 32-12 22H42L30 64z" fill="#3b1f4f"/><path d="M36 66h28l-6 18H42z" fill="#6b3a78"/><path d="M32 46l15 5-3 6-10-3zM68 46l-15 5 3 6 10-3z" fill="${b}" ${g}/><circle cx="45" cy="74" r="3" fill="${DK}"/><circle cx="55" cy="74" r="3" fill="${DK}"/><path d="M42 82q8 9 16 0" fill="none" stroke="${b}" stroke-width="3"/><path d="M50 30l-5 10h7l-3 9" fill="none" stroke="${b}" stroke-width="3" ${g}/>`],
+    ['#c6ff00', '#00c2a8', (a, b, g) => `<path d="M20 10l20 24h20l20-24 2 44-32 36-32-36z" fill="#ff7a1a"/><path d="M24 18l12 17-12 8zM76 18 64 35l12 8z" fill="${DK}"/><path d="M18 56l26 6 6 28-18-14zM82 56l-26 6-6 28 18-14z" fill="#fff"/><path d="M31 47l15 8-12 3zM69 47l-15 8 12 3z" fill="${a}" ${g}/><path d="M44 80h12l-6 8z" fill="${DK}"/>`],
+    ['#00f0ff', '#2962ff', (a, b, g) => `<path d="M50 24V12" stroke="#cfd6ff" stroke-width="4"/><circle cx="50" cy="11" r="6" fill="${a}" ${g}/><rect x="20" y="24" width="60" height="54" rx="18" fill="#dfe4ff"/><rect x="10" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="80" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="27" y="34" width="46" height="30" rx="13" fill="${DK}"/><path d="M34 50q6-9 12 0M54 50q6-9 12 0" fill="none" stroke="${a}" stroke-width="4.5" stroke-linecap="round" ${g}/><path d="M38 71h24" stroke="#8f97d6" stroke-width="4" stroke-linecap="round"/><path d="M30 100q4-16 20-16t20 16z" fill="#8f97d6"/>`],
+    ['#ffd500', '#ff3d00', (a, b, g) => `<path d="M18 100q6-20 32-20t32 20z" fill="#2a2752"/><path d="M22 34q4-20 28-20t28 20l-5 36-23 18-23-18z" fill="#2f2b55"/><path d="M27 36q4-14 23-14t23 14l-4 30-19 15-19-15z" fill="#4b4685"/><path d="M31 44h38v13H31z" fill="${DK}"/><path d="M35 50h30" stroke="${a}" stroke-width="6" stroke-linecap="round" ${g}/><path d="M50 20l-6 12h8l-4 9" fill="none" stroke="${a}" stroke-width="3" ${g}/><circle cx="24" cy="44" r="4" fill="${b}"/><circle cx="76" cy="44" r="4" fill="${b}"/>`],
+    ['#18ffff', '#304ffe', (a, b, g) => `<path d="M50 8q8 10 8 20-8-4-16 0 0-12 8-20z" fill="#5aa9e6"/><path d="M16 46q6-24 34-24t34 24q0 36-34 46-34-10-34-46z" fill="#5aa9e6"/><path d="M24 62q26-10 52 0-4 22-26 30-22-8-26-30z" fill="#eef8ff"/><path d="M30 66q20 12 40 0-6 14-20 14t-20-14z" fill="${DK}"/><path d="M33 67l4 6 4-4 4 6 5-5 5 5 4-6 4 4 4-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M26 44l16 6-4 5-10-3zM74 44l-16 6 4 5 10-3z" fill="${a}" ${g}/>`],
+    ['#e040fb', '#3d5afe', (a, b, g) => `<path d="M22 100q5-20 28-20t28 20z" fill="#2a2752"/><path d="M24 70Q12 18 50 16q42 0 28 60l-8-4V42H32v30z" fill="${a}"/><path d="M32 36h36v26q-4 18-18 19-14-1-18-19z" fill="#c98d64"/><path d="M30 42q8-20 44-14-4 14-22 14z" fill="${a}"/><path d="M27 47h46v10l-8 6-11-3-4-4-4 4-11 3-8-6z" fill="${DK}"/><path d="M33 51h11M56 51h11" stroke="#18ffff" stroke-width="4" stroke-linecap="round" ${g}/><path d="M43 71q7 5 14 0" fill="none" stroke="#5a2b1c" stroke-width="3" stroke-linecap="round"/><path d="M22 52q-2-42 28-42t28 42" fill="none" stroke="#fff" stroke-width="4"/><rect x="14" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/><rect x="74" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/>`],
+    ['#76ff03', '#00695c', (a, b, g) => `<path d="M18 100q4-24 32-24t32 24z" fill="#23232f"/><circle cx="20" cy="54" r="10" fill="#4a4a5e"/><circle cx="80" cy="54" r="10" fill="#4a4a5e"/><path d="M22 50q0-34 28-36 28 2 28 36 4 34-28 38-32-4-28-38z" fill="#3a3a4d"/><path d="M28 46q10-12 22-2 12-10 22 2 2 14-8 18 8 20-14 22-22-2-14-22-10-4-8-18z" fill="#8a8aa3"/><path d="M27 45l20 6M73 45l-20 6" stroke="#23232f" stroke-width="7" stroke-linecap="round"/><circle cx="39" cy="54" r="4" fill="${a}" ${g}/><circle cx="61" cy="54" r="4" fill="${a}" ${g}/><path d="M44 66l6 3 6-3M40 77h20" fill="none" stroke="#23232f" stroke-width="3.5" stroke-linecap="round"/><path d="M26 30q24-24 48 0z" fill="#ffd500"/><rect x="21" y="28" width="58" height="6" rx="3" fill="#ffd500"/>`],
+    ['#ff4081', '#7c4dff', (a, b, g) => `<path d="M18 16l18 12q14-6 28 0l18-12-4 30q4 40-28 46-32-6-28-46z" fill="#5b3fb5"/><circle cx="36" cy="48" r="16" fill="#efeaff"/><circle cx="64" cy="48" r="16" fill="#efeaff"/><circle cx="36" cy="48" r="9" fill="${a}" ${g}/><circle cx="64" cy="48" r="9" fill="${a}" ${g}/><circle cx="36" cy="48" r="4" fill="${DK}"/><circle cx="64" cy="48" r="4" fill="${DK}"/><path d="M44 60h12l-6 12z" fill="#ffb300"/><path d="M36 76l6 5 8-5 8 5 6-5" fill="none" stroke="#a78bfa" stroke-width="3"/>`],
+    // Carnicero: gorro, bigote, delantal de rayas y guante de malla
+    ['#ff5252', '#ffffff', (a, b, g) => `<path d="M16 100q3-24 34-24t34 24z" fill="#f4f6ff"/><path d="M34 80h32l4 20H30z" fill="#c62839"/><path d="M40 80v20M50 80v20M60 80v20" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="24" fill="#e8ad84"/><circle cx="25" cy="54" r="5" fill="#e8ad84"/><circle cx="75" cy="54" r="5" fill="#e8ad84"/><path d="M27 36q-2-22 23-24 25 2 23 24z" fill="#fff"/><rect x="26" y="31" width="48" height="8" rx="4" fill="#dfe3f5"/><path d="M35 45l12 3M65 45l-12 3" stroke="#3a2016" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="53" r="3.5" fill="${DK}"/><circle cx="59" cy="53" r="3.5" fill="${DK}"/><path d="M50 62q-8-5-19 4 10 8 19 1 9 7 19-1-11-9-19-4z" fill="#3a2016"/><path d="M76 70q0-5 4-4v-6q4-4 6 1v5q3-6 6-1l-1 7q6-4 6 1l-7 12q-8 6-14-1z" fill="#c3cbe0" ${g}/><path d="M78 72l14 6M79 78l10 5M84 65l-1 22M90 68l-3 18" stroke="#6d7590" stroke-width="1.2"/>`],
+    // Rubia: melena larga, cinta de neón y auricular
+    ['#ffea00', '#ff2d95', (a, b, g) => `<path d="M20 92Q10 60 20 38q7-24 30-24t30 24q10 22 0 54L66 82H34z" fill="#ffd84d"/><path d="M22 100q5-18 28-18t28 18z" fill="${b}"/><path d="M43 70h14v14q-7 7-14 0z" fill="#e9b08c"/><path d="M30 40q20-14 40 0v14q-3 22-20 23-17-1-20-23z" fill="#f7c4a0"/><path d="M28 46q2-30 26-28 20 2 20 28Q60 42 52 28q-8 16-24 18z" fill="#ffe57a"/><path d="M27 37q23-16 46 0" fill="none" stroke="${b}" stroke-width="5" ${g}/><path d="M36 52q5-5 10 0M54 52q5-5 10 0" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="54" r="3" fill="#2962ff"/><circle cx="59" cy="54" r="3" fill="#2962ff"/><path d="M43 67q7 7 14 0-7 2-14 0z" fill="#e91e63" stroke="#e91e63" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="60" r="4" fill="${a}" ${g}/><circle cx="73" cy="60" r="4" fill="${a}" ${g}/>`],
+    // Cerdo con gafas de protección
+    ['#ff80ab', '#00e5ff', (a, b, g) => `<path d="M22 100q5-18 28-18t28 18z" fill="#2a2752"/><path d="M24 36L14 10q20 0 28 16zM76 36l10-26q-20 0-28 16z" fill="#ff8fb0"/><path d="M24 30l-4-13q10 2 14 10zM76 30l4-13q-10 2-14 10z" fill="#d9557f"/><circle cx="50" cy="54" r="32" fill="#ffa6c1"/><path d="M19 46h62" stroke="#3a366b" stroke-width="5"/><rect x="25" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><rect x="52" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><path d="M31 46h8M58 46h8" stroke="${b}" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#ff7fa5"/><ellipse cx="44" cy="66" rx="3" ry="5" fill="#8d2b4c"/><ellipse cx="56" cy="66" rx="3" ry="5" fill="#8d2b4c"/><path d="M38 80q12 8 24 0" fill="none" stroke="#8d2b4c" stroke-width="3" stroke-linecap="round"/>`]
+  ];
+  function personaje(i, tam) {
+    const [a, b, cuerpo] = PERSONAJES[i] || PERSONAJES[0], u = 'p' + (++dibujos);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" style="--a:${a};width:${tam}px;height:${tam}px"><defs><radialGradient id="${u}b" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="#2b1a66"/><stop offset="1" stop-color="#0c0822"/></radialGradient><filter id="${u}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="${u}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${u}c)"><circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><path d="M-5 70 40-5M10 110 105 15M62 110l45-72" stroke="${a}" stroke-width="2" opacity=".35"/>${cuerpo(a, b, `filter="url(#${u}g)"`)}</g></svg>`;
+  }
+
+
+  const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const usuario = (leer('portal_sesion') || {}).usuario;
+  const correo = usuario && usuario.email ? usuario.email.toLowerCase() : '';
+  if (!correo || !leer('portal_juego_' + correo)) return void location.replace('juegos.html');
+
+  const app = document.getElementById('app');
+  const texto = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const tiempo = s => Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s';
+  const CENTROS = { montesano: ['Montesano La Esperanza', 'Montesano'], ortigal: ['La Laguna El Ortigal', 'La Laguna'], grancanaria: ['Gran Canaria', 'Gran Canaria'], lanzarote: ['Lanzarote', 'Lanzarote'] };
+  const corto = c => CENTROS[c] ? CENTROS[c][1] : 'Sin centro';
+  const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const mes = k => MESES[Number(k.slice(5)) - 1] + ' ' + k.slice(0, 4);
+  const nombreMes = k => MESES[Number(k.slice(5)) - 1].toLowerCase();
+  const nivel = n => n >= 41 ? 'Experto' : n >= 26 ? 'Muy difícil' : n >= 11 ? 'Difícil' : n >= 6 ? 'Media' : 'Fácil';
+
+  const pedido = new URLSearchParams(location.search).get('juego');
+  let vista = pedido ? 'juego' : 'general', juego = pedido === 'loro' ? 'loro' : 'mahjong', datos = null, fallo = '';
+
+  const AV = (x, t) => '<span class="av' + (x.marco ? ' m' + x.marco : '') + '">' + personaje(x.avatar, t) + '</span>';
+  const fila = (x, k, sub, v, unidad) => '<div class="f' + (x.yo ? ' yo' : '') + '"><span class="k">' + k + '</span>' + AV(x, 34) + '<span class="t">' + (x.yo ? 'Tú · ' : '') + texto(x.apodo) + (sub ? '<small>' + texto(sub) + '</small>' : '') + '</span><span class="v">' + v + '<small>' + unidad + '</small></span></div>';
+  const vacia = t => '<p class="vacia">' + t + '</p>';
+  const podio = (top, valor) => '<div class="podio">' + [1, 0, 2].map(i => {
+    const p = top[i];
+    if (!p) return '<div class="p m' + (i + 1) + ' vacio"><div class="pos">' + (i + 1) + 'º</div><div>Libre</div></div>';
+    return '<div class="p m' + (i + 1) + '"><span class="av">' + personaje(p.avatar, i ? 52 : 68) + '</span><div>' + (p.yo ? 'Tú · ' : '') + texto(p.apodo) + '</div><div class="v">' + valor(p) + '</div><div class="pos">' + (i + 1) + 'º</div></div>';
+  }).join('') + '</div>';
+  // Lista a partir de una posición, añadiendo tu fila si has quedado fuera
+  const lista = (t, desde, pinta) => t.top.slice(desde).map(pinta).join('') + (t.yo && t.yo.pos > t.top.length ? pinta(t.yo) : '');
+
+  const VISTAS = {
+    general() {
+      const g = datos.general;
+      return ['Ranking', mes(datos.mes) + ' · ' + (datos.quedan ? 'quedan ' + datos.quedan + (datos.quedan === 1 ? ' día' : ' días') : 'último día'),
+        g.top.length ? podio(g.top, p => p.v) + lista(g, 3, x => fila(x, x.pos, x.yo && g.falta ? 'A ' + g.falta + (g.falta === 1 ? ' punto' : ' puntos') + ' del puesto ' + (x.pos - 1) : corto(x.centro), x.v, 'puntos')) +
+          '<p class="nota">Suma todos los juegos y vuelve a cero cada mes.<br>Si hay empate, gana quien llegó antes.</p>'
+          : vacia('Todavía no hay puntos este mes.<br>Juega una partida y abre el marcador.')];
+    },
+    juego() {
+      const t = datos[juego];
+      let cuerpo = '<div class="tabs">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '<button type="button" disabled>Próximos…</button></div>';
+      if (!t.top.length) cuerpo += vacia('Nadie ha puntuado todavía.<br>¡Puedes ser el primero!');
+      else if (juego === 'loro') cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.aciertos + ' de 12', miles(x.v), 'récord')) + '<p class="nota">Cuenta tu mejor partida: aciertos y rapidez.</p>';
+      else cuerpo += lista(t, 0, x => fila(x, x.pos + 'º', nivel(x.v) + ' · ' + tiempo(x.segundos), x.v, 'partida'));
+      if (juego === 'mahjong') cuerpo += '<h2>Puntos al ganar, según dificultad</h2><div class="pts">' + [[2, 'Fácil'], [3, 'Media'], [4, 'Difícil'], [5, 'Muy difícil'], [6, 'Experto']].map(x => '<div><b>' + x[0] + '</b>' + x[1] + '</div>').join('') + '</div><p class="nota">Manda la partida más alta superada; a igualdad, el menor tiempo.</p>';
+      return ['Ranking por juego', juego === 'loro' ? '¡Al loro!' : 'Mahjong PRL', cuerpo];
+    },
+    centro() {
+      const max = Math.max(1, ...datos.centros.map(c => c.media));
+      let puesto = 0;
+      let cuerpo = datos.centros.map(c => {
+        const entra = c.jugadores >= datos.minimo, faltan = datos.minimo - c.jugadores, mio = datos.yo.centro === c.centro;
+        return '<div class="f' + (mio ? ' yo' : '') + '" style="padding:11px 12px"><span class="k">' + (entra ? ++puesto + 'º' : '–') + '</span><span class="t">' + CENTROS[c.centro][0] + (mio ? ' · tu centro' : '') +
+          '<small>' + c.jugadores + (c.jugadores === 1 ? ' jugador' : ' jugadores') + (entra ? '' : ' · ' + (faltan === 1 ? 'falta 1' : 'faltan ' + faltan) + ' para entrar') + '</small><div class="barra"><u style="width:' + (entra ? c.media / max * 100 : 0) + '%"></u></div></span><span class="v">' + (entra ? c.media : '–') + '<small>de media</small></span></div>';
+      }).join('') + '<p class="nota">Se calcula la media de puntos por jugador, así un centro pequeño puede ganar a uno grande. Mínimo ' + datos.minimo + ' jugadores para entrar.</p>';
+      const m = datos.miCentro;
+      if (m && m.top.length) cuerpo += '<h2>Los que más suman en tu centro</h2>' + m.top.slice(0, 3).map(x => fila(x, x.pos + 'º', '', x.v, 'puntos')).join('') + (m.yo && m.yo.pos > 3 ? fila(m.yo, m.yo.pos + 'º', '', m.yo.v, 'puntos') : '');
+      return ['Ranking por centro', mes(datos.mes), cuerpo];
+    },
+    fama() {
+      let cuerpo = datos.fama.map(x => '<div class="f gan"><span class="av m1">' + personaje(x.avatar, 56) + '</span><span class="t"><em>' + mes(x.mes) + '</em><strong>' + texto(x.apodo) + '</strong><small>' + corto(x.centro) + '</small></span><span class="v">' + x.v + '<small>puntos</small></span></div>').join('');
+      if (!cuerpo) cuerpo = vacia('El primer nombre entrará aquí cuando termine el primer mes.');
+      const ganan = Object.entries(datos.famaCentros).sort((a, b) => b[1].length - a[1].length);
+      if (ganan.length) cuerpo += '<h2>Centro ganador</h2>' + ganan.map(c => '<div class="f"><span class="k">★</span><span class="t">' + CENTROS[c[0]][0] + '<small>' + c[1].slice(-4).map(nombreMes).join(', ') + '</small></span><span class="v">' + c[1].length + '<small>' + (c[1].length === 1 ? 'mes' : 'meses') + '</small></span></div>').join('');
+      return ['Salón de la fama', 'Los ganadores de cada mes', cuerpo];
+    },
+    perfil() {
+      const y = datos.yo, anillo = m => ({ avatar: y.avatar, marco: m });
+      const med = (id, color, t) => '<div class="' + (datos.medallas.includes(id) ? '' : 'no') + '"><svg viewBox="0 0 40 40"><path d="M11 2h7l5 14h-7zM29 2h-7l-5 14h7z" fill="#5b6cff"/><circle cx="20" cy="26" r="12" fill="' + color + '"/><path d="M20 19l2 4.6 5 .5-3.8 3.3 1.2 4.9-4.4-2.6-4.4 2.6 1.2-4.9L13 24.1l5-.5z" fill="#fff"/></svg>' + t + '</div>';
+      return ['Mi perfil de juego', 'Medallas y premios', '<div class="grande">' + AV(y, 104) + '<div style="font-size:18px">' + texto(y.apodo) + '</div><p class="sub">' + (y.marco ? 'Marco de ' + ['', 'oro', 'plata', 'bronce'][y.marco] + ': ' + y.marco + 'º del mes pasado' : 'Queda entre los tres primeros del mes y ganarás un marco') + '</p></div>' +
+        '<h2>Marcos para los tres primeros</h2><div class="marcos">' + [[1, '1º Oro'], [2, '2º Plata'], [3, '3º Bronce']].map(m => '<div>' + AV(anillo(m[0]), 48) + '<div>' + m[1] + '</div></div>').join('') + '</div>' +
+        '<h2>Medallas</h2><div class="med">' + med('pleno', '#ffb300', '12 de 12') + med('dificil', '#00c98d', 'Primer Mahjong difícil') + med('racha', '#3b6bff', '5 días seguidos<br>+1 punto') + med('experto', '#ff2d95', 'Primer Mahjong experto') + med('epis', '#ff7a1a', 'Mes sin fallos en EPIs') + med('campeon', '#b14cff', 'Campeón de mes') + '</div>'];
+    }
+  };
+
+  function pintar() {
+    const v = datos ? VISTAS[vista]() : ['Ranking', 'Juegos del portal', fallo ? vacia(texto(fallo)) + '<button type="button" class="perfil" id="otra">Reintentar</button>' : vacia('Cargando…')];
+    app.style.setProperty('--c', vista === 'juego' ? (juego === 'loro' ? '#3b6bff' : '#00ffa3') : '#b14cff');
+    app.innerHTML = '<div class="tel"><div class="cab"><button type="button" id="atras" aria-label="Volver">‹</button><div><h1>' + v[0] + '</h1><div class="sub">' + v[1] + '</div></div></div>' +
+      (datos && vista !== 'perfil' ? '<div class="tabs">' + [['general', 'General'], ['juego', 'Por juego'], ['centro', 'Por centro'], ['fama', 'Fama']].map(x => '<button type="button" data-vista="' + x[0] + '" class="' + (vista === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' : '') +
+      v[2] + (datos && vista !== 'perfil' ? '<button type="button" class="perfil" data-vista="perfil">Mis medallas y premios</button><p class="nota">Solo se ven apodos.</p>' : '') + '</div>';
+    app.querySelector('#atras').onclick = () => {
+      if (vista === 'perfil') { vista = 'general'; return pintar(); }
+      location.href = pedido ? (pedido === 'loro' ? 'al-loro.html' : 'mahjong.html') : 'juegos.html';
+    };
+    app.querySelectorAll('[data-vista]').forEach(b => b.onclick = () => { vista = b.dataset.vista; pintar(); });
+    app.querySelectorAll('[data-juego]').forEach(b => b.onclick = () => { juego = b.dataset.juego; pintar(); });
+    const otra = app.querySelector('#otra');
+    if (otra) otra.onclick = cargar;
+  }
+  async function cargar() {
+    fallo = ''; pintar();
+    try { datos = await window.Ranking.ver(); }
+    catch (e) {
+      fallo = e.estado === 401 ? 'Tu sesión ha caducado. Cierra sesión en la portada y vuelve a entrar.' : 'No se puede abrir el ranking ahora. Comprueba la conexión e inténtalo de nuevo.';
+    }
+    pintar();
+  }
+  cargar();
+})();
+</script>
+<script src="comun.js"></script>
+</body>
+</html>
