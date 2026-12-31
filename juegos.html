@@ -36,9 +36,9 @@
   .error{min-height:20px;margin:10px 0 0;font-size:13.5px;line-height:1.45;color:#ff8fb8;text-align:center}
   .nota{margin:8px 0 14px;font-size:13px;line-height:1.45;color:#b9b2e8;text-align:center}
   .cara{margin:18px 0 8px}
-  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vh,22px) 8px;width:100%;margin-top:clamp(14px,3vh,28px)}
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(9px,1.9vh,18px) 8px;width:100%;margin-top:clamp(14px,3vh,28px)}
   .rejilla button{display:flex;justify-content:center;padding:0;border:0;background:none}
-  .rejilla svg{border-radius:50%;width:clamp(66px,min(23vw,11.5vh),96px);height:auto;aspect-ratio:1;box-shadow:0 0 0 3px var(--a),0 0 10px 1px var(--a)}
+  .rejilla svg{border-radius:50%;width:clamp(56px,min(21vw,9.3vh),88px);height:auto;aspect-ratio:1;box-shadow:0 0 0 3px var(--a),0 0 10px 1px var(--a)}
   .rejilla [aria-pressed=true] svg{box-shadow:0 0 0 4px #fff,0 0 22px 7px var(--a)}
   .apodo{display:flex;align-items:center;gap:8px;border-color:#ff2d95;padding:4px 8px 4px 18px}
   .apodo input{flex:1;min-width:0;border:0;background:none;padding:10px 0;font-size:16px}
@@ -53,8 +53,24 @@
   .arriba{display:flex;gap:10px;align-items:center;width:calc(100% - 28px);max-width:640px;margin:12px auto 0}
   .arriba .atras{position:static;flex:none}
   .quien{flex:1;min-width:0;display:flex;gap:12px;align-items:center;border:1.5px solid #5b4bb0;background:rgba(255,255,255,.06);border-radius:40px;padding:6px 10px 6px 7px}
-  .quien .yo{border:0;background:none;padding:0;flex:none}
-  .quien .yo svg{width:48px;height:48px;box-shadow:0 0 0 2px var(--a),0 0 10px var(--a)}
+  .arriba{position:relative}
+  .quien .yo{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:0}
+  .quien .yo svg{flex:none}
+  .quien .yo i{font-style:normal;color:#00e5ff;font-size:18px}
+  .quien .yo .moneda{display:inline-block;width:14px;height:14px;box-shadow:none;vertical-align:-2px;margin-right:5px}
+  .menu{position:absolute;z-index:30;top:calc(100% + 8px);right:0;left:54px;max-width:360px;padding:8px;border:1.5px solid #00e5ff;border-radius:22px;background:#17113f;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 18px rgba(0,229,255,.35)}
+  .saldo{display:flex;align-items:center;gap:12px;padding:10px 12px 14px;border-bottom:1px solid #3b2f80}
+  .saldo .moneda{width:40px;height:40px}.saldo b{font-size:30px;font-weight:600}.saldo span{font-size:12px;line-height:1.4;color:#b9b2e8}
+  .menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 12px;border:0;background:none;text-align:left;font-size:14.5px}
+  .menu em{display:flex;align-items:center;gap:5px;flex:none;font-style:normal;color:#ffd54f}
+  .menu em .moneda{width:17px;height:17px}
+  .menu .pronto{color:#8d86c4;border-top:1px solid #2c2466}.menu .pronto em{color:#8d86c4;font-size:12px}
+  .velo{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,3,18,.75)}
+  .velo>div{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;padding:24px 22px 14px;border:1.5px solid #00e5ff;border-radius:26px;background:#17113f;box-shadow:0 0 30px rgba(0,229,255,.35);text-align:center}
+  .velo .moneda{width:64px;height:64px;filter:drop-shadow(0 0 12px #ffb300)}
+  .velo h2{margin:14px 0 6px;font-size:20px;font-weight:600}.velo p{margin:0 0 18px;font-size:14px;line-height:1.45;color:#b9b2e8}
+  .velo .grande{width:100%;margin:0 0 6px}
+  .quien .yo>svg:first-child{width:48px;height:48px;box-shadow:0 0 0 2px var(--a),0 0 10px var(--a)}
   .quien p{flex:1;min-width:0;margin:0;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .quien small{display:block;font-size:12px;color:#00e5ff}
   .timbre{position:relative;border:0;background:none;padding:4px 6px;font-size:21px}
@@ -136,9 +152,17 @@
     ['#18ffff', '#304ffe', (a, b, g) => `<path d="M50 8q8 10 8 20-8-4-16 0 0-12 8-20z" fill="#5aa9e6"/><path d="M16 46q6-24 34-24t34 24q0 36-34 46-34-10-34-46z" fill="#5aa9e6"/><path d="M24 62q26-10 52 0-4 22-26 30-22-8-26-30z" fill="#eef8ff"/><path d="M30 66q20 12 40 0-6 14-20 14t-20-14z" fill="${DK}"/><path d="M33 67l4 6 4-4 4 6 5-5 5 5 4-6 4 4 4-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M26 44l16 6-4 5-10-3zM74 44l-16 6 4 5 10-3z" fill="${a}" ${g}/>`],
     ['#e040fb', '#3d5afe', (a, b, g) => `<path d="M22 100q5-20 28-20t28 20z" fill="#2a2752"/><path d="M24 70Q12 18 50 16q42 0 28 60l-8-4V42H32v30z" fill="${a}"/><path d="M32 36h36v26q-4 18-18 19-14-1-18-19z" fill="#c98d64"/><path d="M30 42q8-20 44-14-4 14-22 14z" fill="${a}"/><path d="M27 47h46v10l-8 6-11-3-4-4-4 4-11 3-8-6z" fill="${DK}"/><path d="M33 51h11M56 51h11" stroke="#18ffff" stroke-width="4" stroke-linecap="round" ${g}/><path d="M43 71q7 5 14 0" fill="none" stroke="#5a2b1c" stroke-width="3" stroke-linecap="round"/><path d="M22 52q-2-42 28-42t28 42" fill="none" stroke="#fff" stroke-width="4"/><rect x="14" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/><rect x="74" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/>`],
     ['#76ff03', '#00695c', (a, b, g) => `<path d="M18 100q4-24 32-24t32 24z" fill="#23232f"/><circle cx="20" cy="54" r="10" fill="#4a4a5e"/><circle cx="80" cy="54" r="10" fill="#4a4a5e"/><path d="M22 50q0-34 28-36 28 2 28 36 4 34-28 38-32-4-28-38z" fill="#3a3a4d"/><path d="M28 46q10-12 22-2 12-10 22 2 2 14-8 18 8 20-14 22-22-2-14-22-10-4-8-18z" fill="#8a8aa3"/><path d="M27 45l20 6M73 45l-20 6" stroke="#23232f" stroke-width="7" stroke-linecap="round"/><circle cx="39" cy="54" r="4" fill="${a}" ${g}/><circle cx="61" cy="54" r="4" fill="${a}" ${g}/><path d="M44 66l6 3 6-3M40 77h20" fill="none" stroke="#23232f" stroke-width="3.5" stroke-linecap="round"/><path d="M26 30q24-24 48 0z" fill="#ffd500"/><rect x="21" y="28" width="58" height="6" rx="3" fill="#ffd500"/>`],
-    ['#ff4081', '#7c4dff', (a, b, g) => `<path d="M18 16l18 12q14-6 28 0l18-12-4 30q4 40-28 46-32-6-28-46z" fill="#5b3fb5"/><circle cx="36" cy="48" r="16" fill="#efeaff"/><circle cx="64" cy="48" r="16" fill="#efeaff"/><circle cx="36" cy="48" r="9" fill="${a}" ${g}/><circle cx="64" cy="48" r="9" fill="${a}" ${g}/><circle cx="36" cy="48" r="4" fill="${DK}"/><circle cx="64" cy="48" r="4" fill="${DK}"/><path d="M44 60h12l-6 12z" fill="#ffb300"/><path d="M36 76l6 5 8-5 8 5 6-5" fill="none" stroke="#a78bfa" stroke-width="3"/>`]
+    ['#ff4081', '#7c4dff', (a, b, g) => `<path d="M18 16l18 12q14-6 28 0l18-12-4 30q4 40-28 46-32-6-28-46z" fill="#5b3fb5"/><circle cx="36" cy="48" r="16" fill="#efeaff"/><circle cx="64" cy="48" r="16" fill="#efeaff"/><circle cx="36" cy="48" r="9" fill="${a}" ${g}/><circle cx="64" cy="48" r="9" fill="${a}" ${g}/><circle cx="36" cy="48" r="4" fill="${DK}"/><circle cx="64" cy="48" r="4" fill="${DK}"/><path d="M44 60h12l-6 12z" fill="#ffb300"/><path d="M36 76l6 5 8-5 8 5 6-5" fill="none" stroke="#a78bfa" stroke-width="3"/>`],
+    // Carnicero: gorro, bigote, delantal de rayas y guante de malla
+    ['#ff5252', '#ffffff', (a, b, g) => `<path d="M16 100q3-24 34-24t34 24z" fill="#f4f6ff"/><path d="M34 80h32l4 20H30z" fill="#c62839"/><path d="M40 80v20M50 80v20M60 80v20" stroke="#fff" stroke-width="3"/><circle cx="50" cy="52" r="24" fill="#e8ad84"/><circle cx="25" cy="54" r="5" fill="#e8ad84"/><circle cx="75" cy="54" r="5" fill="#e8ad84"/><path d="M27 36q-2-22 23-24 25 2 23 24z" fill="#fff"/><rect x="26" y="31" width="48" height="8" rx="4" fill="#dfe3f5"/><path d="M35 45l12 3M65 45l-12 3" stroke="#3a2016" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="53" r="3.5" fill="${DK}"/><circle cx="59" cy="53" r="3.5" fill="${DK}"/><path d="M50 62q-8-5-19 4 10 8 19 1 9 7 19-1-11-9-19-4z" fill="#3a2016"/><path d="M76 70q0-5 4-4v-6q4-4 6 1v5q3-6 6-1l-1 7q6-4 6 1l-7 12q-8 6-14-1z" fill="#c3cbe0" ${g}/><path d="M78 72l14 6M79 78l10 5M84 65l-1 22M90 68l-3 18" stroke="#6d7590" stroke-width="1.2"/>`],
+    // Rubia: melena larga, cinta de neón y auricular
+    ['#ffea00', '#ff2d95', (a, b, g) => `<path d="M20 92Q10 60 20 38q7-24 30-24t30 24q10 22 0 54L66 82H34z" fill="#ffd84d"/><path d="M22 100q5-18 28-18t28 18z" fill="${b}"/><path d="M43 70h14v14q-7 7-14 0z" fill="#e9b08c"/><path d="M30 40q20-14 40 0v14q-3 22-20 23-17-1-20-23z" fill="#f7c4a0"/><path d="M28 46q2-30 26-28 20 2 20 28Q60 42 52 28q-8 16-24 18z" fill="#ffe57a"/><path d="M27 37q23-16 46 0" fill="none" stroke="${b}" stroke-width="5" ${g}/><path d="M36 52q5-5 10 0M54 52q5-5 10 0" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="54" r="3" fill="#2962ff"/><circle cx="59" cy="54" r="3" fill="#2962ff"/><path d="M43 67q7 7 14 0-7 2-14 0z" fill="#e91e63" stroke="#e91e63" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="60" r="4" fill="${a}" ${g}/><circle cx="73" cy="60" r="4" fill="${a}" ${g}/>`],
+    // Cerdo con gafas de protección
+    ['#ff80ab', '#00e5ff', (a, b, g) => `<path d="M22 100q5-18 28-18t28 18z" fill="#2a2752"/><path d="M24 36L14 10q20 0 28 16zM76 36l10-26q-20 0-28 16z" fill="#ff8fb0"/><path d="M24 30l-4-13q10 2 14 10zM76 30l4-13q-10 2-14 10z" fill="#d9557f"/><circle cx="50" cy="54" r="32" fill="#ffa6c1"/><path d="M19 46h62" stroke="#3a366b" stroke-width="5"/><rect x="25" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><rect x="52" y="37" width="23" height="18" rx="8" fill="${DK}" stroke="${b}" stroke-width="3.5" ${g}/><path d="M31 46h8M58 46h8" stroke="${b}" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#ff7fa5"/><ellipse cx="44" cy="66" rx="3" ry="5" fill="#8d2b4c"/><ellipse cx="56" cy="66" rx="3" ry="5" fill="#8d2b4c"/><path d="M38 80q12 8 24 0" fill="none" stroke="#8d2b4c" stroke-width="3" stroke-linecap="round"/>`]
   ];
-  const APODOS = ['RayoVeloz', 'ToroEléctrico', 'LinceAlerta', 'RoboCasco', 'ChispaMax', 'TiburónPro', 'DJSegura', 'GorilaFirme', 'BúhoAtento'];
+  const APODOS = ['RayoVeloz', 'ToroEléctrico', 'LinceAlerta', 'RoboCasco', 'ChispaMax', 'TiburónPro', 'DJSegura', 'GorilaFirme', 'BúhoAtento', 'MaestroCorte', 'RubiaRayo', 'CerditoPro'];
+  const PRECIO = 50;   // monedas por cambiar; de momento no se cobra
+  const MONEDA = '<svg class="moneda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffb300"/><circle cx="12" cy="12" r="8" fill="#ffd54f"/><path d="M13.5 5.5L8 13h4l-1.5 5.5L16 11h-4z" fill="#a35a00"/></svg>';
   let dibujos = 0;
   function personaje(i, tam) {
     const [a, b, cuerpo] = PERSONAJES[i] || PERSONAJES[0], u = 'p' + (++dibujos);
@@ -220,19 +244,15 @@
     let elegido = ya ? ya.avatar : Math.floor(Math.random() * PERSONAJES.length);
     poner('<div class="paso">' + atras + barra(2) + '<h1>Elige tu personaje</h1><p class="sub">Tu imagen en el juego</p>' +
       '<div class="rejilla">' + PERSONAJES.map((p, i) => '<button type="button" style="--a:' + p[0] + '" aria-label="Personaje ' + (i + 1) + '" aria-pressed="' + (i === elegido) + '">' + personaje(i, 96).replace(/width:96px;height:96px/, '') + '</button>').join('') + '</div>' +
-      '<div class="campo apodo" style="margin-top:clamp(14px,3vh,28px)"><input maxlength="16" aria-label="Tu apodo" value="' + escapar(ya ? ya.apodo : APODOS[elegido]) + '"><button type="button" aria-label="Otro apodo al azar">🎲</button></div>' +
+      '<div class="campo apodo" style="margin-top:clamp(14px,3vh,28px)"><input maxlength="16" aria-label="Tu apodo" placeholder="Escribe tu apodo o tira el dado" value="' + escapar(ya ? ya.apodo : '') + '"><button type="button" aria-label="Otro apodo al azar">🎲</button></div>' +
       '<p class="error" aria-live="polite"></p><p class="nota">Ponte un apodo, no tu nombre real</p>' +
       '<button type="button" class="grande">' + (ya ? 'Guardar' : 'Siguiente') + '</button></div>');
     const botones = lienzo.querySelectorAll('.rejilla button'), campo = uno('.apodo input');
-    let escrito = !!ya;
-    campo.oninput = () => { escrito = true; };
     botones.forEach((b, i) => b.onclick = () => {
       elegido = i;
       botones.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
-      if (!escrito) campo.value = APODOS[i];
     });
     uno('.apodo button').onclick = () => {
-      escrito = true;
       campo.value = APODOS[Math.floor(Math.random() * APODOS.length)] + Math.floor(Math.random() * 90 + 10);
     };
     uno('.grande').onclick = () => {
@@ -310,8 +330,8 @@
   let donde = 2;   // al entrar, el Mahjong en el centro y cartas a los dos lados
   function mano(activos) {
     const yo = perfil(), color = (PERSONAJES[yo.avatar] || PERSONAJES[0])[0];
-    poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Cambiar personaje o apodo">' + personaje(yo.avatar, 48) + '</button>' +
-      '<p>' + escapar(yo.apodo) + '<small>Aún sin puntos</small></p><button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
+    poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Tu perfil" aria-expanded="false">' + personaje(yo.avatar, 48) + '<p>' + escapar(yo.apodo) + '<small>' + MONEDA + (yo.monedas || 0) + ' monedas</small></p><i>▾</i></button>' +
+      '<button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
       '<div class="titulo"><h1>Tu mano de cartas</h1><p class="sub">' + (matchMedia('(min-width:900px)').matches ? 'Elige una carta' : 'Desliza a los lados') + '</p></div>' +
       '<div class="zona"><button type="button" class="flecha izq" aria-label="Carta anterior">‹</button><div class="pista">' +
       CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="disco"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONOS[c[0]] + '</svg></span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">Muy pronto</span></span></button>').join('') +
@@ -352,7 +372,26 @@
     uno('.flecha.izq').onclick = () => ir(donde - 1);
     uno('.flecha.der').onclick = () => ir(donde + 1);
     uno('.grande').onclick = jugar;
-    uno('.yo').onclick = elegir;
+    uno('.yo').onclick = () => {
+      if (uno('.menu')) return void cerrar();
+      const m = document.createElement('div');
+      m.className = 'menu';
+      m.innerHTML = '<div class="saldo">' + MONEDA.repeat(1) + '<b>' + (yo.monedas || 0) + '</b><span>monedas<br>Sirven para desbloquear cosas</span></div>' +
+        '<button type="button" class="cambiar">Cambiar personaje o apodo<em>' + MONEDA + PRECIO + '</em></button>' +
+        '<button type="button" class="pronto">Juegos y premios bloqueados<em>Muy pronto</em></button>';
+      uno('.arriba').appendChild(m);
+      uno('.yo').setAttribute('aria-expanded', 'true');
+      m.querySelector('.cambiar').onclick = () => {
+        cerrar();
+        const v = document.createElement('div');
+        v.className = 'velo';
+        v.innerHTML = '<div role="dialog" aria-label="Cambiar personaje o apodo">' + MONEDA + '<h2>Cambiar cuesta ' + PRECIO + ' monedas</h2><p>De momento es gratis: no se te cobra nada.</p><button type="button" class="grande">Cambiar gratis</button><button type="button" class="enlace">Cancelar</button></div>';
+        lienzo.appendChild(v);
+        v.querySelector('.grande').onclick = elegir;
+        v.querySelector('.enlace').onclick = () => v.remove();
+      };
+    };
+    function cerrar() { const m = uno('.menu'); if (m) m.remove(); uno('.yo').setAttribute('aria-expanded', 'false'); }
     uno('.timbre').onclick = () => activos ? (location.href = 'avisos.html') : avisos();
     onresize = () => { if (pista.isConnected) { ir(donde, false); colocar(); } };
     onkeydown = e => {
