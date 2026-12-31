@@ -1422,3 +1422,11 @@ window.ICONO_PERMISO = (function () {
   new MutationObserver(preparar).observe(document.body, { childList: true, subtree: true });
   preparar();
 })();
+
+// ---------- Avería en el móvil: recuadro grande para explicar qué pasa ----------
+(function () {
+  if (!/aviso-mantenimiento(\.html)?$/.test(location.pathname)) return;
+  const estilo = document.createElement('style');
+  estilo.textContent = '@media (max-width:999px){html body #f textarea{box-sizing:border-box;width:100%;min-height:180px;font-size:16px;line-height:1.45}}';
+  document.head.appendChild(estilo);
+})();
