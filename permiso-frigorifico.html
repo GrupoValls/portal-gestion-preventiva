@@ -6,55 +6,85 @@
 <title>Permiso de instalaciones frigoríficas</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
-  main { max-width: 600px; margin: 0 auto; padding: 20px; }
-  .logo { display: block; width: 260px; max-width: 100%; margin: 0 auto; }
-  header { border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; margin-bottom: 40px; }
-  h1 { font-size: calc(1.5rem + 5pt); text-align: center; margin-bottom: 6px; }
-  h2 { font-size: 1.1rem; margin-top: 28px; border-bottom: 2px solid #0b4f9c; padding-bottom: 8px; }
-  label { display: block; margin: 16px 0 6px; font-weight: bold; }
-  input, select, textarea, canvas { width: 100%; border: 1px solid #aaa; border-radius: 6px; background: #fff; }
-  input, select, textarea { padding: 9px; font: inherit; font-weight: normal; }
-  canvas { display: block; touch-action: none; }
-  .check { font-weight: normal; margin: 10px 0; }
-  input[type=checkbox] { width: auto; margin-right: 8px; }
-  details { border: 1px solid #ccd9ea; border-radius: 6px; padding: 4px 12px 12px; margin-top: 12px; }
-  summary { padding: 8px 0; font-weight: bold; cursor: pointer; }
-  .explica { background: #eef5fd; border-left: 4px solid #0b4f9c; border-radius: 6px; padding: 4px 14px 12px; margin-top: 28px; line-height: 1.5; font-size: .95rem; }
-  #borrador { background: #eef5fd; padding: 10px 12px; border-radius: 6px; font-size: .9rem; }
-  .item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
-  .item span { flex: 1; }
-  .item select { width: 120px; flex: none; }
-  button { width: 100%; margin-top: 12px; padding: 12px; font: inherit; border: 1px solid #0b4f9c; border-radius: 6px; background: #fff; color: #0b4f9c; }
-  #enviar { background: #ccc; border-color: #ccc; color: #222; }
-  #enviar.listo { background: #0b4f9c; border-color: #0b4f9c; color: #fff; }
-  .nota { font-size: .75rem; color: #444; text-align: center; margin: 0; }
-  .ast { color: #c00; }
-  .bloqueado { opacity: .5; }
-  #leyenda-firmas { background: #fff6e0; border: 1px solid #e0b252; border-radius: 6px; padding: 10px 12px; font-weight: bold; }
-  .falta { border: 2px solid #c00 !important; border-radius: 6px; background: #fff0f0 !important; }
-  .resumen { background: #eef5fd; padding: 12px; border-radius: 6px; line-height: 1.6; }
-  #aviso { color: #a00; font-weight: bold; }
-  /* En el móvil, fecha y hora con el mismo tamaño que el resto */
-  input[type=date], input[type=time], input[type=datetime-local] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; height: 40px; }
+  [hidden] { display: none !important; }
+  html { background: #f5f7fb; }
+  body { margin: 0; font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.4; color: #0c2d57; background: #f5f7fb; }
+  main { max-width: 640px; margin: 0 auto; }
+  .cab { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 3px solid #b8202a; background: linear-gradient(120deg, #081f3f, #15508f); color: #fff; }
+  .cab a { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 20px; text-decoration: none; }
+  .cab h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .cab small { display: block; color: #c4d8f3; font-size: 12px; }
+  .cuerpo { padding: 12px; }
+  .card { margin: 0 0 12px; padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(12,45,87,.08); }
+  .card:empty, #apertura[hidden] { display: none; }
+  h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+  h2 i { display: flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; border: 3px solid #0e7490; border-radius: 50%; font-size: 15px; font-style: normal; }
+  label { display: block; margin: 12px 0 5px; color: #667085; font-size: 13px; }
+  .card > label:first-child, .card > h2 + label { margin-top: 0; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input, select, textarea, canvas { width: 100%; border: 1px solid #dbe3ee; border-radius: 12px; background: #fff; }
+  input, select, textarea { padding: 12px; color: #0c2d57; }
+  .dos { display: grid; grid-template-columns: 1fr; gap: 0 10px; }
+  .check { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 0; border-bottom: 1px solid #eef2f8; color: #0c2d57; font-size: 15px; }
+  input[type=checkbox] { flex: none; width: 20px; height: 20px; accent-color: #0c2d57; }
+  .item { padding: 11px 0; border-bottom: 1px solid #eef2f8; }
+  .item:last-child { border: 0; }
+  .item > span { display: block; margin-bottom: 8px; font-size: 14.5px; }
+  .item select { display: none; }
+  .opc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .opc button { padding: 8px; border: 1px solid #dbe3ee; border-radius: 22px; background: #fff; cursor: pointer; }
+  .opc button.on { border-color: #1b8a45; background: #1b8a45; color: #fff; }
+  .opc button.on[data-v="No"] { border-color: #b8202a; background: #b8202a; }
+  .opc button.on[data-v="NP"] { border-color: #667085; background: #667085; }
+  .item:has(select.falta) .opc { padding: 4px; border-radius: 26px; box-shadow: 0 0 0 2px #b8202a; }
+  details { margin-top: 10px; padding: 4px 12px 12px; border: 1px solid #dbe3ee; border-radius: 16px; }
+  summary { padding: 9px 0; cursor: pointer; }
+  canvas { display: block; touch-action: none; border: 1.5px dashed #9fb4d6; }
+  button { cursor: pointer; }
+  #firmas button, #otro, #descartar { width: 100%; margin-top: 8px; padding: 11px; border: 1px solid #c6d6ec; border-radius: 26px; background: #fff; }
+  .bloqueado { opacity: .45; }
+  .falta { border-color: #b8202a !important; background-color: #fdecee; }
+  .ast { color: #b8202a; }
+  .resumen div { padding: 5px 0; white-space: pre-line; font-size: 15px; }
+  .resumen b { color: #667085; font-weight: 400; }
+  .explica p { margin: 0 0 8px; font-size: 14px; }
+  .explica b { font-weight: 500; }
+  #borrador { margin-bottom: 12px; padding: 12px 14px; border-radius: 16px; background: #e4effd; font-size: 14px; }
+  .pie { position: sticky; bottom: 0; z-index: 7; margin: 0 -12px -12px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); background: #f5f7fb; }
+  #aviso { margin: 0 0 8px; color: #b8202a; font-size: 14px; text-align: center; }
+  #aviso:empty { display: none; }
+  #enviar { width: 100%; padding: 14px; border: 0; border-radius: 30px; background: #c9d2de; color: #44536c; }
+  #enviar.listo { background: #0c2d57; color: #fff; }
+  #enviar:disabled { opacity: .6; }
+  #estado { margin: 0 0 12px; text-align: center; }
+  #estado:empty { display: none; }
+  .hecho { padding: 26px 18px; text-align: center; }
+  .hecho i { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: #1b8a45; color: #fff; font-size: 30px; font-style: normal; }
+  .hecho a { display: block; margin-top: 10px; padding: 13px; border: 1px solid #c6d6ec; border-radius: 30px; color: #0c2d57; text-decoration: none; }
+  .hecho a:first-of-type { border-color: #0c2d57; background: #0c2d57; color: #fff; }
   input::-webkit-date-and-time-value { text-align: left; }
+  body.en-hoja .cab, body #volver { display: none !important; }
+  @media (min-width: 700px) {
+    body { padding: 16px; background: linear-gradient(160deg, #081f3f, #0c2d57) fixed; }
+    body.en-hoja { padding: 0; background: #f5f7fb; }
+    main { overflow: clip; border-radius: 24px; background: #f5f7fb; }
+    .dos { grid-template-columns: 1fr 1fr; }
+  }
 </style>
 <script src="espera.js"></script>
 </head>
 <body>
 <main>
-  <p><a href="index.html">Volver al inicio</a></p>
-  <img class="logo" src="logo.png" alt="Frimancha Canarias">
-  <header>
-    <h1>Permiso de trabajo en instalaciones frigoríficas</h1>
-    <p class="nota" id="nota">Cumplimenta todos los datos obligatorios, marcados con <span class="ast">*</span>, antes de autorizar el inicio.</p>
-  </header>
-  <p id="estado" role="status"></p>
+  <div class="cab"><a href="index.html" id="atras" aria-label="Volver">‹</a><div><h1>Instalaciones frigoríficas</h1><small id="sub">Permiso de trabajo</small></div></div>
+  <div class="cuerpo">
+  <p id="nota" hidden></p>
+  <div id="estado" role="status"></div>
 
   <form id="f" novalidate>
     <div id="borrador" hidden>Se ha recuperado un borrador sin enviar.
       <button type="button" id="descartar">Descartar y empezar de cero</button></div>
     <div id="apertura">
+      <div class="card"><h2><i>📍</i>Dónde</h2>
       <label for="centro">Centro de trabajo <span class="ast">*</span></label>
       <select id="centro" required>
         <option value="">Selecciona un centro</option>
@@ -65,10 +95,7 @@
       </select>
       <label for="zona">Ubicación / Zona <span class="ast">*</span></label>
       <input id="zona" required>
-      <label for="inicio">Fecha y hora de inicio <span class="ast">*</span></label>
-      <input id="inicio" type="datetime-local" required>
-      <label for="fin">Fecha y hora de fin prevista <span class="ast">*</span></label>
-      <input id="fin" type="datetime-local" required>
+      <div id="bloque-ejecuta">
       <label for="ejecuta">¿Quién realiza el trabajo? <span class="ast">*</span></label>
       <select id="ejecuta" required>
         <option value="">Elegir</option>
@@ -76,43 +103,50 @@
         <option value="externo">Taller externo</option>
       </select>
       <div id="bloque-empresa" hidden><label for="empresa">Nombre del taller externo <span class="ast">*</span></label><input id="empresa"></div>
-      <h2>Tipo de trabajo <span class="ast">*</span></h2>
+      </div>      </div>
+      <div class="card"><h2><i>❄️</i><span>Trabajo a realizar <span class="ast">*</span></span></h2>
       <div id="tipos"></div>
       <p id="aviso-camara" class="explica" hidden><b>En cámaras y túneles no se puede trabajar solo</b> si hay riesgo de atrapamiento, de indisposición por el frío o de no poder pedir ayuda.</p>
       <p id="aviso-nh3" class="explica" hidden><b>Amoniaco:</b> ante cualquier indicio de fuga o alarma, interrumpe el trabajo y abandona la zona.</p>
       <label class="check"><input type="checkbox" id="hay-otro">Otros</label>
       <input id="otro-tipo" aria-label="Describe el otro tipo de trabajo" placeholder="Escribe el tipo de trabajo" hidden>
+      </div>
+      <div class="card"><h2><i>🕘</i>Horario previsto</h2>
+<div class="dos"><div>
+      <label for="inicio">Fecha y hora de inicio <span class="ast">*</span></label>
+      <input id="inicio" type="datetime-local" required>
+      </div><div>
+      <label for="fin">Fecha y hora de fin prevista <span class="ast">*</span></label>
+      <input id="fin" type="datetime-local" required>
+      </div></div>
+      </div>
     </div>
-    <div id="resumen" class="resumen" hidden></div>
+    <div id="resumen" class="resumen card" hidden></div>
 
     <div id="listas"></div>
-    <div id="bloque-incidencias" hidden><label for="incidencias">Incidencias (obligatorio si marcas "No" durante el trabajo)</label>
+    <div id="bloque-incidencias" class="card" hidden><label for="incidencias">Incidencias (obligatorio si marcas "No" durante el trabajo)</label>
       <textarea id="incidencias" rows="3"></textarea></div>
 
-    <div id="bloque-fin" hidden><label for="fin-real">Fecha y hora de fin del trabajo <span class="ast">*</span></label>
+    <div id="bloque-fin" class="card" hidden><label for="fin-real">Fecha y hora de fin del trabajo <span class="ast">*</span></label>
       <input id="fin-real" type="datetime-local"></div>
 
-    <div id="bloque-explica" class="explica">
+    <div id="bloque-explica" class="explica card">
       <p><b>Este permiso se firma en dos partes</b></p>
       <p>1. Ahora se rellena y se firma la <b>apertura</b>.</p>
-      <p>2. Al terminar el trabajo hay que firmar el <b>cierre</b> desde el enlace que llegará por email. <b>Revisa también la carpeta de spam o correo no deseado.</b></p>
+      <p>2. Al terminar el trabajo hay que firmar el <b>cierre</b>: mantenimiento, en Mantenimiento → Permisos; el taller externo, desde el enlace que recibe por email.</p>
       <p>El permiso queda abierto hasta que se firme el cierre.</p>
       <label class="check"><input type="checkbox" id="acepto"> He leído y acepto <span class="ast">*</span></label>
     </div>
 
-    <h2 id="titulo-firmas">Firmas</h2>
+    <div class="card"><h2><i>✍️</i><span id="titulo-firmas">Firmas</span></h2>
     <p id="leyenda-firmas" hidden>Seleccione al principio «¿Quién realiza el trabajo?»</p>
     <div id="firmas"></div>
-    <button type="button" id="otro">Añadir otro firmante</button>
+    <button type="button" id="otro">Añadir otro firmante</button></div>
 
-    <p id="aviso" role="alert"></p>
-    <button type="submit" id="enviar">Finalizar y autorizar inicio</button>
+    <div class="pie"><p id="aviso" role="alert"></p><button type="submit" id="enviar">Firmar y empezar</button></div>
   </form>
 
-  <footer style="margin-top:56px;padding:20px 0 40px;border-top:2px solid #0b4f9c;text-align:center;font-size:.85rem;line-height:1.6;color:#555">
-    Departamento de Bienestar y Prevención Laboral<br>
-    © 2027 Frimancha Canarias
-  </footer>
+  </div>
 </main>
 
 <script>
@@ -149,9 +183,9 @@
   let firmantes = [], intentado = false, listo = false, permiso = null;
 
   $('tipos').innerHTML = tipos.map(t => '<label class="check"><input type="checkbox" class="tipo" value="' + t + '">' + t + '</label>').join('');
-  $('listas').innerHTML = fases.map(clave => '<h2>' + listas[clave][0] + '</h2>' + listas[clave][1].map((texto, i) =>
+  $('listas').innerHTML = fases.map(clave => '<div class="card"><h2><i>✔️</i>' + listas[clave][0] + '</h2>' + listas[clave][1].map((texto, i) =>
     '<div class="item"><span>' + texto + ' <span class="ast">*</span></span><select id="' + clave + i + '" class="' + clave + '" aria-label="' + texto + '">' +
-    '<option value="">Elegir</option><option>Sí</option><option>No</option><option>NP</option></select></div>').join('')).join('');
+    '<option value="">Elegir</option><option>Sí</option><option>No</option><option>NP</option></select></div>').join('') + '</div>').join('');
 
   const leerFirma = canvas => canvas.dataset.firmado ? canvas.guardada || canvas.toDataURL('image/png') : '';
 
@@ -448,8 +482,89 @@
     revisar();
   }
 </script>
-<script src="diseno.js"></script>
-<script src="permisos-pc.js"></script>
+<script>
+  // ---------- Aspecto de app: botones Sí / No / NP, datos ya puestos y confirmación ----------
+  (function () {
+    const q = new URLSearchParams(location.search);
+    const fuera = q.has('externo') || !!idPermiso;
+    const quien = q.has('externo') ? 'externo' : q.get('quien') === 'propio' ? 'propio' : '';
+    if (window.parent !== window) document.body.classList.add('en-hoja');
+    if (fuera) $('atras').hidden = true;
+    if (idPermiso) { $('sub').textContent = 'Cierre del permiso'; document.querySelector('.cab h1').textContent = 'Cerrar permiso'; }
+    else if (quien) $('sub').textContent = quien === 'propio' ? 'Mantenimiento' : 'Taller externo';
+
+    // Sí / No / NP con un toque: el desplegable sigue debajo, así no cambia nada del envío
+    const botones = [];
+    $('listas').querySelectorAll('select').forEach(lista => {
+      const caja = document.createElement('div');
+      caja.className = 'opc';
+      caja.innerHTML = [...lista.options].filter(o => o.value).map(o => '<button type="button" data-v="' + o.value + '">' + o.text + '</button>').join('');
+      caja.onclick = e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        lista.value = b.dataset.v;
+        lista.dispatchEvent(new Event('change', { bubbles: true }));
+        marcar();
+      };
+      lista.after(caja);
+      botones.push([lista, caja]);
+    });
+    const marcar = () => botones.forEach(([lista, caja]) => caja.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === lista.value)));
+
+    function abrirFirmas() {
+      document.querySelectorAll('#firmas details').forEach(d => { if (d.querySelector('summary .ast') && !d.dataset.cerrado) d.open = true; });
+    }
+
+    function preparar() {
+      marcar();
+      if (idPermiso) { abrirFirmas(); return; }
+      let u = {};
+      try { u = JSON.parse(localStorage.getItem('portal_sesion')).usuario || {}; } catch (e) {}
+      if (quien) {
+        if (!$('ejecuta').value) { $('ejecuta').value = quien; $('ejecuta').dispatchEvent(new Event('change', { bubbles: true })); }
+        // Ya elegido al entrar: no se pregunta otra vez (solo queda el nombre del taller)
+        if ($('ejecuta').value === quien) {
+          $('ejecuta').hidden = true;
+          document.querySelector('label[for="ejecuta"]').hidden = true;
+        }
+      }
+      const NOMBRE = { montesano: 'Frimancha / Montesano La Esperanza', ortigal: 'Frimancha La Laguna El Ortigal', grancanaria: 'Frimancha Gran Canaria', lanzarote: 'Frimancha / Roper Lanzarote' };
+      if (!fuera && !$('centro').value && u.centros && u.centros.length === 1) $('centro').value = NOMBRE[u.centros[0]] || '';
+      if (quien === 'propio') {
+        const primero = document.querySelector('#firmas details');
+        [['.nombre', u.nombre], ['.email', u.email]].forEach(([clase, valor]) => {
+          const c = primero && primero.querySelector(clase);
+          if (c && !c.value && valor) c.value = valor;
+        });
+      }
+      // La hora de inicio viene puesta; se puede cambiar
+      if (!$('inicio').value) {
+        const d = new Date();
+        d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+        $('inicio').value = d.toISOString().slice(0, 16);
+      }
+      abrirFirmas();
+    }
+    form.addEventListener('change', e => { if (e.target.id === 'ejecuta') abrirFirmas(); });
+
+    // El cierre se carga más tarde: se prepara cuando aparece el formulario
+    if (idPermiso) new MutationObserver((_, o) => { if (!form.hidden) { preparar(); o.disconnect(); } }).observe(form, { attributes: true });
+    else preparar();
+
+    // Al terminar, una confirmación clara
+    new MutationObserver((_, o) => {
+      const t = $('estado').textContent;
+      const abierto = t.startsWith('Permiso ABIERTO'), cerrado = t.startsWith('Permiso CERRADO');
+      if (!abierto && !cerrado) return;
+      o.disconnect();
+      const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      $('estado').innerHTML = '<div class="card hecho"><i>✓</i><h2 style="justify-content:center">' + (abierto ? 'Permiso abierto' : 'Permiso cerrado') + '</h2>' +
+        (abierto ? '<p>Dept. de Prevención avisado · ' + hora + '</p><p>Recuerda cerrarlo al terminar, en Mantenimiento → Permisos.</p>' : '<p>Se ha enviado el PDF completo.</p>') +
+        (fuera && !q.has('externo') ? '' : q.has('externo') ? '' : '<a href="gestion-mantenimiento.html">Ver los permisos</a><a href="index.html">Volver al inicio</a>') + '</div>';
+      scrollTo(0, 0);
+    }).observe($('estado'), { childList: true });
+  })();
+</script>
 <script src="comun.js"></script>
 </body>
 </html>
