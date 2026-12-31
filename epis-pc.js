@@ -185,3 +185,107 @@
   form.addEventListener('change', pintar);
   pintar();
 })();
+
+// Tallas y unidades "tocar y se abre" (móvil y PC). Los desplegables siguen debajo, sin verse,
+// para que las comprobaciones y el envío funcionen como siempre.
+(function () {
+  const lista = document.getElementById('epis'), form = document.getElementById('f');
+  if (!lista || !form) return;
+
+  const estilo = document.createElement('style');
+  estilo.textContent = `
+html body #epis .epi button, html body #epis .epi button span { font-weight: 400 !important; }
+#epis .epi { display: block; position: relative; padding: 0; border-bottom: 1px solid #eef2f7; }
+#epis .epi > select { position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+html body #epis .epi > .et-fila { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 11px 0; border: 0; border-radius: 0; background: none; color: #0c2d57; font: 400 15px/1.35 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; }
+#epis .et-fila i { flex: none; box-sizing: border-box; width: 24px; height: 24px; border: 2px solid #b8c6da; border-radius: 7px; background: #fff; color: #fff; font-style: normal; line-height: 20px; text-align: center; }
+#epis .epi > .et-fila span { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#epis .elegido .et-fila i { border-color: #0c2d57; background: #0c2d57; }
+#epis .elegido .et-fila i::before { content: "✓"; }
+.et-panel { display: none; padding: 0 0 12px; }
+#epis .elegido .et-panel { display: block; }
+.et-rotulo { display: block; margin: 0 0 5px; font-size: 12.5px; color: #667085; }
+.et-chips { display: flex; flex-wrap: wrap; gap: 6px; border-radius: 12px; }
+html body #epis .et-chips button { flex: 1 0 44px; width: auto; margin: 0; padding: 10px 0; border: 1px solid #cdd8e8; border-radius: 10px; background: #fff; color: #0c2d57; font: 400 14px system-ui, sans-serif; cursor: pointer; }
+html body #epis .et-chips button[aria-pressed="true"] { border-color: #0c2d57; background: #0c2d57; color: #fff; }
+#epis .talla.falta ~ .et-panel .et-chips { padding: 6px; border: 2px solid #c00; background: #fff0f0; }
+.et-unidades { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.et-unidades .et-rotulo { margin: 0; }
+.et-paso { display: flex; align-items: center; gap: 14px; }
+.et-paso b { min-width: 14px; font-weight: 500; font-size: 16px; text-align: center; color: #0c2d57; }
+html body #epis .et-paso button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 1px solid #0c2d57; border-radius: 50%; background: #fff; color: #0c2d57; font: 400 20px/1 system-ui, sans-serif; cursor: pointer; }
+html body #epis .et-paso button:disabled { border-color: #cdd8e8; color: #b8c6da; cursor: default; }
+`;
+  document.head.appendChild(estilo);
+
+  const avisar = campo => ['input', 'change'].forEach(t => campo.dispatchEvent(new Event(t, { bubbles: true })));
+  const boton = (texto, clase) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = texto;
+    if (clase) b.className = clase;
+    return b;
+  };
+  const caja = (etiqueta, clase, texto) => {
+    const e = document.createElement(etiqueta);
+    e.className = clase;
+    if (texto) e.textContent = texto;
+    return e;
+  };
+
+  const pintores = [...lista.querySelectorAll('.epi')].map(fila => {
+    const rotulo = fila.querySelector(':scope > span'), talla = fila.querySelector('.talla'), unidades = fila.querySelector('.pedido');
+    [talla, unidades].forEach(s => { if (s) { s.tabIndex = -1; s.setAttribute('aria-hidden', 'true'); } });
+    const maximo = Math.max(...[...unidades.options].map(o => Number(o.value) || 0));
+
+    const cabeza = boton('', 'et-fila');
+    cabeza.append(document.createElement('i'), rotulo);
+    fila.prepend(cabeza);
+
+    const panel = caja('div', 'et-panel'), chips = caja('div', 'et-chips');
+    if (talla) {
+      panel.append(caja('span', 'et-rotulo', /^\d/.test(talla.options[1].value) ? 'Número' : 'Talla'), chips);
+      [...talla.options].filter(o => o.value).forEach(o => {
+        const b = boton(o.value);
+        b.onclick = () => { talla.value = o.value; pintar(); avisar(talla); };
+        chips.appendChild(b);
+      });
+    }
+    const linea = caja('div', 'et-unidades'), paso = caja('div', 'et-paso');
+    const menos = boton('−'), cuantas = document.createElement('b'), mas = boton('+');
+    menos.setAttribute('aria-label', 'Quitar una unidad');
+    mas.setAttribute('aria-label', 'Añadir una unidad');
+    const cambiar = n => { unidades.value = String(n); pintar(); avisar(unidades); };
+    menos.onclick = () => cambiar(Number(unidades.value) - 1);
+    mas.onclick = () => cambiar(Number(unidades.value) + 1);
+    paso.append(menos, cuantas, mas);
+    linea.append(caja('span', 'et-rotulo', 'Unidades'), paso);
+    panel.appendChild(linea);
+    fila.appendChild(panel);
+
+    function pintar() {
+      const n = Number(unidades.value) || 0;
+      fila.classList.toggle('elegido', n > 0);
+      cabeza.setAttribute('aria-pressed', n > 0);
+      cuantas.textContent = n || 1;
+      menos.disabled = n <= 1;
+      mas.disabled = n >= maximo;
+      chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !!talla && b.textContent === talla.value));
+    }
+    cabeza.onclick = () => {
+      const quitar = !!unidades.value;
+      unidades.value = quitar ? '' : '1';
+      if (quitar && talla) talla.value = '';
+      pintar();
+      avisar(unidades);
+    };
+    pintar();
+    return pintar;
+  });
+  form.addEventListener('reset', () => setTimeout(() => pintores.forEach(p => p())));
+  // Si se quita algo desde el resumen del PC, la lista se entera
+  form.addEventListener('change', () => pintores.forEach(p => p()));
+
+  const nota = lista.querySelector('h2 + p');
+  if (nota) nota.innerHTML = 'Toca lo que necesitas, al menos un EPI <span class="ast">*</span>';
+})();

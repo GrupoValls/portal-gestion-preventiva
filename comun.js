@@ -1251,3 +1251,48 @@ window.ICONO_PERMISO = (function () {
   new MutationObserver(poner).observe(document.body, { childList: true, subtree: true });
   poner();
 })();
+
+// ---------- Móvil: la misma cabecera azul que en los permisos (EPIs, avería, accidente y Participa) ----------
+(function () {
+  const pagina = location.pathname.split('/').pop().replace('.html', '');
+  const DATOS = {
+    'solicitud-epis': ['Solicitud de EPIs', 'Datos obligatorios marcados con *', '#15508f', 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4'],
+    'entrega-epis': ['Entrega de EPIs', 'Datos obligatorios marcados con *', '#15508f', 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4'],
+    'aviso-mantenimiento': ['Avisar de una avería', 'Datos obligatorios marcados con *', '#b45309', 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z'],
+    accidente: ['Accidente o incidente', 'Datos obligatorios marcados con *', '#b42318', 'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z'],
+    participa: ['Proyecto Participa', 'Cuéntanos cómo hacerlo mejor', '#0f766e', 'M9 18h6M10 22h4M15 14c.2-1 .7-1.7 1.5-2.5A5 5 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'],
+    'participa-frimancha': ['Participa · Frimancha', 'Solo son obligatorios los campos con *', '#0f766e', 'M9 18h6M10 22h4M15 14c.2-1 .7-1.7 1.5-2.5A5 5 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5']
+  };
+  const main = document.querySelector('main');
+  if (!DATOS[pagina] || !main) return;
+  const [titulo, lema, color, dibujo] = DATOS[pagina];
+
+  const estilo = document.createElement('style');
+  estilo.textContent =
+    '.mv-cab{display:none}@media (max-width:999px){' +
+    'html body #volver{display:none!important}html body main>header{display:none!important}html body main>p:first-of-type,html body main>img.logo{display:none}' +
+    'html body main{padding-top:0!important}' +
+    'html body main>.mv-cab{display:flex;flex:none;position:sticky;top:0;z-index:30;align-items:center;gap:12px;box-sizing:border-box;margin-bottom:12px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));border-bottom:3px solid #b8202a;background:linear-gradient(120deg,#081f3f,#15508f);color:#fff;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;text-align:left}' +
+    '.mv-cab>a{display:flex;flex:none;align-items:center;justify-content:center;width:38px;height:38px;padding-bottom:3px;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:400 22px/1 system-ui;text-decoration:none}' +
+    '.mv-cab>i{display:flex;flex:none;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;border:4px solid ' + color + ';border-radius:50%;background:#fff}' +
+    '.mv-cab svg{width:23px;height:23px;fill:none;stroke:' + color + ';stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}' +
+    'html body .mv-cab h1{margin:0;padding:0;border:0;color:#fff;font-size:18px;font-weight:600!important;line-height:1.2;text-align:left}' +
+    '.mv-cab small{display:block;margin-top:2px;color:#c4d8f3;font-size:12px}}';
+  document.head.appendChild(estilo);
+
+  const cab = document.createElement('div');
+  cab.className = 'mv-cab';
+  cab.innerHTML = '<a href="' + (pagina === 'participa-frimancha' ? 'participa.html' : 'index.html') + '" aria-label="Volver">‹</a>' +
+    '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + dibujo + '"/></svg></i><div><h1>' + titulo + '</h1><small>' + lema + '</small></div>';
+  main.prepend(cab);
+  // De lado a lado, sea cual sea el margen de la página
+  const ajustar = () => {
+    const c = getComputedStyle(main);
+    cab.style.marginLeft = '-' + c.paddingLeft;
+    cab.style.marginRight = '-' + c.paddingRight;
+  };
+  ajustar();
+  addEventListener('resize', ajustar);
+  const tema = document.querySelector('meta[name="theme-color"]');
+  if (tema) tema.content = '#081f3f';
+})();

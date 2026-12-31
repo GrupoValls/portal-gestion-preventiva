@@ -157,6 +157,12 @@
   .pa-imagen { min-height: 0; }
   .pa-imagen span, .pa-imagen p { display: none; }
 }
+@media (max-width: 999px) {
+  .pa-imagen { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #03676b, #0a9298); color: #fff; text-align: center; }
+  .pa-imagen span { font-size: 44px; line-height: 1.1; }
+  .pa-imagen strong { font-size: 21px; font-weight: 500; }
+  .pa-imagen p { margin: 0; font-size: 13.5px; line-height: 1.35; }
+}
 @media (max-width: 999px) and (min-height: 540px) {
   html, body { height: 100%; overflow: hidden; }
   html body main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; margin: 0 auto; padding: 0; }
@@ -170,6 +176,14 @@
   html body main .cuerpo .paso span { font-size: 1.5rem; }
   html body main .cuerpo .boton { margin: 0 !important; padding: 13px; font-size: 1.05rem; }
   html body main footer { flex: none; margin: 0 14px; padding: 7px 0 9px; font-size: .72rem; line-height: 1.4; }
+}
+@media (max-width: 999px) and (max-height: 640px) {
+  .pa-imagen { padding: 7px 12px; }
+  .pa-imagen span { font-size: 26px; }
+  .pa-imagen p { display: none; }
+  html body main .cuerpo .boton { padding: 10px; }
+  html body main .cuerpo .paso { padding: 5px 12px; font-size: .85rem; }
+  .pa-imagen strong { font-size: 17px; }
 }
 `;
   document.head.appendChild(estilo);
