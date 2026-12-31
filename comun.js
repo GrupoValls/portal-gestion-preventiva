@@ -649,8 +649,6 @@
 #panel-prl .a>*{font-family:Inter,system-ui,sans-serif;font-weight:600}
 #panel-prl .a i{width:50px;height:50px;background:#fff!important;border:1px solid #dbe3ee;box-shadow:0 5px 14px rgba(12,45,87,.16)}
 #panel-prl .a i svg{width:84%;height:84%;fill:initial;stroke:none}
-#panel-prl .a .reg{background:#e4effd;color:#0c2d57}
-#panel-prl .a .reg:hover{background:#d5e6fb}
 #panel-prl .m.rg{font-family:Inter,system-ui,sans-serif;color:#0c2d57;overflow-y:auto}
 #panel-prl .rg-fila{display:flex;flex:none;justify-content:flex-end}
 #panel-prl .rg-pdf{padding:10px 18px;border:0;border-radius:22px;background:linear-gradient(135deg,#0c2d57,#15508f);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
@@ -865,6 +863,9 @@
     '#pmv .tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '#pmv .op{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:16px 8px;border:1px solid #dbe3ee;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(12,45,87,.08);color:#0c2d57;font:400 15px/1.35 inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}' +
     '#pmv .op i{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:4px solid var(--c);border-radius:50%;font-size:27px;font-style:normal}' +
+    '#pmv .tipos .op{justify-content:center;gap:12px}#pmv .tipos svg{width:84px;height:84px}' +
+    '@media (min-width:1000px){body #pmv .caja{height:580px;max-height:92vh}#pmv .dentro{flex:1;min-height:0;padding:18px}#pmv .dentro>.tipos{flex:1;grid-auto-rows:1fr}#pmv .tipos svg{width:112px;height:112px}' +
+    '#pmv .dentro>.dos-quien{flex:1;grid-auto-rows:1fr}#pmv .quien{justify-content:center}#pmv .dentro.paso-qr{display:grid;grid-template-columns:1fr 1fr;gap:14px}#pmv .paso-qr>.bloque{justify-content:center;text-align:center}}' +
     '#pmv .quien{gap:6px;padding:24px 12px;font-size:21px}#pmv .quien svg{width:124px;height:124px;margin-bottom:8px}#pmv .quien small{font-size:14.500px}' +
     '#pmv .op,#pmv .op small,#pmv .botones button,#pmv .envia{font-weight:400!important}#pmv .quien{font-weight:500!important}' +
     '#pmv .dos-quien{display:grid;grid-template-columns:1fr;gap:12px}' +
@@ -895,12 +896,13 @@
     titulo.textContent = n === 1 ? 'Permisos de trabajo' : tipo[1];
     sub.textContent = n === 1 ? 'Elige el tipo' : n === 2 ? '¿Quién hace el trabajo?' : 'Taller externo';
     const pagina = 'permiso-' + tipo[0] + '.html';
-    dentro.innerHTML = n === 1 ? '<div class="tipos">' + TIPOS.map((t, i) => '<button type="button" class="op" data-t="' + i + '" style="--c:' + t[3] + '"><i>' + t[2] + '</i>' + t[1] + '</button>').join('') + '</div>'
+    dentro.innerHTML = n === 1 ? '<div class="tipos">' + TIPOS.map((t, i) => '<button type="button" class="op" data-t="' + i + '">' + window.ICONO_PERMISO(t[0]) + t[1] + '</button>').join('') + '</div>'
       : n === 2 ? '<div class="dos-quien"><a class="op quien" href="' + pagina + '?quien=propio">' + LLAVE + 'Mantenimiento<small>Lo relleno yo ahora</small></a><button type="button" class="op quien" data-externo>' + NAVE + 'Taller externo<small>Lo rellena él: QR o correo</small></button></div>' +
         (tipo[0] === 'loto' ? '<a class="op" href="loto-ficha.html">Ficha de consignación del equipo</a><a class="op" href="loto-retirada.html">Retirada excepcional de candado</a>' : '')
       : '<form class="bloque" novalidate>Enviar por correo<input type="email" placeholder="Correo del taller externo" aria-label="Correo del taller externo"><button class="envia">Enviar permiso</button><small role="status"></small></form>' +
         '<div class="bloque">O que escanee este código<div id="pmv-qr" style="display:flex;justify-content:center"><small>Creando el código…</small></div><div class="botones"><button type="button" data-qr="copiar" disabled>Copiar código</button><button type="button" data-qr="enviar" disabled>Enviar código</button></div>' +
         '<small id="pmv-dice" role="status"></small><small>Solo abre el permiso, sin acceso al portal.</small></div>';
+    dentro.classList.toggle('paso-qr', n === 3);
     dentro.scrollTop = 0;
     if (n === 3) ponerQr(0);
   }
@@ -1180,4 +1182,45 @@
     pintar(0);
   }
   new MutationObserver(() => { if (!hecho.hidden) montar(); }).observe(hecho, { attributes: true, attributeFilter: ['hidden'] });
+})();
+
+// ---------- Permisos: dibujos como los círculos de la portada (aro y dibujo del mismo color) ----------
+window.ICONO_PERMISO = (function () {
+  const trazo = (color, ancho) => 'fill="none" stroke="' + color + '" stroke-width="' + ancho + '" stroke-linecap="round" stroke-linejoin="round"';
+  const DIBUJOS = {
+    // Llama
+    caliente: ['#d9480f', c => '<path d="M52 17c3 13 22 22 22 43a24 24 0 0 1-48 0c0-10 5-17 10-22 0 7 3 11 8 12-4-13 0-24 8-33z"/><path fill="#fff" d="M50 55c2 7 11 10 11 19a11 11 0 0 1-22 0c0-7 7-11 11-19z"/>'],
+    // Persona subida a una escalera
+    altura: ['#0b6e99', c => '<path ' + trazo(c, 5.5) + ' d="M40 24 27 80M64 24l13 56M38 36h28M34 51h36M30 66h44"/><circle cx="52" cy="24" r="8" stroke="#fff" stroke-width="3"/><path ' + trazo(c, 7) + ' d="M52 36v17l-8 13M52 53l9 13M52 40l-12-6M52 40l12-6"/>'],
+    // Persona bajando por una boca de hombre
+    confinado: ['#5b3a9c', c => '<circle cx="50" cy="31" r="10"/><path d="M33 63c0-28 34-28 34 0z"/><path d="M18 63c0-7 14-11 22-12v5c-8 1-13 4-13 7s10 7 23 7 23-4 23-7-5-6-13-7v-5c8 1 22 5 22 12 0 9-14 15-32 15S18 72 18 63z"/>'],
+    // Rayo
+    tension: ['#b7791f', c => '<path d="M57 14 27 56h19l-5 30 32-44H53z"/>'],
+    // Copo de nieve
+    frigorifico: ['#0e7490', c => '<g ' + trazo(c, 5.5) + '><path d="M50 18v64M22 34l56 32M78 34 22 66M40 22l10 9 10-9M40 78l10-9 10 9M21 47l13-4-3-13M79 53l-13 4 3 13M31 70l3-13-13-4M69 30l-3 13 13 4"/></g>'],
+    // Candado
+    loto: ['#b42318', c => '<path ' + trazo(c, 8) + ' d="M36 46V34a14 14 0 0 1 28 0v12"/><rect x="25" y="43" width="50" height="39" rx="7"/><circle fill="#fff" cx="50" cy="59" r="6"/><path fill="#fff" d="M47 61h6l2 12h-10z"/>']
+  };
+  return function (clase) {
+    const [color, pintar] = DIBUJOS[clase];
+    return '<svg class="ico-permiso" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#fff" stroke="' + color + '" stroke-width="7"/>' +
+      '<g transform="translate(9 9) scale(.82)" fill="' + color + '">' + pintar(color) + '</g></svg>';
+  };
+})();
+
+// Dentro de cada permiso: el mismo dibujo en la cabecera y en "Trabajo a realizar"
+(function () {
+  const clase = (location.pathname.match(/permiso-(\w+)/) || [])[1];
+  if (!clase) return;
+  const dibujo = window.ICONO_PERMISO(clase);
+  const estilo = document.createElement('style');
+  estilo.textContent = '.pc-cab h1 i.con-dibujo{width:52px;height:52px;background:none!important}i.con-dibujo{background:none!important;padding:0!important}i.con-dibujo .ico-permiso{display:block;width:100%;height:100%}' +
+    '.cab .ico-cab{flex:none;width:42px;height:42px}#f h2 i.con-dibujo{display:inline-flex;box-sizing:border-box;width:36px;height:36px;border:0!important;box-shadow:none}';
+  document.head.appendChild(estilo);
+  const poner = i => { i.innerHTML = dibujo; i.classList.add('con-dibujo'); };
+  document.querySelectorAll('.pc-cab h1 i').forEach(poner);
+  const emojis = /^(🔥|🪜|🕳️?|⚡|❄️?|🔒)$/;
+  document.querySelectorAll('#f h2 > i').forEach(i => { if (emojis.test(i.textContent.trim())) poner(i); });
+  const texto = document.querySelector('.cab > div');
+  if (texto) texto.insertAdjacentHTML('beforebegin', dibujo.replace('class="ico-permiso"', 'class="ico-permiso ico-cab"'));
 })();
