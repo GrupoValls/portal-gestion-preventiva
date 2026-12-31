@@ -551,7 +551,7 @@
       o.disconnect();
       const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
       $('estado').innerHTML = '<div class="card hecho"><i>✓</i><h2 style="justify-content:center">' + (abierto ? 'Permiso abierto' : 'Permiso cerrado') + '</h2>' +
-        (abierto ? '<p>Dept. de Prevención avisado · ' + hora + '</p><p>Recuerda cerrarlo al terminar. El enlace también ha llegado por correo (revisa el spam).</p>' : '<p>Se ha enviado el PDF completo.</p>') +
+        (abierto ? '<p>Dept. de Prevención avisado · ' + hora + '</p><p>Recuerda cerrarlo al terminar, en Mantenimiento → Permisos.</p>' : '<p>Se ha enviado el PDF completo.</p>') +
         (fuera && !q.has('externo') ? '' : q.has('externo') ? '' : '<a href="gestion-mantenimiento.html">Ver los permisos</a><a href="index.html">Volver al inicio</a>') + '</div>';
       scrollTo(0, 0);
     }).observe($('estado'), { childList: true });

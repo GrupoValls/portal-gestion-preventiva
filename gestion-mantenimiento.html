@@ -321,7 +321,7 @@
   let misCentros = [];
   const NOMBRE_DE = { montesano: 'Frimancha / Montesano La Esperanza', ortigal: 'Frimancha La Laguna El Ortigal', grancanaria: 'Frimancha Gran Canaria', lanzarote: 'Frimancha / Roper Lanzarote' };
   let codigo = '', miCentro = '', avisos = [], estado = '', abierto = '', fotoCierre = '', tope = 30;
-  let tipo = 'correctivo', datos = false, resolviendo = false;
+  let tipo = location.hash === '#permisos' ? 'permisos' : 'correctivo', datos = false, resolviendo = false;
   const fotos = {};
   const pantallaPC = matchMedia('(min-width: 1000px)');
   const COLOR = { Pendiente: ['#b8202a', '#fdecee', 'Nueva'], Vista: ['#a86b00', '#fff3d6', 'Vista / pendiente'], Resuelta: ['#1b7f3b', '#e3f4e7', 'Resuelta'] };
