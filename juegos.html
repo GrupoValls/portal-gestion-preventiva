@@ -2,31 +2,371 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5b3a9e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f45">
 <title>Juegos de prevención</title>
+<link rel="manifest" href="manifest.json">
 <style>
-  body { margin:0; background:#dfe5ec; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#222; }
-  main { box-sizing:border-box; max-width:620px; min-height:100vh; margin:0 auto; padding:0 14px 24px; background:#fff; }
-  header { margin:0 -14px 14px; padding:16px 16px 26px; background:linear-gradient(135deg,#5b3a9e,#8561c9); color:#fff; text-align:center; }
-  header a { display:block; text-align:left; color:#fff; font-weight:bold; text-decoration:none; }
-  .icono { font-size:4rem; margin:12px 0 4px; }
-  h1 { margin:0; font-size:1.7rem; }
-  .tarjeta { border:1px solid #d5dde6; border-radius:14px; padding:18px 14px; text-align:center; }
-  .tarjeta b { display:block; font-size:1.15rem; color:#5b3a9e; margin-bottom:6px; }
-  footer { margin-top:28px; padding:18px 0 8px; border-top:2px solid #0b4f9c; text-align:center; font-size:.85rem; line-height:1.6; color:#555; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b0720}
+  body{overflow:hidden;color:#fff;font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400}
+  #volver,#girar-no{display:none!important}
+  [hidden]{display:none!important}
+  #juego{position:fixed;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(circle at 50% 28%,#2a1670,#0b0720 72%)}
+  .rayo{position:fixed;inset:0;width:100%;height:100%;fill:none;stroke:#7b2ff7;stroke-width:2;opacity:.3;pointer-events:none}
+  h1{margin:0;font-size:clamp(23px,7vw,30px);font-weight:600!important;text-align:center}
+  .sub{margin:6px 0 0;font-size:14px;color:#b9b2e8;text-align:center}
+  a{color:#8fd8ff}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  /* Pasos de la primera vez */
+  .paso{position:relative;display:flex;flex-direction:column;align-items:center;flex:1 0 auto;width:100%;max-width:440px;margin:0 auto;padding:14px 26px 20px}
+  .barra{display:flex;gap:6px;width:150px;margin:6px 0 20px}
+  .barra i{flex:1;height:5px;border-radius:4px;background:#3a2d7a}
+  .barra i.on{background:#00e5ff}
+  .atras{position:absolute;left:14px;top:12px;width:38px;height:38px;border:1.5px solid #5b4bb0;border-radius:50%;background:rgba(255,255,255,.06);font-size:22px;line-height:1;text-decoration:none;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+  .campo{width:100%;margin-top:12px;padding:14px 18px;border:1.5px solid #5b4bb0;border-radius:16px;background:rgba(255,255,255,.07);font-size:16px}
+  .campo::placeholder{color:#b9b2e8}
+  select.campo option{color:#14103a}
+  .grande{width:100%;flex:none;margin-top:auto;padding:15px;border:0;border-radius:40px;background:linear-gradient(90deg,#00b8e6,#7b2ff7,#ff2d95);box-shadow:0 0 22px rgba(123,47,247,.8);font-size:17px;font-weight:600}
+  .grande:disabled{opacity:.6}
+  .enlace{margin-top:14px;border:0;background:none;color:#8fd8ff;font-size:14px;text-decoration:underline}
+  .error{min-height:20px;margin:10px 0 0;font-size:13.5px;line-height:1.45;color:#ff8fb8;text-align:center}
+  .nota{margin:8px 0 14px;font-size:13px;line-height:1.45;color:#b9b2e8;text-align:center}
+  .cara{margin:18px 0 8px}
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vh,22px) 8px;width:100%;margin-top:clamp(14px,3vh,28px)}
+  .rejilla button{display:flex;justify-content:center;padding:0;border:0;background:none}
+  .rejilla svg{border-radius:50%;width:clamp(66px,min(23vw,11.5vh),96px);height:auto;aspect-ratio:1;box-shadow:0 0 0 3px var(--a),0 0 10px 1px var(--a)}
+  .rejilla [aria-pressed=true] svg{box-shadow:0 0 0 4px #fff,0 0 22px 7px var(--a)}
+  .apodo{display:flex;align-items:center;gap:8px;border-color:#ff2d95;padding:4px 8px 4px 18px}
+  .apodo input{flex:1;min-width:0;border:0;background:none;padding:10px 0;font-size:16px}
+  .apodo button{border:0;background:none;font-size:22px}
+  .campana{width:clamp(96px,19vh,160px);margin:clamp(8px,3vh,28px) 0 8px;filter:drop-shadow(0 0 16px #ffd500)}
+  .razon{display:flex;gap:12px;align-items:center;font-size:14.5px}
+  .cara svg,.quien svg{border-radius:50%;display:block}
+  .cara svg{box-shadow:0 0 0 3px var(--a),0 0 18px 3px var(--a)}
+
+  /* Mano de cartas */
+  .mano{position:relative;display:flex;flex-direction:column;flex:1 0 auto;min-height:520px;width:100%}
+  .arriba{display:flex;gap:10px;align-items:center;width:calc(100% - 28px);max-width:640px;margin:12px auto 0}
+  .arriba .atras{position:static;flex:none}
+  .quien{flex:1;min-width:0;display:flex;gap:12px;align-items:center;border:1.5px solid #5b4bb0;background:rgba(255,255,255,.06);border-radius:40px;padding:6px 10px 6px 7px}
+  .quien .yo{border:0;background:none;padding:0;flex:none}
+  .quien .yo svg{width:48px;height:48px;box-shadow:0 0 0 2px var(--a),0 0 10px var(--a)}
+  .quien p{flex:1;min-width:0;margin:0;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .quien small{display:block;font-size:12px;color:#00e5ff}
+  .timbre{position:relative;border:0;background:none;padding:4px 6px;font-size:21px}
+  .timbre.off::after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#ff2d95}
+  .titulo{margin-top:clamp(10px,3vh,28px)}
+  .zona{position:relative;flex:1;display:flex;min-height:0;margin-top:6px}
+  .pista{flex:1;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - var(--w)/2);--h:clamp(280px,calc(100vh - 330px),420px);--w:min(64vw,max(calc(var(--h)*.62),210px));-webkit-overflow-scrolling:touch}
+  @supports (height:100dvh){.pista{--h:clamp(280px,calc(100dvh - 330px),420px)}}
+  .pista::-webkit-scrollbar{display:none}
+  .carta{flex:none;width:var(--w);height:var(--h);scroll-snap-align:center;padding:3px;border:0;border-radius:26px;background:linear-gradient(160deg,var(--c),#7b2ff7,var(--c));box-shadow:0 0 12px var(--c);transform-origin:50% 100%;will-change:transform}
+  .carta.centro{box-shadow:0 0 30px var(--c)}
+  .carta>span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:14px;border-radius:23px;background:linear-gradient(#1b1246,#0d0926);text-align:center}
+  .carta .disco{display:flex;align-items:center;justify-content:center;width:62%;aspect-ratio:1;border-radius:50%;background:#fffdf6;box-shadow:0 0 24px var(--c)}
+  .carta .disco svg{width:66%;height:66%}
+  .carta .nombre{display:block;margin-top:22px;font-size:23px}
+  .carta .texto{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:#b9b2e8}
+  .carta .marca{display:block;margin-top:14px;padding:4px 12px;border:1px solid var(--c);border-radius:20px;font-size:11.5px}
+  .flecha{display:none}
+  .puntos{display:flex;gap:7px;justify-content:center;margin:4px 0 14px}
+  .puntos button{width:8px;height:8px;padding:0;border:0;border-radius:6px;background:#4a3d8f;transition:width .2s}
+  .puntos button.on{width:26px;background:#00e5ff}
+  .mano .grande{margin:0 auto 18px;width:calc(100% - 52px);max-width:360px}
+  .globo{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;max-width:86%;padding:12px 20px;border:1.5px solid #00e5ff;border-radius:30px;background:#14103a;box-shadow:0 0 18px rgba(0,229,255,.5);font-size:14px;text-align:center}
+
+  @media (min-width:900px){
+    h1{font-size:34px}
+    .paso{justify-content:flex-start;padding-top:2vh}
+    .paso .grande{margin-top:22px}
+    .paso>.atras{left:-120px}
+    .arriba{max-width:900px}
+    .pista{--h:clamp(300px,calc(100vh - 320px),460px);--w:calc(var(--h)*.64);gap:26px}
+    .zona{max-width:1200px;width:100%;margin-left:auto;margin-right:auto}
+    .zona .pista{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+    .flecha{display:flex;align-items:center;justify-content:center;position:absolute;z-index:5;top:50%;margin-top:-28px;width:56px;height:56px;border:1.5px solid #00e5ff;border-radius:50%;background:rgba(20,16,58,.9);box-shadow:0 0 14px rgba(0,229,255,.5);font-size:30px;line-height:1;padding:0 0 5px}
+    .flecha.izq{left:24px}.flecha.der{right:24px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <a href="index.html">‹ Volver al inicio</a>
-    <div class="icono">🎮</div>
-    <h1>Juegos de prevención</h1>
-  </header>
-  <div class="tarjeta"><b>🏆 Muy pronto: el Reto semanal</b>Demuestra lo que sabes y compite con tus compañeros.</div>
-  <footer>Departamento de Bienestar y Prevención Laboral<br>© 2027 Frimancha Canarias</footer>
-</main>
+<main id="juego"></main>
+<script>
+(function () {
+  const API = 'https://script.google.com/macros/s/AKfycbxLVUIGWLwPJCFMaX8_Xl2skQ96dOtmPVRnGH74DkjUtr-s0Omq1kGG3HH3Z8McSuim/exec';
+  const AVISOS = 'https://avisos-prevencion.frimanchaprl.workers.dev';
+  const CENTROS = {
+    montesano: ['Montesano', 'Frimancha / Montesano La Esperanza'],
+    ortigal: ['El Ortigal', 'Frimancha La Laguna El Ortigal'],
+    grancanaria: ['Gran Canaria', 'Frimancha Gran Canaria'],
+    lanzarote: ['Lanzarote', 'Frimancha / Roper Lanzarote']
+  };
+
+  /* ---------- Las cartas: de momento inventadas, se cambian aquí ---------- */
+  const ICONOS = {
+    mahjong: '<g stroke="#8b6fc4" stroke-width="2"><rect x="8" y="24" width="26" height="34" rx="5" fill="#fffdf6"/><rect x="30" y="24" width="26" height="34" rx="5" fill="#fffdf6"/><rect x="19" y="8" width="26" height="34" rx="5" fill="#fffdf6"/></g><path d="M32 15l9 18H23z" fill="#f9b000" stroke="#222" stroke-width="2"/><circle cx="21" cy="41" r="6" fill="#0b4f9c"/><rect x="37" y="36" width="12" height="12" rx="2" fill="#1b7f3b"/>',
+    senal: '<path d="M32 6 61 56H3z" fill="#f9b000" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round"/><path d="M32 25v15M32 48v1" stroke="#1d1d1b" stroke-width="6" stroke-linecap="round"/>',
+    mito: '<path d="M4 8h38v28H22L10 46v-10H4z" fill="#1b7f3b"/><path d="M12 22l7 7 13-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M28 28h32v24h-6v9L44 52H28z" fill="#c0392b" stroke="#fff" stroke-width="2"/><path d="M39 35l10 10M49 35 39 45" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+    cuerpo: '<circle cx="32" cy="12" r="10" fill="#4a90d9"/><path d="M21 25h22q6 2 7 9l3 17q-5 3-7-2l-3-13v24H35V45h-6v15H21V36l-3 13q-2 5-7 2l3-17q1-7 7-9z" fill="#4a90d9"/><circle cx="50" cy="50" r="7" fill="#e2574c" stroke="#fff" stroke-width="2"/>',
+    reto: '<path d="M18 8h28v12q0 18-14 20-14-2-14-20z" fill="#ffc52e"/><path d="M18 13H8q0 15 13 16M46 13h10q0 15-13 16" fill="none" stroke="#ffc52e" stroke-width="5"/><path d="M27 38h10v10H27zM19 48h26v10H19z" fill="#d99a00"/><path d="M32 13l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L23 20l6-1z" fill="#fff"/>',
+    fuego: '<rect x="20" y="20" width="24" height="40" rx="8" fill="#c0392b"/><path d="M28 20v-9h12M28 13 14 20q-4 6-3 14" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/><path d="M32 30q-9 9-6 16 6 7 12 0 3-8-6-16z" fill="#ffc52e"/>'
+  };
+  const CARTAS = [
+    ['reto', 'Reto semanal', 'Acaba el domingo', '#ff2d95'],
+    ['fuego', 'Apaga el fuego', 'Elige el extintor correcto', '#ff9a00'],
+    ['mahjong', 'Mahjong PRL', 'Une cada riesgo con su protección', '#00e5ff'],
+    ['senal', 'La señal', 'Adivina antes que nadie', '#ffd500'],
+    ['mito', 'Mito o verdad', '10 preguntas contrarreloj', '#76ff03'],
+    ['cuerpo', 'Tu cuerpo', 'Protege cada parte', '#40a9ff']
+  ];
+
+  /* ---------- Personajes ---------- */
+  const DK = '#12102a';
+  const PERSONAJES = [
+    ['#00e5ff', '#7b2ff7', (a, b, g) => `<path d="M22 100q4-22 28-22t28 22z" fill="#2a2752"/><path d="M27 46h46v16q-4 20-23 22-19-2-23-22z" fill="#3a366b"/><path d="M22 46Q22 17 50 16q28 1 28 30l-6 4H28z" fill="#e9ecff"/><path d="M45 16h10l-2 24h-6z" fill="${a}"/><path d="M25 50h50l-5 14-16 3-4-4-4 4-16-3z" fill="${a}" ${g}/><path d="M32 54h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M40 74h20" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`],
+    ['#ff2d95', '#ff9a00', (a, b, g) => `<path d="M30 40Q8 38 8 14q10 14 28 14zM70 40q22-2 22-26-10 14-28 14z" fill="#fff5d6"/><path d="M26 32l24-6 24 6-4 32-12 22H42L30 64z" fill="#3b1f4f"/><path d="M36 66h28l-6 18H42z" fill="#6b3a78"/><path d="M32 46l15 5-3 6-10-3zM68 46l-15 5 3 6 10-3z" fill="${b}" ${g}/><circle cx="45" cy="74" r="3" fill="${DK}"/><circle cx="55" cy="74" r="3" fill="${DK}"/><path d="M42 82q8 9 16 0" fill="none" stroke="${b}" stroke-width="3"/><path d="M50 30l-5 10h7l-3 9" fill="none" stroke="${b}" stroke-width="3" ${g}/>`],
+    ['#c6ff00', '#00c2a8', (a, b, g) => `<path d="M20 10l20 24h20l20-24 2 44-32 36-32-36z" fill="#ff7a1a"/><path d="M24 18l12 17-12 8zM76 18 64 35l12 8z" fill="${DK}"/><path d="M18 56l26 6 6 28-18-14zM82 56l-26 6-6 28 18-14z" fill="#fff"/><path d="M31 47l15 8-12 3zM69 47l-15 8 12 3z" fill="${a}" ${g}/><path d="M44 80h12l-6 8z" fill="${DK}"/>`],
+    ['#00f0ff', '#2962ff', (a, b, g) => `<path d="M50 24V12" stroke="#cfd6ff" stroke-width="4"/><circle cx="50" cy="11" r="6" fill="${a}" ${g}/><rect x="20" y="24" width="60" height="54" rx="18" fill="#dfe4ff"/><rect x="10" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="80" y="42" width="10" height="20" rx="4" fill="#8f97d6"/><rect x="27" y="34" width="46" height="30" rx="13" fill="${DK}"/><path d="M34 50q6-9 12 0M54 50q6-9 12 0" fill="none" stroke="${a}" stroke-width="4.5" stroke-linecap="round" ${g}/><path d="M38 71h24" stroke="#8f97d6" stroke-width="4" stroke-linecap="round"/><path d="M30 100q4-16 20-16t20 16z" fill="#8f97d6"/>`],
+    ['#ffd500', '#ff3d00', (a, b, g) => `<path d="M18 100q6-20 32-20t32 20z" fill="#2a2752"/><path d="M22 34q4-20 28-20t28 20l-5 36-23 18-23-18z" fill="#2f2b55"/><path d="M27 36q4-14 23-14t23 14l-4 30-19 15-19-15z" fill="#4b4685"/><path d="M31 44h38v13H31z" fill="${DK}"/><path d="M35 50h30" stroke="${a}" stroke-width="6" stroke-linecap="round" ${g}/><path d="M50 20l-6 12h8l-4 9" fill="none" stroke="${a}" stroke-width="3" ${g}/><circle cx="24" cy="44" r="4" fill="${b}"/><circle cx="76" cy="44" r="4" fill="${b}"/>`],
+    ['#18ffff', '#304ffe', (a, b, g) => `<path d="M50 8q8 10 8 20-8-4-16 0 0-12 8-20z" fill="#5aa9e6"/><path d="M16 46q6-24 34-24t34 24q0 36-34 46-34-10-34-46z" fill="#5aa9e6"/><path d="M24 62q26-10 52 0-4 22-26 30-22-8-26-30z" fill="#eef8ff"/><path d="M30 66q20 12 40 0-6 14-20 14t-20-14z" fill="${DK}"/><path d="M33 67l4 6 4-4 4 6 5-5 5 5 4-6 4 4 4-6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M26 44l16 6-4 5-10-3zM74 44l-16 6 4 5 10-3z" fill="${a}" ${g}/>`],
+    ['#e040fb', '#3d5afe', (a, b, g) => `<path d="M22 100q5-20 28-20t28 20z" fill="#2a2752"/><path d="M24 70Q12 18 50 16q42 0 28 60l-8-4V42H32v30z" fill="${a}"/><path d="M32 36h36v26q-4 18-18 19-14-1-18-19z" fill="#c98d64"/><path d="M30 42q8-20 44-14-4 14-22 14z" fill="${a}"/><path d="M27 47h46v10l-8 6-11-3-4-4-4 4-11 3-8-6z" fill="${DK}"/><path d="M33 51h11M56 51h11" stroke="#18ffff" stroke-width="4" stroke-linecap="round" ${g}/><path d="M43 71q7 5 14 0" fill="none" stroke="#5a2b1c" stroke-width="3" stroke-linecap="round"/><path d="M22 52q-2-42 28-42t28 42" fill="none" stroke="#fff" stroke-width="4"/><rect x="14" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/><rect x="74" y="46" width="12" height="22" rx="6" fill="${b}" ${g}/>`],
+    ['#76ff03', '#00695c', (a, b, g) => `<path d="M18 100q4-24 32-24t32 24z" fill="#23232f"/><circle cx="20" cy="54" r="10" fill="#4a4a5e"/><circle cx="80" cy="54" r="10" fill="#4a4a5e"/><path d="M22 50q0-34 28-36 28 2 28 36 4 34-28 38-32-4-28-38z" fill="#3a3a4d"/><path d="M28 46q10-12 22-2 12-10 22 2 2 14-8 18 8 20-14 22-22-2-14-22-10-4-8-18z" fill="#8a8aa3"/><path d="M27 45l20 6M73 45l-20 6" stroke="#23232f" stroke-width="7" stroke-linecap="round"/><circle cx="39" cy="54" r="4" fill="${a}" ${g}/><circle cx="61" cy="54" r="4" fill="${a}" ${g}/><path d="M44 66l6 3 6-3M40 77h20" fill="none" stroke="#23232f" stroke-width="3.5" stroke-linecap="round"/><path d="M26 30q24-24 48 0z" fill="#ffd500"/><rect x="21" y="28" width="58" height="6" rx="3" fill="#ffd500"/>`],
+    ['#ff4081', '#7c4dff', (a, b, g) => `<path d="M18 16l18 12q14-6 28 0l18-12-4 30q4 40-28 46-32-6-28-46z" fill="#5b3fb5"/><circle cx="36" cy="48" r="16" fill="#efeaff"/><circle cx="64" cy="48" r="16" fill="#efeaff"/><circle cx="36" cy="48" r="9" fill="${a}" ${g}/><circle cx="64" cy="48" r="9" fill="${a}" ${g}/><circle cx="36" cy="48" r="4" fill="${DK}"/><circle cx="64" cy="48" r="4" fill="${DK}"/><path d="M44 60h12l-6 12z" fill="#ffb300"/><path d="M36 76l6 5 8-5 8 5 6-5" fill="none" stroke="#a78bfa" stroke-width="3"/>`]
+  ];
+  const APODOS = ['RayoVeloz', 'ToroEléctrico', 'LinceAlerta', 'RoboCasco', 'ChispaMax', 'TiburónPro', 'DJSegura', 'GorilaFirme', 'BúhoAtento'];
+  let dibujos = 0;
+  function personaje(i, tam) {
+    const [a, b, cuerpo] = PERSONAJES[i] || PERSONAJES[0], u = 'p' + (++dibujos);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" style="--a:${a};width:${tam}px;height:${tam}px"><defs><radialGradient id="${u}b" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="#2b1a66"/><stop offset="1" stop-color="#0c0822"/></radialGradient><filter id="${u}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="${u}c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${u}c)"><circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><path d="M-5 70 40-5M10 110 105 15M62 110l45-72" stroke="${a}" stroke-width="2" opacity=".35"/>${cuerpo(a, b, `filter="url(#${u}g)"`)}</g></svg>`;
+  }
+
+  /* ---------- Guardado ---------- */
+  const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const texto = k => { try { return localStorage.getItem('frimancha_avisos_' + k) || ''; } catch (e) { return ''; } };
+  const anotar = (k, v) => { try { localStorage.setItem('frimancha_avisos_' + k, v); } catch (e) {} };
+  const escapar = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const usuario = () => (leer('portal_sesion') || {}).usuario || null;
+  const clave = () => 'portal_juego_' + usuario().email.toLowerCase();
+  const perfil = () => leer(clave());
+  let saltarAvisos = false;
+  try { saltarAvisos = !!sessionStorage.getItem('juego_sin_avisos'); } catch (e) {}
+
+  const lienzo = document.getElementById('juego');
+  const RAYOS = '<svg class="rayo" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M340-10l-40 90h30l-55 100M40 760l45-100H55l50-95"/></svg>';
+  const barra = n => '<div class="barra" aria-label="Paso ' + n + ' de 3">' + [1, 2, 3].map(i => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '</div>';
+  const atras = '<a class="atras" href="index.html" aria-label="Volver al portal">‹</a>';
+  const poner = html => { lienzo.innerHTML = RAYOS + html; lienzo.scrollTop = 0; };
+  const uno = s => lienzo.querySelector(s);
+
+  // Decide qué toca: entrar, elegir personaje, avisos o las cartas
+  async function seguir() {
+    if (!usuario()) return entrar();
+    if (!perfil()) return elegir();
+    const activos = await avisosActivos();
+    if (!activos && !saltarAvisos) return avisos();
+    mano(activos);
+  }
+
+  /* ---------- 1. Entrar (solo la primera vez) ---------- */
+  function entrar(nuevo) {
+    poner('<div class="paso">' + atras + barra(1) + '<h1>' + (nuevo ? 'Crea tu cuenta' : 'Entra en la arena') + '</h1><p class="sub">Solo la primera vez</p>' +
+      '<div class="cara">' + personaje(3, 110) + '</div><form style="display:contents" novalidate>' +
+      '<input class="campo" name="email" type="email" placeholder="Tu correo" aria-label="Tu correo" autocomplete="username" autocapitalize="none">' +
+      '<input class="campo" name="clave" type="password" maxlength="15" placeholder="Tu contraseña (8 a 15)" aria-label="Tu contraseña" autocomplete="' + (nuevo ? 'new-password' : 'current-password') + '">' +
+      (nuevo ? '<select class="campo" name="centro" aria-label="Tu centro"><option value="">Elige tu centro</option>' +
+        Object.entries(CENTROS).map(([k, c]) => '<option value="' + k + '">' + c[0] + '</option>').join('') + '</select>' : '') +
+      '<p class="error" aria-live="polite"></p><p class="nota">Es la misma cuenta del portal' + (nuevo ? '' : '.<br><a href="index.html">¿Has olvidado la contraseña? Recupérala en la portada</a>') + '</p>' +
+      '<button class="grande">' + (nuevo ? 'Registrarme' : 'Entrar') + '</button>' +
+      '<button type="button" class="enlace">' + (nuevo ? 'Ya tengo cuenta' : 'No tengo cuenta') + '</button></form></div>');
+    uno('.enlace').onclick = () => entrar(!nuevo);
+    uno('form').onsubmit = async e => {
+      e.preventDefault();
+      const boton = uno('.grande'), error = uno('.error'), d = Object.fromEntries(new FormData(e.target));
+      if (boton.disabled) return;
+      error.textContent = '';
+      if (!d.email || !d.clave) return void (error.textContent = 'Escribe tu correo y tu contraseña.');
+      if (nuevo && (d.clave.length < 8 || d.clave.length > 15)) return void (error.textContent = 'La contraseña debe tener de 8 a 15 caracteres.');
+      if (nuevo && !d.centro) return void (error.textContent = 'Elige tu centro.');
+      boton.disabled = true;
+      const nombre = boton.textContent;
+      boton.textContent = 'Un momento…';
+      try {
+        let r;
+        const datos = nuevo ? { accion: 'registrar', email: d.email, clave: d.clave, centro: d.centro } : { accion: 'entrar', email: d.email, clave: d.clave };
+        try { r = await (await fetch(API, { method: 'POST', body: JSON.stringify(datos) })).json(); }
+        catch (x) { throw new Error('No hay conexión. Inténtalo de nuevo.'); }
+        if (!r.ok) throw new Error(r.error);
+        if (r.registrado) throw new Error('Ese correo ya tiene cuenta. Pulsa "Ya tengo cuenta".');
+        guardar('portal_sesion', { token: r.token, usuario: r.usuario });
+        if (!usuario()) throw new Error('Este navegador no deja guardar la sesión. Prueba sin el modo privado.');
+        seguir();
+      } catch (x) {
+        error.textContent = x.message;
+        boton.disabled = false;
+        boton.textContent = nombre;
+      }
+    };
+  }
+
+  /* ---------- 2. Personaje y apodo ---------- */
+  function elegir() {
+    const ya = perfil();
+    let elegido = ya ? ya.avatar : Math.floor(Math.random() * PERSONAJES.length);
+    poner('<div class="paso">' + atras + barra(2) + '<h1>Elige tu personaje</h1><p class="sub">Tu imagen en el juego</p>' +
+      '<div class="rejilla">' + PERSONAJES.map((p, i) => '<button type="button" style="--a:' + p[0] + '" aria-label="Personaje ' + (i + 1) + '" aria-pressed="' + (i === elegido) + '">' + personaje(i, 96).replace(/width:96px;height:96px/, '') + '</button>').join('') + '</div>' +
+      '<div class="campo apodo" style="margin-top:clamp(14px,3vh,28px)"><input maxlength="16" aria-label="Tu apodo" value="' + escapar(ya ? ya.apodo : APODOS[elegido]) + '"><button type="button" aria-label="Otro apodo al azar">🎲</button></div>' +
+      '<p class="error" aria-live="polite"></p><p class="nota">Ponte un apodo, no tu nombre real</p>' +
+      '<button type="button" class="grande">' + (ya ? 'Guardar' : 'Siguiente') + '</button></div>');
+    const botones = lienzo.querySelectorAll('.rejilla button'), campo = uno('.apodo input');
+    let escrito = !!ya;
+    campo.oninput = () => { escrito = true; };
+    botones.forEach((b, i) => b.onclick = () => {
+      elegido = i;
+      botones.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+      if (!escrito) campo.value = APODOS[i];
+    });
+    uno('.apodo button').onclick = () => {
+      escrito = true;
+      campo.value = APODOS[Math.floor(Math.random() * APODOS.length)] + Math.floor(Math.random() * 90 + 10);
+    };
+    uno('.grande').onclick = () => {
+      const apodo = campo.value.trim();
+      if (apodo.length < 3) return void (uno('.error').textContent = 'El apodo necesita al menos 3 letras.');
+      guardar(clave(), { avatar: elegido, apodo: apodo });
+      seguir();
+    };
+  }
+
+  /* ---------- 3. Avisos ---------- */
+  const esPc = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) &&
+    !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const compatible = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  async function avisosActivos() {
+    try {
+      if (esPc) return texto('destino') === 'pc';
+      if (!compatible || Notification.permission !== 'granted' || !texto('destino')) return false;
+      const registro = await navigator.serviceWorker.getRegistration();
+      return !!(registro && await registro.pushManager.getSubscription());
+    } catch (e) { return false; }
+  }
+  async function servicio(ruta, datos) {
+    const r = await (await fetch(AVISOS + ruta, datos && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })).json();
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  }
+  function avisos() {
+    const u = usuario(), suyos = u.centros && u.centros.length ? u.centros : (u.centro ? [u.centro] : []);
+    const fijo = !u.todosCentros && suyos.length === 1 && CENTROS[suyos[0]] ? CENTROS[suyos[0]][1] : '';
+    const elegido = fijo || texto('centro');
+    poner('<div class="paso">' + atras + barra(3) + '<h1>Activa los avisos</h1><p class="sub">Los necesitas para jugar</p>' +
+      '<svg class="campana" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 18q-26 2-28 34-1 22-12 32h80q-11-10-12-32-2-32-28-34z" fill="#ffd500"/><path d="M48 92q4 14 12 14t12-14z" fill="#ffd500"/><circle cx="60" cy="15" r="6" fill="#ffd500"/><path d="M18 34Q8 46 8 60M102 34q10 12 10 26" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/><path d="M64 40 50 64h12l-6 20 18-28H62z" fill="#12102a"/></svg>' +
+      '<div class="campo razon">🃏 <span>Cuando salga un juego nuevo</span></div><div class="campo razon">⏳ <span>Antes de que acabe el reto</span></div><div class="campo razon">🏆 <span>Si alguien supera tu récord</span></div>' +
+      (fijo ? '' : '<select class="campo" aria-label="Tu centro"><option value="">Elige tu centro</option>' +
+        Object.values(CENTROS).map(c => '<option value="' + c[1] + '"' + (c[1] === elegido ? ' selected' : '') + '>' + c[0] + '</option>').join('') + '</select>') +
+      (esPc ? '<p class="nota" style="margin-bottom:0">En el ordenador no llegan notificaciones: verás un punto rojo en el portal.</p>' : '') +
+      '<p class="error" aria-live="polite"></p><button type="button" class="grande">Activar avisos</button>' +
+      '<button type="button" class="enlace" hidden>Continuar de momento sin avisos</button></div>');
+    const boton = uno('.grande'), error = uno('.error'), sin = uno('.enlace');
+    const fallo = m => { error.textContent = m; sin.hidden = false; boton.disabled = false; boton.textContent = 'Activar avisos'; };
+    sin.onclick = () => {
+      saltarAvisos = true;
+      try { sessionStorage.setItem('juego_sin_avisos', '1'); } catch (e) {}
+      seguir();
+    };
+    boton.onclick = async () => {
+      const centro = fijo || uno('select').value;
+      if (!centro) return void (error.textContent = 'Elige tu centro.');
+      if (esPc) {
+        anotar('centro', centro); anotar('destino', 'pc'); anotar('visto', String(Date.now()));
+        return void seguir();
+      }
+      if (!compatible) {
+        return fallo(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
+          ? 'En iPhone: en la portada del portal pulsa "Instalar", abre la app desde su icono y entra otra vez en Juegos.'
+          : 'Este navegador no permite avisos. Prueba con Chrome.');
+      }
+      boton.disabled = true; boton.textContent = 'Activando…'; error.textContent = '';
+      try {
+        if (await Notification.requestPermission() !== 'granted') return fallo('Los avisos están bloqueados. Permítelos en los ajustes del móvil para este sitio.');
+        await navigator.serviceWorker.register('sw.js');
+        const registro = await navigator.serviceWorker.ready;
+        const publica = (await servicio('/clave')).clave;
+        const s = await registro.pushManager.getSubscription() || await registro.pushManager.subscribe({ userVisibleOnly: true,
+          applicationServerKey: Uint8Array.from(atob(publica.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)) });
+        await servicio('/alta', { suscripcion: s.toJSON(), centro: centro });
+        anotar('centro', centro); anotar('destino', s.endpoint); anotar('visto', String(Date.now()));
+        seguir();
+      } catch (e) { fallo('No se han podido activar. Inténtalo otra vez.'); }
+    };
+  }
+
+  /* ---------- Tu mano de cartas ---------- */
+  let donde = 2;   // al entrar, el Mahjong en el centro y cartas a los dos lados
+  function mano(activos) {
+    const yo = perfil(), color = (PERSONAJES[yo.avatar] || PERSONAJES[0])[0];
+    poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Cambiar personaje o apodo">' + personaje(yo.avatar, 48) + '</button>' +
+      '<p>' + escapar(yo.apodo) + '<small>Aún sin puntos</small></p><button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
+      '<div class="titulo"><h1>Tu mano de cartas</h1><p class="sub">' + (matchMedia('(min-width:900px)').matches ? 'Elige una carta' : 'Desliza a los lados') + '</p></div>' +
+      '<div class="zona"><button type="button" class="flecha izq" aria-label="Carta anterior">‹</button><div class="pista">' +
+      CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="disco"><svg viewBox="0 0 64 64" aria-hidden="true">' + ICONOS[c[0]] + '</svg></span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">Muy pronto</span></span></button>').join('') +
+      '</div><button type="button" class="flecha der" aria-label="Carta siguiente">›</button></div>' +
+      '<div class="puntos">' + CARTAS.map(c => '<button type="button" aria-label="' + c[1] + '"></button>').join('') + '</div>' +
+      '<button type="button" class="grande">Jugar</button></div>');
+    const pista = uno('.pista'), cartas = [...pista.children], puntos = [...uno('.puntos').children];
+    const ir = (i, suave) => {
+      i = Math.max(0, Math.min(cartas.length - 1, i));
+      const c = cartas[i];
+      pista.scrollTo({ left: c.offsetLeft - pista.offsetLeft - (pista.clientWidth - c.offsetWidth) / 2, behavior: suave === false ? 'auto' : 'smooth' });
+    };
+    // La carta del centro se ve grande y las de los lados, inclinadas como en una mano
+    const colocar = () => {
+      const medio = pista.getBoundingClientRect().left + pista.clientWidth / 2;
+      let cerca = 0, menor = Infinity;
+      cartas.forEach((c, i) => {
+        const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - medio) / c.offsetWidth, a = Math.min(Math.abs(d), 1.6);
+        c.style.transform = 'rotate(' + Math.max(-1.6, Math.min(1.6, d)) * 6 + 'deg) scale(' + (1 - a * .13) + ')';
+        c.style.opacity = 1 - Math.min(a, 1) * .28;
+        if (Math.abs(d) < menor) { menor = Math.abs(d); cerca = i; }
+      });
+      donde = cerca;
+      cartas.forEach((c, i) => c.classList.toggle('centro', i === cerca));
+      puntos.forEach((p, i) => p.classList.toggle('on', i === cerca));
+    };
+    let espera;
+    const jugar = () => {
+      let g = uno('.globo');
+      if (!g) { g = document.createElement('div'); g.className = 'globo'; g.setAttribute('role', 'status'); lienzo.appendChild(g); }
+      g.textContent = CARTAS[donde][1] + ': muy pronto ⚡';
+      clearTimeout(espera);
+      espera = setTimeout(() => g.remove(), 2200);
+    };
+    pista.addEventListener('scroll', () => requestAnimationFrame(colocar), { passive: true });
+    cartas.forEach((c, i) => c.onclick = () => i === donde ? jugar() : ir(i));
+    puntos.forEach((p, i) => p.onclick = () => ir(i));
+    uno('.flecha.izq').onclick = () => ir(donde - 1);
+    uno('.flecha.der').onclick = () => ir(donde + 1);
+    uno('.grande').onclick = jugar;
+    uno('.yo').onclick = elegir;
+    uno('.timbre').onclick = () => activos ? (location.href = 'avisos.html') : avisos();
+    onresize = () => { if (pista.isConnected) { ir(donde, false); colocar(); } };
+    onkeydown = e => {
+      if (!pista.isConnected) return;
+      if (e.key === 'ArrowLeft') ir(donde - 1);
+      if (e.key === 'ArrowRight') ir(donde + 1);
+    };
+    ir(donde, false);
+    colocar();
+  }
+
+  seguir();
+})();
+</script>
 <script src="comun.js"></script>
 </body>
 </html>
