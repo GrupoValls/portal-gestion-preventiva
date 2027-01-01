@@ -15,7 +15,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c2a9c">
-<title>¡Al loro!</title>
+<title>Rayo Quiz</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
 <style>
@@ -101,11 +101,29 @@ body,#app{height:100vh;height:100dvh}
 .vf .r>svg{color:var(--a);filter:drop-shadow(0 0 6px var(--a))}
 .r.bien,.r.mal{border-color:#fff}.r.bien i svg,.r.mal i svg{fill:#fff}.vf .r.bien>svg,.vf .r.mal>svg{color:#fff}
 .r.apagada{box-shadow:none}
+/* Rayo Quiz */
+.coche{display:block;width:150px;height:91px;margin:6px auto 0;flex:none;overflow:visible}
+h1.marca{margin-top:2px;font-style:italic}
+.kh{text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#8fd0ff}
+.foto:not(.senal){background:#0d1750}.foto>svg{overflow:hidden}
+.foto.senal:has(>svg.iso){background:radial-gradient(circle,#1b2a7a,#060a24)}
+.foto.senal>svg.iso{width:100%;height:96%}
+/* Botones de respuesta a toda la pantalla */
+.p .resp{flex:1 0 auto;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;margin-bottom:2px}
+.p .resp .r{min-height:62px;font-size:17px;gap:10px}
+.p .resp .r i{width:38px;height:38px}
+.p.con-foto .resp .r{min-height:56px;font-size:14px;gap:5px}
+.p.con-foto .resp .r i{display:flex;width:24px;height:24px}
+.p .vf{flex:1 0 auto;margin-bottom:8px}
+.p .vf .r{height:auto;min-height:110px;font-size:22px}
+.p .vf .r svg{width:76px;height:76px}
+.p .pie:not(.ok):not(.ko){display:none}
 </style>
 <style>a.ver{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;flex:none;margin-top:10px;padding:9px 16px;min-height:62px;border-radius:20px;border:2px solid #3b6bff;background:#141c66;box-shadow:0 0 12px #3b6bff88;color:#fff;text-decoration:none;font-weight:500;font-size:17px;line-height:1.3;text-align:left}a.ver i{width:42px;height:42px;flex:none;border-radius:50%;background:#8fd0ff;color:#0b1250;display:flex;align-items:center;justify-content:center}a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color:#c4e9ff}a.ver em{font-style:normal;font-size:28px;color:#8fd0ff}</style>
 </head>
 <body>
 <main id="app"></main>
+<script src="juegos-dibujos.js"></script>
 <script src="ranking.js"></script>
 <script>
 (function () {
@@ -253,7 +271,123 @@ body,#app{height:100vh;height:100dvh}
     ["Equipos a presión","¿Qué no debe hacerse nunca con una botella de gas?",["Tumbarla y hacerla rodar","Sujetarla con cadena","Ponerle la caperuza","Guardarla ventilada"],3],
     ["Maternidad","Si el puesto supone riesgo para el embarazo y no se puede adaptar, cabe…",["Cambio de puesto o suspensión por riesgo","Despido","Vacaciones obligatorias","No hacer nada"],3],
     ["Menores","Un menor de 18 años en una sala de despiece…",["No puede hacer trabajos peligrosos prohibidos","Puede hacer todo si firma","Solo puede trabajar de noche","No necesita formación"],3],
-    ["ETT","¿Quién responde de las condiciones de seguridad de un trabajador de ETT en el centro?",["La empresa usuaria","Solo la ETT","El propio trabajador","La mutua"],3]
+    ["ETT","¿Quién responde de las condiciones de seguridad de un trabajador de ETT en el centro?",["La empresa usuaria","Solo la ETT","El propio trabajador","La mutua"],3],
+    ["Incendios", "Hueles a quemado y ves humo. ¿Qué es lo primero?", ["Dar la alarma", "Terminar la tarea", "Abrir las ventanas", "Buscar su móvil para grabar"], 1],
+    ["Incendios", "Durante un incendio, las puertas que dejas atrás conviene…", ["Cerrarlas sin llave", "Dejarlas abiertas", "Cerrarlas con llave", "Calzarlas con un palet"], 1],
+    ["Incendios", "¿Dónde debe estar un extintor?", ["Visible, señalizado y accesible", "Detrás de las cajas", "Guardado bajo llave", "Dentro del vestuario"], 1],
+    ["Emergencias", "Ya estás en el punto de reunión. ¿Qué haces?", ["Quedarme y dejarme contar", "Irme a casa", "Volver a por la mochila", "Mover el coche"], 1],
+    ["Emergencias", "¿Quién llama primero a emergencias según el plan?", ["Quien esté designado o quien vea el riesgo", "Siempre el gerente", "Nadie hasta que haya heridos", "La familia del herido"], 1],
+    ["Emergencias", "Al llamar al 112, lo primero que ayuda es decir…", ["Dónde estás y qué ha pasado", "Tu número de empleado", "El nombre de la empresa matriz", "La hora de tu turno"], 1],
+    ["Primeros auxilios", "Un compañero se desmaya. ¿Qué compruebas primero?", ["Si responde y respira", "Si lleva el casco", "Su temperatura", "Qué desayunó"], 1],
+    ["Primeros auxilios", "Ante una quemadura, no se debe poner…", ["Pasta de dientes o aceite", "Agua fresca", "Un paño limpio", "Nada suelto encima"], 1],
+    ["Primeros auxilios", "¿Quién debe usar el botiquín del centro?", ["Quien sepa y lo tenga asignado", "Nadie nunca", "Solo visitas", "Solo el transportista"], 1],
+    ["EPIs", "Antes de usar un EPI conviene…", ["Revisar que está en buen estado", "Lavarlo con lejía", "Recortarlo a tu medida", "Pintar tu nombre encima"], 1],
+    ["EPIs", "Los guantes de protección se eligen según…", ["El riesgo de la tarea", "El color que guste", "El precio más bajo", "La talla del compañero"], 1],
+    ["EPIs", "¿Para qué sirve el chaleco de alta visibilidad?", ["Para que te vean bien", "Para abrigar", "Para cargar herramientas", "Para evitar cortes"], 1],
+    ["EPIs", "En una cámara de congelación se necesita…", ["Ropa de abrigo contra el frío", "Solo camiseta", "Gafas de sol", "Guantes de látex finos"], 1],
+    ["EPIs", "Si el casco ha recibido un golpe fuerte…", ["Se sustituye", "Se pega con cinta", "Se pinta", "Se usa igual"], 1],
+    ["Cortes", "Al cortar, el movimiento del cuchillo debe ir…", ["Lejos de tu cuerpo", "Hacia tu vientre", "Hacia el compañero", "Hacia la otra mano sin guante"], 1],
+    ["Cortes", "¿Cómo se entrega un cuchillo a otra persona?", ["Dejándolo en la mesa para que lo coja", "Lanzándolo", "Con la punta por delante", "Cogido por la hoja"], 1],
+    ["Cortes", "Para abrir cajas es mejor usar…", ["Un cúter de hoja retráctil", "Un cuchillo de deshuese", "Las llaves", "Unas tijeras rotas"], 1],
+    ["Cargas", "Una caja pesa demasiado para ti. ¿Qué haces?", ["Pedir ayuda o usar un medio mecánico", "Levantarla de golpe", "Arrastrarla con la espalda", "Dejarla caer desde la mesa"], 1],
+    ["Cargas", "Al levantar peso, los pies se colocan…", ["Separados y firmes", "Juntos", "De puntillas", "Cruzados"], 1],
+    ["Cargas", "Para empujar una transpaleta, lo mejor es…", ["Empujar de frente usando el peso del cuerpo", "Tirar con una mano de lado", "Darle patadas", "Subirse encima"], 1],
+    ["Carretillas", "Como peatón, ¿por dónde caminas en el almacén?", ["Por los pasos señalizados", "Por el centro del muelle", "Entre las horquillas", "Por donde sea más corto"], 1],
+    ["Carretillas", "Te cruzas con una carretilla en una esquina. ¿Qué haces?", ["Parar y asegurarme de que me ha visto", "Correr para pasar antes", "Pasar por detrás sin mirar", "Mirar el móvil"], 1],
+    ["Caídas", "Un cable cruza el pasillo. ¿Qué es lo correcto?", ["Retirarlo o protegerlo y avisar", "Saltarlo cada vez", "Taparlo con un cartón", "Dejarlo, ya lo conocen"], 1],
+    ["Caídas", "Al bajar unas escaleras fijas conviene…", ["Agarrarse al pasamanos", "Bajar de dos en dos", "Mirar el teléfono", "Llevar las dos manos ocupadas"], 1],
+    ["Escaleras", "Para subir o bajar una escalera de mano se mira…", ["Hacia la escalera", "De espaldas a ella", "De lado", "Hacia arriba solo"], 1],
+    ["Escaleras", "¿Dónde se apoya una escalera de mano?", ["Sobre base firme y nivelada", "Sobre cajas", "Sobre un palet", "Sobre una silla"], 1],
+    ["Señales", "Una señal redonda con borde y barra roja indica…", ["Algo que está prohibido", "Algo obligatorio", "Un peligro", "Una salida"], 1],
+    ["Señales", "¿Qué forma tienen las señales de advertencia?", ["Triangular", "Redonda", "Rectangular verde", "Hexagonal"], 1],
+    ["Químicos", "El símbolo de una llama en un envase avisa de que…", ["Es inflamable", "Es alimentario", "Está caducado", "Es muy frío"], 1],
+    ["Químicos", "Antes de usar un producto químico nuevo…", ["Leo la etiqueta y pregunto", "Lo huelo de cerca", "Lo pruebo en la piel", "Lo mezclo con agua caliente"], 1],
+    ["Higiene", "Las heridas en las manos al manipular alimentos deben…", ["Cubrirse con protección impermeable y avisar", "Dejarse al aire", "Taparse con papel", "Ignorarse"], 1],
+    ["Higiene", "En la sala de proceso, comer o fumar está…", ["Prohibido", "Permitido en descansos allí", "Permitido con guantes", "Permitido de noche"], 1],
+    ["Ergonomía", "Trabajando de pie muchas horas ayuda…", ["Cambiar de postura y apoyar un pie alterno", "Quedarse inmóvil", "Usar calzado sin suela", "Bloquear las rodillas"], 1],
+    ["Pantallas", "Para cansar menos la vista ante la pantalla conviene…", ["Mirar a lo lejos cada cierto tiempo", "No parpadear", "Acercarse mucho", "Apagar la luz del cuarto"], 1],
+    ["Derechos", "La prevención en la empresa es…", ["Un derecho y un deber de todos", "Solo cosa del técnico", "Opcional", "Solo para nuevos"], 1],
+    ["Accidentes", "Te haces daño aunque parezca poco. ¿Qué haces?", ["Comunicarlo cuanto antes", "Callarme", "Contarlo al mes siguiente", "Solo decirlo en casa"], 1],
+    ["Orden", "Al terminar la tarea, la herramienta…", ["Se limpia y vuelve a su sitio", "Se queda en el suelo", "Se deja sobre la máquina", "Se guarda en el bolsillo"], 1],
+    ["Máquinas", "¿Quién puede manejar una máquina peligrosa?", ["Quien está formado y autorizado", "Cualquiera que pase", "Quien tenga prisa", "Una visita"], 1],
+    ["Electricidad", "Un enchufe está quemado. ¿Qué haces?", ["No usarlo y avisar", "Ponerle cinta y seguir", "Enchufar con fuerza", "Echarle un espray"], 1],
+    ["Electricidad", "Con las manos mojadas, los aparatos eléctricos…", ["No se tocan", "Se tocan rápido", "Se secan encendidos", "Se desenchufan del cable"], 1],
+    ["Incendios", "¿Para qué fuego NO está indicado un extintor de agua a chorro?", ["Equipos eléctricos en tensión", "Papel", "Madera", "Cartón"], 2],
+    ["Incendios", "¿Cuánto dura aproximadamente la descarga de un extintor portátil?", ["Unos segundos, menos de un minuto", "5 minutos", "15 minutos", "Media hora"], 2],
+    ["Incendios", "Al atacar un fuego con extintor, ¿cómo te colocas?", ["Con el viento a la espalda y una salida detrás", "Contra el viento", "De espaldas a las llamas", "Encima del fuego"], 2],
+    ["Incendios", "Una BIE es…", ["Una boca de incendio equipada con manguera", "Una batería de extintores", "Un detector de humo", "Una salida de evacuación"], 2],
+    ["Incendios", "¿Qué elemento del fuego elimina una manta ignífuga?", ["El oxígeno", "El combustible", "La chispa eléctrica", "El humo"], 2],
+    ["Emergencias", "Ante una fuga de gas inflamable no debes…", ["Accionar interruptores", "Avisar", "Salir", "Cerrar la llave si es seguro"], 2],
+    ["Emergencias", "¿Para qué sirven los simulacros?", ["Practicar la evacuación y mejorar el plan", "Sancionar a quien tarda", "Probar las máquinas", "Hacer inventario"], 2],
+    ["Emergencias", "Una luz de emergencia sirve para…", ["Ver la ruta si falla la corriente", "Avisar del descanso", "Calentar la sala", "Señalar la carga"], 2],
+    ["Primeros auxilios", "¿Cuánto tiempo se enfría con agua una quemadura?", ["Entre 10 y 20 minutos", "5 segundos", "1 hora", "Nada, solo se tapa"], 2],
+    ["Primeros auxilios", "Si alguien tiene un objeto clavado, ¿qué haces?", ["No sacarlo y sujetarlo", "Sacarlo rápido", "Moverlo para ver", "Lavarlo a presión"], 2],
+    ["Primeros auxilios", "Ante una convulsión, lo correcto es…", ["Apartar objetos y proteger la cabeza", "Sujetarle con fuerza", "Meterle algo en la boca", "Darle agua"], 2],
+    ["Primeros auxilios", "Un DEA sirve para…", ["Intentar recuperar el ritmo del corazón", "Medir la tensión", "Dar oxígeno", "Curar quemaduras"], 2],
+    ["Primeros auxilios", "Ante un atragantamiento, si la persona tose con fuerza…", ["Animarle a seguir tosiendo", "Darle agua", "Tumbarle", "Meterle los dedos sin ver"], 2],
+    ["EPIs", "Las gafas graduadas normales ante proyecciones…", ["No sustituyen a las gafas de protección", "Protegen igual", "Protegen más", "Son un EPI homologado"], 2],
+    ["EPIs", "Una mascarilla FFP3 filtra…", ["Partículas con mayor eficacia que la FFP1", "Solo olores", "Solo gases", "Nada de polvo fino"], 2],
+    ["EPIs", "El EPI que se usa cuando…", ["El riesgo no se evita de otra forma", "Siempre antes que cualquier medida", "Lo pide el cliente", "Sobra presupuesto"], 2],
+    ["EPIs", "¿Qué protege del corte en el antebrazo al deshuesar?", ["El manguito anticorte", "El guante de látex", "El gorro", "La bata de algodón"], 2],
+    ["Cortes", "Para mantener el filo y reducir esfuerzo se usa…", ["La chaira", "La lima de uñas", "El borde de la mesa", "Una piedra del suelo"], 2],
+    ["Cortes", "Las hojas de cúter usadas se tiran…", ["En un recipiente rígido", "En la basura suelta", "Al suelo", "En el contenedor de cartón"], 2],
+    ["Cargas", "¿Qué peso máximo se recomienda en general en buenas condiciones?", ["25 kg", "50 kg", "75 kg", "5 kg"], 2],
+    ["Cargas", "Un palet apilado debe tener…", ["Carga estable y sin sobresalir", "Lo pesado arriba", "Cajas rotas debajo", "Altura sin límite"], 2],
+    ["Carretillas", "Antes de empezar el turno, la carretilla se…", ["Revisa: frenos, horquillas, luces y claxon", "Arranca a tope", "Lava únicamente", "Deja como esté"], 2],
+    ["Carretillas", "Al aparcar una carretilla, las horquillas quedan…", ["Apoyadas en el suelo", "A media altura", "Arriba del todo", "Con la carga puesta"], 2],
+    ["Caídas", "¿Qué protege el borde de una plataforma elevada?", ["Barandilla con rodapié", "Una cinta de plástico", "Un cono", "Una cuerda suelta"], 2],
+    ["Escaleras", "Para trabajar desde una escalera con riesgo de caída alta conviene…", ["Otro equipo más seguro o protección anticaídas", "Subir al último peldaño", "Estirarse de lado", "Que la mueva alguien contigo arriba"], 2],
+    ["Señales", "Una señal cuadrada o rectangular roja indica…", ["Equipos de lucha contra incendios", "Obligación", "Advertencia", "Salida"], 2],
+    ["Señales", "Las franjas amarillas y negras señalan…", ["Riesgo de choque, caída o golpe", "Zona de descanso", "Agua potable", "Salida accesible"], 2],
+    ["Químicos", "La FDS de un producto la debe facilitar…", ["El proveedor", "El trabajador", "La mutua", "El cliente"], 2],
+    ["Químicos", "Al trasvasar un producto, el nuevo envase debe…", ["Ir etiquetado", "Ser una botella de refresco", "No llevar nada", "Estar abierto"], 2],
+    ["Biológico", "La mejor barrera frente a la contaminación de manos es…", ["Lavado correcto y guantes cuando toca", "Soplar las manos", "Secarlas en la ropa", "Usar perfume"], 2],
+    ["Ergonomía", "La parte superior de la pantalla debe quedar…", ["A la altura de los ojos o algo por debajo", "Muy por encima", "A la altura de las rodillas", "Detrás de ti"], 2],
+    ["Psicosocial", "¿Qué ayuda a prevenir el estrés laboral?", ["Tareas claras y apoyo del equipo", "Horas extra sin fin", "No hablar de los problemas", "Cambiar órdenes a cada rato"], 2],
+    ["Derechos", "¿Quién vigila la salud de los trabajadores?", ["La empresa mediante personal sanitario", "El propio jefe", "Nadie", "El comercial"], 2],
+    ["Accidentes", "¿Para qué se investiga un accidente?", ["Para evitar que se repita", "Para buscar culpables", "Para archivar", "Para quitar primas"], 2],
+    ["Máquinas", "Una barrera fotoeléctrica en una máquina sirve para…", ["Pararla si entras en la zona peligrosa", "Iluminar", "Contar piezas", "Enfriar el motor"], 2],
+    ["Electricidad", "Un cable con el aislante dañado se debe…", ["Retirar de servicio y reparar", "Envolver en papel", "Seguir usando con cuidado", "Mojar para probar"], 2],
+    ["Normativa", "¿Qué artículo de la LPRL regula la información, consulta y participación?", ["Artículo 18", "Artículo 8", "Artículo 28", "Artículo 48"], 3],
+    ["Normativa", "¿Qué artículo de la LPRL regula las medidas de emergencia?", ["Artículo 20", "Artículo 3", "Artículo 32", "Artículo 44"], 3],
+    ["Normativa", "El riesgo grave e inminente lo regula el artículo…", ["21 de la LPRL", "11 de la LPRL", "31 de la LPRL", "41 de la LPRL"], 3],
+    ["Normativa", "La vigilancia de la salud está en el artículo…", ["22 de la LPRL", "12 de la LPRL", "32 de la LPRL", "52 de la LPRL"], 3],
+    ["Normativa", "Las obligaciones de los trabajadores están en el artículo…", ["29 de la LPRL", "9 de la LPRL", "39 de la LPRL", "49 de la LPRL"], 3],
+    ["Normativa", "La coordinación de actividades empresariales está en el artículo…", ["24 de la LPRL", "4 de la LPRL", "34 de la LPRL", "44 de la LPRL"], 3],
+    ["Normativa", "La protección de la maternidad está en el artículo…", ["26 de la LPRL", "6 de la LPRL", "36 de la LPRL", "46 de la LPRL"], 3],
+    ["Normativa", "¿Qué real decreto regula los riesgos por agentes biológicos?", ["RD 664/1997", "RD 485/1997", "RD 488/1997", "RD 773/1997"], 3],
+    ["Normativa", "Las pantallas de visualización se regulan en el…", ["RD 488/1997", "RD 486/1997", "RD 614/2001", "RD 681/2003"], 3],
+    ["Normativa", "El ruido en el trabajo se regula en el…", ["RD 286/2006", "RD 487/1997", "RD 171/2004", "RD 39/1997"], 3],
+    ["Normativa", "Las vibraciones mecánicas se regulan en el…", ["RD 1311/2005", "RD 664/1997", "RD 485/1997", "RD 1627/1997"], 3],
+    ["Normativa", "Los agentes químicos se regulan en el…", ["RD 374/2001", "RD 1215/1997", "RD 486/1997", "RD 286/2006"], 3],
+    ["Normativa", "Las obras de construcción se regulan en el…", ["RD 1627/1997", "RD 773/1997", "RD 488/1997", "RD 664/1997"], 3],
+    ["Normativa", "Los agentes cancerígenos en el trabajo se regulan en el…", ["RD 665/1997", "RD 487/1997", "RD 485/1997", "RD 1311/2005"], 3],
+    ["Gestión", "¿A partir de cuántos trabajadores hay que elegir delegados de prevención?", ["Desde 6, entre los representantes del personal", "Solo desde 500", "Desde 100", "Nunca es obligatorio"], 3],
+    ["Gestión", "El plan de prevención debe estar integrado en…", ["Todo el sistema de gestión de la empresa", "Solo el botiquín", "La contabilidad", "El comedor"], 3],
+    ["Gestión", "La planificación preventiva incluye, para cada medida…", ["Plazo, responsable y recursos", "Solo el coste", "El nombre del cliente", "Nada más que el título"], 3],
+    ["Gestión", "¿Qué es el riesgo laboral?", ["Posibilidad de sufrir un daño derivado del trabajo", "Un accidente ya ocurrido", "Una enfermedad común", "Una sanción"], 3],
+    ["Gestión", "La gravedad de un riesgo se valora por…", ["La probabilidad y la severidad del daño", "El color de la señal", "La antigüedad del jefe", "El turno"], 3],
+    ["Incendios", "El polvo ABC: ¿qué clases de fuego cubre?", ["Sólidos, líquidos y gases", "Solo metales", "Solo aceites de cocina", "Solo eléctricos"], 3],
+    ["Incendios", "¿A qué altura máxima debe quedar la parte superior de un extintor portátil?", ["Entre 80 y 120 cm del suelo", "A 250 cm", "En el suelo", "A 200 cm como mínimo"], 3],
+    ["Incendios", "Desde cualquier punto hasta un extintor no se deben recorrer más de…", ["15 metros", "50 metros", "100 metros", "2 metros"], 3],
+    ["Primeros auxilios", "La profundidad de las compresiones en un adulto es de…", ["5 a 6 cm", "1 cm", "10 cm", "2 cm"], 3],
+    ["Primeros auxilios", "¿Cuál es la relación compresiones/ventilaciones en RCP de adulto?", ["30:2", "5:1", "15:5", "100:1"], 3],
+    ["Primeros auxilios", "La maniobra de Heimlich se usa ante…", ["Atragantamiento con obstrucción grave", "Un esguince", "Una quemadura", "Una lipotimia"], 3],
+    ["Electricidad", "La sensibilidad habitual de un diferencial para proteger personas es…", ["30 mA", "30 A", "300 A", "3 kA"], 3],
+    ["Electricidad", "¿Cuál es la segunda regla de oro?", ["Prevenir cualquier posible realimentación", "Poner a tierra", "Señalizar", "Desconectar"], 3],
+    ["Electricidad", "¿Cuál es la tercera regla de oro?", ["Verificar la ausencia de tensión", "Delimitar", "Desconectar", "Usar guantes"], 3],
+    ["Espacios confinados", "Fuera de un espacio confinado debe haber…", ["Una persona vigilando en contacto", "Nadie", "Solo un cartel", "Un ventilador apagado"], 3],
+    ["Espacios confinados", "Antes de entrar en un espacio confinado hace falta…", ["Permiso de trabajo y medición de atmósfera", "Solo una linterna", "Avisar al salir", "Nada si es rápido"], 3],
+    ["Químicos", "El gas refrigerante amoníaco se detecta por…", ["Su olor fuerte e irritante", "Ser de color rojo", "No oler nada", "Su sabor dulce"], 3],
+    ["Químicos", "¿Qué es un sensibilizante respiratorio?", ["Puede causar alergia o asma al inhalarlo", "Un producto que anestesia la piel", "Un gas inerte", "Un aroma"], 3],
+    ["Biológico", "La fiebre Q es una zoonosis producida por…", ["Una bacteria, Coxiella burnetii", "Un hongo", "El ruido", "Un metal"], 3],
+    ["Ergonomía", "El método OWAS o REBA sirve para evaluar…", ["Posturas de trabajo", "La iluminación", "El ruido", "La temperatura del agua"], 3],
+    ["Higiene", "El índice WBGT evalúa…", ["El estrés térmico por calor", "El nivel de luz", "El polvo", "La vibración"], 3],
+    ["Higiene", "La iluminación se mide en…", ["Lux", "Decibelios", "Pascales", "Voltios"], 3],
+    ["Accidentes", "Los partes de accidente se tramitan en España por el sistema…", ["Delt@", "Cl@ve sanitaria", "RETA", "SEPE"], 3],
+    ["Accidentes", "Un accidente sin baja se comunica…", ["En relación mensual", "En 24 horas", "Nunca se registra", "En 5 años"], 3],
+    ["Vigilancia", "La audiometría mide…", ["La capacidad auditiva", "La capacidad pulmonar", "La agudeza visual", "La fuerza"], 3],
+    ["Enfermedad", "El cuadro de enfermedades profesionales en España lo aprueba el…", ["RD 1299/2006", "RD 485/1997", "RD 39/1997", "RD 171/2004"], 3]
   ];
   // [tema, frase, ¿es verdadera?]
   const VF = [
@@ -324,7 +458,75 @@ body,#app{height:100vh;height:100dvh}
     ["Accidentes","Un infarto en el puesto y en horario de trabajo puede ser accidente laboral.",1,3],
     ["EPIs","Los EPI de categoría III protegen frente a riesgos que pueden causar muerte o daños irreversibles.",1,3],
     ["EPIs","Un arnés sin norma ni fecha legible sigue siendo válido si parece nuevo.",0,3],
-    ["CAE","El titular del centro debe informar a las contratas de los riesgos del lugar.",1,3]
+    ["CAE","El titular del centro debe informar a las contratas de los riesgos del lugar.",1,3],
+    ["Incendios", "Antes de usar un extintor hay que quitar el pasador.", 1, 1],
+    ["Incendios", "Ante un incendio, lo primero es recoger tus cosas.", 0, 1],
+    ["Emergencias", "Las salidas de emergencia pueden cerrarse con llave en horario de trabajo.", 0, 1],
+    ["Emergencias", "El 112 es gratuito.", 1, 1],
+    ["Emergencias", "En una evacuación se camina deprisa pero sin correr.", 1, 1],
+    ["EPIs", "Unos guantes rotos siguen protegiendo igual.", 0, 1],
+    ["EPIs", "La empresa debe entregar los EPI sin coste para el trabajador.", 1, 1],
+    ["EPIs", "El casco puede llevarse sin ajustar.", 0, 1],
+    ["EPIs", "Las gafas de protección sirven frente a salpicaduras si son del tipo adecuado.", 1, 1],
+    ["Cortes", "Cortar con prisa aumenta el riesgo.", 1, 1],
+    ["Cortes", "Es seguro dejar un cuchillo escondido bajo un paño.", 0, 1],
+    ["Cargas", "Para levantar peso se flexionan las rodillas.", 1, 1],
+    ["Cargas", "Una transpaleta reduce el esfuerzo de mover palets.", 1, 1],
+    ["Carretillas", "Un peatón siempre es visto por el carretillero.", 0, 1],
+    ["Carretillas", "Subirse a las horquillas para alcanzar algo está prohibido.", 1, 1],
+    ["Caídas", "Un suelo mojado debe señalizarse.", 1, 1],
+    ["Orden", "El desorden puede causar tropiezos.", 1, 1],
+    ["Orden", "Los pasillos sirven de almacén temporal sin problema.", 0, 1],
+    ["Escaleras", "Una silla es una buena escalera.", 0, 1],
+    ["Señales", "Las señales azules redondas obligan a hacer algo.", 1, 1],
+    ["Señales", "Una señal amarilla triangular indica una salida.", 0, 1],
+    ["Higiene", "Lavarse las manos ayuda a evitar infecciones.", 1, 1],
+    ["Químicos", "Se puede oler de cerca un producto para reconocerlo.", 0, 1],
+    ["Máquinas", "Hay que parar la máquina antes de meter la mano.", 1, 1],
+    ["Electricidad", "Tirar del cable es la forma correcta de desenchufar.", 0, 1],
+    ["Derechos", "El trabajador tiene derecho a una protección eficaz en seguridad y salud.", 1, 1],
+    ["Accidentes", "Solo se comunican los accidentes con sangre.", 0, 1],
+    ["Ergonomía", "Las pausas cortas ayudan a reducir la fatiga.", 1, 1],
+    ["Incendios", "Un extintor de CO2 es adecuado para equipos eléctricos.", 1, 2],
+    ["Incendios", "Se puede volver a entrar a por objetos si el fuego parece pequeño.", 0, 2],
+    ["Incendios", "Un extintor usado, aunque sea poco, debe recargarse.", 1, 2],
+    ["Emergencias", "El punto de reunión debe estar fuera de la zona de peligro.", 1, 2],
+    ["Primeros auxilios", "Hay que quitar la ropa pegada a una quemadura.", 0, 2],
+    ["Primeros auxilios", "Ante una lipotimia se puede tumbar a la persona y elevar las piernas.", 1, 2],
+    ["Primeros auxilios", "A una persona inconsciente se le puede dar de beber.", 0, 2],
+    ["Ruido", "La pérdida de oído por ruido se recupera descansando el fin de semana, sin secuelas.", 0, 2],
+    ["Electricidad", "El agua reduce el riesgo eléctrico.", 0, 2],
+    ["Electricidad", "Los cuadros eléctricos deben permanecer cerrados.", 1, 2],
+    ["Carretillas", "Con poca visibilidad por la carga, se puede circular marcha atrás.", 1, 2],
+    ["Carretillas", "El cinturón de la carretilla evita que el conductor salga despedido en un vuelco.", 1, 2],
+    ["Químicos", "Los pictogramas CLP son rombos con borde rojo.", 1, 2],
+    ["Químicos", "Guantes de un mismo material sirven para todos los químicos.", 0, 2],
+    ["Biológico", "Los pinchazos con huesos pueden infectarse y deben curarse.", 1, 2],
+    ["Ergonomía", "Alternar tareas reduce la carga sobre los mismos músculos.", 1, 2],
+    ["Frío", "El alcohol ayuda a trabajar mejor con frío.", 0, 2],
+    ["Derechos", "El trabajador puede negarse a toda formación preventiva.", 0, 2],
+    ["Psicosocial", "Un buen clima de trabajo influye en la salud.", 1, 2],
+    ["Máquinas", "El modo de limpieza permite quitar cualquier protección con la máquina en marcha.", 0, 2],
+    ["Normativa", "La Ley 31/1995 es la Ley de Prevención de Riesgos Laborales.", 1, 3],
+    ["Normativa", "El artículo 15 de la LPRL recoge los principios de la acción preventiva.", 1, 3],
+    ["Normativa", "El artículo 14 de la LPRL trata el derecho a la protección frente a los riesgos.", 1, 3],
+    ["Normativa", "La formación preventiva puede cobrarse al trabajador.", 0, 3],
+    ["Normativa", "El empresario responde solo si el accidente es mortal.", 0, 3],
+    ["Normativa", "La información sobre riesgos se regula en el artículo 18 de la LPRL.", 1, 3],
+    ["Gestión", "Los delegados de prevención se eligen entre los representantes del personal.", 1, 3],
+    ["Gestión", "La evaluación de riesgos se hace después de planificar las medidas.", 0, 3],
+    ["Gestión", "La protección colectiva tiene prioridad sobre la individual.", 1, 3],
+    ["Gestión", "El servicio de prevención propio es obligatorio por encima de 500 trabajadores.", 1, 3],
+    ["Espacios confinados", "Un gas más pesado que el aire puede acumularse en fosos.", 1, 3],
+    ["Espacios confinados", "El olfato basta para saber si falta oxígeno.", 0, 3],
+    ["Electricidad", "Verificar ausencia de tensión se hace antes de poner a tierra.", 1, 3],
+    ["Electricidad", "Un disyuntor magnetotérmico y un diferencial hacen exactamente lo mismo.", 0, 3],
+    ["Químicos", "El VLA es un límite de exposición ambiental.", 1, 3],
+    ["Ruido", "El valor superior que da lugar a una acción es 85 dB(A) diarios.", 1, 3],
+    ["Vigilancia", "El reconocimiento médico se adapta a los riesgos del puesto.", 1, 3],
+    ["Accidentes", "Un accidente ocurrido yendo a casa desde el trabajo nunca es laboral.", 0, 3],
+    ["Incendios", "El polvo de harina o especias en suspensión puede arder con violencia.", 1, 3],
+    ["Enfermedad", "Toda baja médica es una enfermedad profesional.", 0, 3]
   ];
   // Imagen que se destapa: [tema, dibujo, pregunta, [correcta, mala, mala, mala]]
   const IMAGEN = [
@@ -339,7 +541,87 @@ body,#app{height:100vh;height:100dvh}
     ['Señales', 'ob:Bloquear (LOTO)', '¿Qué obliga a hacer esta señal?', ['Bloquear la energía', 'Cerrar el almacén', 'Guardar las llaves', 'Usar contraseña']],
     ['Señales', 'ob:Lavarse las manos', '¿Qué obliga a hacer esta señal?', ['Lavarse las manos', 'Usar guantes', 'Beber agua', 'Usar la ducha']],
     ['Emergencias', 'em:Punto de reunión', '¿Qué indica esta señal?', ['Punto de reunión', 'Sala de descanso', 'Zona de fumar', 'Vestuario']],
-    ['Emergencias', 'em:Lavaojos', '¿Qué indica esta señal?', ['Lavaojos de emergencia', 'Fuente de agua potable', 'Uso de gafas', 'Ducha de vestuario']]
+    ['Emergencias', 'em:Lavaojos', '¿Qué indica esta señal?', ['Lavaojos de emergencia', 'Fuente de agua potable', 'Uso de gafas', 'Ducha de vestuario']],
+    ["Carretillas", "escena:carretilla", "¿Qué maneja el personaje?", ["Una carretilla elevadora", "Una plataforma de tijera", "Un toro mecánico de feria", "Un camión"]],
+    ["Carretillas", "escena:carretilla", "¿Qué lleva puesto para protegerse la cabeza?", ["Casco", "Gorro de lana", "Nada", "Pañuelo"]],
+    ["Carretillas", "escena:carretilla", "¿Qué comprobaría antes de moverse con esa carga?", ["Que esté estable y no tape la visión", "Que las cajas sean nuevas", "Que suene la radio", "Que vaya a máxima altura"]],
+    ["Carretillas", "escena:carretilla", "¿Quién puede conducir este vehículo?", ["Personal formado y autorizado", "Cualquiera con prisa", "Una visita", "Quien esté más cerca"]],
+    ["Electricidad", "escena:cable", "¿Qué le está pasando al toro?", ["Una descarga eléctrica", "Una quemadura por frío", "Un corte", "Una intoxicación"]],
+    ["Electricidad", "escena:cable", "Si ves a un compañero así, ¿qué haces primero?", ["Cortar la corriente", "Agarrarle con las manos", "Echarle agua", "Esperar a ver"]],
+    ["Electricidad", "escena:cable", "¿Qué habría evitado mejor este accidente?", ["No manipular enchufes dañados y avisar", "Usar calzado abierto", "Mojarse las manos", "Tirar del cable"]],
+    ["Electricidad", "escena:cable", "¿Qué aparato de la instalación ayuda a proteger en este caso?", ["El interruptor diferencial", "El contador de luz", "El termostato", "El timbre"]],
+    ["Caídas", "escena:charco", "¿Cuál es la causa del accidente?", ["Suelo mojado", "Falta de luz", "Ruido", "Carga suspendida"]],
+    ["Caídas", "escena:charco", "¿Qué habría que haber hecho al ver el agua?", ["Secarla o señalizar y avisar", "Saltarla", "Taparla con un cartón", "Nada"]],
+    ["Caídas", "escena:charco", "¿Qué calzado ayuda en suelos así?", ["Antideslizante", "Chanclas", "De suela lisa", "Zapatillas de casa"]],
+    ["Caídas", "escena:charco", "¿Qué indica el triángulo amarillo de la escena?", ["Atención, peligro", "Salida", "Prohibido pasar solo a visitas", "Agua potable"]],
+    ["Escaleras", "escena:escalera", "¿Qué está ocurriendo?", ["Una caída desde una escalera", "Una descarga eléctrica", "Un atrapamiento", "Un incendio"]],
+    ["Escaleras", "escena:escalera", "¿Qué se debe mantener al subir una escalera?", ["Tres puntos de apoyo", "Una mano libre para cargar", "El cuerpo inclinado fuera", "Los pies juntos en el borde"]],
+    ["Escaleras", "escena:escalera", "¿Cómo se sube material a una escalera?", ["Con cinturón portaherramientas o izándolo", "En las dos manos", "En la boca", "Lanzándolo"]],
+    ["Escaleras", "escena:escalera", "¿Qué revisarías antes de subir a esta escalera?", ["Apoyo firme y tirante o tope de apertura", "El color", "La marca", "Que esté mojada"]],
+    ["Cargas", "escena:levantar", "¿Cómo está levantando la caja el gorila?", ["Flexionando las piernas", "Con las piernas rectas", "Girando el tronco", "Con una mano"]],
+    ["Cargas", "escena:levantar", "¿Dónde debe ir la carga al levantarla?", ["Pegada al cuerpo", "Lo más lejos posible", "A un lado", "Sobre la cabeza"]],
+    ["Cargas", "escena:levantar", "¿Qué parte del cuerpo protege esta técnica?", ["La espalda", "Los oídos", "La vista", "Los pulmones"]],
+    ["Cargas", "escena:levantar", "Si la caja pesara mucho más, ¿qué haría falta?", ["Ayuda de otra persona o un medio mecánico", "Levantar más rápido", "Aguantar la respiración", "Una faja y listo"]],
+    ["Incendios", "escena:fuego", "¿Con qué se está atacando el fuego?", ["Con un extintor", "Con una manguera de jardín", "Con una manta", "Con arena"]],
+    ["Incendios", "escena:fuego", "¿Adónde hay que apuntar?", ["A la base de las llamas", "A lo alto de las llamas", "Al humo", "Al techo"]],
+    ["Incendios", "escena:fuego", "Si el fuego crece y no lo controlas, ¿qué haces?", ["Salir, cerrar y avisar", "Seguir hasta el final", "Abrir ventanas", "Esconderte"]],
+    ["Incendios", "escena:fuego", "¿Qué es lo primero que se hace con el extintor?", ["Quitar el pasador", "Darle la vuelta", "Romper la manguera", "Agitarlo en el fuego"]],
+    ["Cortes", "escena:cuchillo", "¿Qué EPI protege la mano que no corta?", ["El guante de malla", "El guante de látex", "La manopla de horno", "Ninguno"]],
+    ["Cortes", "escena:cuchillo", "¿Qué oficio se representa en la escena?", ["Corte y despiece de carne", "Soldadura", "Pintura", "Jardinería"]],
+    ["Cortes", "escena:cuchillo", "¿Qué más protege el vientre al deshuesar?", ["El delantal de malla", "Una bufanda", "El chaleco reflectante", "La bata fina"]],
+    ["Cortes", "escena:cuchillo", "Al hacer una pausa, ¿qué pasa con el cuchillo?", ["Va a su funda o soporte", "Se queda en el borde", "Se guarda en el bolsillo", "Se clava en la tabla"]],
+    ["Almacén", "escena:caecaja", "¿Qué riesgo amenaza al búho?", ["Caída de objetos", "Riesgo eléctrico", "Frío", "Ruido"]],
+    ["Almacén", "escena:caecaja", "¿Qué habría evitado que la caja cayera?", ["Apilar de forma estable sin sobresalir", "Apilar más alto", "Empujar la estantería", "Quitar los topes"]],
+    ["Almacén", "escena:caecaja", "¿Cómo debe estar una estantería de almacén?", ["Anclada y sin sobrecarga", "Suelta para moverla", "Inclinada", "Con la carga pesada arriba"]],
+    ["Almacén", "escena:caecaja", "¿Qué EPI protege la cabeza en estas zonas?", ["El casco", "El gorro de papel", "Las orejeras", "Las gafas"]],
+    ["Ruido", "escena:ruido", "¿Qué riesgo principal produce esta máquina?", ["Ruido y vibraciones", "Frío", "Biológico", "Caída de altura"]],
+    ["Ruido", "escena:ruido", "¿Qué EPI le falta al robot si fuera humano?", ["Protección auditiva", "Delantal de malla", "Chaleco salvavidas", "Gorro de cocina"]],
+    ["Ruido", "escena:ruido", "¿En qué unidad se mide lo que molesta a los oídos?", ["Decibelios", "Lux", "Voltios", "Litros"]],
+    ["Ruido", "escena:ruido", "El temblor que llega a las manos se llama…", ["Vibración mano-brazo", "Electricidad estática", "Estrés térmico", "Deslumbramiento"]],
+    ["Emergencias", "escena:salida", "¿Hacia dónde corre el unicornio?", ["Hacia la salida de emergencia", "Hacia el comedor", "Hacia el almacén", "Hacia el vestuario"]],
+    ["Emergencias", "escena:salida", "¿De qué color son las señales de evacuación?", ["Verde y blanco", "Rojo y negro", "Azul y blanco", "Amarillo y negro"]],
+    ["Emergencias", "escena:salida", "¿Cómo debe estar siempre esa puerta?", ["Libre y practicable", "Con llave", "Con palets delante", "Calzada y sin señal"]],
+    ["Emergencias", "escena:salida", "En una evacuación real, ¿qué no se hace?", ["Pararse a recoger cosas", "Seguir las señales", "Ir al punto de reunión", "Ayudar si es seguro"]],
+    ["Químicos", "escena:quimico", "¿Qué está haciendo el búho?", ["Trasvasar un producto químico", "Regar plantas", "Servir una bebida", "Lavarse las manos"]],
+    ["Químicos", "escena:quimico", "¿Qué EPI le falta para salpicaduras?", ["Gafas o pantalla", "Orejeras", "Arnés", "Rodilleras"]],
+    ["Químicos", "escena:quimico", "¿Qué debe llevar el recipiente de destino?", ["Etiqueta del producto", "Nada", "Un dibujo bonito", "El nombre del búho"]],
+    ["Químicos", "escena:quimico", "¿Dónde consultas qué hacer si salpica?", ["En la ficha de datos de seguridad", "En la nómina", "En el horario", "En la factura"]],
+    ["Caídas", "escena:tropiezo", "¿Con qué tropieza el gorila?", ["Con un cable", "Con una escalera", "Con una caja", "Con un charco"]],
+    ["Caídas", "escena:tropiezo", "¿Qué medida preventiva evita esto?", ["Canalizar o recoger los cables", "Correr más", "Apagar la luz", "Usar guantes"]],
+    ["Caídas", "escena:tropiezo", "¿A qué familia de riesgo pertenece?", ["Caídas al mismo nivel", "Caídas a distinto nivel", "Contacto térmico", "Explosión"]],
+    ["Caídas", "escena:tropiezo", "Si ves el cable en el suelo, ¿qué haces?", ["Avisar y retirarlo si es seguro", "Pisarlo con cuidado siempre", "Taparlo con harina", "Ignorarlo"]],
+    ["Pantallas", "escena:pantalla", "¿Qué le duele al tiburón por la postura?", ["La espalda", "Los pies", "Los oídos", "La nariz"]],
+    ["Pantallas", "escena:pantalla", "¿Cómo debe apoyar la espalda?", ["En el respaldo bien ajustado", "Sin apoyo, encorvado", "Solo en el borde", "Girada de lado"]],
+    ["Pantallas", "escena:pantalla", "¿Qué real decreto regula este puesto?", ["RD 488/1997", "RD 614/2001", "RD 681/2003", "RD 665/1997"]],
+    ["Pantallas", "escena:pantalla", "¿Qué conviene hacer cada cierto tiempo?", ["Una pausa y cambiar de postura", "Acercarse más", "Subir el brillo al máximo", "Quitar la silla"]],
+    ["Cargas", "escena:caja", "¿Qué parte del cuerpo está sufriendo?", ["La zona lumbar", "Los oídos", "La vista", "Los dientes"]],
+    ["Cargas", "escena:caja", "¿Qué debería doblar para coger la caja?", ["Las rodillas", "Solo la espalda", "El cuello", "Las muñecas nada más"]],
+    ["Cargas", "escena:caja", "¿Qué tipo de lesión favorece esta postura?", ["Trastorno musculoesquelético", "Intoxicación", "Quemadura", "Sordera"]],
+    ["Cargas", "escena:caja", "¿Qué norma regula la manipulación manual de cargas?", ["RD 487/1997", "RD 485/1997", "RD 286/2006", "RD 664/1997"]],
+    ["Carretillas", "escena:peaton", "¿Qué distrae al peatón?", ["El teléfono móvil", "Un cuadro", "Una señal", "El casco"]],
+    ["Carretillas", "escena:peaton", "¿Qué riesgo corre en la escena?", ["Atropello por la carretilla", "Caída de altura", "Quemadura", "Asfixia"]],
+    ["Carretillas", "escena:peaton", "¿Qué medida separa peatones y vehículos?", ["Pasillos y pasos señalizados", "Música alta", "Circular a oscuras", "Más velocidad"]],
+    ["Carretillas", "escena:peaton", "¿Qué debe hacer la carretillera al acercarse?", ["Reducir, tocar el claxon y parar si hace falta", "Acelerar", "Mirar a otro lado", "Levantar la carga"]],
+    ["Frío", "escena:frio", "¿Qué riesgo se representa?", ["Exposición a frío intenso", "Golpe de calor", "Riesgo eléctrico", "Ruido"]],
+    ["Frío", "escena:frio", "¿Qué ayuda a protegerse aquí?", ["Ropa térmica y pausas para entrar en calor", "Quitarse capas", "Mojarse la ropa", "Quedarse quieto horas"]],
+    ["Frío", "escena:frio", "Un síntoma de que el frío está afectando es…", ["Tiritar y notar torpes las manos", "Sudar mucho", "Fiebre alta siempre", "Sed intensa nada más"]],
+    ["Frío", "escena:frio", "La puerta de una cámara debe…", ["Poder abrirse desde dentro", "Abrir solo desde fuera", "Quedar bloqueada", "No tener tirador"]],
+    ["Máquinas", "escena:maquina", "¿Qué riesgo corre el zorro?", ["Atrapamiento de la mano", "Ruido solo", "Caída de altura", "Golpe de calor"]],
+    ["Máquinas", "escena:maquina", "¿Qué le falta a esa máquina?", ["Un resguardo que tape los engranajes", "Más velocidad", "Una radio", "Pintura"]],
+    ["Máquinas", "escena:maquina", "Antes de desatascarla hay que…", ["Parar, cortar la energía y bloquear", "Usar un palo en marcha", "Meter la mano rápido", "Bajar la velocidad"]],
+    ["Máquinas", "escena:maquina", "¿Qué prendas no deben llevarse junto a piezas que giran?", ["Ropa suelta o colgantes", "Ropa ajustada", "Calzado cerrado", "Gorro recogido"]],
+    ["Quemaduras", "escena:vapor", "¿Qué puede lesionar al cerdito?", ["El vapor y las superficies calientes", "El frío", "El ruido", "La corriente"]],
+    ["Quemaduras", "escena:vapor", "Si se quema la mano, ¿qué hace primero?", ["Enfriar con agua un buen rato", "Poner mantequilla", "Reventar ampollas", "Taparla con algodón"]],
+    ["Quemaduras", "escena:vapor", "¿Qué EPI usaría para coger la olla?", ["Guantes térmicos", "Guantes de malla", "Guantes de látex", "Manguito anticorte"]],
+    ["Quemaduras", "escena:vapor", "¿Cómo se destapa una olla humeante?", ["Alejando la tapa de la cara", "Mirando dentro de cerca", "De un tirón hacia ti", "Con un paño mojado en aceite"]],
+    ["Altura", "escena:altura", "¿Qué sujeta al ninja a la línea de vida?", ["El arnés anticaídas", "El cinturón del pantalón", "Una cuerda al cuello", "Los tirantes"]],
+    ["Altura", "escena:altura", "¿A partir de qué altura exige la norma proteger?", ["2 metros", "10 metros", "0,5 metros", "6 metros"]],
+    ["Altura", "escena:altura", "Antes de usar el arnés hay que…", ["Revisarlo y comprobar el anclaje", "Lavarlo con lejía", "Aflojarlo del todo", "Prestarlo"]],
+    ["Altura", "escena:altura", "¿Qué protección es preferible si se puede?", ["Colectiva, como barandillas", "Solo el arnés", "Ninguna", "Un aviso verbal"]],
+    ["Primeros auxilios", "escena:botiquin", "¿Qué tiene el robot a su lado?", ["Un botiquín de primeros auxilios", "Una caja de herramientas", "Una fiambrera", "Un extintor"]],
+    ["Primeros auxilios", "escena:botiquin", "¿Qué significan las siglas PAS?", ["Proteger, avisar y socorrer", "Parar, andar y salir", "Pedir ayuda siempre", "Primero ambulancia y sirena"]],
+    ["Primeros auxilios", "escena:botiquin", "¿Qué número marcarías en una emergencia?", ["112", "010", "900", "061 solo en verano"]],
+    ["Primeros auxilios", "escena:botiquin", "¿Qué aparato ayuda ante una parada cardiaca?", ["El desfibrilador (DEA)", "El termómetro", "El tensiómetro", "La linterna"]]
   ];
 
   const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -396,8 +678,10 @@ body,#app{height:100vh;height:100dvh}
   const PARECIDOS = [['Casco', 'Golpes en la cabeza', 'Cubrecabeza'], ['Extintor', 'Extintor de carro', 'Boca de incendio'], ['Escalera de incendios', 'Escalera de evacuación', 'Salida de emergencia', 'Salida accesible'],
     ['Orejeras', 'Tapones'], ['Caídas y tropiezos', 'Resbalones'], ['Inflamable', 'Comburente'], ['Delantal', 'Delantal de malla'], ['Guante de malla', 'Manguito anticorte'], ['Pulsador de alarma', 'Alarma sonora', 'Romper para abrir']];
   const PREGUNTA = { pe: '¿De qué peligro avisa esta señal?', ob: '¿Qué obliga esta señal?', em: '¿Qué indica esta señal?', ep: '¿Qué equipo de protección es?' };
+  // Señales reales y escenas nuevas (juegos-dibujos.js)
+  if (window.DIBUJOS_JUEGOS) { ponerSenales(SIGNOS); Object.assign(ESCENAS, DIBUJOS_JUEGOS.escenas); }
   const yaEn = IMAGEN.map(p => p[1]);
-  const IMAGENES = IMAGEN.concat(Object.keys(SIGNOS).filter(k => !yaEn.includes(k)).map(k => {
+  const IMAGENES = IMAGEN.filter(p => p[1].indexOf('escena:') !== 0 || ESCENAS[p[1].slice(7)]).concat(Object.keys(SIGNOS).filter(k => !yaEn.includes(k)).map(k => {
     const [fam, nombre] = k.split(':'), par = PARECIDOS.filter(g => g.includes(nombre)).flat();
     const otras = mezclar(Object.keys(SIGNOS).filter(o => o.startsWith(fam + ':')).map(o => o.split(':')[1]).filter(o => o !== nombre && !par.includes(o)));
     return ['Señales y EPIs', k, PREGUNTA[fam], [nombre].concat(otras.slice(0, 3))];
@@ -445,7 +729,7 @@ body,#app{height:100vh;height:100dvh}
     partida = null;
     const p = yo(), r = p.reto || {};
     const op = (id, ico, t, s, pronto) => '<button type="button" class="op' + (pronto ? ' pronto' : '') + '" id="' + id + '"><i>' + trazo(ico) + '</i><span>' + t + '<small>' + s + '</small></span><em>' + (pronto ? 'Muy pronto' : '›') + '</em></button>';
-    poner(cabecera(null, 'Listo para jugar', M + p.monedas) + '<h1>¡AL <b>LORO!</b></h1><p class="sub">Preguntas, imágenes ocultas y verdadero o falso</p>' +
+    poner(cabecera(null, 'Listo para jugar', M + p.monedas) + '<svg class="coche" viewBox="20 22 260 158" aria-hidden="true"><path d="M36 132h40v40q-20 8-40 0z" fill="#05060f" stroke="#5a6388" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="matrix(-1 0 0 1 300 0)"><path d="M36 132h40v40q-20 8-40 0z" fill="#05060f" stroke="#5a6388" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M88 66L100 30h100l12 36z" fill="#0b1440" stroke="#1fd8ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #1fd8ff)"/><path d="M40 78L66 64h168l26 14 12 68-22 20H50l-22-20z" fill="#20263f" stroke="#8fa0ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #3b6bff)"/><path d="M114 72l8-30h56l8 30z" fill="#0a0c1e" stroke="#ff8a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #ff8a00)"/><path d="M134 50v18" fill="none" stroke="#ff8a00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 50v18" fill="none" stroke="#ff8a00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M166 50v18" fill="none" stroke="#ff8a00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 92h216v40H42z" fill="#05060f" stroke="#8fa0ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 102h204" fill="none" stroke="#39426b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 112h204" fill="none" stroke="#39426b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 122h204" fill="none" stroke="#39426b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 96l52 12v6l-52 4z" fill="#ff2d3d" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #ff2d3d)"/><circle cx="68" cy="112" r="10" fill="#fff" style="filter:drop-shadow(0 0 8px #ff2d3d)"/><path d="M46 94l58 16" fill="none" stroke="#20263f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><g transform="matrix(-1 0 0 1 300 0)"><path d="M48 96l52 12v6l-52 4z" fill="#ff2d3d" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #ff2d3d)"/><circle cx="68" cy="112" r="10" fill="#fff" style="filter:drop-shadow(0 0 8px #ff2d3d)"/><path d="M46 94l58 16" fill="none" stroke="#20263f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M96 138h108l-6 16H102z" fill="#c9d1ee" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M106 140l4 12 5-12" fill="#05060f" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M122 140l4 12 5-12" fill="#05060f" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M138 140l4 12 5-12" fill="#05060f" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M154 140l4 12 5-12" fill="#05060f" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M170 140l4 12 5-12" fill="#05060f" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M186 140l4 12 5-12" fill="#05060f" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 146h30v10H56z" fill="#ffe600" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #ffe600)"/><g transform="matrix(-1 0 0 1 300 0)"><path d="M56 146h30v10H56z" fill="#ffe600" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #ffe600)"/></g></svg><h1 class="marca">Rayo <b>Quiz</b></h1><p class="kh">tipo Kahoot</p><p class="sub">Preguntas, imágenes ocultas y verdadero o falso</p>' +
       op('solo', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', 'Jugar solo', '12 preguntas · ' + SEGUNDOS + ' segundos cada una') +
       op('crear', '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M16 5a3.5 3.5 0 0 1 0 6.500M18 14c2 1 4 2 4 5"/>', 'Crear una partida', 'Para jugar todos a la vez', true) +
       op('unir', '<path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/>', 'Unirme con código', 'Te lo da quien crea la partida', true) +

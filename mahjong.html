@@ -121,6 +121,7 @@ a.enlace{display:block;text-align:center;color:inherit}
 <body>
 <main id="app"></main>
 <script src="ranking.js"></script>
+<script src="juegos-dibujos.js"></script>
 <script>
 (function () {
   'use strict';
@@ -171,6 +172,8 @@ a.enlace{display:block;text-align:center;color:inherit}
   // Cada carta se identifica como "coleccion:nombre"
   const DIB = {}, NOMBRE = {};
   Object.keys(C).forEach(k => C[k].forEach(c => { DIB[k + ':' + c[0]] = c[1]; NOMBRE[k + ':' + c[0]] = c[0]; }));
+  // Señales reales (juegos-dibujos.js)
+  if (window.DIBUJOS_JUEGOS) ponerSenales(DIB);
   DIB[BPL] = '<span class="bpl"></span>'; NOMBRE[BPL] = 'BPL';
   const COLECCIONES = [['ob', 'Obligación'], ['ep', 'EPIs'], ['pe', 'Peligro'], ['em', 'Emergencias'], ['ri', 'Riesgos']];
   // Solo se emparejan fichas con el mismo dibujo: no hay parejas de dibujos distintos en ningún nivel.
