@@ -29,7 +29,7 @@ h1{font-size:21px;font-weight:600;letter-spacing:.4px}.sub{font-size:13px;color:
 .tabs{display:flex;gap:6px;margin:14px 0}
 .tabs button{flex:1;font-size:12.5px;padding:8px 2px;border-radius:20px;border:1px solid #ffffff2b;color:#c9ccf0;white-space:nowrap}
 .tabs button.on{border-color:var(--c);box-shadow:0 0 10px var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,transparent)}
-.tabs.dos{display:grid;grid-template-columns:1fr 1fr}
+.tabs.dos{display:grid;grid-template-columns:1fr 1fr}.tabs.dos button:last-child:nth-child(odd){grid-column:1/-1}
 .av{display:inline-block;line-height:0;border-radius:50%}
 .av.m1,.av.m2,.av.m3{border:2px solid var(--m);box-shadow:0 0 10px var(--m);padding:1px}
 .m1{--m:#ffd54f}.m2{--m:#d5dcff}.m3{--m:#ff9e6d}
@@ -109,10 +109,10 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
   const nombreMes = k => MESES[Number(k.slice(5)) - 1].toLowerCase();
 
 
-  const NOMBRES = { mahjong: 'Mahjong PRL', loro: '¡Al loro!', mito: '¿Verdad o trola?', duelo: 'Juego a dos' };
-  const PAGINAS = { mahjong: 'mahjong.html', loro: 'al-loro.html', mito: 'mito.html', duelo: 'duelo.html' };
+  const NOMBRES = { mahjong: 'Mahjong PRL', loro: '¡Al loro!', mito: '¿Verdad o trola?', duelo: 'Juego a dos', sopa: 'Sopa PRL' };
+  const PAGINAS = { mahjong: 'mahjong.html', loro: 'al-loro.html', mito: 'mito.html', duelo: 'duelo.html', sopa: 'sopa.html' };
   const pedido = new URLSearchParams(location.search).get('juego');
-  let vista = pedido ? 'juego' : 'general', juego = ['loro', 'mito', 'duelo'].includes(pedido) ? pedido : 'mahjong', datos = null, fallo = '';
+  let vista = pedido ? 'juego' : 'general', juego = ['loro', 'mito', 'duelo', 'sopa'].includes(pedido) ? pedido : 'mahjong', datos = null, fallo = '';
 
   const AV = (x, t) => '<span class="av' + (x.marco ? ' m' + x.marco : '') + '">' + personaje(x.avatar, t) + '</span>';
   const fila = (x, k, sub, v, unidad) => '<div class="f' + (x.yo ? ' yo' : '') + '"><span class="k">' + k + '</span>' + AV(x, 34) + '<span class="t">' + (x.yo ? 'Tú · ' : '') + texto(x.apodo) + (sub ? '<small>' + texto(sub) + '</small>' : '') + '</span><span class="v">' + v + '<small>' + unidad + '</small></span></div>';
@@ -127,10 +127,10 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
 
   const VISTAS = {
     general() {
-      const g = datos.general, detalle = d => d ? 'M ' + miles(d[0]) + ' · L ' + miles(d[1]) + ' · V ' + miles(d[2]) + ' · D ' + miles(d[3] || 0) : '';
+      const g = datos.general, detalle = d => d ? 'M ' + miles(d[0]) + ' · L ' + miles(d[1]) + ' · V ' + miles(d[2]) + ' · D ' + miles(d[3] || 0) + ' · S ' + miles(d[4] || 0) : '';
       return ['Ranking', mes(datos.mes) + ' · ' + (datos.quedan ? 'quedan ' + datos.quedan + (datos.quedan === 1 ? ' día' : ' días') : 'último día'),
         g.top.length ? podio(g.top, p => miles(p.v)) + lista(g, 3, x => fila(x, x.pos, detalle(x.det), miles(x.v), 'puntos')) +
-          '<p class="nota">Suma tus 3 mejores partidas de cada juego.<br>M Mahjong · L ¡Al loro! · V Verdad o trola · D Juego a dos<br>Empieza de cero cada mes.</p>'
+          '<p class="nota">Suma tus 3 mejores partidas de cada juego.<br>M Mahjong · L ¡Al loro! · V Verdad o trola<br>D Juego a dos · S Sopa PRL<br>Empieza de cero cada mes.</p>'
           : vacia('Todavía no hay puntos este mes.<br>Juega una partida y abre el marcador.')];
     },
     bpl() {
@@ -142,10 +142,10 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
     },
     juego() {
       const t = datos[juego] || { top: [] };
-      let cuerpo = '<div class="tabs dos">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!'], ['mito', 'Verdad o trola'], ['duelo', 'Juego a dos']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '</div>';
+      let cuerpo = '<div class="tabs dos">' + [['mahjong', 'Mahjong'], ['loro', '¡Al loro!'], ['mito', 'Verdad o trola'], ['duelo', 'Juego a dos'], ['sopa', 'Sopa PRL']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '</div>';
       if (!t.top.length) cuerpo += vacia('Nadie ha puntuado todavía.<br>¡Puedes ser el primero!');
       else cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.n ? x.n + (x.n === 1 ? ' partida' : ' partidas') : '', miles(x.v), 'puntos')) +
-        '<p class="nota">' + (juego === 'mahjong' ? 'Suman tus 3 mejores tableros del mes.<br>Fácil 4.000 · Medio 6.000 · Difícil 12.000 · Experto 15.000.<br>Cuenta terminar y la rapidez; cada ayuda resta 500.' : juego === 'duelo' ? 'Suman tus 3 mejores duelos del mes: aciertos, rapidez y victoria.<br>Máximo 30.000. Puntúan 5 al día contra la misma persona.' : 'Suman tus 3 mejores partidas del mes: aciertos y rapidez.<br>Máximo 36.000.') + ' Empieza de cero cada mes.</p>';
+        '<p class="nota">' + (juego === 'sopa' ? 'Suman tus 3 mejores sopas del mes.<br>Fácil 6.000 · Medio 9.000 · Difícil 12.000 como máximo.<br>Cuenta completarla y la rapidez; cada ayuda resta 300.' : juego === 'mahjong' ? 'Suman tus 3 mejores tableros del mes.<br>Fácil 4.000 · Medio 6.000 · Difícil 12.000 · Experto 15.000.<br>Cuenta terminar y la rapidez; cada ayuda resta 500.' : juego === 'duelo' ? 'Suman tus 3 mejores duelos del mes: aciertos, rapidez y victoria.<br>Máximo 30.000. Puntúan 5 al día contra la misma persona.' : 'Suman tus 3 mejores partidas del mes: aciertos y rapidez.<br>Máximo 36.000.') + ' Empieza de cero cada mes.</p>';
       return ['Ranking por juego', NOMBRES[juego], cuerpo];
     },
     centro() {
@@ -184,7 +184,7 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
 
   function pintar() {
     const v = datos ? VISTAS[vista]() : ['Ranking', 'Juegos del portal', fallo ? vacia(texto(fallo)) + '<button type="button" class="perfil" id="otra">Reintentar</button>' : vacia('Cargando…')];
-    app.style.setProperty('--c', vista === 'juego' ? ({ loro: '#3b6bff', mito: '#ff8a1f', mahjong: '#00ffa3', duelo: '#ffe600' })[juego] : '#b14cff');
+    app.style.setProperty('--c', vista === 'juego' ? ({ loro: '#3b6bff', mito: '#ff8a1f', mahjong: '#00ffa3', duelo: '#ffe600', sopa: '#ffffff' })[juego] : '#b14cff');
     app.innerHTML = '<div class="tel"><div class="cab"><button type="button" id="atras" aria-label="Volver">‹</button><div><h1>' + v[0] + '</h1><div class="sub">' + v[1] + '</div></div></div>' +
       (datos && vista !== 'perfil' ? '<div class="tabs">' + [['general', 'Puntos'], ['bpl', 'BPL'], ['juego', 'Juegos'], ['centro', 'Centros'], ['fama', 'Fama']].map(x => '<button type="button" data-vista="' + x[0] + '" class="' + (vista === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' : '') +
       v[2] + (datos && vista !== 'perfil' ? '<button type="button" class="perfil" data-vista="perfil">Mi historial y medallas</button><p class="nota">Solo se ven apodos.</p>' : '') + '</div>';
