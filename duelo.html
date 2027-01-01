@@ -806,7 +806,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       aviso = quien + { agua: quien ? 'agua' : 'Agua', tocado: '¡Tocado!', cazado: '¡' + (PIEZAS[u.pieza] || [''])[0] + ' cazado!', escapa: 'se le ha escapado' }[u.que] + (mio ? ' · Tu turno' : '');
       if (u.que === 'escapa' && u.q === yo_) aviso = 'Se te ha escapado. Podrás intentarlo otra vez.';
     }
-    const c = medidaCelda(300);
+    const c = medidaCelda(322);
     let piezas, tiros, tocadas;
     if (miTablero) {
       const celdas = e.barcos[yo_].flatMap((b, i) => celdasDe(i, b[0], b[1], b[2]));
@@ -833,10 +833,18 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     }
     const filas = '<div class="caz">' + cazas(i => { const [c, t] = estado(i); return t === 'libre' ? '' : c; }) + cazas(i => e.cazados[rival].includes(i) ? ROJO : '') + '</div>';
     const yo = poner(arriba('Caza de riesgos') + marcador(() => '', mio ? 'Tu turno' : '') + filas + '<div class="aviso' + (nuevos > 0 ? ' rojo' : '') + '" role="status">' + aviso + '</div>' + tablero(c, tiros, tocadas, piezas) +
-      '<button type="button" class="enlace" id="ver">' + (miTablero ? '‹ Volver al tablero de ' + nombre(rival) : 'Ver mi tablero') + '</button><div class="hueco"></div>' +
+      '<div class="fil" style="gap:8px;margin-top:16px"><button type="button" class="btn2" id="ver" style="flex:1;font-size:17px;padding:11px">' + (miTablero ? '‹ Tablero de ' + nombre(rival) : 'Ver mi tablero') + '</button><button type="button" class="btn2" id="probar" aria-label="Probar vibración" style="width:64px;flex:none;padding:9px 0;line-height:0"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#ffe600" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #ffe600)"><rect x="11" y="5" width="10" height="22" rx="2.5"/><path d="M6 11v10M2 14v4M26 11v10M30 14v4"/></svg></button></div><div class="hueco"></div>' +
       (mio && !miTablero ? '<button type="button" class="btn turno" id="fuego" disabled>¡Te toca! Toca una casilla</button>' : mio ? '' : '<div class="btn2">Esperando a ' + nombre(D.turno) + '…</div>'));
     atras(() => { miTablero = false; inicio(); });
     uno('#ver').onclick = () => { miTablero = !miTablero; caza(); };
+    // Para comprobar si este móvil deja vibrar desde la web
+    uno('#probar').onclick = () => {
+      let enviado = false;
+      try { enviado = !!navigator.vibrate && navigator.vibrate([500, 150, 500]); } catch (x) {}
+      const av_ = uno('.aviso');
+      av_.classList.remove('rojo');
+      av_.textContent = enviado ? 'Vibración enviada. Si no la notas, revisa los ajustes del móvil.' : 'Este móvil o navegador no permite vibrar desde la web.';
+    };
     if (!mio) return void esperar(yo, null, n => { D = n; if (n.fase === 'fin') miTablero = false; abrir(n); });
     if (miTablero) return;
     todos('.cel').forEach(b => b.onclick = () => {
