@@ -305,6 +305,12 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     rayo: ['#ffe600', '#3a3100', '<path d="M110 40 72 92h25l-9 40 40-56h-26z" fill="#fff"/>']
   };
   const medalla = (n, alto) => { const [c, f, d] = MEDALLA[n]; return '<svg width="' + Math.round(alto * .89) + '" height="' + alto + '" viewBox="25 0 150 170" aria-hidden="true" style="display:inline-block;vertical-align:middle;overflow:visible"><path d="M100 4l70 41v80l-70 41-70-41V45z" fill="' + f + '" stroke="' + c + '" stroke-width="5" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px ' + c + ')"/><path d="M100 18l58 34v66l-58 34-58-34V52z" fill="none" stroke="' + c + '" stroke-width="1.5" opacity=".6"/><g style="filter:drop-shadow(0 0 5px ' + c + ')">' + d + '</g></svg>'; };
+  // Si el móvil aún no deja vibrar (pantalla recién abierta), vibra con el primer toque
+  function vibrar() {
+    const ya = () => { try { navigator.vibrate(500); } catch (x) {} };
+    if (!navigator.userActivation || navigator.userActivation.hasBeenActive) ya();
+    else addEventListener('pointerup', ya, { once: true });
+  }
   const av = (i, tam, c) => '<span class="av" style="--c:' + c + '">' + personaje(i, tam) + '</span>';
   const colorDe = q => q === D.yo ? AZUL : ROSA;
   const ficha = q => D.jugadores[q] || { apodo: 'Esperando…', avatar: 3 };
@@ -823,7 +829,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     if (nuevos > 0) {
       guardar(K, dados);
       aviso = ico('golpe', 20) + ' ¡' + nombre(rival) + ' te ha dado' + (nuevos > 1 ? ' ' + nuevos + ' veces' : '') + '!' + (mio ? ' · Tu turno' : '');
-      try { navigator.vibrate(160); } catch (x) {}
+      vibrar();
     }
     const filas = '<div class="caz">' + cazas(i => { const [c, t] = estado(i); return t === 'libre' ? '' : c; }) + cazas(i => e.cazados[rival].includes(i) ? ROJO : '') + '</div>';
     const yo = poner(arriba('Caza de riesgos') + marcador(() => '', mio ? 'Tu turno' : '') + filas + '<div class="aviso' + (nuevos > 0 ? ' rojo' : '') + '" role="status">' + aviso + '</div>' + tablero(c, tiros, tocadas, piezas) +
