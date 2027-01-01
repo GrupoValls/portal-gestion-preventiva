@@ -178,8 +178,8 @@ a.enlace{display:block;text-align:center;color:inherit}
     'ob:Mascarilla|ep:Mascarilla|ep:Máscara completa|ri:Mascarilla', 'ob:Guantes|ri:Guantes|ep:Guantes químicos|ep:Guante de malla',
     'ob:Calzado|ep:Calzado de seguridad|ep:Botas de agua|ri:Calzado', 'ob:Arnés|ep:Arnés', 'ob:Pantalla facial|ep:Pantalla facial',
     'ob:Delantal|ep:Delantal|ep:Delantal de malla', 'ep:Chaleco|ri:Chaleco', 'pe:Carretillas|ri:Carretillas', 'pe:Cortes|ri:Cortes',
-    'pe:Baja temperatura|ri:Frío', 'pe:Inflamable|ri:Fuego', 'pe:Riesgo eléctrico|ri:Electricidad',
-    'pe:Atrapamiento de manos|ri:Atrapamientos', 'pe:Caídas y tropiezos|ri:Caídas y tropiezos', 'em:Extintor|ri:Extintor'
+    'pe:Baja temperatura|ri:Frío', 'pe:Inflamable|ri:Fuego|pe:Comburente', 'pe:Riesgo eléctrico|ri:Electricidad',
+    'pe:Atrapamiento de manos|ri:Atrapamientos', 'pe:Caídas y tropiezos|ri:Caídas y tropiezos', 'em:Extintor|ri:Extintor|em:Extintor de carro'
   ].forEach((grupo, n) => (grupo.includes('|') ? grupo.split('|') : grupo.split(' ')).forEach(t => { FIGURA[t] = n + 1; }));
   const figura = t => FIGURA[t] || t;
   const encajan = (nivel, a, b) => a === b;
