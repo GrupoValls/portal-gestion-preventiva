@@ -667,6 +667,12 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   /* ---------- 4. Conquista la nave ---------- */
   const SITIOS = { 'Muelle': [1, 1, 3, 2], 'Cámaras': [4, 1, 3, 2], 'Despiece': [1, 3, 4, 3], 'Envasado': [5, 3, 2, 3], 'Sala de frío': [1, 6, 2, 2], 'Taller': [3, 6, 2, 2], 'Lavado': [5, 6, 2, 2], 'Vestuarios': [1, 8, 2, 2], 'Almacén': [3, 8, 4, 2], 'Oficinas': [1, 10, 2, 2], 'RRHH': [3, 10, 2, 2], 'BPL': [5, 10, 2, 2] };
   const ORDEN_SALAS = Object.keys(SITIOS);
+  function nave(e, alto, u) {
+    return '<div class="nave" style="grid-template-rows:repeat(11,' + alto + 'px)">' + ORDEN_SALAS.map((nom, i) => {
+      const sala = SALAS[nom], d = e.salas[i], p = SITIOS[nom];
+      return '<button type="button" class="sala' + (d ? ' mia' : ' libre') + (u && u.que === 'gana' && u.sala === i ? ' nueva' : '') + '" data-s="' + i + '" style="grid-column:' + p[0] + '/span ' + p[2] + ';grid-row:' + p[1] + '/span ' + p[3] + ';--f:' + sala[1] + (d ? ';--c:' + colorDe(d) + ';padding:3.5px;box-shadow:0 0 14px ' + colorDe(d) : '') + '"><span><svg class="dib" viewBox="0 0 100 100">' + sala[2] + '</svg><em>' + nom + '</em></span>' + (d ? av(ficha(d).avatar, Math.min(34, alto + 6), colorDe(d)) : '') + '</button>';
+    }).join('') + '</div>';
+  }
   function conquista() {
     const e = D.e, mio = D.turno === D.yo, u = e.ult;
     const cuantas = q => e.salas.filter(s => s === q).length;
@@ -674,10 +680,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     if (u) aviso = (u.q === D.yo ? (u.que === 'gana' ? '¡Has conquistado ' : 'Fallaste en ') : nombre(u.q) + (u.que === 'gana' ? ' ha conquistado ' : ' ha fallado en ')) + ORDEN_SALAS[u.sala] + '.' + (mio ? ' Tu turno.' : '');
     const alto = Math.max(25, Math.min(46, Math.floor((app.clientHeight - 332) / 11)));
     const yo = poner(arriba('Conquista la nave') + marcador(q => cuantas(q) + (cuantas(q) === 1 ? ' sala' : ' salas'), mio ? 'Tu turno' : '') + '<div class="aviso" role="status">' + aviso + '</div>' +
-      '<div class="nave" style="grid-template-rows:repeat(11,' + alto + 'px)">' + ORDEN_SALAS.map((nom, i) => {
-        const sala = SALAS[nom], d = e.salas[i], p = SITIOS[nom];
-        return '<button type="button" class="sala' + (d ? ' mia' : ' libre') + (u && u.que === 'gana' && u.sala === i ? ' nueva' : '') + '" data-s="' + i + '" style="grid-column:' + p[0] + '/span ' + p[2] + ';grid-row:' + p[1] + '/span ' + p[3] + ';--f:' + sala[1] + (d ? ';--c:' + colorDe(d) + ';padding:3.5px;box-shadow:0 0 14px ' + colorDe(d) : '') + '"><span><svg class="dib" viewBox="0 0 100 100">' + sala[2] + '</svg><em>' + nom + '</em></span>' + (d ? av(ficha(d).avatar, Math.min(34, alto + 6), colorDe(d)) : '') + '</button>';
-      }).join('') + '</div><div class="hueco"></div>' + (mio ? '<button type="button" class="btn sp" id="go" disabled>Toca una sala</button>' : '<div class="btn2 sp">Esperando a ' + nombre(D.turno) + '…</div>'));
+      nave(e, alto, u) + '<div class="hueco"></div>' + (mio ? '<button type="button" class="btn sp turno" id="go" disabled>¡Te toca! Toca una sala</button>' : '<div class="btn2 sp">Esperando a ' + nombre(D.turno) + '…</div>'));
     atras(inicio);
     if (!mio) return void esperar(yo, null, n => abrir(n));
     const K = 'portal_duelo_sel_' + correo + '_' + D.codigo + '_' + e.n;
@@ -895,6 +898,16 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     window.Ranking.ver().catch(() => {});
     const gane = D.ganador === yo, empate = D.ganador === 'empate';
     const dato = q => D.juego === 'escalera' ? 'Planta ' + e.planta[q] : D.juego === 'conquista' ? e.salas.filter(s => s === q).length + ' salas' : D.juego === 'caza' ? e.cazados[q].length + ' / 5' : e.r[q].ok + ' ✓';
+    if (D.juego === 'conquista') {
+      const alto = Math.max(21, Math.min(42, Math.floor((app.clientHeight - 322) / 11)));
+      poner(arriba('Conquista la nave') + '<h2 class="gana sp" style="font-size:22px">' + medalla(gane ? 'gana' : empate ? 'empate' : 'pierde', 40) + ' ' + (gane ? '¡Has ganado!' : empate ? 'Empate' : 'Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') + nave(e, alto, null) +
+        (premio.sinPuntuar ? cajaNoSuma(premio.puntos) : '<div class="caja sp c" style="padding:8px"><span class="am" style="font-size:18px">' + miles(premio.puntos) + ' puntos</span><div class="s">+' + premio.bpl + ' BPL · +' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>') +
+        '<div class="error" role="status"></div><div class="hueco"></div><div class="fil" style="gap:8px"><button type="button" class="btn" id="rev" style="flex:1">Revancha</button><a class="btn2" href="ranking.html?juego=duelo" style="flex:1">Ranking</a></div>');
+      atras(inicio);
+      todos('.sala').forEach(b => b.style.cursor = 'default');
+      uno('#rev').onclick = () => crear(D.juego, uno('#rev'));
+      return;
+    }
     if (D.juego === 'caza' && e.barcos[yo] && e.barcos[rival]) {
       const c = Math.max(12, Math.min(19, Math.floor(Math.min((app.clientWidth - 50) / 2 / COLS, (app.clientHeight - 420) / FILAS) - 3)));
       const uno_ = (titulo, color, barcos, tiros, cazados, pintado) => { const t = tiros.filter(x => celdasDeTodos(barcos).includes(x)); return '<div><p style="color:' + color + '">' + titulo + '</p>' + tablero(c, tiros, t, barcos.map((b, i) => piezaHTML(c, i, b, cazados.includes(i) ? pintado : AZUL, ';opacity:.7')).join('') + t.map(x => '<div class="mira" style="' + marco(c, x % COLS, Math.floor(x / COLS), 1, 1) + '">' + TOQUE + '</div>').join('')) + '</div>'; };
