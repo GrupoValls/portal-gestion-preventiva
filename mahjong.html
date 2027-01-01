@@ -196,14 +196,14 @@ a.enlace{display:block;text-align:center;color:inherit}
   const guardada = tipo => PARTIDA + '_' + tipo;
   const hechasDe = tipo => (yo().niveles || {})[tipo] || 0;
   const HUECOS = [0, 4, 4, 4, 4];
-  // Cuántas veces obliga a subir fichas cada tablero (ajustado con partidas simuladas)
-  const SUBIR = [0, .6, .9, .9, .9];
-  const CANDIDATOS = [0, 1, 5, 5, 4];
+  // Trampas que se buscan en cada nivel (fichas que obligan a guardar en los huecos) y tableros que se comparan
+  const TRAMPAS = [0, 2, 3, 5, 6];
+  const CANDIDATOS = [0, 3, 6, 20, 16];
   // [columnas, filas, x, y, altura], en medidas de una ficha. Cuanto más apiladas, más difícil
   const FORMAS = [
     null,
     [[5, 3, 0, 0, 0], [4, 3, .5, 0, 1], [3, 2, 1, .5, 2], [3, 2, 1, .5, 3], [1, 1, 2, 1, 4]],
-    [[7, 4, 0, 0, 0], [4, 3, 1.5, .5, 1], [3, 3, 2, .5, 2], [3, 1, 2, 1.5, 3], [2, 1, 2.5, 1.5, 4], [1, 1, 3, 1.5, 5], [1, 1, 3, 1.5, 6]],
+    [[5, 4, 0, 0, 0], [4, 4, .5, 0, 1], [4, 3, .5, .5, 2], [4, 2, .5, 1, 3]],
     [[5, 6, 0, 0, 0], [4, 6, .5, 0, 1], [3, 3, 1, 1.5, 2], [3, 3, 1, 1.5, 3]],
     [[7, 5, 0, 0, 0], [4, 4, 1.5, .5, 1], [3, 4, 2, .5, 2], [3, 4, 2, .5, 3], [3, 3, 2, 1, 4], [3, 1, 2, 2, 5], [1, 1, 3, 2, 6]]
   ];
@@ -257,54 +257,107 @@ a.enlace{display:block;text-align:center;color:inherit}
   }
   // Dos fichas "cerca": una encima de otra o tocándose. Las parejas nunca se colocan así
   const cerca = (a, b) => Math.abs(a.x - b.x) < 1.2 && Math.abs(a.y - b.y) < 1.2;
-  // Construye una partida resuelta "hacia delante": en qué orden se pueden subir las fichas
-  // sin tener nunca más de H sin pareja en los huecos
-  function orden(sitios, H, subir) {
-    const q = sitios.map(s => Object.assign(s, { fuera: false, r: null })), pares = [], arriba = [];
-    let quedan = q.length;
-    const quita = s => { s.fuera = true; quedan--; };
-    const tapa = (a, b) => a.z > b.z && choca(a, b);
-    while (quedan || arriba.length) {
-      const libres = mezclar(q.filter(s => !s.fuera && libre(s, q)));
-      if (!libres.length) return null;
-      // Cerrar una de las que están arriba
-      if (arriba.length && (arriba.length >= H || Math.random() < .3)) {
-        let hecha = false;
-        for (const i of mezclar(arriba.map((x, k) => k))) {
-          const f = libres.find(l => !cerca(arriba[i], l));
-          if (f) { quita(f); pares.push([arriba.splice(i, 1)[0], f]); hecha = true; break; }
-        }
-        if (hecha) continue;
-        if (arriba.length >= H) return null;
-      }
-      // Subir una sin pareja todavía, o dos seguidas que hagan pareja
-      libres.sort((a, b) => (b.z - a.z) * (Math.random() < .7 ? 1 : 0));
-      const otra = libres.find(l => l !== libres[0] && !cerca(libres[0], l));
-      if (arriba.length < H && (!otra || Math.random() < subir)) {
-        const f = libres.find(l => q.some(o => !o.fuera && tapa(l, o))) || libres[0];
-        quita(f); arriba.push(f);
-      } else if (otra) {
-        quita(libres[0]); quita(otra); pares.push([libres[0], otra]);
-      } else return null;
-    }
-    q.forEach(s => { s.fuera = false; });
-    return pares;
+  // Qué fichas quedan debajo de cada una (directa o indirectamente): no salen hasta quitar la de arriba
+  function tapadas(sitios) {
+    const justo = sitios.map(a => sitios.map((b, j) => a.z > b.z && choca(a, b) ? j : -1).filter(j => j >= 0));
+    const todo = [];
+    sitios.map((s, i) => i).sort((a, b) => sitios[a].z - sitios[b].z).forEach(i => {
+      todo[i] = new Set();
+      justo[i].forEach(j => { todo[i].add(j); todo[j].forEach(k => todo[i].add(k)); });
+    });
+    return todo;
   }
-  // Tablero difícil: tiene solución, pero solo eligiendo bien qué se sube
-  function repartirDificil(sitios, parejas, H, subir) {
-    for (let intento = 0; intento < 600; intento++) {
-      const pares = orden(sitios, H - 1, subir);
+  // Las TRAMPAS son parejas cruzadas: una A tapa a una B y la otra B tapa a la otra A. Así no se puede
+  // quitar ninguna de las dos parejas sin subir antes una ficha a los huecos
+  function elegirTrampas(sitios, T, cuantas) {
+    const montones = [];
+    sitios.forEach((a, i) => T[i].forEach(j => montones.push([i, j])));
+    mezclar(montones);
+    // Primero los montones de arriba, que son los que más mandan
+    montones.sort((a, b) => sitios[b[0]].z - sitios[a[0]].z + (Math.random() - .5) * 4);
+    const usada = new Set(), res = [];
+    for (let m = 0; m < montones.length && res.length < cuantas * 2; m++) {
+      const [x, y] = montones[m];
+      if (usada.has(x) || usada.has(y)) continue;
+      const otro = montones.find(([u, v]) => u !== x && u !== y && v !== x && v !== y && !usada.has(u) && !usada.has(v) &&
+        !cerca(sitios[x], sitios[v]) && !cerca(sitios[u], sitios[y]));
+      if (!otro) continue;
+      const [u, v] = otro;
+      res.push([x, v], [u, y]);
+      [x, y, u, v].forEach(k => usada.add(k));
+    }
+    return res;
+  }
+  // Construye una partida resuelta "hacia delante" respetando las trampas y sin pasar de H fichas guardadas
+  function orden(sitios, T, trampas, H) {
+    const q = sitios.map(s => Object.assign(s, { fuera: false, r: null })), pares = [], arriba = [];
+    const fija = q.map(() => -1);
+    trampas.forEach(([a, b]) => { fija[a] = b; fija[b] = a; });
+    let quedan = q.length, pasos = 0;
+    const limite = q.length * 4;
+    // Vecinas de cada ficha, calculadas una vez para ir rápido
+    const vec = q.map(a => {
+      const v = { arriba: [], izq: [], der: [] };
+      q.forEach((o, j) => {
+        if (o === a) return;
+        if (o.z > a.z && choca(o, a)) v.arriba.push(j);
+        if (o.z === a.z && Math.abs(o.y - a.y) < 1) { const d = o.x - a.x; if (d <= -.99 && d > -1.01) v.izq.push(j); if (d >= .99 && d < 1.01) v.der.push(j); }
+      });
+      return v;
+    });
+    const puesta = j => !q[j].fuera;
+    const suelta = i => puesta(i) && !vec[i].arriba.some(puesta) && !(vec[i].izq.some(puesta) && vec[i].der.some(puesta));
+    // Puede cerrar con la guardada a: su pareja fijada o, si ninguna tiene pareja fija, cualquiera no pegada
+    const vale = (a, i) => fija[a] >= 0 ? fija[a] === i : fija[i] < 0 && !cerca(q[a], q[i]);
+    // Cuánto ayuda quitar esta ficha a destapar las parejas que esperan arriba
+    const abre = i => arriba.reduce((n, a) => n + (fija[a] >= 0 && T[i].has(fija[a]) ? 1 : 0), 0);
+    const mejor = (lista, valor) => lista.map(x => [valor(x), x]).sort((a, b) => b[0] - a[0])[0][1];
+    // Prueba jugadas y, si se mete en un callejón, vuelve atrás y prueba otra
+    function sigue() {
+      if (!quedan) return !arriba.length;
+      if (++pasos > limite) return false;
+      const libres = q.map((s, i) => i).filter(suelta);
+      const lleno = arriba.length >= H || arriba.length >= quedan;
+      const guardadas = arriba.filter(a => fija[a] >= 0).length;
+      const jugadas = [];
+      arriba.forEach((a, k) => libres.forEach(i => { if (vale(a, i)) jugadas.push([abre(i) * 4 + (fija[i] >= 0 ? 5 : 0) + q[i].z + Math.random() * 6, i, k]); }));
+      // Nunca más de H-1 trampas guardadas: siempre queda un hueco para maniobrar
+      if (!lleno) libres.forEach(i => {
+        if (fija[i] < 0 || (!q[fija[i]].fuera && guardadas < H - 1)) jugadas.push([abre(i) * 4 + (fija[i] >= 0 ? 4 : 0) + q[i].z + Math.random() * 6, i, -1]);
+      });
+      jugadas.sort((a, b) => b[0] - a[0]);
+      for (const [, i, k] of jugadas.slice(0, 4)) {
+        q[i].fuera = true; quedan--;
+        const a = k < 0 ? null : arriba.splice(k, 1)[0];
+        if (k < 0) arriba.push(i); else pares.push([a, i]);
+        if (sigue()) return true;
+        if (k < 0) arriba.pop(); else { pares.pop(); arriba.splice(k, 0, a); }
+        q[i].fuera = false; quedan++;
+        if (pasos > limite) break;
+      }
+      return false;
+    }
+    const bien = sigue();
+    q.forEach(s => { s.fuera = false; });
+    return bien ? pares : null;
+  }
+  // Reparte las parejas sobre el tablero. Siempre tiene solución sin pasar de 3 fichas guardadas
+  function repartirDificil(sitios, parejas, H, cuantas, intentos) {
+    const T = tapadas(sitios);
+    for (let k = 0; k < (intentos || 80); k++) {
+      // Si cuesta mucho encajarlas, se van quitando trampas
+      const trampas = elegirTrampas(sitios, T, Math.max(1, cuantas - Math.floor(k / 12)));
+      const pares = orden(sitios, T, trampas, H - 1);
       if (!pares) continue;
       const lista = mezclar(parejas.slice());
       pares.forEach(([a, b], i) => {
         const par = mezclar(lista[i].slice());
-        sitios[sitios.findIndex(s => s.x === a.x && s.y === a.y && s.z === a.z)].t = par[0];
-        sitios[sitios.findIndex(s => s.x === b.x && s.y === b.y && s.z === b.z)].t = par[1];
+        sitios[a].t = par[0]; sitios[b].t = par[1];
       });
-      sitios.forEach(s => { s.fuera = false; });
-      return true;
+      sitios.forEach(s => { s.fuera = false; delete s.r; });
+      return trampas.length / 2;
     }
-    return false;
+    return 0;
   }
   // Prueba un tablero como lo haría un jugador atento. Devuelve si lo termina
   function probar(sitios, H) {
@@ -375,28 +428,33 @@ a.enlace{display:block;text-align:center;color:inherit}
   let juego = null, elegida = null, reloj = null;
   const salvar = () => guardar(guardada(juego.nivel), juego);
 
-  function nueva(nivel) {
-    const n = yo().ganadas + 1;
-    const parejas = parejasDe(nivel, n), H = HUECOS[nivel - 1];
-    // Se preparan varios tableros y se juega el que más le cuesta a un jugador atento
+  // Se preparan varios tableros y se juega el que más le cuesta a un jugador atento (pero siempre con solución)
+  function preparar(tipo, n, parejas) {
+    const H = HUECOS[tipo - 1];
     let sitios = null, peor = 2;
-    for (let k = 0; k < CANDIDATOS[nivel - 1]; k++) {
-      const x = forma(nivel, n);
-      if (!repartirDificil(x, parejas, H, SUBIR[nivel - 1])) repartir(x, parejas);
-      x.forEach(f => { f.fuera = false; delete f.r; });
+    for (let k = 0; k < CANDIDATOS[tipo - 1]; k++) {
+      const x = forma(tipo, n);
+      if (repartirDificil(x, parejas, H, TRAMPAS[tipo - 1], 40) < 2) continue;
       let ganadas = 0;
-      if (CANDIDATOS[nivel - 1] > 1) for (let q = 0; q < 10; q++) if (probar(x, H)) ganadas++;
+      for (let q = 0; q < 10; q++) if (probar(x, H)) ganadas++;
       if (ganadas / 10 < peor) { peor = ganadas / 10; sitios = x; }
-      if (!peor) break;
+      if (peor <= .3) break;
     }
-    juego = { n: hechasDe(nivel) + 1, nivel: nivel, fichas: sitios, historial: [], segundos: 0, ayudas: 0, gratis: false, v: 4 };
+    // Si ninguno ha salido, se piden menos trampas hasta que encaje
+    for (let t = 4; !sitios && t > 0; t--) { const x = forma(tipo, n); if (repartirDificil(x, parejas, H, t, 200)) sitios = x; }
+    if (!sitios) { sitios = forma(tipo, n); repartir(sitios, parejas); }
+    return sitios;
+  }
+  function nueva(nivel) {
+    const sitios = preparar(nivel, yo().ganadas + 1, parejasDe(nivel, yo().ganadas + 1));
+    juego = { n: hechasDe(nivel) + 1, nivel: nivel, fichas: sitios, historial: [], segundos: 0, ayudas: 0, gratis: false, v: 5 };
     salvar();
   }
   const quedan = () => juego.fichas.filter(f => !f.fuera);
   const libres = () => juego.fichas.filter(f => !f.fuera && libre(f, juego.fichas));
   function jugar(nivel) {
     const g = leer(guardada(nivel));
-    if (g && g.fichas && g.v === 4) { juego = g; tablero(); if (arribaN() >= HUECOS[nivel - 1]) setTimeout(perder, 350); return; }
+    if (g && g.fichas && g.v === 5) { juego = g; tablero(); if (arribaN() >= HUECOS[nivel - 1]) setTimeout(perder, 350); return; }
     const primera = !hechasDe(nivel);
     nueva(nivel); tablero();
     if (primera) guia(true);
@@ -456,7 +514,7 @@ a.enlace{display:block;text-align:center;color:inherit}
     poner('<div class="arriba"><button type="button" class="atras" aria-label="Volver a las cartas">‹</button><span class="hueco"></span><span class="chip">' + M + p.monedas + '</span><span class="chip">BPL ' + p.puntos + '</span></div>' +
       '<h1>Mahjong PRL</h1><p class="sub">Elige nivel y juega las veces que quieras</p><div class="lista">' +
       NIVELES.map((v, i) => {
-        const tipo = i + 2, g = leer(guardada(tipo)), medias = g && g.v === 4;
+        const tipo = i + 2, g = leer(guardada(tipo)), medias = g && g.v === 5;
         return '<button type="button" class="nivel" data-nivel="' + tipo + '"><b>' + (i + 1) + '</b><p>' + v[0] + '<small>' + v[1] + '</small><small class="gana">' + M + v[2] + ' monedas · ' + v[2] + ' BPL · ' + miles(MAXIMO[i]) + ' pts</small></p><em>' + (medias ? 'Continuar ›' : 'Jugar ›') + '</em></button>';
       }).join('') +
       '</div><div class="abajo"><a class="ver" href="ranking.html?juego=mahjong"><i>' + trofeo + '</i><span>Ranking<small>Suman tus 3 mejores tableros del mes</small></span><em>›</em></a></div>');
@@ -662,7 +720,7 @@ a.enlace{display:block;text-align:center;color:inherit}
     // Las fichas subidas vuelven a su sitio antes de mezclar
     resto.forEach(f => { f.r = null; });
     const sitios = resto.map(f => ({ x: f.x, y: f.y, z: f.z }));
-    if (repartirDificil(sitios, parejas, HUECOS[juego.nivel - 1], SUBIR[juego.nivel - 1]) || repartir(sitios, parejas)) resto.forEach((f, i) => { f.t = sitios[i].t; });
+    if (repartirDificil(sitios, parejas, HUECOS[juego.nivel - 1], TRAMPAS[juego.nivel - 1]) || repartir(sitios, parejas)) resto.forEach((f, i) => { f.t = sitios[i].t; });
     else {
       // Si las fichas que quedan no dejan salida (una torre), se colocan planas
       const cols = Math.min(6, Math.ceil(Math.sqrt(resto.length)));
