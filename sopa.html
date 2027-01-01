@@ -65,6 +65,9 @@ table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:3px 0;t
 /* Pantallas bajas */
 @media (max-height:680px){h1{font-size:28px;margin-top:6px}.sub{margin:1px 0}.op{margin-top:7px;padding:5px 10px;border-radius:18px}.op i{width:34px;height:34px;font-size:17px}.op span{font-size:16px}.op small{font-size:11px}.caja{margin-top:7px;padding:5px 12px}table{font-size:12px}td,th{padding:1px 0}.nota{margin-top:4px;font-size:11px}.ver{padding:4px 12px;margin-top:5px;font-size:14px}.ver i{width:28px;height:28px}.ver em{font-size:20px}.barra{padding:3px 10px 0}.p>.btn,.btn{padding:7px;margin-top:5px;font-size:14px}.pista{padding:3px 8px;font-size:11px;line-height:1.3;margin-top:4px}.dos div{padding:3px;font-size:19px}.marca b{font-size:44px}.enlace{padding:5px}}
 .dos{display:flex;gap:10px}.dos div{flex:1;border:1.5px solid #fff;border-radius:16px;text-align:center;padding:6px;font-size:22px}.dos small{display:block;font-size:11px;color:#c9cad6}
+.lista .vista,.lista button.vista{font-size:13.5px;font-weight:600}
+.pista{font-size:14.5px;padding:7px 10px;color:#fff}.pista .gran{display:block;font-size:24px;font-weight:600;color:#ffe600;text-shadow:0 0 10px #ffd500;letter-spacing:1px}
+@media (max-height:680px){.pista{font-size:13px;padding:4px 8px}.pista .gran{font-size:20px}}
 </style>
 </head>
 <body>
@@ -113,7 +116,7 @@ table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:3px 0;t
   const NIVELES = {
     1: { nombre: 'Fácil', n: 12, cuantas: 10, dirs: DIRS.slice(0, 2), largo: 9, monedas: 1, bpl: 3, maximo: 6000, ref: 120 },
     2: { nombre: 'Medio', n: 14, cuantas: 14, dirs: DIRS.slice(0, 4), largo: 11, monedas: 2, bpl: 5, maximo: 9000, ref: 240 },
-    3: { nombre: 'Difícil', n: 16, cuantas: 18, dirs: DIRS, largo: 13, monedas: 3, bpl: 8, maximo: 12000, ref: 420 }
+    3: { nombre: 'Difícil', n: 14, cuantas: 18, dirs: DIRS, largo: 13, monedas: 3, bpl: 8, maximo: 12000, ref: 420 }
   };
   const COSTE = 300;   // puntos que resta cada ayuda (además de 1 moneda)
   const COLORES = ['#00a6c0', '#c2246e', '#1f9d55', '#a8860a', '#7b4fd6', '#c9640e'];
@@ -244,7 +247,7 @@ table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:3px 0;t
   /* ---------- Jugar ---------- */
   function abrir(nivel) {
     const g = leer(K(nivel));
-    juego = g && g.v === 1 ? g : crear(nivel);
+    juego = g && g.v === 1 && g.letras.length === NIVELES[nivel].n * NIVELES[nivel].n ? g : crear(nivel);
     anotar();
     tablero();
   }
@@ -372,14 +375,17 @@ table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:3px 0;t
         return;
       }
       if (!cobrar()) return;
-      juego.pal[+b.dataset.v].vista = 1;
+      const q = juego.pal[+b.dataset.v];
+      q.vista = 1;
+      juego.pistaDe = q.i;
+      juego.pista = '<span class="gran">' + texto(PALABRAS[q.i][0]) + '</span>';
       anotar(); abajo();
     });
   }
 
   function definicion(p) {
     const [w, def] = PALABRAS[p.i];
-    return '💡 Palabra de ' + w.length + ' letras que empieza por «' + w[0] + '»: ' + texto(def.charAt(0).toLowerCase() + def.slice(1)) + '.';
+    return '<span class="gran">💡 ' + w[0] + ' · ' + w.length + ' letras</span>' + texto(def) + '.';
   }
   function darPista() {
     const quedan = juego.pal.filter(p => !p.ok);
