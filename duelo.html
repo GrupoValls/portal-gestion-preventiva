@@ -44,6 +44,9 @@ a{text-decoration:none}
 .ic{width:42px;height:42px;flex:none;border-radius:14px;border:1.5px solid #ffe600;display:flex;align-items:center;justify-content:center}
 .ic svg{width:25px;height:25px;fill:none;stroke:#ffe600;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .duelo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #6b6110;border-radius:18px;padding:10px 12px;margin-top:9px;background:rgba(255,255,255,.04)}
+.duelo[data-j].on{border:2.5px solid #ffe600;background:linear-gradient(90deg,#ffe60045,#ffb30022);box-shadow:0 0 18px #ffe600}
+.duelo[data-j].on .ic{background:#ffe600}.duelo[data-j].on .ic svg{stroke:#1c1600}
+.nosuma{border:1.5px dashed #ff8fb8;border-radius:20px;padding:10px;text-align:center}.nosuma s{font-size:20px;color:#b9b39a;text-decoration:line-through}.nosuma em{display:inline-block;font-style:normal;font-size:12px;border:1.5px solid #ff8fb8;color:#ff8fb8;border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:3px}
 .duelo.on{border-color:#ffe600;box-shadow:0 0 14px rgba(255,230,0,.45)}
 .duelo b{font-weight:500;font-size:15px;display:block}
 .bpl{margin-left:auto;font-size:12px;color:#ffe600;white-space:nowrap;text-align:right}
@@ -130,7 +133,7 @@ a{text-decoration:none}
 @keyframes late{50%{box-shadow:0 0 30px 6px #ffe600}}
 .dos{display:flex;justify-content:center;gap:10px;margin-top:10px}.dos .mar{margin-top:5px}.dos .cel{border-radius:4px}.dos .cel.agua{border-width:1px}
 .dos .pieza{border-radius:6px;border-width:1.5px;box-shadow:0 0 6px var(--c)}.dos p{font-size:12px;text-align:center}
-.copa{font-size:54px;text-align:center;margin-top:14px}
+.copa{line-height:0;padding-bottom:12px;font-size:54px;text-align:center;margin-top:14px}
 h2.gana{text-align:center;font-size:25px;font-weight:600;color:#ffe600}
 /* Inicio: como en los demás juegos */
 .arriba{display:flex;align-items:center;gap:8px}
@@ -280,6 +283,28 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   }
   const arriba = t => '<div class="top"><button type="button" class="atras" aria-label="Volver">‹</button><div class="tit">' + t + '</div></div>';
   const atras = fn => { const b = uno('.atras'); if (b) b.onclick = fn; };
+  // Iconos de neón: trazo de color con el centro blanco, como un tubo encendido
+  const NEON = {
+    gana: ['#ffe600', 'M8 4h16v7a8 8 0 0 1-16 0zM8 7H4v2a5 5 0 0 0 5 5M24 7h4v2a5 5 0 0 1-5 5M16 19v5M11 28h10M13 24h6'],
+    empate: ['#00e5ff', 'M7 12h18M7 20h18'],
+    pierde: ['#ff2d95', 'M25 12a10 10 0 1 0 1 6M26 5v8h-8'],
+    espera: ['#00e5ff', 'M8 4h16M8 28h16M10 4v4c0 4 6 6 6 8s-6 4-6 8v4M22 4v4c0 4-6 6-6 8s6 4 6 8v4'],
+    rayo: ['#ffe600', 'M18 3 7 18h8l-2 11 12-16h-8z'],
+    oculto: ['#00e5ff', 'M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16zM16 12a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5 28 27 4'],
+    golpe: ['#ffe600', 'M16 2l3 9 9-5-5 9 7 3-8 2 4 9-8-6-4 8-1-9-9 3 6-7-7-5 9 1z'],
+    juega: ['#39ff88', 'M11 7l14 9-14 9z']
+  };
+  const ico = (n, tam) => { const [c, d] = NEON[n]; return '<svg width="' + tam + '" height="' + tam + '" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;overflow:visible;filter:drop-shadow(0 0 3px ' + c + ') drop-shadow(0 0 7px ' + c + ')"><path d="' + d + '" stroke="' + c + '" stroke-width="3"/><path d="' + d + '" stroke="#fff" stroke-width="1"/></svg>'; };
+  // Medallones eléctricos de las pantallas de resultado y espera
+  const MEDALLA = {
+    gana: ['#ffe600', '#3a3100', '<path d="M76 48h48v24a24 24 0 0 1-48 0z" fill="#ffd500"/><path d="M76 56H62v6a17 17 0 0 0 17 17M124 56h14v6a17 17 0 0 1-17 17" fill="none" stroke="#ffd500" stroke-width="6"/><path d="M93 96h14v16H93zM78 112h44v11H78z" fill="#ffb300"/><path d="M100 56l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#fff"/>'],
+    pierde: ['#ff2d95', '#3a0625', '<path d="M100 42c16 10 30 11 40 11v32c0 26-18 40-40 49-22-9-40-23-40-49V53c10 0 24-1 40-11z" fill="#c4136c"/><path d="M106 44 88 82h18l-14 50 34-60h-20l14-26z" fill="#fff"/>'],
+    oculto: ['#00e5ff', '#04263a', '<g fill="none" stroke="#00e5ff" stroke-width="3"><circle cx="100" cy="85" r="42"/><circle cx="100" cy="85" r="24" opacity=".7"/><path d="M100 35v100M50 85h100" opacity=".5"/><path d="M100 85 130 55" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><circle cx="82" cy="70" r="5" fill="#39ff88"/><circle cx="118" cy="104" r="5" fill="#ffe600"/><circle cx="84" cy="106" r="4" fill="#ff2d95"/>'],
+    empate: ['#39ff88', '#063a22', '<rect x="62" y="62" width="76" height="17" rx="8" fill="#39ff88"/><rect x="62" y="91" width="76" height="17" rx="8" fill="#fff"/>'],
+    caducado: ['#ff8a1f', '#3a1d04', '<path d="M72 46h56M72 124h56" stroke="#ff8a1f" stroke-width="8" stroke-linecap="round"/><path d="M79 52c0 20 21 24 21 33s-21 13-21 33h42c0-20-21-24-21-33s21-13 21-33z" fill="none" stroke="#ff8a1f" stroke-width="5" stroke-linejoin="round"/><path d="M88 66h24L100 80zM84 116c4-14 28-14 32 0z" fill="#fff"/>'],
+    rayo: ['#ffe600', '#3a3100', '<path d="M110 40 72 92h25l-9 40 40-56h-26z" fill="#fff"/>']
+  };
+  const medalla = (n, alto) => { const [c, f, d] = MEDALLA[n]; return '<svg width="' + Math.round(alto * .89) + '" height="' + alto + '" viewBox="25 0 150 170" aria-hidden="true" style="display:inline-block;vertical-align:middle;overflow:visible"><path d="M100 4l70 41v80l-70 41-70-41V45z" fill="' + f + '" stroke="' + c + '" stroke-width="5" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px ' + c + ')"/><path d="M100 18l58 34v66l-58 34-58-34V52z" fill="none" stroke="' + c + '" stroke-width="1.5" opacity=".6"/><g style="filter:drop-shadow(0 0 5px ' + c + ')">' + d + '</g></svg>'; };
   const av = (i, tam, c) => '<span class="av" style="--c:' + c + '">' + personaje(i, tam) + '</span>';
   const colorDe = q => q === D.yo ? AZUL : ROSA;
   const ficha = q => D.jugadores[q] || { apodo: 'Esperando…', avatar: 3 };
@@ -333,11 +358,11 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
         const mio = () => av(perfil().avatar, 40, AZUL), suyo = () => av(m.rival.avatar, 40, ROSA);
         let cara, marca = '', estado;
         if (m.fase === 'fin') {
-          if (m.ganador === 'empate') { cara = '<span class="dos">' + mio() + suyo() + '</span>'; marca = '🤝'; estado = 'Empate con ' + rival; }
-          else if (m.ganador === m.yo) { cara = mio(); marca = '🏆'; estado = 'Ganaste a ' + rival; }
-          else { cara = suyo(); marca = '🏆'; estado = 'Ganó ' + rival; }
-        } else if (m.toca) { cara = mio(); marca = '▶'; estado = 'Te toca · quedan ' + m.horas + ' h · ' + rival; }
-        else if (m.rival) { cara = suyo(); marca = '⏳'; estado = 'Turno de ' + rival; }
+          if (m.ganador === 'empate') { cara = '<span class="dos">' + mio() + suyo() + '</span>'; marca = ico('empate', 13); estado = 'Empate con ' + rival; }
+          else if (m.ganador === m.yo) { cara = mio(); marca = ico('gana', 13); estado = 'Ganaste a ' + rival; }
+          else { cara = suyo(); marca = ico('gana', 13); estado = 'Ganó ' + rival; }
+        } else if (m.toca) { cara = mio(); marca = ico('juega', 13); estado = 'Te toca · quedan ' + m.horas + ' h · ' + rival; }
+        else if (m.rival) { cara = suyo(); marca = ico('espera', 13); estado = 'Turno de ' + rival; }
         else { cara = '<span class="nadie">?</span>'; estado = 'Esperando a que entre'; }
         return '<button type="button" class="duelo' + (m.toca ? ' on' : '') + '" data-c="' + m.codigo + '"><span class="cara">' + cara + (marca ? '<u>' + marca + '</u>' : '') + '</span><span><b>' + j[0] + '</b><span class="s">' + estado + '</span></span><span class="bpl">' + (m.toca ? 'Jugar ›' : 'Ver ›') + '</span></button>';
       }).join('') : '<div class="s sp">Todavía no tienes ninguno.</div>';
@@ -357,17 +382,17 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
 
   const COMO = {
     relampago: 'Los dos contestáis las mismas 10 preguntas, cada uno cuando quiera. Gana quien más acierte; si empatáis, quien sea más rápido.',
-    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Máximo 2 preguntas seguidas.',
+    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Hay que llegar justo: si te pasas, retrocedes. Una pregunta por turno y cuidado con los dos resbalones.',
     caza: 'Como hundir la flota: esconde 5 peligros y busca los de tu rival. Si tocas, sigues. Al destapar uno entero, acierta la pregunta para cazarlo.',
     conquista: 'Acierta para quedarte con una sala. Máximo 2 turnos seguidos. Atacar una sala de tu rival lleva pregunta muy difícil. Gana quien tenga más salas.'
   };
 
   function elegir() {
-    let tipo = 'relampago';
+    let tipo = '';
     poner(arriba('Elige el duelo') + Object.entries(JUEGOS).map(([k, j]) => '<button type="button" class="duelo' + (k === tipo ? ' on' : '') + '" data-j="' + k + '"><span class="ic"><svg viewBox="0 0 24 24">' + j[3] + '</svg></span><span><b>' + j[0] + '</b><span class="s">' + j[1] + '</span></span><span class="bpl">' + j[2] + ' BPL</span></button>').join('') +
-      '<div class="caja s sp" id="como" style="color:#fff;font-size:13px">' + COMO[tipo] + '</div><div class="s c sp">Ganar: 3 monedas · Empatar: 2 · Perder: 1</div><div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="hacer">Crear código</button>');
+      '<div class="caja s sp" id="como" style="color:#fff;font-size:13px">Toca un juego para ver cómo se juega.</div><div class="s c sp">Ganar: 3 monedas · Empatar: 2 · Perder: 1</div><div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="hacer" disabled>Elige un juego</button>');
     atras(inicio);
-    todos('[data-j]').forEach(b => b.onclick = () => { tipo = b.dataset.j; todos('[data-j]').forEach(x => x.classList.toggle('on', x === b)); uno('#como').innerHTML = COMO[tipo]; });
+    todos('[data-j]').forEach(b => b.onclick = () => { tipo = b.dataset.j; todos('[data-j]').forEach(x => x.classList.toggle('on', x === b)); uno('#como').innerHTML = COMO[tipo]; uno('#hacer').disabled = false; uno('#hacer').textContent = 'Crear código'; });
     uno('#hacer').onclick = () => crear(tipo, uno('#hacer'));
   }
 
@@ -527,7 +552,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       return;
     }
     const rival = otro(D.yo);
-    const yo = poner(cabeza() + '<div class="copa">⚡</div><h2 class="gana">¡Terminado!</h2><p class="c sp">Has acertado ' + D.e.r[D.yo].ok + ' de 10.</p><p class="s c sp">' +
+    const yo = poner(cabeza() + '<div class="copa">' + medalla('rayo', 130) + '</div><h2 class="gana">¡Terminado!</h2><p class="c sp">Has acertado ' + D.e.r[D.yo].ok + ' de 10.</p><p class="s c sp">' +
       (D.jugadores.b ? nombre(rival) + ' lleva ' + D.e.r[rival].tot + ' de 10 preguntas.' : 'Falta que tu rival entre con el código ' + D.codigo + '.') + '<br>Tiene 24 horas.</p><div class="hueco"></div><button type="button" class="btn" id="v">Volver a mis duelos</button>');
     atras(inicio);
     uno('#v').onclick = inicio;
@@ -540,14 +565,16 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   const ALTO = 40, XL = 50, XR = 262, AX = 84, SX = 236;
   const cy = n => (15 - n) * ALTO + ALTO / 2;
   const reposo = (q, n) => [q === D.yo ? 238 : 282, cy(n)];
-  const P0 = [SX, cy(9) + 6], P1 = [SX + 56, cy(9) + 24], P2 = [SX - 10, cy(7) - 24], P3 = [SX + 8, cy(7) + 6];
+  // Resbalones: de la planta de arriba se baja dos
+  const RESBALONES = [9, 13];
+  const curva = n => [[SX, cy(n) + 6], [SX + 56, cy(n) + 24], [SX - 10, cy(n - 2) - 24], [SX + 8, cy(n - 2) + 6]];
   function torre() {
     let s = '';
     NOMBRES_PLANTA.forEach((nom, i) => {
       const n = i + 1, sala = SALAS[DIBUJO_PLANTA[nom] || nom], y = (15 - n) * ALTO, meta = n === 15;
       s += '<linearGradient id="pl' + n + '"><stop offset="0" stop-color="#140f38"/><stop offset=".5" stop-color="' + sala[1] + '" stop-opacity=".55"/><stop offset="1" stop-color="#140f38"/></linearGradient>' +
         '<rect x="1" y="' + (y + 2) + '" width="304" height="36" rx="10" fill="#0c0822"/><rect x="1" y="' + (y + 2) + '" width="304" height="36" rx="10" fill="url(#pl' + n + ')" stroke="' + (meta ? AMARILLO : sala[0]) + '" stroke-width="' + (meta ? 2 : 1) + '" stroke-opacity="' + (meta ? 1 : .6) + '"/>' +
-        '<text x="17" y="' + (y + 25) + '" font-size="13" fill="' + sala[0] + '" text-anchor="middle">' + n + '</text><g transform="translate(104 ' + (y + 3) + ') scale(.34)">' + sala[2] + '</g><text x="148" y="' + (y + 24) + '" font-size="12" fill="#fff">' + nom + (meta ? ' 🏁' : '') + '</text>';
+        '<text x="17" y="' + (y + 25) + '" font-size="13" fill="' + sala[0] + '" text-anchor="middle">' + n + '</text><g transform="translate(104 ' + (y + 3) + ') scale(.34)">' + sala[2] + '</g><text x="148" y="' + (y + 24) + '" font-size="12" fill="#fff">' + nom + '</text>' + (meta ? '<path d="M268 ' + (y + 31) + 'V' + (y + 9) + 'h18l-4 6 4 6h-18" fill="none" stroke="#ffe600" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #ffe600)"/>' : '');
     });
     for (let n = 1; n < 15; n++) {
       const x = n % 2 ? XL : XR, y0 = cy(n) + 12, y1 = cy(n + 1) + 12;
@@ -557,8 +584,13 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     }
     s += '<g stroke="' + VERDE + '" fill="none" style="filter:drop-shadow(0 0 5px ' + VERDE + ')"><path d="M' + (AX - 10) + ' ' + (cy(3) + 16) + 'V' + (cy(6) - 2) + 'M' + (AX + 10) + ' ' + (cy(3) + 16) + 'V' + (cy(6) - 2) + '" stroke-width="3"/>';
     for (let v = cy(6) + 6; v < cy(3) + 14; v += 11) s += '<path d="M' + (AX - 10) + ' ' + v + 'h20" stroke-width="2"/>';
-    s += '</g><g fill="none" stroke="' + ROJO + '" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ' + ROJO + ')"><path d="M' + P0 + 'C' + P1 + ' ' + P2 + ' ' + P3 + '" stroke-width="5"/><path d="M' + (P3[0] - 2) + ' ' + (P3[1] - 13) + 'L' + P3 + 'l13 -3" stroke-width="4"/></g>' +
-      '<text x="' + AX + '" y="' + (cy(6) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">andamio</text><text x="' + (SX + 16) + '" y="' + (cy(9) - 9) + '" font-size="9" fill="' + ROJO + '" text-anchor="middle">resbalón</text>';
+    s += '</g>';
+    RESBALONES.forEach(n => {
+      const [P0, P1, P2, P3] = curva(n);
+      s += '<g fill="none" stroke="' + ROJO + '" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ' + ROJO + ')"><path d="M' + P0 + 'C' + P1 + ' ' + P2 + ' ' + P3 + '" stroke-width="5"/><path d="M' + (P3[0] - 2) + ' ' + (P3[1] - 13) + 'L' + P3 + 'l13 -3" stroke-width="4"/></g>' +
+        '<text x="' + (SX + 16) + '" y="' + (cy(n) - 9) + '" font-size="9" fill="' + ROJO + '" text-anchor="middle">resbalón</text>';
+    });
+    s += '<text x="' + AX + '" y="' + (cy(6) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">andamio</text>';
     return '<svg width="306" height="600" viewBox="0 0 306 600" style="display:block">' + s + '</svg>';
   }
   const tramo = (a, b, pasos) => Array.from({ length: pasos }, (_, i) => [a[0] + (b[0] - a[0]) * (i + 1) / pasos, a[1] + (b[1] - a[1]) * (i + 1) / pasos]);
@@ -566,10 +598,13 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   function camino(q, u) {
     let p = reposo(q, u.antes), pts = [];
     const ir = (destino, pasos) => { pts = pts.concat(tramo(p, destino, pasos)); p = destino; };
-    if (u.llega < u.antes) { ir(reposo(q, u.llega), 6); return pts; }
-    for (let n = u.antes; n < u.llega; n++) { const x = n % 2 ? XL : XR; ir([x, cy(n)], 4); ir([x, cy(n + 1)], 4); }
+    if (u.llega < u.antes && !u.rebote) { ir(reposo(q, u.llega), 6); return pts; }
+    // Al pasarse se sube hasta arriba y se vuelve atrás
+    for (let n = u.antes; n < (u.rebote ? 15 : u.llega); n++) { const x = n % 2 ? XL : XR; ir([x, cy(n)], 4); ir([x, cy(n + 1)], 4); }
+    if (u.rebote) for (let n = 15; n > u.llega; n--) ir([n % 2 ? XR : XL, cy(n - 1)], 4);
     if (u.p > u.llega) { ir([AX, cy(u.llega)], 5); ir([AX, cy(u.p)], 12); }
     if (u.p < u.llega) {
+      const [P0, P1, P2, P3] = curva(u.llega);
       ir(P0, 5);
       for (let i = 1; i <= 14; i++) { const t = i / 14; p = [0, 1].map(k => Math.pow(1 - t, 3) * P0[k] + 3 * Math.pow(1 - t, 2) * t * P1[k] + 3 * (1 - t) * t * t * P2[k] + t * t * t * P3[k]); pts.push(p); }
     }
@@ -579,6 +614,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   function textoSubida(u) {
     const q = u.q === D.yo, quien = q ? '' : nombre(u.q) + ': ';
     if (u.que === 'falla') { const t = u.p < u.antes ? 'fallo, baja a la planta ' + u.p : 'fallo, se queda en la ' + u.p; return q ? 'Fallo' + t.slice(5) : quien + t; }
+    if (u.rebote) return quien + (u.p < u.llega ? 'Te pasas y resbalas hasta la ' : 'Te pasas: retrocede a la ') + u.p;
     if (u.p > u.llega) return quien + '¡Andamio! Sube a la planta ' + u.p;
     if (u.p < u.llega) return quien + '¡Resbalón! Baja a la planta ' + u.p;
     return q ? 'Acierto: planta ' + u.p : quien + 'acierto, planta ' + u.p;
@@ -751,7 +787,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     if (!e.barcos[yo_]) return colocar();
     const cuenta = q => e.cazados[q].length + ' / 5';
     if (!(e.listo.a && e.listo.b)) {
-      const yo = poner(arriba('Caza de riesgos') + marcador(cuenta, '') + '<div class="copa">🫣</div><h2 class="gana">Bien escondidos</h2><p class="s c sp">' + (D.jugadores.b ? 'Falta que ' + nombre(rival) + ' esconda los suyos.' : 'Falta que tu rival entre con el código ' + D.codigo + '.') + '</p><div class="hueco"></div><button type="button" class="btn" id="v">Volver a mis duelos</button>');
+      const yo = poner(arriba('Caza de riesgos') + marcador(cuenta, '') + '<div class="copa">' + medalla('oculto', 130) + '</div><h2 class="gana">Bien escondidos</h2><p class="s c sp">' + (D.jugadores.b ? 'Falta que ' + nombre(rival) + ' esconda los suyos.' : 'Falta que tu rival entre con el código ' + D.codigo + '.') + '</p><div class="hueco"></div><button type="button" class="btn" id="v">Volver a mis duelos</button>');
       atras(inicio);
       uno('#v').onclick = inicio;
       return void esperar(yo, null, n => abrir(n, true));
@@ -786,7 +822,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const K = 'portal_duelo_golpes_' + correo + '_' + D.codigo, nuevos = dados - (leer(K) || 0);
     if (nuevos > 0) {
       guardar(K, dados);
-      aviso = '💥 ¡' + nombre(rival) + ' te ha dado' + (nuevos > 1 ? ' ' + nuevos + ' veces' : '') + '!' + (mio ? ' · Tu turno' : '');
+      aviso = ico('golpe', 20) + ' ¡' + nombre(rival) + ' te ha dado' + (nuevos > 1 ? ' ' + nuevos + ' veces' : '') + '!' + (mio ? ' · Tu turno' : '');
       try { navigator.vibrate(160); } catch (x) {}
     }
     const filas = '<div class="caz">' + cazas(i => { const [c, t] = estado(i); return t === 'libre' ? '' : c; }) + cazas(i => e.cazados[rival].includes(i) ? ROJO : '') + '</div>';
@@ -822,10 +858,13 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   }
 
   /* ---------- Resultado ---------- */
+  const NOSUMA = 'Ya habéis jugado 5 duelos hoy. Estos puntos no van al ranking y no hay BPL ni monedas.';
+  const cajaNoSuma = puntos => '<div class="nosuma sp"><s>' + miles(puntos) + ' puntos</s><em>No suman</em><div class="s">' + NOSUMA + '</div></div>';
+  const SINRESPUESTAS = 'No has contestado ninguna pregunta: los puntos salen de los aciertos.';
   function resultado() {
     const yo = D.yo, rival = otro(yo), e = D.e;
     if (D.ganador === 'caducado') {
-      poner(arriba(JUEGOS[D.juego][0]) + '<div class="copa">⌛</div><h2 class="gana">Duelo caducado</h2><p class="s c sp">Han pasado 24 horas sin jugar.</p><div class="hueco"></div><button type="button" class="btn" id="v">Volver</button>');
+      poner(arriba(JUEGOS[D.juego][0]) + '<div class="copa">' + medalla('caducado', 130) + '</div><h2 class="gana">Duelo caducado</h2><p class="s c sp">Han pasado 24 horas sin jugar.</p><div class="hueco"></div><button type="button" class="btn" id="v">Volver</button>');
       atras(inicio); uno('#v').onclick = inicio; return;
     }
     const premio = (e.premio || {})[yo] || { puntos: 0, bpl: 0, monedas: 0 };
@@ -845,18 +884,19 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     if (D.juego === 'caza' && e.barcos[yo] && e.barcos[rival]) {
       const c = Math.max(12, Math.min(19, Math.floor(Math.min((app.clientWidth - 50) / 2 / COLS, (app.clientHeight - 420) / FILAS) - 3)));
       const uno_ = (titulo, color, barcos, tiros, cazados, pintado) => { const t = tiros.filter(x => celdasDeTodos(barcos).includes(x)); return '<div><p style="color:' + color + '">' + titulo + '</p>' + tablero(c, tiros, t, barcos.map((b, i) => piezaHTML(c, i, b, cazados.includes(i) ? pintado : AZUL, ';opacity:.7')).join('') + t.map(x => '<div class="mira" style="' + marco(c, x % COLS, Math.floor(x / COLS), 1, 1) + '">' + TOQUE + '</div>').join('')) + '</div>'; };
-      poner(arriba('Caza de riesgos') + '<h2 class="gana sp">' + (gane ? '🏆 ¡Has ganado!' : empate ? '🤝 Empate' : '💪 Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') +
+      poner(arriba('Caza de riesgos') + '<div class="c sp">' + medalla(gane ? 'gana' : empate ? 'empate' : 'pierde', app.clientHeight < 700 ? 66 : 100) + '</div><h2 class="gana sp">' + (gane ? '¡Has ganado!' : empate ? 'Empate' : 'Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') +
         '<div class="dos">' + uno_('El tuyo', '#ff8496', e.barcos[yo], e.tiros[rival], e.cazados[rival], ROJO) + uno_('El de ' + nombre(rival), VERDE, e.barcos[rival], e.tiros[yo], e.cazados[yo], VERDE) + '</div>' +
-        '<div class="caja sp c"><span class="am" style="font-size:18px">' + miles(premio.puntos) + ' puntos</span><div class="s">+' + premio.bpl + ' BPL · +' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>' +
+        (premio.sinPuntuar ? cajaNoSuma(premio.puntos) : '<div class="caja sp c"><span class="am" style="font-size:18px">' + miles(premio.puntos) + ' puntos</span><div class="s">+' + premio.bpl + ' BPL · +' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>' +
+          (!e.r[yo].tot ? '<p class="s c sp">' + SINRESPUESTAS + '</p>' : '')) +
         '<div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="rev">Revancha</button><a class="btn2 sp" href="ranking.html?juego=duelo">Ranking</a>');
       atras(inicio);
       uno('#rev').onclick = () => crear(D.juego, uno('#rev'));
       return;
     }
-    poner(arriba(JUEGOS[D.juego][0]) + '<div class="copa">' + (gane ? '🏆' : empate ? '🤝' : '💪') + '</div><h2 class="gana">' + (gane ? '¡Has ganado!' : empate ? 'Empate' : 'Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') +
+    poner(arriba(JUEGOS[D.juego][0]) + '<div class="copa">' + medalla(gane ? 'gana' : empate ? 'empate' : 'pierde', 130) + '</div><h2 class="gana">' + (gane ? '¡Has ganado!' : empate ? 'Empate' : 'Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') +
+      (premio.sinPuntuar ? cajaNoSuma(premio.puntos) + '<p class="s c sp">Has acertado ' + e.r[yo].ok + ' de ' + e.r[yo].tot + ' preguntas</p>' :
       '<div class="caja sp2"><div class="fil"><span>Puntos</span><span class="bpl" style="font-size:19px">' + miles(premio.puntos) + '</span></div><div class="s">Has acertado ' + e.r[yo].ok + ' de ' + e.r[yo].tot + ' preguntas</div></div>' +
-      '<div class="fil sp" style="gap:10px"><div class="caja c" style="flex:1">+' + premio.bpl + ' BPL</div><div class="caja c" style="flex:1">+' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>' +
-      (premio.sinPuntuar ? '<p class="s c sp">Ya habéis jugado 5 duelos que puntúan hoy. Este no suma.</p>' : '') +
+      '<div class="fil sp" style="gap:10px"><div class="caja c" style="flex:1">+' + premio.bpl + ' BPL</div><div class="caja c" style="flex:1">+' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>') +
       '<div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="rev">Revancha</button><a class="btn2 sp" href="ranking.html?juego=duelo">Ranking</a>');
     atras(inicio);
     uno('#rev').onclick = () => crear(D.juego, uno('#rev'));
