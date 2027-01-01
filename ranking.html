@@ -57,6 +57,8 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
 .perfil{width:100%;margin-top:14px;padding:11px;border-radius:22px;border:1px solid var(--c);font-size:13.5px}
 .grande{text-align:center;margin:16px 0 4px}.grande .av{margin-bottom:12px}
 .marcos{display:flex;justify-content:space-around;text-align:center;font-size:12px}.marcos .av{margin-bottom:6px}
+.total{text-align:center;border:1px solid var(--c);border-radius:18px;padding:12px;margin-top:12px;box-shadow:0 0 12px var(--c)}.total b{display:block;font-size:34px;font-weight:500}.total small{font-size:12px;color:#a7abd8}
+.mesf .v{min-width:62px}.mesf .v.b{min-width:42px;color:#00ffa3}
 </style>
 </head>
 <body>
@@ -132,10 +134,10 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
     },
     bpl() {
       const g = datos.bpl || { top: [] };
-      return ['Ranking BPL', mes(datos.mes) + ' · ' + (datos.quedan ? 'quedan ' + datos.quedan + (datos.quedan === 1 ? ' día' : ' días') : 'último día'),
+      return ['Ranking BPL', 'Histórico · todos los meses',
         g.top.length ? podio(g.top, p => p.v + ' BPL') + lista(g, 3, x => fila(x, x.pos, x.yo && g.falta ? 'A ' + g.falta + ' BPL del puesto ' + (x.pos - 1) : x.n + (x.n === 1 ? ' partida' : ' partidas'), x.v, 'BPL')) +
-          '<p class="nota">Cuantas más partidas juegues, más BPL sumas.<br>Empieza de cero cada mes.</p>'
-          : vacia('Todavía no hay BPL este mes.<br>¡Juega una partida!')];
+          '<p class="nota">Cuantas más partidas juegues, más BPL sumas.<br>No se borran nunca.</p>'
+          : vacia('Todavía no hay BPL.<br>¡Juega una partida!')];
     },
     juego() {
       const t = datos[juego] || { top: [] };
@@ -167,8 +169,14 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
     perfil() {
       const y = datos.yo, anillo = m => ({ avatar: y.avatar, marco: m });
       const med = (id, color, t) => '<div class="' + (datos.medallas.includes(id) ? '' : 'no') + '"><svg viewBox="0 0 40 40"><path d="M11 2h7l5 14h-7zM29 2h-7l-5 14h7z" fill="#5b6cff"/><circle cx="20" cy="26" r="12" fill="' + color + '"/><path d="M20 19l2 4.6 5 .5-3.8 3.3 1.2 4.9-4.4-2.6-4.4 2.6 1.2-4.9L13 24.1l5-.5z" fill="#fff"/></svg>' + t + '</div>';
-      return ['Mi perfil de juego', 'Medallas y premios', '<div class="grande">' + AV(y, 104) + '<div style="font-size:18px">' + texto(y.apodo) + '</div><p class="sub">' + (y.marco ? 'Marco de ' + ['', 'oro', 'plata', 'bronce'][y.marco] + ': ' + y.marco + 'º del mes pasado' : 'Queda entre los tres primeros del mes y ganarás un marco') + '</p></div>' +
-        '<h2>Marcos para los tres primeros</h2><div class="marcos">' + [[1, '1º Oro'], [2, '2º Plata'], [3, '3º Bronce']].map(m => '<div>' + AV(anillo(m[0]), 48) + '<div>' + m[1] + '</div></div>').join('') + '</div>' +
+      const meses = datos.historial || [];
+      const historial = '<div class="total"><b>' + miles(datos.bplTotal || 0) + '</b><small>BPL acumulados · no se borran nunca</small></div><h2>Mis meses</h2>' +
+        (meses.length ? meses.map(x => '<div class="f mesf' + (x.mes === datos.mes ? ' yo' : '') + '"><span class="t">' + mes(x.mes) + '<small>' +
+          (x.mes === datos.mes ? 'En curso' + (x.pos ? ' · vas ' + x.pos + 'º' : '') : x.pos ? 'Quedaste ' + x.pos + 'º' : 'Sin puesto') + ' · ' + x.n + (x.n === 1 ? ' partida' : ' partidas') +
+          '</small></span><span class="v">' + miles(x.v) + '<small>puntos</small></span><span class="v b">+' + x.bpl + '<small>BPL</small></span></div>').join('')
+          : vacia('Aquí verás lo que ganes cada mes.'));
+      return ['Mi perfil de juego', 'Historial, medallas y premios', '<div class="grande">' + AV(y, 104) + '<div style="font-size:18px">' + texto(y.apodo) + '</div><p class="sub">' + (y.marco ? 'Marco de ' + ['', 'oro', 'plata', 'bronce'][y.marco] + ': ' + y.marco + 'º del mes pasado' : 'Queda entre los tres primeros del mes y ganarás un marco') + '</p></div>' +
+        historial + '<h2>Marcos para los tres primeros</h2><div class="marcos">' + [[1, '1º Oro'], [2, '2º Plata'], [3, '3º Bronce']].map(m => '<div>' + AV(anillo(m[0]), 48) + '<div>' + m[1] + '</div></div>').join('') + '</div>' +
         '<h2>Medallas</h2><div class="med">' + med('pleno', '#ffb300', '12 de 12') + med('dificil', '#00c98d', 'Primer Mahjong difícil') + med('racha', '#3b6bff', '5 días seguidos<br>+1 BPL') + med('experto', '#ff2d95', 'Primer Mahjong experto') + med('epis', '#ff7a1a', 'Mes sin fallos en EPIs') + med('campeon', '#b14cff', 'Campeón de mes') + '</div>'];
     }
   };
@@ -178,7 +186,7 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
     app.style.setProperty('--c', vista === 'juego' ? ({ loro: '#3b6bff', mito: '#ff8a1f', mahjong: '#00ffa3' })[juego] : '#b14cff');
     app.innerHTML = '<div class="tel"><div class="cab"><button type="button" id="atras" aria-label="Volver">‹</button><div><h1>' + v[0] + '</h1><div class="sub">' + v[1] + '</div></div></div>' +
       (datos && vista !== 'perfil' ? '<div class="tabs">' + [['general', 'Puntos'], ['bpl', 'BPL'], ['juego', 'Juegos'], ['centro', 'Centros'], ['fama', 'Fama']].map(x => '<button type="button" data-vista="' + x[0] + '" class="' + (vista === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' : '') +
-      v[2] + (datos && vista !== 'perfil' ? '<button type="button" class="perfil" data-vista="perfil">Mis medallas y premios</button><p class="nota">Solo se ven apodos.</p>' : '') + '</div>';
+      v[2] + (datos && vista !== 'perfil' ? '<button type="button" class="perfil" data-vista="perfil">Mi historial y medallas</button><p class="nota">Solo se ven apodos.</p>' : '') + '</div>';
     app.querySelector('#atras').onclick = () => {
       if (vista === 'perfil') { vista = 'general'; return pintar(); }
       location.href = PAGINAS[pedido] || 'juegos.html';

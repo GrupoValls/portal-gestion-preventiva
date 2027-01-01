@@ -37,7 +37,15 @@
       guardar(clave(), (leer(clave()) || []).concat(Object.assign({ id: id }, datos)).slice(-50));
       enviar();
     },
-    async ver() { await enviar(); return pedir('/ranking', {}); }
+    async ver() {
+      await enviar();
+      const j = await pedir('/ranking', {});
+      // Los BPL que se ven en los juegos pasan a ser el total guardado en el servidor
+      if (typeof j.bplTotal === 'number' && !(leer(clave()) || []).length && leer('portal_juego_' + correo())) {
+        guardar('portal_juego_' + correo(), Object.assign(perfil(), { puntos: j.bplTotal }));
+      }
+      return j;
+    }
   };
   enviar();
 })();
