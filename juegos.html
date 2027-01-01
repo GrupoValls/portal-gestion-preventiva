@@ -349,7 +349,7 @@
   let donde = 2;   // al entrar, el Mahjong en el centro y cartas a los dos lados
   function mano(activos) {
     const yo = perfil(), color = (PERSONAJES[yo.avatar] || PERSONAJES[0])[0];
-    poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Tu perfil" aria-expanded="false">' + personaje(yo.avatar, 48) + '<p>' + escapar(yo.apodo) + '<small>' + MONEDA + (yo.monedas || 0) + ' monedas</small></p><i>▾</i></button>' +
+    poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Tu perfil" aria-expanded="false">' + personaje(yo.avatar, 48) + '<p>' + escapar(yo.apodo) + '<small>' + MONEDA + (yo.monedas || 0) + ' monedas · ' + (yo.puntos || 0) + ' BPL</small></p><i>▾</i></button>' +
       '<a class="copa" href="ranking.html" aria-label="Ver ranking">🏆</a><button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
       '<div class="titulo"><h1>Tu mano de cartas</h1><p class="sub">' + (matchMedia('(min-width:900px)').matches ? 'Elige una carta' : 'Desliza a los lados') + '</p></div>' +
       '<div class="zona"><button type="button" class="flecha izq" aria-label="Carta anterior">‹</button><div class="pista">' +
