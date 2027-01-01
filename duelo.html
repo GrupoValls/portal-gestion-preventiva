@@ -224,7 +224,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   const SEGUNDOS = 20, COLS = 8, FILAS = 10;
 
   const JUEGOS = {
-    relampago: ['Duelo relámpago', '10 preguntas · 3 min', 4, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
+    relampago: ['Duelo relámpago', '10 preguntas · en directo', 4, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
     escalera: ['La escalera', 'Sube 15 plantas · 10 min', 6, '<path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/>'],
     caza: ['Caza de riesgos', 'Hundir la flota · 10 min', 8, '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>'],
     conquista: ['Conquista la nave', 'Gana más salas · 12 min', 10, '<path d="M3 21V9l6 4V9l6 4V5h6v16z"/><path d="M8 17h2M14 17h2"/>']
@@ -383,8 +383,8 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   }
 
   const COMO = {
-    relampago: 'Los dos contestáis las mismas 10 preguntas, cada uno cuando quiera. Gana quien más acierte; si empatáis, quien sea más rápido.',
-    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Hay que llegar justo: si te pasas, retrocedes. Una pregunta por turno y cuidado con los dos resbalones.',
+    relampago: 'Los dos a la vez: empieza cuando estáis dentro los dos. Son 10 preguntas y se cierra en cuanto uno las acaba; cuentan los aciertos hasta ese momento. Si empatáis, gana quien haya terminado.',
+    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Hay que llegar justo: si te pasas, retrocedes. Una pregunta por turno. El andamio y la escalera doble suben; cuidado con los tres resbalones.',
     caza: 'Como hundir la flota: esconde 5 peligros y busca los de tu rival. Si tocas, sigues. Al destapar uno entero, acierta la pregunta para cazarlo.',
     conquista: 'Acierta para quedarte con una sala. Máximo 2 turnos seguidos. Atacar una sala de tu rival lleva pregunta muy difícil. Gana quien tenga más salas.'
   };
@@ -409,12 +409,12 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const enlace = location.origin + location.pathname;
     const mensaje = 'Te reto a «' + j[0] + '» en Juego a dos. Código: ' + D.codigo + '\n' + enlace;
     const solo = D.juego === 'relampago' || D.juego === 'caza';
-    const puedoYa = (D.juego === 'relampago' && D.e.r.a.tot < 10) || (D.juego === 'caza' && !D.e.barcos.a);
+    const puedoYa = D.juego === 'caza' && !D.e.barcos.a;
     const yo = poner(arriba('Tu código') + '<div class="c sp2"><span class="ic" style="margin:auto"><svg viewBox="0 0 24 24">' + j[3] + '</svg></span><div class="sp" style="font-size:18px">' + j[0] + '</div></div>' +
       '<div class="cod sp2">' + D.codigo.split('').map(c => '<span>' + c + '</span>').join('') + '</div><div class="s c sp">Caduca en 24 horas</div>' +
       '<a class="btn sp2" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(mensaje) + '">Enviar por WhatsApp</a><button type="button" class="btn2 sp" id="copiar">Copiar código</button>' +
-      '<div class="hueco"></div>' + (puedoYa ? '<button type="button" class="btn" id="ya">' + (D.juego === 'caza' ? 'Esconder mis peligros' : 'Jugar mis 10 preguntas') + '</button><div class="s c sp">No hace falta esperar a que entre</div>'
-        : '<div class="s c">' + (solo ? 'Ya has hecho tu parte. Falta que entre tu rival.' : 'Cuando entre, le toca empezar a tu rival.') + '<br>Lo tendrás en «Mis duelos».</div>'));
+      '<div class="hueco"></div>' + (puedoYa ? '<button type="button" class="btn" id="ya">' + 'Esconder mis peligros' + '</button><div class="s c sp">No hace falta esperar a que entre</div>'
+        : '<div class="s c">' + (D.juego === 'relampago' ? 'Empieza cuando estéis dentro los dos.' : solo ? 'Ya has hecho tu parte. Falta que entre tu rival.' : 'Cuando entre, le toca empezar a tu rival.') + '<br>Lo tendrás en «Mis duelos».</div>'));
     atras(inicio);
     uno('#copiar').onclick = async () => {
       try { await navigator.clipboard.writeText(D.codigo); uno('#copiar').textContent = 'Copiado ✓'; } catch (e) { uno('#copiar').textContent = 'Apúntalo: ' + D.codigo; }
@@ -451,9 +451,10 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     history.replaceState(null, '', '#' + D.codigo);
     // La última subida de la escalera se ve antes del resultado
     if (D.fase === 'fin') return D.juego === 'escalera' && D.ganador !== 'caducado' && D.e.ult && leer('portal_duelo_visto_' + correo + '_' + D.codigo) !== D.e.n ? escalera() : resultado();
-    if (D.fase === 'espera' && !(sinEsperar && (D.juego === 'relampago' || D.juego === 'caza'))) return codigoCreado();
+    if (D.fase === 'espera' && !(sinEsperar && D.juego === 'caza')) return codigoCreado();
     const visto = 'portal_duelo_vs_' + correo + '_' + D.codigo;
     if (D.jugadores.b && !leer(visto)) return versus(() => { guardar(visto, 1); abrir(D, sinEsperar); });
+    if (D.juego === 'relampago' && !D.e.inicio) return void sala();
     ({ relampago: relampago, escalera: escalera, caza: caza, conquista: conquista })[D.juego]();
   }
 
@@ -544,21 +545,42 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
 
   /* ---------- 1. Duelo relámpago ---------- */
   const rayos = q => '<span class="rayos">' + Array.from({ length: 10 }, (_, i) => '<svg viewBox="0 0 24 24" width="10" height="13"><path d="M14 1 4 14h7l-1 9 10-13h-7z" fill="' + (i < D.e.r[q].ok ? colorDe(q) : '#4a4430') + '"/></svg>').join('') + '</span>';
+  // Sala de espera del relámpago: avisa cada poco de que estoy dentro hasta que coincidimos los dos
+  async function sala() {
+    const codigo = D.codigo, rival = otro(D.yo);
+    const yo = poner(arriba('Duelo relámpago') + marcador(() => '', 'VS') + '<div class="copa">' + medalla('rayo', 130) + '</div><h2 class="gana">Esperando a ' + nombre(rival) + '</h2>' +
+      '<p class="c sp">Empieza cuando estéis dentro los dos.</p><p class="s c sp">No cierres esta pantalla. Avísale para que entre en «Mis duelos».</p><div class="hueco"></div><button type="button" class="btn2" id="v">Salir</button>');
+    atras(inicio);
+    uno('#v').onclick = inicio;
+    while (pantalla === yo) {
+      if (!document.hidden) {
+        try {
+          const n = (await api('listo', { codigo: codigo })).duelo;
+          if (pantalla !== yo) return;
+          if (n.e.inicio || n.fase === 'fin') return void abrir(n);
+        } catch (e) {}
+      }
+      await dormir(2000);
+    }
+  }
+
   async function relampago() {
     const i = D.e.r[D.yo].tot;
     const cabeza = () => arriba('Duelo relámpago') + marcador(rayos, '');
     if (i < 10) {
       const q = i % 2 ? deVF('relampago_vf', (i - 1) / 2) : deElegir('relampago', i / 2);
-      const r = await preguntar(q, 'r' + i, cabeza(), 'Pregunta ' + (i + 1) + ' de 10');
+      const respuesta = preguntar(q, 'r' + i, cabeza(), 'Pregunta ' + (i + 1) + ' de 10');
+      // Si el rival acaba mientras contesto, se corta aquí
+      esperar(pantalla, n => n.fase === 'fin', n => abrir(n));
+      const r = await respuesta;
       if (await enviar('jugar', { i: i, ok: r.ok, ms: r.ms })) abrir(D, true);
       return;
     }
-    const rival = otro(D.yo);
-    const yo = poner(cabeza() + '<div class="copa">' + medalla('rayo', 130) + '</div><h2 class="gana">¡Terminado!</h2><p class="c sp">Has acertado ' + D.e.r[D.yo].ok + ' de 10.</p><p class="s c sp">' +
-      (D.jugadores.b ? nombre(rival) + ' lleva ' + D.e.r[rival].tot + ' de 10 preguntas.' : 'Falta que tu rival entre con el código ' + D.codigo + '.') + '<br>Tiene 24 horas.</p><div class="hueco"></div><button type="button" class="btn" id="v">Volver a mis duelos</button>');
+    // Con las 10 contestadas el duelo se cierra solo; si el aviso aún no ha llegado, se espera
+    const yo = poner(cabeza() + '<div class="copa">' + medalla('rayo', 130) + '</div><h2 class="gana">¡Terminado!</h2><div class="hueco"></div><button type="button" class="btn" id="v">Volver a mis duelos</button>');
     atras(inicio);
     uno('#v').onclick = inicio;
-    esperar(yo, null, n => abrir(n, true));
+    esperar(yo, null, n => abrir(n));
   }
 
   /* ---------- 3. La escalera ---------- */
@@ -567,9 +589,11 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   const ALTO = 40, XL = 50, XR = 262, AX = 84, SX = 236;
   const cy = n => (15 - n) * ALTO + ALTO / 2;
   const reposo = (q, n) => [q === D.yo ? 238 : 282, cy(n)];
-  // Resbalones: de la planta de arriba se baja dos
-  const RESBALONES = [9, 13];
-  const curva = n => [[SX, cy(n) + 6], [SX + 56, cy(n) + 24], [SX - 10, cy(n - 2) - 24], [SX + 8, cy(n - 2) + 6]];
+  // Resbalones: de qué planta salen y a cuál se cae. El de la 5 es corto y va por la izquierda
+  const RESBALONES = { 5: 4, 9: 7, 13: 11 };
+  const curva = n => RESBALONES[n] === n - 1
+    ? [[56, cy(n) + 5], [18, cy(n) + 14], [78, cy(n - 1) - 14], [40, cy(n - 1) + 8]]
+    : [[SX, cy(n) + 6], [SX + 56, cy(n) + 24], [SX - 10, cy(n - 2) - 24], [SX + 8, cy(n - 2) + 6]];
   function torre() {
     let s = '';
     NOMBRES_PLANTA.forEach((nom, i) => {
@@ -584,15 +608,23 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       for (let v = y1 + 6; v < y0; v += 9) s += '<path d="M' + (x - 8) + ' ' + v + 'h16" stroke-width="1.5"/>';
       s += '</g>';
     }
-    s += '<g stroke="' + VERDE + '" fill="none" style="filter:drop-shadow(0 0 5px ' + VERDE + ')"><path d="M' + (AX - 10) + ' ' + (cy(3) + 16) + 'V' + (cy(6) - 2) + 'M' + (AX + 10) + ' ' + (cy(3) + 16) + 'V' + (cy(6) - 2) + '" stroke-width="3"/>';
-    for (let v = cy(6) + 6; v < cy(3) + 14; v += 11) s += '<path d="M' + (AX - 10) + ' ' + v + 'h20" stroke-width="2"/>';
-    s += '</g>';
-    RESBALONES.forEach(n => {
+    // Andamio (3 a 6) y escalera doble (10 a 12), en verde porque suben
+    const subida = (de, a, xs) => {
+      xs.forEach(x => {
+        s += '<g stroke="' + VERDE + '" fill="none" style="filter:drop-shadow(0 0 5px ' + VERDE + ')"><path d="M' + (x - 8) + ' ' + (cy(de) + 16) + 'V' + (cy(a) - 2) + 'M' + (x + 8) + ' ' + (cy(de) + 16) + 'V' + (cy(a) - 2) + '" stroke-width="3"/>';
+        for (let v = cy(a) + 6; v < cy(de) + 14; v += 11) s += '<path d="M' + (x - 8) + ' ' + v + 'h16" stroke-width="2"/>';
+        s += '</g>';
+      });
+    };
+    subida(3, 6, [AX]);
+    subida(10, 12, [AX - 11, AX + 11]);
+    Object.keys(RESBALONES).map(Number).forEach(n => {
       const [P0, P1, P2, P3] = curva(n);
       s += '<g fill="none" stroke="' + ROJO + '" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ' + ROJO + ')"><path d="M' + P0 + 'C' + P1 + ' ' + P2 + ' ' + P3 + '" stroke-width="5"/><path d="M' + (P3[0] - 2) + ' ' + (P3[1] - 13) + 'L' + P3 + 'l13 -3" stroke-width="4"/></g>' +
-        '<text x="' + (SX + 16) + '" y="' + (cy(n) - 9) + '" font-size="9" fill="' + ROJO + '" text-anchor="middle">resbalón</text>';
+        '<text x="' + (RESBALONES[n] === n - 1 ? 48 : SX + 16) + '" y="' + (cy(n) - 9) + '" font-size="9" fill="' + ROJO + '" text-anchor="middle" stroke="#0c0822" stroke-width="3" paint-order="stroke">resbalón</text>';
     });
-    s += '<text x="' + AX + '" y="' + (cy(6) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">andamio</text>';
+    s += '<text x="' + AX + '" y="' + (cy(6) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">andamio</text>' +
+      '<text x="' + (AX - 12) + '" y="' + (cy(12) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">escalera doble</text>';
     return '<svg width="306" height="600" viewBox="0 0 306 600" style="display:block">' + s + '</svg>';
   }
   const tramo = (a, b, pasos) => Array.from({ length: pasos }, (_, i) => [a[0] + (b[0] - a[0]) * (i + 1) / pasos, a[1] + (b[1] - a[1]) * (i + 1) / pasos]);
@@ -617,10 +649,12 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const q = u.q === D.yo, quien = q ? '' : nombre(u.q) + ': ';
     if (u.que === 'falla') { const t = u.p < u.antes ? 'fallo, baja a la planta ' + u.p : 'fallo, se queda en la ' + u.p; return q ? 'Fallo' + t.slice(5) : quien + t; }
     if (u.rebote) return quien + (u.p < u.llega ? 'Te pasas y resbalas hasta la ' : 'Te pasas: retrocede a la ') + u.p;
-    if (u.p > u.llega) return quien + '¡Andamio! Sube a la planta ' + u.p;
+    if (u.p > u.llega) return quien + (u.llega === 10 ? '¡Escalera doble! Sube a la planta ' : '¡Andamio! Sube a la planta ') + u.p;
     if (u.p < u.llega) return quien + '¡Resbalón! Baja a la planta ' + u.p;
     return q ? 'Acierto: planta ' + u.p : quien + 'acierto, planta ' + u.p;
   }
+  // Una de cada cuatro difíciles (por sorteo del duelo) es casi imposible
+  const dura = n => orden(4, D.e.semilla + 7 + Math.floor(n / 4))[n % 4] === 0 ? deElegir('imposible', n, 60) : deElegir('ataque', n, 60);
   async function escalera() {
     const e = D.e, mio = D.turno === D.yo, u = e.ult, fin = D.fase === 'fin';
     const vistoK = 'portal_duelo_visto_' + correo + '_' + D.codigo;
@@ -643,7 +677,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     botones.forEach(b => b.onclick = async () => {
       const dificil = b.dataset.d === '1';
       guardar(K, +dificil);
-      const r = await preguntar(dificil ? deElegir('ataque', e.n, 60) : deVF('escalera_vf', e.n), 'e' + e.n, arriba('La escalera') + marcador(q => 'Planta ' + e.planta[q], ''), dificil ? 'Difícil: subes 3, pero si fallas bajas 2' : 'Fácil: subes 1, si fallas bajas 1');
+      const r = await preguntar(dificil ? dura(e.n) : deVF('escalera_vf', e.n), 'e' + e.n, arriba('La escalera') + marcador(q => 'Planta ' + e.planta[q], ''), dificil ? 'Difícil: subes 3, pero si fallas bajas 2' : 'Fácil: subes 1, si fallas bajas 1');
       if (await enviar('jugar', { dificil: dificil, ok: r.ok, ms: r.ms })) abrir(D);
     });
     if (animar) {
