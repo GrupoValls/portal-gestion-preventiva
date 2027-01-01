@@ -297,7 +297,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const icono = d => '<i><svg viewBox="0 0 24 24">' + d + '</svg></i>';
     const premios = [['Ganar', 3], ['Empatar', 2], ['Perder', 1]].map(x => '<div class="mo"><span>' + x[0] + '</span><em>' + M.repeat(x[1]) + '<span class="n">' + x[1] + (x[1] === 1 ? ' moneda' : ' monedas') + '</span></em></div>').join('');
     const bpl = Object.values(JUEGOS).map(j => '<div class="mo"><span>' + j[0] + '</span><em><span class="n">' + j[2] + ' BPL</span></em></div>').join('');
-    const yo = poner('<div class="arriba"><button type="button" class="atras" aria-label="Volver">‹</button><div class="quien">' + personaje(p.avatar, 36) + '<p>' + texto(p.apodo || '') + '<small>Listo para jugar</small></p></div><span class="chip saldo"><span>' + M + p.monedas + '</span><span>' + miles(p.puntos || 0) + ' BPL</span></span></div>' +
+    const yo = poner('<div class="arriba"><button type="button" class="atras" aria-label="Volver">‹</button><div class="quien">' + personaje(p.avatar, 36) + '<p>' + texto(p.apodo || '') + '<small>Listo para jugar</small></p></div><span class="chip saldo"><span>' + M + p.monedas + '</span></span></div>' +
       '<h1>JUEGO <b>A DOS</b></h1><p class="s c">Reta a un compañero con un código</p>' +
       '<button type="button" class="op" id="crear">' + icono('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M19 7v6M16 10h6"/>') + '<span>Crear partida<small>Elige el duelo y pasa el código</small></span><em>›</em></button>' +
       '<div class="op codigo">' + icono('<path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/>') + '<span>Tengo un código<small>Son 5 letras</small></span></div>' +
@@ -314,7 +314,10 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     try {
       const r = await api('mios');
       if (pantalla !== yo) return;
-      uno('#mios').innerHTML = r.mios.filter(m => JUEGOS[m.juego]).length ? r.mios.filter(m => JUEGOS[m.juego]).map(m => {
+      // Las partidas sin acabar se ven todas; de las terminadas, solo las 5 últimas (vienen de más nueva a más antigua)
+      let acabadas = 0;
+      const lista = r.mios.filter(m => JUEGOS[m.juego] && (m.fase !== 'fin' || ++acabadas <= 5));
+      uno('#mios').innerHTML = lista.length ? lista.map(m => {
         const j = JUEGOS[m.juego], rival = m.rival ? texto(m.rival.apodo) : 'sin rival';
         const mio = () => av(perfil().avatar, 40, AZUL), suyo = () => av(m.rival.avatar, 40, ROSA);
         let cara, marca = '', estado;
