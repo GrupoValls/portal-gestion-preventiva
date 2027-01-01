@@ -100,10 +100,11 @@ a{text-decoration:none}
 .nave{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
 .sala{position:relative;border-radius:15px;padding:2.5px;background:var(--c);min-height:0}
 .sala.libre{background:#3f3a7a}
-.sala>span{display:block;position:relative;height:100%;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--f),#2b1a66 60%,#0c0822)}
+.sala>span:not(.av){display:block;position:relative;height:100%;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--f),#2b1a66 60%,#0c0822)}
 .sala svg.dib{position:absolute;left:0;top:2px;width:100%;height:calc(100% - 20px)}
 .sala em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:11.5px;line-height:18px;background:rgba(12,8,34,.8)}
-.sala .av{position:absolute;right:5px;top:5px}
+.sala .av{position:absolute;left:50%;top:calc(50% - 9px);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--c),0 0 14px 5px var(--c)}
+.sala.mia .dib{opacity:.18}.sala.mia>span:not(.av){background:color-mix(in srgb,var(--c) 55%,#0c0822)}.sala.mia em{background:var(--c);color:#0c0822;font-weight:600}
 .sala.sel{box-shadow:0 0 0 3px #ffe600,0 0 18px #ffe600}
 .sala.nueva{animation:sello .5s ease-out}
 @keyframes sello{from{transform:scale(1.18)}}
@@ -219,7 +220,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
 
   const JUEGOS = {
     relampago: ['Duelo relámpago', '10 preguntas · 3 min', 4, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
-    escalera: ['La escalera', 'Sube 12 plantas · 8 min', 6, '<path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/>'],
+    escalera: ['La escalera', 'Sube 15 plantas · 10 min', 6, '<path d="M7 2v20M17 2v20M7 6h10M7 11h10M7 16h10"/>'],
     caza: ['Caza de riesgos', 'Hundir la flota · 10 min', 8, '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>'],
     conquista: ['Conquista la nave', 'Gana más salas · 12 min', 10, '<path d="M3 21V9l6 4V9l6 4V5h6v16z"/><path d="M8 17h2M14 17h2"/>']
   };
@@ -354,12 +355,19 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     catch (e) { pon(motivo(e)); boton.disabled = false; }
   }
 
+  const COMO = {
+    relampago: 'Los dos contestáis las mismas 10 preguntas, cada uno cuando quiera. Gana quien más acierte; si empatáis, quien sea más rápido.',
+    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Máximo 2 preguntas seguidas.',
+    caza: 'Como hundir la flota: esconde 5 peligros y busca los de tu rival. Si tocas, sigues. Al destapar uno entero, acierta la pregunta para cazarlo.',
+    conquista: 'Acierta para quedarte con una sala. Máximo 2 turnos seguidos. Atacar una sala de tu rival lleva pregunta muy difícil. Gana quien tenga más salas.'
+  };
+
   function elegir() {
     let tipo = 'relampago';
     poner(arriba('Elige el duelo') + Object.entries(JUEGOS).map(([k, j]) => '<button type="button" class="duelo' + (k === tipo ? ' on' : '') + '" data-j="' + k + '"><span class="ic"><svg viewBox="0 0 24 24">' + j[3] + '</svg></span><span><b>' + j[0] + '</b><span class="s">' + j[1] + '</span></span><span class="bpl">' + j[2] + ' BPL</span></button>').join('') +
-      '<div class="s c sp">Ganar: 3 monedas · Empatar: 2 · Perder: 1</div><div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="hacer">Crear código</button>');
+      '<div class="caja s sp" id="como" style="color:#fff;font-size:13px">' + COMO[tipo] + '</div><div class="s c sp">Ganar: 3 monedas · Empatar: 2 · Perder: 1</div><div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="hacer">Crear código</button>');
     atras(inicio);
-    todos('[data-j]').forEach(b => b.onclick = () => { tipo = b.dataset.j; todos('[data-j]').forEach(x => x.classList.toggle('on', x === b)); });
+    todos('[data-j]').forEach(b => b.onclick = () => { tipo = b.dataset.j; todos('[data-j]').forEach(x => x.classList.toggle('on', x === b)); uno('#como').innerHTML = COMO[tipo]; });
     uno('#hacer').onclick = () => crear(tipo, uno('#hacer'));
   }
 
@@ -527,21 +535,22 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   }
 
   /* ---------- 3. La escalera ---------- */
-  const NOMBRES_PLANTA = ['Muelle', 'Cámaras', 'Despiece', 'Envasado', 'Sala de frío', 'Taller', 'Vestuarios', 'Lavado', 'Almacén', 'Oficinas', 'RRHH', 'BPL'];
-  const ALTO = 50, XL = 50, XR = 262, AX = 84, SX = 236;
-  const cy = n => (12 - n) * ALTO + ALTO / 2;
+  const DIBUJO_PLANTA = { 'Expedición': 'Muelle', 'Charcutería': 'Despiece', 'Calidad': 'Oficinas' };
+  const NOMBRES_PLANTA = ['Muelle', 'Expedición', 'Cámaras', 'Despiece', 'Charcutería', 'Envasado', 'Sala de frío', 'Taller', 'Vestuarios', 'Lavado', 'Almacén', 'Oficinas', 'Calidad', 'RRHH', 'BPL'];
+  const ALTO = 40, XL = 50, XR = 262, AX = 84, SX = 236;
+  const cy = n => (15 - n) * ALTO + ALTO / 2;
   const reposo = (q, n) => [q === D.yo ? 238 : 282, cy(n)];
-  const P0 = [SX, cy(9) + 6], P1 = [SX + 56, cy(9) + 30], P2 = [SX - 10, cy(7) - 30], P3 = [SX + 8, cy(7) + 6];
+  const P0 = [SX, cy(9) + 6], P1 = [SX + 56, cy(9) + 24], P2 = [SX - 10, cy(7) - 24], P3 = [SX + 8, cy(7) + 6];
   function torre() {
     let s = '';
     NOMBRES_PLANTA.forEach((nom, i) => {
-      const n = i + 1, sala = SALAS[nom], y = (12 - n) * ALTO, meta = n === 12;
+      const n = i + 1, sala = SALAS[DIBUJO_PLANTA[nom] || nom], y = (15 - n) * ALTO, meta = n === 15;
       s += '<linearGradient id="pl' + n + '"><stop offset="0" stop-color="#140f38"/><stop offset=".5" stop-color="' + sala[1] + '" stop-opacity=".55"/><stop offset="1" stop-color="#140f38"/></linearGradient>' +
-        '<rect x="1" y="' + (y + 2) + '" width="304" height="46" rx="12" fill="#0c0822"/><rect x="1" y="' + (y + 2) + '" width="304" height="46" rx="12" fill="url(#pl' + n + ')" stroke="' + (meta ? AMARILLO : sala[0]) + '" stroke-width="' + (meta ? 2 : 1) + '" stroke-opacity="' + (meta ? 1 : .6) + '"/>' +
-        '<text x="17" y="' + (y + 30) + '" font-size="13" fill="' + sala[0] + '" text-anchor="middle">' + n + '</text><g transform="translate(102 ' + (y + 4) + ') scale(.42)">' + sala[2] + '</g><text x="148" y="' + (y + 29) + '" font-size="12" fill="#fff">' + nom + (meta ? ' 🏁' : '') + '</text>';
+        '<rect x="1" y="' + (y + 2) + '" width="304" height="36" rx="10" fill="#0c0822"/><rect x="1" y="' + (y + 2) + '" width="304" height="36" rx="10" fill="url(#pl' + n + ')" stroke="' + (meta ? AMARILLO : sala[0]) + '" stroke-width="' + (meta ? 2 : 1) + '" stroke-opacity="' + (meta ? 1 : .6) + '"/>' +
+        '<text x="17" y="' + (y + 25) + '" font-size="13" fill="' + sala[0] + '" text-anchor="middle">' + n + '</text><g transform="translate(104 ' + (y + 3) + ') scale(.34)">' + sala[2] + '</g><text x="148" y="' + (y + 24) + '" font-size="12" fill="#fff">' + nom + (meta ? ' 🏁' : '') + '</text>';
     });
-    for (let n = 1; n < 12; n++) {
-      const x = n % 2 ? XL : XR, y0 = cy(n) + 14, y1 = cy(n + 1) + 14;
+    for (let n = 1; n < 15; n++) {
+      const x = n % 2 ? XL : XR, y0 = cy(n) + 12, y1 = cy(n + 1) + 12;
       s += '<g stroke="#c9c4ff" opacity=".55" fill="none"><path d="M' + (x - 8) + ' ' + y0 + 'V' + y1 + 'M' + (x + 8) + ' ' + y0 + 'V' + y1 + '" stroke-width="2"/>';
       for (let v = y1 + 6; v < y0; v += 9) s += '<path d="M' + (x - 8) + ' ' + v + 'h16" stroke-width="1.5"/>';
       s += '</g>';
@@ -582,7 +591,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const yo = poner(arriba('La escalera') + marcador(q => 'Planta ' + planta(q), fin ? '' : mio ? 'Tu turno' : 'Turno de<br>' + nombre(D.turno)) +
       '<div class="aviso" role="status">' + (u ? textoSubida(u) : mio ? 'Elige: fácil o difícil' : 'Empieza ' + nombre(D.turno)) + '</div><div class="torre"><div class="lienzo">' + torre() +
       [otro(D.yo), D.yo].map(q => '<div class="ficha" data-f="' + q + '">' + av(ficha(q).avatar, 32, colorDe(q)) + '</div>').join('') + '</div></div><div class="hueco"></div>' +
-      (mio ? '<div class="fil sp" style="gap:10px"><button type="button" class="btn2" data-d="0" style="flex:1;padding:9px">Fácil · +1</button><button type="button" class="btn" data-d="1" style="flex:1;padding:10px">Difícil · +3 o −1</button></div>' : fin ? '' : '<div class="btn2 sp">Esperando a ' + nombre(D.turno) + '…</div>'));
+      (mio ? '<div class="fil sp" style="gap:10px"><button type="button" class="btn2" data-d="0" style="flex:1;padding:9px">Fácil · +1 o −1</button><button type="button" class="btn" data-d="1" style="flex:1;padding:10px">Difícil · +3 o −2</button></div>' : fin ? '' : '<div class="btn2 sp">Esperando a ' + nombre(D.turno) + '…</div>'));
     atras(inicio);
     // El edificio se encoge para que quepa sin tener que bajar
     const hueco = app.clientHeight - 262, z = Math.max(.55, Math.min(1, hueco / 600, (app.clientWidth - 40) / 306));
@@ -596,7 +605,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     botones.forEach(b => b.onclick = async () => {
       const dificil = b.dataset.d === '1';
       guardar(K, +dificil);
-      const r = await preguntar(dificil ? deElegir('escalera', e.n, 30) : deVF('escalera_vf', e.n), 'e' + e.n, arriba('La escalera') + marcador(q => 'Planta ' + e.planta[q], ''), dificil ? 'Difícil: subes 3, pero si fallas bajas 1' : 'Fácil: subes 1');
+      const r = await preguntar(dificil ? deElegir('ataque', e.n, 60) : deVF('escalera_vf', e.n), 'e' + e.n, arriba('La escalera') + marcador(q => 'Planta ' + e.planta[q], ''), dificil ? 'Difícil: subes 3, pero si fallas bajas 2' : 'Fácil: subes 1, si fallas bajas 1');
       if (await enviar('jugar', { dificil: dificil, ok: r.ok, ms: r.ms })) abrir(D);
     });
     if (animar) {
@@ -625,7 +634,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const yo = poner(arriba('Conquista la nave') + marcador(q => cuantas(q) + (cuantas(q) === 1 ? ' sala' : ' salas'), mio ? 'Tu turno' : '') + '<div class="aviso" role="status">' + aviso + '</div>' +
       '<div class="nave" style="grid-template-rows:repeat(11,' + alto + 'px)">' + ORDEN_SALAS.map((nom, i) => {
         const sala = SALAS[nom], d = e.salas[i], p = SITIOS[nom];
-        return '<button type="button" class="sala' + (d ? '' : ' libre') + (u && u.que === 'gana' && u.sala === i ? ' nueva' : '') + '" data-s="' + i + '" style="grid-column:' + p[0] + '/span ' + p[2] + ';grid-row:' + p[1] + '/span ' + p[3] + ';--f:' + sala[1] + (d ? ';--c:' + colorDe(d) + ';box-shadow:0 0 12px ' + colorDe(d) : '') + '"><span><svg class="dib" viewBox="0 0 100 100">' + sala[2] + '</svg><em>' + nom + '</em></span>' + (d ? av(ficha(d).avatar, 22, colorDe(d)) : '') + '</button>';
+        return '<button type="button" class="sala' + (d ? ' mia' : ' libre') + (u && u.que === 'gana' && u.sala === i ? ' nueva' : '') + '" data-s="' + i + '" style="grid-column:' + p[0] + '/span ' + p[2] + ';grid-row:' + p[1] + '/span ' + p[3] + ';--f:' + sala[1] + (d ? ';--c:' + colorDe(d) + ';padding:3.5px;box-shadow:0 0 14px ' + colorDe(d) : '') + '"><span><svg class="dib" viewBox="0 0 100 100">' + sala[2] + '</svg><em>' + nom + '</em></span>' + (d ? av(ficha(d).avatar, Math.min(34, alto + 6), colorDe(d)) : '') + '</button>';
       }).join('') + '</div><div class="hueco"></div>' + (mio ? '<button type="button" class="btn sp" id="go" disabled>Toca una sala</button>' : '<div class="btn2 sp">Esperando a ' + nombre(D.turno) + '…</div>'));
     atras(inicio);
     if (!mio) return void esperar(yo, null, n => abrir(n));
