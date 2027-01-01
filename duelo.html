@@ -46,6 +46,8 @@ a{text-decoration:none}
 .duelo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #6b6110;border-radius:18px;padding:10px 12px;margin-top:9px;background:rgba(255,255,255,.04)}
 .duelo[data-j].on{border:2.5px solid #ffe600;background:linear-gradient(90deg,#ffe60045,#ffb30022);box-shadow:0 0 18px #ffe600}
 .duelo[data-j].on .ic{background:#ffe600}.duelo[data-j].on .ic svg{stroke:#1c1600}
+.p.golpeado{animation:alarma .5s ease-in-out 6}
+@keyframes alarma{50%{border-color:#ff1f3d;box-shadow:0 0 30px 8px #ff1f3d,inset 0 0 50px 8px #ff1f3daa}}
 .nosuma{border:1.5px dashed #ff8fb8;border-radius:20px;padding:10px;text-align:center}.nosuma s{font-size:20px;color:#b9b39a;text-decoration:line-through}.nosuma em{display:inline-block;font-style:normal;font-size:12px;border:1.5px solid #ff8fb8;color:#ff8fb8;border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:3px}
 .duelo.on{border-color:#ffe600;box-shadow:0 0 14px rgba(255,230,0,.45)}
 .duelo b{font-weight:500;font-size:15px;display:block}
@@ -305,12 +307,6 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     rayo: ['#ffe600', '#3a3100', '<path d="M110 40 72 92h25l-9 40 40-56h-26z" fill="#fff"/>']
   };
   const medalla = (n, alto) => { const [c, f, d] = MEDALLA[n]; return '<svg width="' + Math.round(alto * .89) + '" height="' + alto + '" viewBox="25 0 150 170" aria-hidden="true" style="display:inline-block;vertical-align:middle;overflow:visible"><path d="M100 4l70 41v80l-70 41-70-41V45z" fill="' + f + '" stroke="' + c + '" stroke-width="5" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px ' + c + ')"/><path d="M100 18l58 34v66l-58 34-58-34V52z" fill="none" stroke="' + c + '" stroke-width="1.5" opacity=".6"/><g style="filter:drop-shadow(0 0 5px ' + c + ')">' + d + '</g></svg>'; };
-  // Si el móvil aún no deja vibrar (pantalla recién abierta), vibra con el primer toque
-  function vibrar() {
-    const ya = () => { try { navigator.vibrate(500); } catch (x) {} };
-    if (!navigator.userActivation || navigator.userActivation.hasBeenActive) ya();
-    else addEventListener('pointerup', ya, { once: true });
-  }
   const av = (i, tam, c) => '<span class="av" style="--c:' + c + '">' + personaje(i, tam) + '</span>';
   const colorDe = q => q === D.yo ? AZUL : ROSA;
   const ficha = q => D.jugadores[q] || { apodo: 'Esperando…', avatar: 3 };
@@ -832,22 +828,14 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     if (nuevos > 0) {
       guardar(K, dados);
       aviso = ico('golpe', 20) + ' ¡' + nombre(rival) + ' te ha dado' + (nuevos > 1 ? ' ' + nuevos + ' veces' : '') + '!' + (mio ? ' · Tu turno' : '');
-      vibrar();
     }
     const filas = '<div class="caz">' + cazas(i => { const [c, t] = estado(i); return t === 'libre' ? '' : c; }) + cazas(i => e.cazados[rival].includes(i) ? ROJO : '') + '</div>';
     const yo = poner(arriba('Caza de riesgos') + marcador(() => '', mio ? 'Tu turno' : '') + filas + '<div class="aviso' + (nuevos > 0 ? ' rojo' : '') + '" role="status">' + aviso + '</div>' + tablero(c, tiros, tocadas, piezas) +
-      '<div class="fil" style="gap:8px;margin-top:16px"><button type="button" class="btn2" id="ver" style="flex:1;font-size:17px;padding:11px">' + (miTablero ? '‹ Tablero de ' + nombre(rival) : 'Ver mi tablero') + '</button><button type="button" class="btn2" id="probar" aria-label="Probar vibración" style="width:64px;flex:none;padding:9px 0;line-height:0"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#ffe600" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #ffe600)"><rect x="11" y="5" width="10" height="22" rx="2.5"/><path d="M6 11v10M2 14v4M26 11v10M30 14v4"/></svg></button></div><div class="hueco"></div>' +
+      '<button type="button" class="btn2" id="ver" style="margin-top:16px;font-size:17px;padding:11px">' + (miTablero ? '‹ Volver al tablero de ' + nombre(rival) : 'Ver mi tablero') + '</button><div class="hueco"></div>' +
       (mio && !miTablero ? '<button type="button" class="btn turno" id="fuego" disabled>¡Te toca! Toca una casilla</button>' : mio ? '' : '<div class="btn2">Esperando a ' + nombre(D.turno) + '…</div>'));
     atras(() => { miTablero = false; inicio(); });
+    if (nuevos > 0) uno('.p').classList.add('golpeado');
     uno('#ver').onclick = () => { miTablero = !miTablero; caza(); };
-    // Para comprobar si este móvil deja vibrar desde la web
-    uno('#probar').onclick = () => {
-      let enviado = false;
-      try { enviado = !!navigator.vibrate && navigator.vibrate([500, 150, 500]); } catch (x) {}
-      const av_ = uno('.aviso');
-      av_.classList.remove('rojo');
-      av_.textContent = enviado ? 'Vibración enviada. Si no la notas, revisa los ajustes del móvil.' : 'Este móvil o navegador no permite vibrar desde la web.';
-    };
     if (!mio) return void esperar(yo, null, n => { D = n; if (n.fase === 'fin') miTablero = false; abrir(n); });
     if (miTablero) return;
     todos('.cel').forEach(b => b.onclick = () => {
