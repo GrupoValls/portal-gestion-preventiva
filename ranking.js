@@ -37,6 +37,7 @@
       guardar(clave(), (leer(clave()) || []).concat(Object.assign({ id: id }, datos)).slice(-50));
       enviar();
     },
+    duelo: (op, datos) => pedir('/duelo', Object.assign({ op: op }, datos)),
     async ver() {
       await enviar();
       const j = await pedir('/ranking', {});
