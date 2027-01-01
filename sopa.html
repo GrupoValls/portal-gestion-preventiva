@@ -13,11 +13,12 @@
   document.head.append(estilo, espera);
 })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0a10">
 <title>Sopa PRL</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#05050a;color:#fff;font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400}
 body,#app{height:100vh;height:100dvh;overflow:hidden}
@@ -118,6 +119,48 @@ table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:3px 0;t
   const COLORES = ['#00a6c0', '#c2246e', '#1f9d55', '#a8860a', '#7b4fd6', '#c9640e'];
   const M = '<span class="m"></span>';
 
+  /* Ajuste a la pantalla: todo tiene que verse sin deslizar. Si no cabe, se reduce la pantalla entera */
+  let escala = 1;
+  (() => {
+    const app = document.getElementById('app');
+    let pendiente = 0;
+    const alto = () => Math.floor(Math.min(window.innerHeight, window.visualViewport ? visualViewport.height * visualViewport.scale : window.innerHeight));
+    const noCabe = p => {
+      if (p.scrollHeight > p.clientHeight + 1) return true;
+      const fondo = p.getBoundingClientRect().bottom - 2;
+      return [...p.querySelectorAll('button,input,a,.caja,.rej,.lista,.pista,.nota,.q')].some(e =>
+        !(e.parentElement.closest('.desliza')) && e.getClientRects().length && e.getBoundingClientRect().bottom > fondo);
+    };
+    function ajustar() {
+      pendiente = 0;
+      const p = app.querySelector('.p');
+      // Con el teclado abierto no se toca
+      if (!p || (document.activeElement && document.activeElement.tagName === 'INPUT')) return;
+      app.style.height = alto() + 'px';
+      p.style.cssText = '';
+      const ancho = p.offsetWidth, altura = p.offsetHeight;
+      escala = 1;
+      while (escala > .5 && noCabe(p)) {
+        escala -= .025;
+        const w = ancho / escala, h = altura / escala;
+        p.style.cssText = 'flex:none;max-width:none;width:' + w + 'px;height:' + h + 'px;margin:0 ' + (ancho - w) + 'px ' + (altura - h) + 'px 0;transform:scale(' + escala + ');transform-origin:0 0';
+      }
+    }
+    const revisar = () => { if (!pendiente) pendiente = requestAnimationFrame(ajustar); };
+    const despues = () => { revisar(); setTimeout(revisar, 300); setTimeout(revisar, 1000); };
+    // Solo cuando cambian elementos (no cada segundo del reloj ni al arrastrar en la rejilla)
+    new MutationObserver(cambios => {
+      if (cambios.some(c => !(c.target instanceof SVGElement) && [...c.addedNodes, ...c.removedNodes].some(n => n.nodeType === 1))) despues();
+    }).observe(app, { childList: true, subtree: true });
+    addEventListener('resize', despues);
+    addEventListener('orientationchange', despues);
+    addEventListener('load', despues);
+    addEventListener('focusout', despues);
+    // Un texto que cambia al tocar también puede empujar los botones hacia abajo
+    app.addEventListener('click', despues);
+    if (window.visualViewport) visualViewport.addEventListener('resize', revisar);
+    if (document.fonts) document.fonts.ready.then(despues);
+  })();
   const app = document.getElementById('app');
   const uno = s => app.querySelector(s);
   const todos = s => [...app.querySelectorAll(s)];
@@ -231,8 +274,10 @@ table{width:100%;font-size:12.5px;border-collapse:collapse}td,th{padding:3px 0;t
     const svg = uno('.rej svg');
     const sel = (a, b) => { uno('#sel').innerHTML = a ? linea(a[0], a[1], b[0], b[1], '#fff', .35) : ''; };
     const casilla = ev => {
-      const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
-      const x = Math.floor(pt.x / c), y = Math.floor(pt.y / c);
+      // Se calcula con el recuadro real en pantalla: vale también con la pantalla reducida
+      const r = svg.getBoundingClientRect(), lado = Math.min(r.width, r.height), vista = n * c + 6;
+      const x = Math.floor(((ev.clientX - r.left - (r.width - lado) / 2) / lado * vista - 3) / c);
+      const y = Math.floor(((ev.clientY - r.top - (r.height - lado) / 2) / lado * vista - 3) / c);
       return [Math.max(0, Math.min(n - 1, x)), Math.max(0, Math.min(n - 1, y))];
     };
     // Ajusta la selección a una de las ocho direcciones

@@ -13,11 +13,12 @@
   document.head.append(estilo, espera);
 })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d0b02">
 <title>Juego a dos</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#05030f;color:#fff;font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:400}
 body,#app{height:100vh;height:100dvh;overflow:hidden}
@@ -147,6 +148,11 @@ a.ver{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;paddin
 a.ver i{width:42px;height:42px;flex:none;border-radius:50%;background:#ffe600;color:#1c1600;display:flex;align-items:center;justify-content:center}
 a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color:#d9d2a4}a.ver em{font-style:normal;font-size:28px;color:#ffe600}
 .chip.saldo{flex-direction:column;gap:1px;padding:4px 12px;font-size:12.5px;line-height:1.3}.saldo span{display:flex;align-items:center;gap:5px}.saldo .m{width:12px;height:12px}
+/* Inicio compacto, para que quepa entero. Los duelos se deslizan dentro de su hueco */
+#mios{max-height:140px;overflow-y:auto}
+.meter{display:flex;gap:8px;align-items:stretch;margin-top:8px}.meter .campo{flex:1;min-width:0;width:auto;margin:0;padding:8px;font-size:22px;letter-spacing:7px}.meter .btn2{width:auto;flex:none;margin:0;padding:0 20px}
+.premios{display:flex;gap:8px;margin-top:10px}.premios .caja{flex:1;min-width:0;padding:8px}.premios .mo{font-size:11px;gap:4px}.premios h4{font-size:12px}.premios .m{width:10px;height:10px}.premios .mo em .n{width:auto;font-size:11px}.premios .mo{padding:3px 2px;white-space:nowrap}
+@media (max-height:760px){.p h1{font-size:28px;margin-top:4px}.p .op{margin-top:7px;padding-top:6px;padding-bottom:6px}#mios{max-height:96px}a.ver{margin-top:7px;min-height:0;padding:5px 14px}}
 </style>
 </head>
 <body>
@@ -212,30 +218,52 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   let pantalla = 0;      // cambia con cada pantalla: así se paran relojes y esperas antiguos
   let elegido = null;    // sala o casilla marcada
 
-  /* En Android, con la letra o la pantalla «en grande», no cabe todo: se encoge hasta que quepa */
-  let escala = 1, pendiente = 0;
-  function aplicar(k) {
-    escala = k;
-    const chico = k < 1;
-    app.style.zoom = chico ? k : '';
-    app.style.height = chico ? window.innerHeight / k + 'px' : '';
-    app.style.width = app.style.maxWidth = chico ? Math.min(480, window.innerWidth / k) + 'px' : '';
-  }
-  function ajustar() {
-    pendiente = 0;
-    const p = uno('.p');
-    if (!p || p.classList.contains('largo')) return;   // el inicio es una lista y se desliza
-    for (let i = 0; i < 4 && escala > .6 && p.scrollHeight > p.clientHeight + 2; i++)
-      aplicar(Math.max(.6, escala * Math.max(.85, p.clientHeight / p.scrollHeight)));
-  }
-  const revisar = () => { if (!pendiente) pendiente = requestAnimationFrame(ajustar); };
-  new MutationObserver(revisar).observe(app, { childList: true, subtree: true });
-  addEventListener('resize', () => { aplicar(1); revisar(); });
-  if (document.fonts) document.fonts.ready.then(revisar);
+  /* Ajuste a la pantalla: todo tiene que verse sin deslizar. Si no cabe, se reduce la pantalla entera */
+  let escala = 1;
+  (() => {
+    const app = document.getElementById('app');
+    let pendiente = 0;
+    const alto = () => Math.floor(Math.min(window.innerHeight, window.visualViewport ? visualViewport.height * visualViewport.scale : window.innerHeight));
+    const noCabe = p => {
+      if (p.scrollHeight > p.clientHeight + 1) return true;
+      const fondo = p.getBoundingClientRect().bottom - 2;
+      return [...p.querySelectorAll('button,input,a,.caja,.rej,.lista,.pista,.nota,.q')].some(e =>
+        !(e.parentElement.closest('.desliza')) && e.getClientRects().length && e.getBoundingClientRect().bottom > fondo);
+    };
+    function ajustar() {
+      pendiente = 0;
+      const p = app.querySelector('.p');
+      // Con el teclado abierto no se toca
+      if (!p || (document.activeElement && document.activeElement.tagName === 'INPUT')) return;
+      app.style.height = alto() + 'px';
+      p.style.cssText = '';
+      const ancho = p.offsetWidth, altura = p.offsetHeight;
+      escala = 1;
+      while (escala > .5 && noCabe(p)) {
+        escala -= .025;
+        const w = ancho / escala, h = altura / escala;
+        p.style.cssText = 'flex:none;max-width:none;width:' + w + 'px;height:' + h + 'px;margin:0 ' + (ancho - w) + 'px ' + (altura - h) + 'px 0;transform:scale(' + escala + ');transform-origin:0 0';
+      }
+    }
+    const revisar = () => { if (!pendiente) pendiente = requestAnimationFrame(ajustar); };
+    const despues = () => { revisar(); setTimeout(revisar, 300); setTimeout(revisar, 1000); };
+    // Solo cuando cambian elementos (no cada segundo del reloj ni al arrastrar en la rejilla)
+    new MutationObserver(cambios => {
+      if (cambios.some(c => !(c.target instanceof SVGElement) && [...c.addedNodes, ...c.removedNodes].some(n => n.nodeType === 1))) despues();
+    }).observe(app, { childList: true, subtree: true });
+    addEventListener('resize', despues);
+    addEventListener('orientationchange', despues);
+    addEventListener('load', despues);
+    addEventListener('focusout', despues);
+    // Un texto que cambia al tocar también puede empujar los botones hacia abajo
+    app.addEventListener('click', despues);
+    if (window.visualViewport) visualViewport.addEventListener('resize', revisar);
+    if (document.fonts) document.fonts.ready.then(despues);
+  })();
 
   function poner(html, clase) {
     pantalla++;
-    aplicar(1);
+    if (document.activeElement) document.activeElement.blur();
     app.innerHTML = '<div class="p' + (clase ? ' ' + clase : '') + '">' + html + '</div>';
     return pantalla;
   }
@@ -273,9 +301,9 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       '<h1>JUEGO <b>A DOS</b></h1><p class="s c">Reta a un compañero con un código</p>' +
       '<button type="button" class="op" id="crear">' + icono('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M19 7v6M16 10h6"/>') + '<span>Crear partida<small>Elige el duelo y pasa el código</small></span><em>›</em></button>' +
       '<div class="op codigo">' + icono('<path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/>') + '<span>Tengo un código<small>Son 5 letras</small></span></div>' +
-      '<input class="campo" id="codigo" maxlength="5" placeholder="·····" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la partida"><button type="button" class="btn2 sp" id="entrar">Entrar</button><div class="error" role="status"></div>' +
-      '<div class="s">Mis duelos</div><div id="mios"><div class="s sp">Cargando…</div></div>' +
-      '<div class="caja sp2"><h4>Monedas que ganas</h4>' + premios + '</div><div class="caja sp"><h4>BPL si ganas</h4>' + bpl + '</div>' +
+      '<div class="meter"><input class="campo" id="codigo" maxlength="5" placeholder="·····" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la partida"><button type="button" class="btn2 sp" id="entrar">Entrar</button></div><div class="error" role="status"></div>' +
+      '<div class="s">Mis duelos</div><div id="mios" class="desliza"><div class="s sp">Cargando…</div></div>' +
+      '<div class="premios"><div class="caja"><h4>Monedas que ganas</h4>' + premios + '</div><div class="caja"><h4>BPL si ganas</h4>' + bpl + '</div></div>' +
       '<a class="ver" href="ranking.html?juego=duelo"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M10 17h4v3h-4z"/></svg></i><span>Ranking<small>Suman tus 3 mejores del mes</small></span><em>›</em></a>', 'largo');
     atras(() => { location.href = 'juegos.html'; });
     uno('#crear').onclick = elegir;
