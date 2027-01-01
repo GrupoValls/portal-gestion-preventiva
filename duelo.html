@@ -119,6 +119,16 @@ a{text-decoration:none}
 .mar .mira{position:absolute;pointer-events:none;filter:drop-shadow(0 0 6px #ffe600)}
 .cazada{width:min(252px,70%);margin:12px auto 0;padding:12px;border-radius:24px;border:2.5px solid #39ff88;box-shadow:0 0 24px #39ff88;background:radial-gradient(circle,#304ffe,#140f38 75%)}
 .cazada svg{display:block;width:100%;max-height:150px}
+.caz{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.caz>div{display:flex;gap:3px;flex:1;min-width:0;max-width:147px}
+.caz span{flex:1;min-width:0;max-width:27px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #4a4580;background:#140f38}
+.caz span svg{width:72%;height:72%;opacity:.28;filter:grayscale(1)}
+.caz span.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,#140f38);box-shadow:0 0 9px var(--c)}.caz span.on svg{opacity:1;filter:none}
+.aviso.rojo{border-color:#ff2d4e;background:linear-gradient(90deg,#8c0a22,#d3173a,#8c0a22);box-shadow:0 0 18px #ff2d4e;font-size:14px;font-weight:500;animation:golpe .45s ease-in-out 3}
+@keyframes golpe{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.p>.btn.turno,.btn.turno:disabled{opacity:1;animation:late 1.1s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 30px 6px #ffe600}}
+.dos{display:flex;justify-content:center;gap:10px;margin-top:10px}.dos .mar{margin-top:5px}.dos .cel{border-radius:4px}.dos .cel.agua{border-width:1px}
+.dos .pieza{border-radius:6px;border-width:1.5px;box-shadow:0 0 6px var(--c)}.dos p{font-size:12px;text-align:center}
 .copa{font-size:54px;text-align:center;margin-top:14px}
 h2.gana{text-align:center;font-size:25px;font-weight:600;color:#ffe600}
 /* Inicio: como en los demás juegos */
@@ -684,6 +694,10 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   }
   const listaPiezas = estado => '<div class="lista">' + PIEZAS.map((p, i) => { const [c, t] = estado(i); return '<div style="--c:' + c + '"><svg viewBox="0 0 ' + p[1] * 100 + ' ' + p[2] * 100 + '" width="36" height="22">' + p[3] + '</svg>' + t + '</div>'; }).join('') + '</div>';
 
+  // Los cinco peligros, encendidos los que ya se han cazado
+  const cazas = color => '<div>' + PIEZAS.map((p, i) => { const c = color(i); return '<span' + (c ? ' class="on" style="--c:' + c + '"' : '') + '><svg viewBox="0 0 ' + p[1] * 100 + ' ' + p[2] * 100 + '">' + p[3] + '</svg></span>'; }).join('') + '</div>';
+  const celdasDeTodos = barcos => barcos.flatMap((b, i) => celdasDe(i, b[0], b[1], b[2]));
+
   function colocar(barcos) {
     barcos = barcos || leer('portal_duelo_barcos_' + correo + '_' + D.codigo) || azarBarcos();
     const c = medidaCelda(230);
@@ -741,7 +755,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       aviso = quien + { agua: quien ? 'agua' : 'Agua', tocado: '¡Tocado!', cazado: '¡' + (PIEZAS[u.pieza] || [''])[0] + ' cazado!', escapa: 'se le ha escapado' }[u.que] + (mio ? ' · Tu turno' : '');
       if (u.que === 'escapa' && u.q === yo_) aviso = 'Se te ha escapado. Podrás intentarlo otra vez.';
     }
-    const c = medidaCelda(310);
+    const c = medidaCelda(300);
     let piezas, tiros, tocadas;
     if (miTablero) {
       const celdas = e.barcos[yo_].flatMap((b, i) => celdasDe(i, b[0], b[1], b[2]));
@@ -758,9 +772,18 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       const visto = e.vistos.find(v => v[0] === i);
       return visto ? [ROSA, 'destapado'] : ['#3f3a7a', 'libre'];
     };
-    const yo = poner(arriba('Caza de riesgos') + marcador(cuenta, mio ? 'Tu turno' : '') + listaPiezas(estado) + '<div class="aviso" role="status">' + aviso + '</div>' + tablero(c, tiros, tocadas, piezas) +
+    // Golpes del rival que aún no se habían visto en este móvil
+    const mias = celdasDeTodos(e.barcos[yo_]), dados = e.tiros[rival].filter(x => mias.includes(x)).length;
+    const K = 'portal_duelo_golpes_' + correo + '_' + D.codigo, nuevos = dados - (leer(K) || 0);
+    if (nuevos > 0) {
+      guardar(K, dados);
+      aviso = '💥 ¡' + nombre(rival) + ' te ha dado' + (nuevos > 1 ? ' ' + nuevos + ' veces' : '') + '!' + (mio ? ' · Tu turno' : '');
+      try { navigator.vibrate(60); } catch (x) {}
+    }
+    const filas = '<div class="caz">' + cazas(i => { const [c, t] = estado(i); return t === 'libre' ? '' : c; }) + cazas(i => e.cazados[rival].includes(i) ? ROJO : '') + '</div>';
+    const yo = poner(arriba('Caza de riesgos') + marcador(() => '', mio ? 'Tu turno' : '') + filas + '<div class="aviso' + (nuevos > 0 ? ' rojo' : '') + '" role="status">' + aviso + '</div>' + tablero(c, tiros, tocadas, piezas) +
       '<button type="button" class="enlace" id="ver">' + (miTablero ? '‹ Volver al tablero de ' + nombre(rival) : 'Ver mi tablero') + '</button><div class="hueco"></div>' +
-      (mio && !miTablero ? '<button type="button" class="btn" id="fuego" disabled>Toca una casilla</button>' : mio ? '' : '<div class="btn2">Esperando a ' + nombre(D.turno) + '…</div>'));
+      (mio && !miTablero ? '<button type="button" class="btn turno" id="fuego" disabled>¡Te toca! Toca una casilla</button>' : mio ? '' : '<div class="btn2">Esperando a ' + nombre(D.turno) + '…</div>'));
     atras(() => { miTablero = false; inicio(); });
     uno('#ver').onclick = () => { miTablero = !miTablero; caza(); };
     if (!mio) return void esperar(yo, null, n => { D = n; if (n.fase === 'fin') miTablero = false; abrir(n); });
@@ -810,6 +833,17 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     window.Ranking.ver().catch(() => {});
     const gane = D.ganador === yo, empate = D.ganador === 'empate';
     const dato = q => D.juego === 'escalera' ? 'Planta ' + e.planta[q] : D.juego === 'conquista' ? e.salas.filter(s => s === q).length + ' salas' : D.juego === 'caza' ? e.cazados[q].length + ' / 5' : e.r[q].ok + ' ✓';
+    if (D.juego === 'caza' && e.barcos[yo] && e.barcos[rival]) {
+      const c = Math.max(12, Math.min(19, Math.floor(Math.min((app.clientWidth - 50) / 2 / COLS, (app.clientHeight - 420) / FILAS) - 3)));
+      const uno_ = (titulo, color, barcos, tiros, cazados, pintado) => { const t = tiros.filter(x => celdasDeTodos(barcos).includes(x)); return '<div><p style="color:' + color + '">' + titulo + '</p>' + tablero(c, tiros, t, barcos.map((b, i) => piezaHTML(c, i, b, cazados.includes(i) ? pintado : AZUL, ';opacity:.7')).join('') + t.map(x => '<div class="mira" style="' + marco(c, x % COLS, Math.floor(x / COLS), 1, 1) + '">' + TOQUE + '</div>').join('')) + '</div>'; };
+      poner(arriba('Caza de riesgos') + '<h2 class="gana sp">' + (gane ? '🏆 ¡Has ganado!' : empate ? '🤝 Empate' : '💪 Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') +
+        '<div class="dos">' + uno_('El tuyo', '#ff8496', e.barcos[yo], e.tiros[rival], e.cazados[rival], ROJO) + uno_('El de ' + nombre(rival), VERDE, e.barcos[rival], e.tiros[yo], e.cazados[yo], VERDE) + '</div>' +
+        '<div class="caja sp c"><span class="am" style="font-size:18px">' + miles(premio.puntos) + ' puntos</span><div class="s">+' + premio.bpl + ' BPL · +' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>' +
+        '<div class="error" role="status"></div><div class="hueco"></div><button type="button" class="btn" id="rev">Revancha</button><a class="btn2 sp" href="ranking.html?juego=duelo">Ranking</a>');
+      atras(inicio);
+      uno('#rev').onclick = () => crear(D.juego, uno('#rev'));
+      return;
+    }
     poner(arriba(JUEGOS[D.juego][0]) + '<div class="copa">' + (gane ? '🏆' : empate ? '🤝' : '💪') + '</div><h2 class="gana">' + (gane ? '¡Has ganado!' : empate ? 'Empate' : 'Ha ganado ' + nombre(rival)) + '</h2>' + marcador(dato, 'VS') +
       '<div class="caja sp2"><div class="fil"><span>Puntos</span><span class="bpl" style="font-size:19px">' + miles(premio.puntos) + '</span></div><div class="s">Has acertado ' + e.r[yo].ok + ' de ' + e.r[yo].tot + ' preguntas</div></div>' +
       '<div class="fil sp" style="gap:10px"><div class="caja c" style="flex:1">+' + premio.bpl + ' BPL</div><div class="caja c" style="flex:1">+' + premio.monedas + (premio.monedas === 1 ? ' moneda' : ' monedas') + '</div></div>' +
