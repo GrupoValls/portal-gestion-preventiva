@@ -787,7 +787,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     if (nuevos > 0) {
       guardar(K, dados);
       aviso = '💥 ¡' + nombre(rival) + ' te ha dado' + (nuevos > 1 ? ' ' + nuevos + ' veces' : '') + '!' + (mio ? ' · Tu turno' : '');
-      try { navigator.vibrate(60); } catch (x) {}
+      try { navigator.vibrate(160); } catch (x) {}
     }
     const filas = '<div class="caz">' + cazas(i => { const [c, t] = estado(i); return t === 'libre' ? '' : c; }) + cazas(i => e.cazados[rival].includes(i) ? ROJO : '') + '</div>';
     const yo = poner(arriba('Caza de riesgos') + marcador(() => '', mio ? 'Tu turno' : '') + filas + '<div class="aviso' + (nuevos > 0 ? ' rojo' : '') + '" role="status">' + aviso + '</div>' + tablero(c, tiros, tocadas, piezas) +
