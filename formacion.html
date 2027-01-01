@@ -156,8 +156,14 @@
 
   // 3. Test: hay que llegar al mínimo; se puede repetir
   const respuesta = i => document.querySelector('input[name="p' + i + '"]:checked');
+  // Intentos del test: se guardan en el móvil para que no se pierdan al recargar la página
+  let intentos = 0;
+  const claveIntentos = () => 'intentos_' + TITULO + '_' + $('email').value.trim().toLowerCase();
+
   $('corregir').onclick = () => {
     if (PREGUNTAS.some((p, i) => !respuesta(i))) { $('aviso-test').textContent = 'Responde las ' + PREGUNTAS.length + ' preguntas.'; return; }
+    try { intentos = (Number(localStorage.getItem(claveIntentos())) || 0) + 1; localStorage.setItem(claveIntentos(), intentos); }
+    catch (e) { intentos++; }
     const aciertos = PREGUNTAS.filter((p, i) => +respuesta(i).value === p.correcta).length;
     if (aciertos * 100 < APROBADO * PREGUNTAS.length) {
       $('aviso-test').textContent = 'Test no superado: ' + aciertos + ' de ' + PREGUNTAS.length + ' correctas. Vuelve a intentarlo.';
@@ -194,9 +200,10 @@
         tipo: 'aula', id: idEnvio, dni: $('dni').value.trim().toUpperCase(), puesto: $('puesto').value.trim(), titulo: TITULO, centro: $('centro').value,
         nombre: $('nombre').value.trim(), apellidos: $('apellidos').value.trim(), email: $('email').value.trim(),
         // El script sigue pidiendo "rgpd", aunque ya no hay casilla en la página
-        test: PREGUNTAS.map(p => [p.texto, p.opciones[p.correcta]]), visto: $('visto').checked, rgpd: true,
+        test: PREGUNTAS.map(p => [p.texto, p.opciones[p.correcta]]), visto: $('visto').checked, rgpd: true, intentos: intentos,
         firma: lienzo.toDataURL('image/png') }) })).json();
       if (!r.ok) throw new Error(r.error);
+      try { localStorage.removeItem(claveIntentos()); } catch (e) {}
       ['bloque-video', 'bloque-test', 'bloque-firma'].forEach(id => $(id).hidden = true);
       video.pause();
       $('final').innerHTML = '<h2>¡Gracias!</h2><p>Has completado la formación. Te hemos enviado el justificante por email: revisa también la carpeta de spam.</p>';
