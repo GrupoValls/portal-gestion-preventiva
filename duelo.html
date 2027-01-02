@@ -81,6 +81,11 @@ a{text-decoration:none}
 .reloj{display:block;margin:8px auto 0;overflow:visible;flex:none}
 .q{margin-top:10px;font-size:clamp(16px,2.5vh,19px);line-height:1.4;text-align:center;padding:14px}
 .q small{display:block;font-size:11.5px;color:#d9d2a4;margin-bottom:5px}
+.q.con-img{padding:8px 10px;font-size:clamp(15px,2.3vh,18px);line-height:1.3}
+.q .img{height:clamp(92px,19vh,200px);margin-bottom:7px;display:flex;align-items:center;justify-content:center}
+.q .img img{max-width:100%;max-height:100%;border-radius:12px}
+.q .img.senal svg{height:100%;width:auto;aspect-ratio:1;background:#fff;border-radius:14px;padding:6px;box-sizing:border-box}
+.q.con-img~.resp{margin-top:9px}.q.con-img~.resp button{min-height:clamp(74px,12vh,120px)}
 .resp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .resp button{min-height:clamp(84px,14vh,112px);padding:8px;border-radius:20px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 60%,transparent) 60%,#140f38);border:2px solid var(--c);box-shadow:0 0 8px var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:1.3}
 .resp button:disabled{opacity:.3}
@@ -175,7 +180,9 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
 <div id="app"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <script src="ranking.js"></script>
-<script src="duelo-preguntas.js"></script>
+<script src="juegos-dibujos.js?v=3"></script>
+<script src="escenas-3d.js"></script>
+<script src="duelo-preguntas.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -478,6 +485,12 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   const sacar = (banco, k, extra) => { const l = window.DUELO[banco]; return l[orden(l.length, D.e.semilla + extra)[k % l.length]]; };
   const deElegir = (banco, k, s) => { const q = sacar(banco, k, 0); return { tema: q[0], texto: q[1], op: q[2], s: s }; };
   const deVF = (banco, k) => { const q = sacar(banco, k, 1); return { tema: q[0], texto: q[1], verdad: !!q[2], porque: q[3] || '' }; };
+  // Preguntas con imagen: señales oficiales y escenas 3D
+  const imagen = k => { if (k.indexOf('escena:') === 0) return '<div class="img"><img alt="Imagen de la pregunta" src="' + window.ESCENAS_3D[k.slice(7)] + '"></div>';
+    const d = window.DIBUJOS_JUEGOS; return '<div class="img senal">' + d.iso[d.mapa[k.slice(0, 2)][k.slice(3)]] + '</div>'; };
+  const deImagen = (banco, k, s) => { const q = sacar(banco, k, 2); return { tema: q[0], texto: q[1], op: q[2], img: q[3], s: s }; };
+  // En los duelos por turnos, la 3.ª pregunta es de señal y una de cada seis lleva imagen 3D
+  const conImagen = (n, s, otra) => n === 2 ? deImagen('senal', n, s) : n % 6 === 5 ? deImagen('render', Math.floor(n / 6), s) : otra();
   const dePeligro = (pieza, k) => { const l = window.DUELO.peligro[pieza]; const q = l[orden(l.length, D.e.semilla + pieza)[k % l.length]]; return { tema: PIEZAS[pieza][0], texto: q[0], op: q[1] }; };
 
   const FORMAS = ['M22 5 41 38H3z', 'M22 3a19 19 0 1 1 0 38 19 19 0 0 1 0-38z', 'M7 7h30v30H7z', 'M22 2 42 22 22 42 2 22z'];
@@ -501,7 +514,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
         opciones = [{ t: 'Verdad', ok: q.verdad, c: '#12a85f', f: forma(1) }, { t: 'Trola', ok: !q.verdad, c: '#e0264f', f: forma(0) }];
       }
       const yo = poner(cabeza + '<svg class="reloj" width="68" height="68" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="#140f38" stroke="#3b3508" stroke-width="7"/><circle id="arco" cx="37" cy="37" r="31" fill="none" stroke="#ffe600" stroke-width="7" stroke-linecap="round" stroke-dasharray="195 200" transform="rotate(-90 37 37)"/><text id="num" x="37" y="46" font-size="25" fill="#fff" text-anchor="middle">' + seg + '</text></svg>' +
-        '<div class="caja q">' + (q.tema ? '<small>' + texto(q.tema) + '</small>' : '') + texto(q.texto) + '</div><div class="resp' + (q.op ? '' : ' vf') + '">' +
+        '<div class="caja q' + (q.img ? ' con-img' : '') + '">' + (q.img ? imagen(q.img) : q.tema ? '<small>' + texto(q.tema) + '</small>' : '') + texto(q.texto) + '</div><div class="resp' + (q.op ? '' : ' vf') + '">' +
         opciones.map((o, i) => '<button type="button" data-r="' + i + '" style="--c:' + o.c + '">' + o.f + '<span>' + texto(o.t) + '</span></button>').join('') + '</div><div id="tras"></div><div class="hueco"></div><div class="s c">' + pie + '</div>');
       atras(inicio);
       const contestar = i => {
@@ -568,7 +581,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     const i = D.e.r[D.yo].tot;
     const cabeza = () => arriba('Duelo relámpago') + marcador(rayos, '');
     if (i < 10) {
-      const q = i % 2 ? deVF('relampago_vf', (i - 1) / 2) : deElegir('relampago', i / 2);
+      const q = i === 2 ? deImagen('senal', 0) : i === 6 ? deImagen('render', 0) : i % 2 ? deVF('relampago_vf', (i - 1) / 2) : deElegir('relampago', i / 2);
       const respuesta = preguntar(q, 'r' + i, cabeza(), 'Pregunta ' + (i + 1) + ' de 10');
       // Si el rival acaba mientras contesto, se corta aquí
       esperar(pantalla, n => n.fase === 'fin', n => abrir(n));
@@ -677,7 +690,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     botones.forEach(b => b.onclick = async () => {
       const dificil = b.dataset.d === '1';
       guardar(K, +dificil);
-      const r = await preguntar(dificil ? dura(e.n) : deVF('escalera_vf', e.n), 'e' + e.n, arriba('La escalera') + marcador(q => 'Planta ' + e.planta[q], ''), dificil ? 'Difícil: subes 3, pero si fallas bajas 2' : 'Fácil: subes 1, si fallas bajas 1');
+      const r = await preguntar(conImagen(e.n, dificil ? 60 : undefined, () => dificil ? dura(e.n) : deVF('escalera_vf', e.n)), 'e' + e.n, arriba('La escalera') + marcador(q => 'Planta ' + e.planta[q], ''), dificil ? 'Difícil: subes 3, pero si fallas bajas 2' : 'Fácil: subes 1, si fallas bajas 1');
       if (await enviar('jugar', { dificil: dificil, ok: r.ok, ms: r.ms })) abrir(D);
     });
     if (animar) {
@@ -727,7 +740,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
     uno('#go').onclick = async () => {
       const sala = elegido;
       guardar(K, sala);
-      const r = await preguntar(e.salas[sala] ? deElegir('ataque', e.n, 30) : deVF('conquista_vf', e.n), 'c' + e.n, arriba(ORDEN_SALAS[sala]) + marcador(q => cuantas(q) + (cuantas(q) === 1 ? ' sala' : ' salas'), ''), e.salas[sala] ? 'Atacas una sala rival: pregunta muy difícil' : 'Si aciertas, la sala es tuya');
+      const r = await preguntar(conImagen(e.n, e.salas[sala] ? 30 : undefined, () => e.salas[sala] ? deElegir('ataque', e.n, 30) : deVF('conquista_vf', e.n)), 'c' + e.n, arriba(ORDEN_SALAS[sala]) + marcador(q => cuantas(q) + (cuantas(q) === 1 ? ' sala' : ' salas'), ''), e.salas[sala] ? 'Atacas una sala rival: pregunta muy difícil' : 'Si aciertas, la sala es tuya');
       if (await enviar('jugar', { sala: sala, ok: r.ok, ms: r.ms })) abrir(D);
     };
   }

@@ -184,7 +184,7 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
 
   function pintar() {
     const v = datos ? VISTAS[vista]() : ['Ranking', 'Juegos del portal', fallo ? vacia(texto(fallo)) + '<button type="button" class="perfil" id="otra">Reintentar</button>' : vacia('Cargando…')];
-    app.style.setProperty('--c', vista === 'juego' ? ({ loro: '#3b6bff', mito: '#ff8a1f', mahjong: '#00ffa3', duelo: '#ffe600', sopa: '#ffffff' })[juego] : '#b14cff');
+    app.style.setProperty('--c', vista === 'juego' ? ({ loro: '#3b6bff', mito: '#9ba5b6', mahjong: '#00ffa3', duelo: '#ffe600', sopa: '#ffffff' })[juego] : '#b14cff');
     app.innerHTML = '<div class="tel"><div class="cab"><button type="button" id="atras" aria-label="Volver">‹</button><div><h1>' + v[0] + '</h1><div class="sub">' + v[1] + '</div></div></div>' +
       (datos && vista !== 'perfil' ? '<div class="tabs">' + [['general', 'Puntos'], ['bpl', 'BPL'], ['juego', 'Juegos'], ['centro', 'Centros'], ['fama', 'Fama']].map(x => '<button type="button" data-vista="' + x[0] + '" class="' + (vista === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' : '') +
       v[2] + (datos && vista !== 'perfil' ? '<button type="button" class="perfil" data-vista="perfil">Mi historial y medallas</button><p class="nota">Solo se ven apodos.</p>' : '') + '</div>';
