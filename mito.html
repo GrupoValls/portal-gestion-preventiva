@@ -128,9 +128,6 @@ body,#app{height:100vh;height:100dvh}
 .bot button svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;font-family:inherit}
 #app .bot button:active{transform:scale(.96)}
 #app .bot .resp button:disabled{cursor:default}
-.bot .sig .gira{transform-origin:260px 52px;animation:girar 4s linear infinite}.bot .sig .gira.al{animation-duration:7s;animation-direction:reverse}
-.bot .sig .late{transform-origin:260px 52px;animation:latir .7s ease-in-out infinite alternate}
-@keyframes girar{to{transform:rotate(360deg)}}@keyframes latir{from{transform:scale(.88)}to{transform:scale(1.1)}}
 /* Imagen 3D dentro del recuadro */
 .det.peq{height:clamp(96px,19vh,175px)}
 .p .q.marco.con-foto{font-size:clamp(16px,2.5vh,22px);padding:8px 10px;gap:7px}
@@ -272,7 +269,7 @@ body,#app{height:100vh;height:100dvh}
       const t = Math.min(1, (Date.now() - inicio) / 550);
       anguloAhora = hasta + (desde - hasta) * Math.cos(t * Math.PI * 2.5) * Math.pow(1 - t, 2);
       dibujarDetector(anguloAhora, lado);
-      if (t === 1) { clearInterval(motor); motor = setInterval(() => { dibujarDetector(hasta, lado); chispaBoton(); }, 130); }
+      if (t === 1) { clearInterval(motor); motor = setInterval(() => { dibujarDetector(hasta, lado); }, 130); }
     };
     motor = setInterval(cuadro, 40);
     cuadro();
@@ -303,7 +300,6 @@ body,#app{height:100vh;height:100dvh}
       (ultima ? '' : '<path class="chisp" d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.2"' + halo(c, 5) + '/><path class="chisp" d="' + d + '" fill="none" stroke="#fff" stroke-width=".7"/>') +
       '<text x="' + (ultima ? 112 : 108) + '" y="' + (ultima ? 59 : 61) + '" text-anchor="middle" font-size="' + (ultima ? 19 : 24) + '" font-weight="500" letter-spacing="' + (ultima ? 1 : 2) + '" fill="#fff"' + halo(c, 6) + '>' + (ultima ? 'VER RESULTADO' : 'SIGUIENTE') + '</text></svg></button>';
   }
-  const chispaBoton = () => { const d = arcoBoton(); app.querySelectorAll('.chisp').forEach(p => p.setAttribute('d', d)); };
 
   let partida = null, reloj = null;
   // Ajusta la pantalla al alto real del móvil: si algo no cabe (pantalla baja o letra grande), se reduce todo junto
