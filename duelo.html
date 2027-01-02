@@ -391,7 +391,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
 
   const COMO = {
     relampago: 'Los dos a la vez: empieza cuando estáis dentro los dos. Son 10 preguntas y se cierra en cuanto uno las acaba; cuentan los aciertos hasta ese momento. Si empatáis, gana quien haya terminado.',
-    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Hay que llegar justo: si te pasas, retrocedes. Una pregunta por turno. El andamio y la escalera doble suben; cuidado con los tres resbalones.',
+    escalera: 'Llega primero a la planta 15. Fácil (verdadero o falso): si aciertas subes 1 y si fallas bajas 1. Difícil: subes 3 o bajas 2. Hay que llegar justo: si te pasas, retrocedes. Una pregunta por turno. El andamio y la escalera suben; cuidado con los tres resbalones: si caes en uno bajas, tanto si aciertas como si fallas.',
     caza: 'Como hundir la flota: esconde 5 peligros y busca los de tu rival. Si tocas, sigues. Al destapar uno entero, acierta la pregunta para cazarlo.',
     conquista: 'Acierta para quedarte con una sala. Máximo 2 turnos seguidos. Atacar una sala de tu rival lleva pregunta muy difícil. Gana quien tenga más salas.'
   };
@@ -602,8 +602,8 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   const ALTO = 40, XL = 50, XR = 262, AX = 84, SX = 236;
   const cy = n => (15 - n) * ALTO + ALTO / 2;
   const reposo = (q, n) => [q === D.yo ? 238 : 282, cy(n)];
-  // Resbalones: de qué planta salen y a cuál se cae. El de la 5 es corto y va por la izquierda
-  const RESBALONES = { 5: 4, 9: 7, 13: 11 };
+  // Resbalones: de qué planta salen y a cuál se cae. El de la 9 es corto y va por la izquierda
+  const RESBALONES = { 7: 5, 9: 8, 13: 11 };
   const curva = n => RESBALONES[n] === n - 1
     ? [[56, cy(n) + 5], [18, cy(n) + 14], [78, cy(n - 1) - 14], [40, cy(n - 1) + 8]]
     : [[SX, cy(n) + 6], [SX + 56, cy(n) + 24], [SX - 10, cy(n - 2) - 24], [SX + 8, cy(n - 2) + 6]];
@@ -621,7 +621,7 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       for (let v = y1 + 6; v < y0; v += 9) s += '<path d="M' + (x - 8) + ' ' + v + 'h16" stroke-width="1.5"/>';
       s += '</g>';
     }
-    // Andamio (3 a 6) y escalera doble (10 a 12), en verde porque suben
+    // Andamio (3 a 6) y escalera (10 a 12), en verde porque suben
     const subida = (de, a, xs) => {
       xs.forEach(x => {
         s += '<g stroke="' + VERDE + '" fill="none" style="filter:drop-shadow(0 0 5px ' + VERDE + ')"><path d="M' + (x - 8) + ' ' + (cy(de) + 16) + 'V' + (cy(a) - 2) + 'M' + (x + 8) + ' ' + (cy(de) + 16) + 'V' + (cy(a) - 2) + '" stroke-width="3"/>';
@@ -630,14 +630,14 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
       });
     };
     subida(3, 6, [AX]);
-    subida(10, 12, [AX - 11, AX + 11]);
+    subida(10, 12, [AX]);
     Object.keys(RESBALONES).map(Number).forEach(n => {
       const [P0, P1, P2, P3] = curva(n);
       s += '<g fill="none" stroke="' + ROJO + '" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ' + ROJO + ')"><path d="M' + P0 + 'C' + P1 + ' ' + P2 + ' ' + P3 + '" stroke-width="5"/><path d="M' + (P3[0] - 2) + ' ' + (P3[1] - 13) + 'L' + P3 + 'l13 -3" stroke-width="4"/></g>' +
         '<text x="' + (RESBALONES[n] === n - 1 ? 48 : SX + 16) + '" y="' + (cy(n) - 9) + '" font-size="9" fill="' + ROJO + '" text-anchor="middle" stroke="#0c0822" stroke-width="3" paint-order="stroke">resbalón</text>';
     });
     s += '<text x="' + AX + '" y="' + (cy(6) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">andamio</text>' +
-      '<text x="' + (AX - 12) + '" y="' + (cy(12) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">escalera doble</text>';
+      '<text x="' + AX + '" y="' + (cy(12) - 7) + '" font-size="9" fill="' + VERDE + '" text-anchor="middle">escalera</text>';
     return '<svg width="306" height="600" viewBox="0 0 306 600" style="display:block">' + s + '</svg>';
   }
   const tramo = (a, b, pasos) => Array.from({ length: pasos }, (_, i) => [a[0] + (b[0] - a[0]) * (i + 1) / pasos, a[1] + (b[1] - a[1]) * (i + 1) / pasos]);
@@ -645,8 +645,8 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   function camino(q, u) {
     let p = reposo(q, u.antes), pts = [];
     const ir = (destino, pasos) => { pts = pts.concat(tramo(p, destino, pasos)); p = destino; };
-    if (u.llega < u.antes && !u.rebote) { ir(reposo(q, u.llega), 6); return pts; }
-    // Al pasarse se sube hasta arriba y se vuelve atrás
+    if (u.llega < u.antes && !u.rebote) ir(reposo(q, u.llega), 6);
+    // Al pasarse se sube hasta arriba y se vuelve atrás (al fallar el bucle no hace nada)
     for (let n = u.antes; n < (u.rebote ? 15 : u.llega); n++) { const x = n % 2 ? XL : XR; ir([x, cy(n)], 4); ir([x, cy(n + 1)], 4); }
     if (u.rebote) for (let n = 15; n > u.llega; n--) ir([n % 2 ? XR : XL, cy(n - 1)], 4);
     if (u.p > u.llega) { ir([AX, cy(u.llega)], 5); ir([AX, cy(u.p)], 12); }
@@ -660,9 +660,10 @@ a.ver span{flex:1}a.ver small{display:block;font-size:12px;font-weight:400;color
   }
   function textoSubida(u) {
     const q = u.q === D.yo, quien = q ? '' : nombre(u.q) + ': ';
+    if (u.que === 'falla' && u.p < u.llega) return quien + (q ? 'Fallo' : 'fallo') + ' y resbalón: baja a la planta ' + u.p;
     if (u.que === 'falla') { const t = u.p < u.antes ? 'fallo, baja a la planta ' + u.p : 'fallo, se queda en la ' + u.p; return q ? 'Fallo' + t.slice(5) : quien + t; }
     if (u.rebote) return quien + (u.p < u.llega ? 'Te pasas y resbalas hasta la ' : 'Te pasas: retrocede a la ') + u.p;
-    if (u.p > u.llega) return quien + (u.llega === 10 ? '¡Escalera doble! Sube a la planta ' : '¡Andamio! Sube a la planta ') + u.p;
+    if (u.p > u.llega) return quien + (u.llega === 10 ? '¡Escalera! Sube a la planta ' : '¡Andamio! Sube a la planta ') + u.p;
     if (u.p < u.llega) return quien + '¡Resbalón! Baja a la planta ' + u.p;
     return q ? 'Acierto: planta ' + u.p : quien + 'acierto, planta ' + u.p;
   }
