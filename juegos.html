@@ -88,6 +88,9 @@
   .copa + .timbre{margin-left:0}
   @media (max-width:380px){.copa,.timbre{padding-left:1px!important;padding-right:1px!important;font-size:19px!important}.arriba .quien{gap:6px}.quien .yo{gap:7px}}
   .timbre{position:relative;border:0;background:none;padding:4px 6px;font-size:21px}
+  .copa svg,.timbre svg{display:block;width:29px;height:29px}
+  .copa svg{filter:drop-shadow(0 0 5px #ffcf33)}.timbre svg{filter:drop-shadow(0 0 5px #00e5ff)}
+  @media (max-width:380px){.copa svg,.timbre svg{width:26px;height:26px}}
   .timbre.off::after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#ff2d95}
   .titulo{margin-top:clamp(10px,3vh,28px)}
   .zona{position:relative;flex:1;display:flex;min-height:0;margin-top:6px}
@@ -348,7 +351,7 @@
   function mano(activos) {
     const yo = perfil(), color = (PERSONAJES[yo.avatar] || PERSONAJES[0])[0];
     poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Tu perfil" aria-expanded="false">' + personaje(yo.avatar, 48) + '<p>' + escapar(yo.apodo) + '<small>' + MONEDA + (yo.monedas || 0) + ' · ' + (yo.puntos || 0) + ' BPL</small></p><i>▾</i></button>' +
-      '<a class="copa" href="ranking.html" aria-label="Ver ranking">🏆</a><button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '">🔔</button></div></div>' +
+      '<a class="copa" href="ranking.html" aria-label="Ver ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs><path d="M7 3h10v6a5 5 0 0 1-10 0zM10.7 13.5h2.6V18H16v3H8v-3h2.7z" fill="url(#oro)"/><path d="M7 5H4c0 4 1.5 6 4 6M17 5h3c0 4-1.5 6-4 6" fill="none" stroke="url(#oro)" stroke-width="1.8"/></svg></a><button type="button" class="timbre' + (activos ? '' : ' off') + '" aria-label="' + (activos ? 'Ver avisos' : 'Activar avisos') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5fbff"/><stop offset="1" stop-color="#0095ff"/></linearGradient></defs><path d="M12 2.5a1.5 1.5 0 0 1 1.5 1.7C16.5 5 18 7.5 18 11c0 3.5.5 4.5 2 6v1H4v-1c1.5-1.5 2-2.5 2-6 0-3.5 1.5-6 4.5-6.8A1.5 1.5 0 0 1 12 2.5zM9.5 19.5h5a2.5 2.5 0 0 1-5 0z" fill="url(#hielo)"/></svg></button></div></div>' +
       '<div class="titulo"><h1>Tu mano de cartas</h1><p class="sub">' + (matchMedia('(min-width:900px)').matches ? 'Elige una carta' : 'Desliza a los lados') + '</p></div>' +
       '<div class="zona"><button type="button" class="flecha izq" aria-label="Carta anterior">‹</button><div class="pista">' +
       CARTAS.map(c => '<button type="button" class="carta" style="--c:' + c[3] + '"><span><span class="arte">' + ARTE[c[0]] + '</span><span class="nombre">' + c[1] + '</span><span class="texto">' + c[2] + '</span><span class="marca">' + (c[0] === 'mahjong' || c[0] === 'loro' || c[0] === 'mito' || c[0] === 'duelo' || c[0] === 'sopa' ? '¡Ya disponible!' : 'Muy pronto') + '</span></span></button>').join('') +

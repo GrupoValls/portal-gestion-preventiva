@@ -129,6 +129,8 @@
     '#acceso .ojo button{position:absolute;right:4px;top:4px;width:38px;height:38px;margin:0;padding:0;border:0;background:none;line-height:0;text-align:center;cursor:pointer}' +
     '#acceso .btn{display:block;width:100%;margin:4px 0 0;padding:13px;border:1px solid #0c2d57;border-radius:30px;background:#0c2d57;color:#fff;font:800 15px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}' +
     '#acceso .btn.o{margin-top:10px;border-color:#c6d6ec;background:#fff;color:#0c2d57}#acceso .btn:disabled{opacity:.6}' +
+    '#acceso .btn.op{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 9px;text-align:left}#acceso .op i{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#e3ecf9;color:#15508f}' +
+    '#acceso .op i.rojo{background:#fbe5e6;color:#b8202a}#acceso .op svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
     '#acceso .l{display:block;width:100%;margin:13px 0 0;padding:0;border:0;background:none;color:#15508f;font:700 13.5px system-ui,"Segoe UI",Arial,sans-serif;text-decoration:underline;cursor:pointer}' +
     '#acceso .l.gris{color:#667085;text-decoration:none}' +
     '#acceso p{margin:0 0 14px;font-size:14.5px;line-height:1.5}#acceso .nota{margin:12px 0 0;font-size:11.5px;color:#7a8699}' +
@@ -257,8 +259,8 @@
     if (!u) return entrar('');
     abrir(escapar(u.email), u.todosCentros ? 'Acceso a todos los centros' : (suyos(u).length > 1 ? 'Centros: ' : 'Centro: ') + (nombres(u) || 'sin asignar'),
       miPanel(u) +
-      '<button type="button" class="btn o" data-ir="cambiar">🔑 Cambiar contraseña</button>' +
-      '<button type="button" class="btn o" data-ir="salir">🚪 Cerrar sesión</button>' + enlace('luego', 'Cerrar', true));
+      '<button type="button" class="btn o op" data-ir="cambiar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2.5"/></svg></i>Cambiar contraseña</button>' +
+      '<button type="button" class="btn o op" data-ir="salir"><i class="rojo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7 6.5a8 8 0 1 0 10 0"/></svg></i>Cerrar sesión</button>' + enlace('luego', 'Cerrar', true));
     // El correo se encoge hasta caber en una línea
     const t = ventana.querySelector('.h b');
     t.className = 'correo';
@@ -830,7 +832,9 @@
   try {
     const usuario = (JSON.parse(localStorage.getItem('portal_sesion')) || {}).usuario;
     const codigo = usuario && (usuario.llaves || {}).avisos;
-    if (!codigo || !('serviceWorker' in navigator) || sessionStorage.getItem('privado_ok')) return;
+    if (!codigo || !('serviceWorker' in navigator)) return;
+    // En la portada se vuelve a apuntar siempre; en el resto de páginas, una vez por sesión
+    if (!/\/(index\.html)?$/.test(location.pathname) && sessionStorage.getItem('privado_ok')) return;
     const registro = await navigator.serviceWorker.getRegistration();
     const suscripcion = registro && await registro.pushManager.getSubscription();
     if (!suscripcion) return;   // primero hay que "Activar avisos" en la portada
