@@ -26,7 +26,7 @@
     campana: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
     video: '<path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/>',
     libro: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',
-    juego: '<path d="M7 8h10a5 5 0 0 1 0 10c-2 0-3-2-5-2s-3 2-5 2A5 5 0 0 1 7 8zM8 11v4M6 13h4M15.500 12h.1M17.500 14h.1"/>',
+    chat: '<path d="M4 5h16v11h-9l-5 4v-4H4zM8 10.500h.1M12 10.500h.1M16 10.500h.1"/>',
     acta: '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4"/>',
     gente: '<path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M17 14c2.500.5 4 2.500 4 6"/>'
   };
@@ -36,7 +36,7 @@
     ['campana', '#d18b00', 'Enviar aviso', 'aviso'],
     ['video', '#0f766e', 'Añadir vídeo', 'videos'],
     ['libro', '#c2483a', 'Biblioteca', 'biblio'],
-    ['juego', '#2e7d32', 'Juegos', '!La gestión de los juegos llegará más adelante.'],
+    ['chat', '#1d4ed8', 'Chat', 'chat'],
     ['acta', '#15508f', 'Reunión', 'registro-reunion.html'],
     ['gente', '#5b3a99', 'Acción formativa', 'accion-formativa.html'],
     ['gente', '#55657d', 'Usuarios', 'usuarios']
@@ -115,14 +115,33 @@
 #panel-prl .r em{flex:none;padding:3px 9px;border-radius:20px;background:#b8202a;color:#fff;font-size:11px;font-style:normal;font-weight:800}
 #panel-prl .nada{padding:8px 13px 12px;font-size:13px;color:#667085}
 #panel-prl .a{display:grid;flex:none;grid-template-columns:repeat(4,1fr);gap:7px}
-#panel-prl .a>*{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:8px 2px;border:0;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(12,45,87,.09);color:#0c2d57;font:800 10.500px/1.2 system-ui,"Segoe UI",Arial,sans-serif;text-align:center;cursor:pointer}
+#panel-prl .a>*{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:8px 2px;border:0;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(12,45,87,.09);color:#0c2d57;font:800 10.500px/1.2 system-ui,"Segoe UI",Arial,sans-serif;text-align:center;cursor:pointer}
 #panel-prl .a span{display:flex;align-items:center;min-height:26px}
 #panel-prl .a i{display:flex;flex:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%}
 #panel-prl .a svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#panel-prl .globo{position:absolute;top:3px;right:50%;margin-right:-34px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#b8202a;color:#fff;font:900 11px/19px system-ui,Arial,sans-serif;font-style:normal;text-align:center}
+#panel-prl .globo:empty{display:none}
+#panel-prl .v[data-tema="chat"]{--claro:#dbe6fd;--medio:#a9c0f4;--borde:#4a6fd0}
+#panel-prl [data-vista="chat"] form{padding:14px}
+#panel-prl .chat-dada{margin-bottom:11px;padding:10px 12px;border-left:4px solid #b8202a;border-radius:10px;background:#fbeeee;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+#panel-prl .chat-dada b{display:block;font-size:12px}
+#panel-prl .chat-item{padding:10px 13px;border-bottom:1px solid #e6edf6;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#panel-prl .chat-item p{font-weight:800}#panel-prl .chat-item small{display:block;color:#667085;font-size:11.5px}
+#panel-prl .chat-item span{display:block;margin-top:4px;color:#33445f;white-space:pre-wrap}
+#panel-prl .chat-item div{display:flex;gap:8px;margin-top:8px}
+#panel-prl .chat-item button{flex:1;padding:9px 6px;border:1px solid #c6d6ec;border-radius:20px;background:#fff;color:#0c2d57;font:800 12.500px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#panel-prl .chat-item button.si{border-color:#0c2d57;background:#0c2d57;color:#fff}
+#panel-prl .chat-item button.no{flex:none;padding:9px 14px;color:#b8202a}
+#panel-prl [data-vista="chat"] .t{padding-bottom:6px}
 #panel-prl .aviso{position:absolute;left:14px;right:14px;top:72px;pointer-events:none;padding:13px 16px;border-radius:14px;background:#0c2d57;color:#fff;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #panel-prl .aviso:empty{display:none}
 @media (max-height:700px){#panel-prl .h{padding:9px 14px}#panel-prl .m{gap:7px;padding:8px}#panel-prl .k a,#panel-prl .k button{padding:5px 10px}#panel-prl .k b{font-size:23px}#panel-prl .l{gap:7px}#panel-prl .t{padding-top:7px}#panel-prl .r{padding:5px 13px}#panel-prl .a>*{gap:3px;padding:5px 2px}#panel-prl .a i{width:32px;height:32px}#panel-prl .a svg{width:17px;height:17px}#panel-prl .a span{min-height:25px}}
+@media (max-width:999px){
+#panel-prl [data-vista="chat"][data-cara="lista"] form,#panel-prl [data-vista="chat"][data-cara="escribir"] .pub{display:none}
+}
 @media (min-width:1000px){
+#panel-prl [data-vista="chat"] .modos{display:none}
+#panel-prl [data-vista="chat"]>.pub{order:2}
 #panel-prl{padding:16px}
 #panel-prl .v{max-width:1100px;max-height:680px;border-radius:24px}
 #panel-prl .h{padding:16px 28px}#panel-prl .h b{font-size:23px}
@@ -191,6 +210,12 @@
     '<div class="c pub"><div class="t">Preguntas del test</div><div class="caja"><p class="nota">Marca con el círculo la respuesta correcta.</p><div data-preguntas></div>' +
     '<button type="button" class="mas">＋ Añadir pregunta</button><p class="error" role="alert"></p><button type="button" class="btn crear">Crear formación y enlace</button><div class="hecho" hidden></div></div>' +
     '<div class="t">Formaciones creadas</div><div data-lista="formaciones"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="m dos largo" data-vista="chat" data-cara="lista" hidden><div class="modos"><button type="button" data-cara="lista" aria-pressed="true">Por revisar</button><button type="button" data-cara="escribir" aria-pressed="false">Escribir pregunta</button></div>' +
+    '<form class="c" data-form="chat" novalidate><div class="chat-dada" hidden></div><label>Pregunta<textarea name="pregunta" rows="2" maxlength="300" placeholder="Como la preguntaría un trabajador"></textarea></label>' +
+    '<label>Respuesta correcta<textarea name="respuesta" rows="6" maxlength="1500" placeholder="Lo que debe contestar el chat"></textarea></label>' +
+    '<label>Centros</label><div class="chips" data-varios="centros">' + chips([['todos', 'Todos']].concat(Object.entries(CORTOS).map(([v, n]) => [v.toUpperCase(), n])), 'todos') + '</div>' +
+    '<p class="error" role="alert"></p><button class="btn">Guardar en el chat</button><button type="button" class="cancelar" hidden>Cancelar</button></form>' +
+    '<div class="c pub"><div class="t"><span data-total-chat>Por revisar</span></div><div data-lista="pendientes"><p class="nada">Cargando…</p></div><div class="t">Respuestas guardadas</div><div data-lista="aprendidas"><p class="nada">Cargando…</p></div></div></div>' +
     '<p class="aviso" aria-live="polite"></p></div>';
   document.body.appendChild(panel);
 
@@ -668,7 +693,7 @@
     crear.disabled = false; crear.textContent = 'Crear formación y enlace';
   };
 
-  const TEXTOS = { inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos', 'Publicar en el Aula'], forma: ['Nueva formación', 'El enlace se crea solo'], aviso: ['Enviar aviso', 'Notificaciones al móvil'], usuarios: ['Usuarios', 'Dar y quitar accesos'], biblio: ['Biblioteca', 'Publicar documentos'] };
+  const TEXTOS = { chat: ['Chat', 'Revisar y enseñar respuestas'], inicio: ['Hola, Prevención', 'Esto es lo que hay hoy'], videos: ['Vídeos', 'Publicar en el Aula'], forma: ['Nueva formación', 'El enlace se crea solo'], aviso: ['Enviar aviso', 'Notificaciones al móvil'], usuarios: ['Usuarios', 'Dar y quitar accesos'], biblio: ['Biblioteca', 'Publicar documentos'] };
   function ver(cual) {
     panel.querySelectorAll('[data-vista]').forEach(v => { v.hidden = v.dataset.vista !== cual; });
     q('.atras').hidden = cual === 'inicio';
@@ -677,24 +702,120 @@
     if (cual === 'forma') cargarFormaciones();
     if (cual === 'usuarios') cargarUsuarios();
     if (cual === 'biblio') cargarDocs();
+    if (cual === 'chat') cargarChat();
     q('.tit b').textContent = TEXTOS[cual][0];
     q('.tit small').textContent = TEXTOS[cual][1];
     panel.querySelectorAll('.error').forEach(x => { x.textContent = ''; });
     if (cual === 'inicio') pintar();
   }
 
+  // ---------- Chat: avisos de "enviar a BPL" y preguntas nuevas ----------
+  const URL_CHAT = 'https://chat-prevencion.frimanchaprl.workers.dev/';
+  const vc = q('[data-vista="chat"]'), fc = q('[data-form="chat"]'), dada = vc.querySelector('.chat-dada');
+  const centrosChat = fc.querySelector('[data-varios="centros"]');
+  const globo = document.createElement('em');
+  globo.className = 'globo';
+  q('.a [data-va="chat"]').appendChild(globo);
+  let pendientes = [], aprendidas = [], editandoChat = '', reporte = '';
+  const NOMBRE_CHAT = Object.fromEntries(Object.entries(CORTOS).map(([v, n]) => [v.toUpperCase(), n]));
+  function cara(cual) {
+    vc.dataset.cara = cual;
+    vc.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cara === cual));
+  }
+  vc.querySelectorAll('.modos button').forEach(b => { b.onclick = () => cara(b.dataset.cara); });
+  function escribirChat(datos) {
+    const d = datos || {};
+    editandoChat = d.id || '';
+    reporte = d.reporte || '';
+    fc.elements.pregunta.value = d.p || '';
+    fc.elements.respuesta.value = d.r || '';
+    dada.hidden = !d.dada;
+    dada.innerHTML = d.dada ? '<b>El chat contestó:</b>' + esc(d.dada) : '';
+    const centros = d.centros && d.centros.length ? d.centros : ['todos'];
+    centrosChat.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', centros.includes(b.dataset.v)));
+    fc.querySelector('.cancelar').hidden = !datos;
+    fc.querySelector('.error').textContent = '';
+    if (datos) { cara('escribir'); fc.scrollIntoView({ block: 'start' }); }
+  }
+  fc.querySelector('.cancelar').onclick = () => { escribirChat(); cara('lista'); };
+  const pedirChat = (ruta, datos) => enviar(AVISOS + '/chat/' + ruta, Object.assign({ codigo: clave('avisos_codigo') }, datos)).then(r => {
+    pendientes = r.pendientes;
+    aprendidas = r.aprendidas;
+    pintarChat();
+  });
+  function tarjeta(lista, titulo, detalle, texto, botones) {
+    const item = document.createElement('div');
+    item.className = 'chat-item';
+    item.innerHTML = '<p>' + esc(titulo) + '</p><small>' + esc(detalle) + '</small><span>' + esc(texto) + '</span><div></div>';
+    botones.forEach(([nombre, clase, accion]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = clase;
+      b.textContent = nombre;
+      b.onclick = () => accion(b);
+      item.lastChild.appendChild(b);
+    });
+    lista.appendChild(item);
+  }
+  const borrarChat = (tipo, id, pregunta) => async b => {
+    if (!confirm(pregunta)) return;
+    b.disabled = true;
+    try { await pedirChat('borrar', { tipo, id }); } catch (x) { decir(fallo(x)); b.disabled = false; }
+  };
+  function pintarChat() {
+    globo.textContent = pendientes.length || '';
+    vc.querySelector('.modos button').textContent = 'Por revisar' + (pendientes.length ? ' (' + pendientes.length + ')' : '');
+    q('[data-total-chat]').textContent = 'Por revisar (' + pendientes.length + ')';
+    const a = q('[data-lista="pendientes"]'), g = q('[data-lista="aprendidas"]');
+    a.textContent = g.textContent = '';
+    if (!pendientes.length) nada('pendientes', 'No hay respuestas por revisar.');
+    pendientes.forEach(x => tarjeta(a, x.p, (NOMBRE_CHAT[x.centro] || 'Sin centro') + ' · ' + hace(x.f), x.r || 'Sin respuesta', [
+      ['Escribir la correcta', 'si', () => escribirChat({ reporte: x.id, p: x.p, dada: x.r || 'Sin respuesta', centros: x.centro ? [x.centro] : [] })],
+      ['Descartar', 'no', borrarChat('pendiente', x.id, '¿Descartar este aviso?')]
+    ]));
+    if (!aprendidas.length) nada('aprendidas', 'Todavía no has guardado ninguna.');
+    aprendidas.forEach(x => tarjeta(g, x.p, x.centros.length ? x.centros.map(c => NOMBRE_CHAT[c]).join(', ') : 'Todos los centros', x.r, [
+      ['Editar', '', () => escribirChat({ id: x.id, p: x.p, r: x.r, centros: x.centros })],
+      ['Borrar', 'no', borrarChat('aprendida', x.id, '¿Borrar esta respuesta del chat?')]
+    ]));
+  }
+  function cargarChat() {
+    return pedirChat('lista', {}).catch(x => { nada('pendientes', esc(fallo(x))); nada('aprendidas', ''); });
+  }
+  fc.onsubmit = async e => {
+    e.preventDefault();
+    const boton = fc.querySelector('.btn'), error = fc.querySelector('.error');
+    const pregunta = fc.elements.pregunta.value.trim(), respuesta = fc.elements.respuesta.value.trim();
+    if (boton.disabled) return;
+    if (!pregunta || !respuesta) { error.textContent = 'Escribe la pregunta y la respuesta.'; return; }
+    const centros = [...centrosChat.querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.v).filter(v => v !== 'todos');
+    boton.disabled = true;
+    error.textContent = '';
+    try {
+      await pedirChat('guardar', { id: editandoChat, reporte, pregunta, respuesta, centros });
+      // El chat prepara por su cuenta otras formas de hacer la misma pregunta
+      fetch(URL_CHAT, { method: 'POST', body: JSON.stringify({ preparar: true }) }).catch(() => {});
+      escribirChat();
+      cara('lista');
+      decir('Guardado. El chat la usará en un par de minutos.');
+    } catch (x) { error.textContent = fallo(x); }
+    boton.disabled = false;
+  };
+
   function cargar() {
     cargarAverias().catch(() => { numero('pend', '–'); numero('urg', '–'); nada('averias', 'No se han podido cargar.'); }).then(pintar);
     cargarAvisos().catch(() => { numero('mes', '–'); nada('avisos', 'No se han podido cargar.'); nada('enviados', 'No se han podido cargar.'); }).then(pintar);
     cargarVideos();
+    cargarChat();
   }
 
   function abrir() {
-    if (!panel.hidden) return;
+    const alChat = location.hash === '#panel-chat';
+    if (!panel.hidden) { if (alChat) { ver('chat'); history.replaceState(null, '', '#panel'); } return; }
     panel.hidden = false;
     document.body.style.overflow = 'hidden';
     history.replaceState(null, '', '#panel');
-    ver('inicio');
+    ver(alChat ? 'chat' : 'inicio');
     cargar();
   }
   function cerrar() {
@@ -727,5 +848,6 @@
     abrir();
   }, true);
   window.abrirPanel = abrir;
-  if (location.hash === '#panel') abrir();
+  if (location.hash === '#panel' || location.hash === '#panel-chat') abrir();
+  addEventListener('hashchange', () => { if (location.hash === '#panel-chat') abrir(); });
 })();

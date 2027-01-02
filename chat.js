@@ -33,6 +33,16 @@
     '#chat-caja footer{margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border:0;font-size:11.5px;line-height:1.4;color:#7a8699;text-align:center}' +
     '.chat-ficha{display:block;width:130px;margin:8px 0 2px;padding:4px;border:1px solid #dce5f1;border-radius:8px;background:#fff;color:#0b4f9c;font:inherit;font-size:.75rem;line-height:1.3;white-space:normal;text-align:center;cursor:zoom-in}' +
     '.chat-ficha img{display:block;width:100%;height:auto;margin-bottom:4px;border-radius:4px}' +
+    '#chat-nota{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9050;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:rgba(8,31,63,.62);font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}' +
+    '#chat-nota[hidden]{display:none}' +
+    '#chat-nota>div{box-sizing:border-box;width:100%;max-width:360px;max-height:100%;overflow:auto;border-radius:24px;background:#fff;color:#0c2d57;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}' +
+    '#chat-nota h2{margin:0;padding:15px;border-bottom:4px solid #b8202a;background:linear-gradient(120deg,#081f3f,#15508f);color:#fff;font-size:19px;font-weight:800}' +
+    '#chat-nota section{padding:16px 22px 18px}#chat-nota svg{display:block;width:62px;height:62px;margin:0 auto 10px}' +
+    '#chat-nota p{margin:0 0 10px;font-size:15.5px;line-height:1.45}#chat-nota p b{white-space:nowrap}' +
+    '#chat-nota label{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 12px;font-size:14px;color:#55657d;cursor:pointer}' +
+    '#chat-nota input{width:20px;height:20px;margin:0}' +
+    '#chat-nota button{width:100%;margin:0;padding:13px;border:0;border-radius:30px;background:#0c2d57;color:#fff;font:800 16px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}' +
+    'a.chat-opcion{box-sizing:border-box;text-align:center;text-decoration:none;overflow-wrap:anywhere;white-space:normal}' +
     '#chat-visor{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9100;display:flex;flex-direction:column;background:#1b2430;font-family:Arial,sans-serif}' +
     '#chat-visor[hidden]{display:none}' +
     '#chat-visor div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#0b4f9c;color:#fff}' +
@@ -68,7 +78,15 @@
     '<div id="chat-visor" role="dialog" aria-label="Ficha ampliada" hidden>' +
     '<div><b id="chat-visor-titulo"></b><button type="button" id="chat-visor-cerrar" aria-label="Cerrar ficha">✕</button></div>' +
     '<div id="chat-visor-paginas"></div></div>' +
-    '<div id="chat-fondo"></div>');
+    '<div id="chat-fondo"></div>' +
+    // Ventana al entrar: el chat está aprendiendo
+    '<div id="chat-nota" role="dialog" aria-modal="true" aria-labelledby="chat-nota-titulo" hidden><div>' +
+    '<h2 id="chat-nota-titulo">Chat en formación</h2><section>' +
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#eaf1fb"/><path d="M14 17h36a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H31l-11 9v-9h-6a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4z" fill="#0c2d57"/><g fill="#fff"><circle cx="22" cy="31" r="3"/><circle cx="32" cy="31" r="3"/><circle cx="42" cy="31" r="3"/></g></svg>' +
+    '<p>El asistente se está <b>instruyendo</b> y mejora de forma continua.</p>' +
+    '<p>Si una respuesta no es correcta, escribe <b>«enviar a BPL»</b> y nos llegará tu pregunta con la respuesta para corregirla.</p>' +
+    '<label><input type="checkbox" id="chat-nota-no">No volver a mostrar</label>' +
+    '<button type="button" id="chat-nota-ok">Aceptar</button></section></div></div>');
 
   const $ = id => document.getElementById(id);
   const historial = [];
@@ -135,7 +153,7 @@
     imagen.alt = '';
     imagen.onload = () => { $('chat-lista').scrollTop = $('chat-lista').scrollHeight; };
     imagen.src = ficha.mini;
-    b.append(imagen, '🔍 ' + ficha.titulo);
+    b.append(imagen, 'Ver: ' + ficha.titulo);
     b.onclick = () => verFicha(ficha);
     // Va antes del botón "Cambiar de centro"
     burbuja.insertBefore(b, burbuja.querySelector(':scope > .chat-opcion'));
@@ -318,14 +336,62 @@
       burbuja.appendChild(f);
     }
     const botones = r.enlaces || [];
-    botones.forEach(enlace => opcion(burbuja, enlace.texto + ' →', () => { location.href = enlace.url; }));
+    botones.forEach(enlace => ponerEnlace(burbuja, enlace));
+    (r.opciones || []).forEach(o => opcion(burbuja, o.texto, () => {
+      if (ocupado) return;
+      burbuja.querySelectorAll('button.chat-opcion').forEach(b => b.remove());
+      preguntar(o.envia);
+    }));
     if (centro && !fijo) opcion(burbuja, 'Cambiar de centro', () => {
       centro = '';
       $('chat-centro').textContent = '';
       mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
     });
     const pregunta = (historial.filter(m => m.rol === 'usuario').pop() || {}).texto;
-    ponerFicha(burbuja, r.respuesta, r.aclaracion ? '' : pregunta, botones.length);
+    // Si el chat dice qué documentos son, se ponen esos; si no, se buscan como siempre
+    if (r.documentos) ponerDocumentos(burbuja, r.documentos);
+    else if (!r.opciones) ponerFicha(burbuja, r.respuesta, r.aclaracion ? '' : pregunta, botones.length);
+  }
+  // Los PDF y las direcciones de fuera se abren en otra pestaña, así el chat no se pierde
+  function ponerEnlace(burbuja, enlace) {
+    const a = document.createElement('a');
+    a.className = 'chat-opcion';
+    a.href = enlace.url;
+    a.textContent = enlace.texto + ' →';
+    if (/\.pdf$/i.test(enlace.url) || new URL(enlace.url, location.href).origin !== location.origin) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    burbuja.appendChild(a);
+  }
+  async function ponerDocumentos(burbuja, minis) {
+    await cargarFichas();
+    minis.map(m => todas.find(f => f.mini === m)).filter(Boolean).forEach(f => botonFicha(burbuja, f));
+    $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
+  }
+
+  // "Enviar a BPL" (y formas parecidas): manda la última pregunta y su respuesta para corregirla
+  const ENVIAR_BPL = /^\W*(por favor,? )?(quiero )?(envi|envie|mand|avis|report)\w*\W*((esto|esta|la respuesta|la pregunta)\s+)?(a\s*|al\s+|a el\s+)?(la\s+|el\s+)?b\W?p\W?l\b|^\W*(a\s+)?bpl\W+(envi|mand|revis)\w*/;
+  const URL_AVISOS = 'https://avisos-prevencion.frimanchaprl.workers.dev/chat/reporte';
+  async function enviarABpl() {
+    let i = historial.length - 1;
+    while (i >= 0 && historial[i].rol !== 'asistente') i--;
+    const respuesta = i >= 0 ? historial[i].texto : '';
+    const dichas = historial.slice(0, i).filter(m => m.rol === 'usuario').map(m => m.texto);
+    let pregunta = dichas[dichas.length - 1];
+    if (!pregunta) { mensaje('Primero haz tu pregunta. Si la respuesta no es correcta, escribe «enviar a BPL».'); return; }
+    // Una pregunta suelta ("y los guantes", "dame el enlace") no se entiende sin la anterior
+    if (dichas.length > 1 && pregunta.length < 30) pregunta = dichas[dichas.length - 2] + ' / ' + pregunta;
+    ocupar(true);
+    const aviso = mensaje('Enviando…');
+    try {
+      const r = await (await fetch(URL_AVISOS, { method: 'POST', body: JSON.stringify({ pregunta, respuesta, centro }) })).json();
+      aviso.textContent = r.ok ? 'Enviado a BPL. Revisaremos la respuesta para corregirla. Gracias.' : r.error || 'No se ha podido enviar.';
+    } catch (e) {
+      aviso.textContent = 'No se ha podido enviar. Revisa la conexión e inténtalo de nuevo.';
+    }
+    ocupar(false);
+    $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
   }
 
   async function consultar() {
@@ -350,8 +416,8 @@
             consultar();
           }));
         } else {
-          // Si el chat pide una aclaración, no cuenta como pregunta
-          if (r.aclaracion) { const c = cuentaDeHoy(); if (c.n) { c.n--; guardar(c); } }
+          // Pedir una aclaración, un enlace o un documento no cuenta como pregunta
+          if (r.aclaracion || r.gratis) { const c = cuentaDeHoy(); if (c.n) { c.n--; guardar(c); } }
           terminar(espera, r);
         }
       }
@@ -383,6 +449,7 @@
   function abrir(si) {
     if (si && !permitido()) return;
     $('chat-caja').hidden = !si;
+    if (!si) $('chat-nota').hidden = true;
     $('chat-boton').hidden = si;
     sujetar(si);
     if (si) {
@@ -392,8 +459,12 @@
         mensaje('Hola. Te ayudo con las dudas de prevención. Soy un chat de consulta: no sustituyo a tu superior ni a BPL. ¿Qué quieres saber?');
         proponer();
       }
+      // Ventana de "chat en formación", salvo que se haya desactivado
+      let ver = true;
+      try { ver = localStorage.getItem('frimancha_chat_nota') !== 'no'; } catch (e) {}
+      $('chat-nota').hidden = !ver;
       // En el móvil no se enfoca: así el teclado no tapa el chat al abrirlo
-      if (!tactil) $('chat-texto').focus();
+      if (!tactil && !ver) $('chat-texto').focus();
       ajustar();
     }
   }
@@ -450,34 +521,36 @@
   $('chat-visor-cerrar').onclick = cerrarFicha;
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!$('chat-visor').hidden) cerrarFicha(); else abrir(false);
+    if (!$('chat-visor').hidden) cerrarFicha(); else if (!$('chat-nota').hidden) $('chat-nota').hidden = true; else abrir(false);
   });
-  $('chat-form').onsubmit = async e => {
+  $('chat-form').onsubmit = e => {
     e.preventDefault();
     const texto = $('chat-texto').value.trim();
     if (!texto || ocupado) return;
+    $('chat-texto').value = '';
+    preguntar(texto);
+  };
+  function preguntar(texto) {
+    const ideas = $('chat-ideas');
+    if (ideas) ideas.remove();
+    if (ENVIAR_BPL.test(simple(texto))) {
+      mensaje(texto, true);
+      enviarABpl();
+      return;
+    }
     const urgente = URGENTE.test(simple(texto));
     if (quedan() <= 0 && !urgente) {
+      $('chat-texto').value = texto;
       mensaje('Has llegado al máximo de preguntas de hoy. Si es una urgencia, llama al 112 y avisa a tu superior. Para otra duda, consulta con él o con BPL.');
       return;
     }
-    const ideas = $('chat-ideas');
-    if (ideas) ideas.remove();
-    $('chat-texto').value = '';
     historial.push({ rol: 'usuario', texto });
     mensaje(texto, true);
-    // "Pásame la ficha del cúter": se da directamente, sin gastar pregunta
-    if (/\b(pasa(me)?|dame|ensena(me)?|muestra(me)?|quiero ver|ver) (la )?(ficha|documento)/.test(simple(texto))) {
-      const halladas = await documentosDe(texto);
-      if (halladas.length) {
-        const r = mensaje(halladas.length === 1 ? 'Aquí la tienes:' : 'Aquí las tienes:');
-        historial.push({ rol: 'asistente', texto: r.textContent });
-        halladas.forEach(f => botonFicha(r, f));
-        $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
-        return;
-      }
-    }
     if (!urgente) { const cuenta = cuentaDeHoy(); cuenta.n++; guardar(cuenta); }
     consultar();
+  }
+  $('chat-nota-ok').onclick = () => {
+    if ($('chat-nota-no').checked) { try { localStorage.setItem('frimancha_chat_nota', 'no'); } catch (e) {} }
+    $('chat-nota').hidden = true;
   };
 })();
