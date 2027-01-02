@@ -347,7 +347,9 @@
   }
 
   /* ---------- Tu mano de cartas ---------- */
-  let donde = 3;   // al entrar, el Mahjong en el centro y cartas a los dos lados
+  // La primera vez, el Mahjong en el centro; al volver de un juego, la carta desde la que se entró
+  let donde = 3;
+  try { const i = CARTAS.findIndex(c => c[0] === sessionStorage.getItem('portal_juego_carta')); if (i >= 0) donde = i; } catch (e) {}
   function mano(activos) {
     const yo = perfil(), color = (PERSONAJES[yo.avatar] || PERSONAJES[0])[0];
     poner('<div class="mano"><div class="arriba">' + atras + '<div class="quien" style="--a:' + color + '"><button type="button" class="yo" aria-label="Tu perfil" aria-expanded="false">' + personaje(yo.avatar, 48) + '<p>' + escapar(yo.apodo) + '<small>' + MONEDA + (yo.monedas || 0) + ' · ' + (yo.puntos || 0) + ' BPL</small></p><i>▾</i></button>' +
@@ -382,6 +384,7 @@
     };
     let espera;
     const jugar = () => {
+      try { sessionStorage.setItem('portal_juego_carta', CARTAS[donde][0]); } catch (e) {}
       if (CARTAS[donde][0] === 'mahjong') return void (location.href = 'mahjong.html');
       if (CARTAS[donde][0] === 'loro') return void (location.href = 'al-loro.html');
       if (CARTAS[donde][0] === 'mito') return void (location.href = 'mito.html');

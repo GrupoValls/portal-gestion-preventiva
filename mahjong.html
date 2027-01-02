@@ -215,6 +215,8 @@ a.enlace{display:block;text-align:center;color:inherit}
   const MENSAJES = ['¡Sigue así, vas muy bien!', '¡Ojo atento, tú puedes con este!', 'Cada nivel te hace más experto.', '¡Buen ritmo! A por el siguiente.',
     'Calma y vista: ahí está la pareja.', '¡Eres una máquina reconociendo señales!', 'Piensa antes de subir. ¡Ya lo tienes!', '¡Imparable! Este también cae.',
     'La prevención se entrena, como tú ahora.', '¡Vamos, que este nivel es tuyo!'];
+  // En los tres primeros niveles todavía no hay racha que celebrar
+  const PRIMEROS = ['Estamos empezando. ¡Vamos a por el primero!', 'Vas cogiendo el truco. ¡A por el segundo!', 'Último de calentamiento. ¡Luego se pone serio!'];
   // Tramo 1 a 4: de él dependen las monedas y los BPL (el ranking usa el mismo número)
   const tramo = L => L < 4 ? 1 : L < 11 ? 2 : L < 30 ? 3 : 4;
   const PREMIO = [2, 4, 8, 20];
@@ -368,8 +370,8 @@ a.enlace{display:block;text-align:center;color:inherit}
   // Al entrar: el nivel y un mensaje de ánimo distinto cada vez
   function animar() {
     const n = yo().mjMsg;
-    const v = ventana('<p class="en">Estás en el</p><p class="gran">Nivel ' + juego.L + '</p><p class="anima">' + MENSAJES[n % MENSAJES.length] + '</p>');
-    cambiar(p => { p.mjMsg = (n + 1) % MENSAJES.length; });
+    const v = ventana('<p class="en">Estás en el</p><p class="gran">Nivel ' + juego.L + '</p><p class="anima">' + (PRIMEROS[juego.L - 1] || MENSAJES[n % MENSAJES.length]) + '</p>');
+    if (juego.L > PRIMEROS.length) cambiar(p => { p.mjMsg = (n + 1) % MENSAJES.length; });
     v.onclick = () => v.remove();
     setTimeout(() => v.remove(), 2200);
   }
@@ -513,75 +515,109 @@ a.enlace{display:block;text-align:center;color:inherit}
   /* ---------- Ayudas ---------- */
   const cobrar = () => { juego.ayudas++; cambiar(p => { p.monedas -= 1; }); };
 
-  // Busca desde la posición actual qué carta conviene subir para poder terminar.
-  // Devuelve su número, -1 si ya no se puede terminar o null si no le da tiempo a saberlo
-  function buscar() {
-    const f = juego.fichas, fuera = f.map(s => !puesta(s)), vistos = new Set();
+  // Comprueba si desde una posición (cartas quitadas y guardadas) se puede terminar.
+  // Devuelve true, false o null si no le da tiempo a saberlo
+  function hayFinal(fuera, guardadas) {
+    const f = juego.fichas, vistos = new Set();
     let pasos = 0;
     const esta = j => !fuera[j];
     const libresAhora = () => { const l = []; for (let i = 0; i < f.length; i++) if (!fuera[i] && libreCon(V, esta, i)) l.push(i); return l; };
-    function seguir(guardadas) {
-      const quitadas = [];
-      const deshacerlo = () => quitadas.forEach(i => { fuera[i] = false; });
-      let l, mias = guardadas.slice();
-      for (;;) {
-        l = libresAhora();
-        const a = l.find(i => mias.includes(f[i].t));
-        if (a !== undefined) { fuera[a] = true; quitadas.push(a); mias.splice(mias.indexOf(f[a].t), 1); continue; }
-        const vistas = {};
-        let par = null;
-        for (const i of l) { if (f[i].t in vistas) { par = [vistas[f[i].t], i]; break; } vistas[f[i].t] = i; }
-        // Con 3 arriba no se puede: la primera de la pareja llenaría el cuarto hueco
-        if (!par || mias.length >= HUECOS - 1) break;
-        par.forEach(i => { fuera[i] = true; quitadas.push(i); });
-      }
-      if (fuera.every(Boolean)) { deshacerlo(); return true; }
+    function seguir(antes) {
+      const quitadas = [], mias = antes.slice();
+      const salida = r => { quitadas.forEach(i => { fuera[i] = false; }); return r; };
+      const l = cerrarParejas(fuera, mias, quitadas);
+      if (fuera.every(Boolean)) return salida(true);
       const clave = fuera.map(x => x ? 1 : 0).join('') + mias.slice().sort().join();
-      if (mias.length >= HUECOS - 1 || vistos.has(clave)) { deshacerlo(); return false; }
+      if (mias.length >= HUECOS - 1 || vistos.has(clave)) return salida(false);
       vistos.add(clave);
-      if (++pasos > 6000) { deshacerlo(); throw 0; }
+      if (++pasos > 2500) { salida(); throw 0; }
       // Primero las cartas que más destapan
       const opciones = l.map(i => { fuera[i] = true; const n = libresAhora().length; fuera[i] = false; return [n, i]; }).sort((a, b) => b[0] - a[0]);
       for (const [, i] of opciones) {
         fuera[i] = true;
-        const bien = seguir(mias.concat(f[i].t));
-        fuera[i] = false;
-        if (bien) { deshacerlo(); return true; }
+        let bien;
+        try { bien = seguir(mias.concat(f[i].t)); } finally { fuera[i] = false; }
+        if (bien) return salida(true);
       }
-      deshacerlo();
-      return false;
+      return salida(false);
     }
-    const guardadas = arriba().map(s => s.t);
-    try {
-      for (const i of sueltas()) {
-        if (guardadas.length >= HUECOS - 1) break;
-        fuera[i] = true;
-        const bien = seguir(guardadas.concat(f[i].t));
-        fuera[i] = false;
-        if (bien) return i;
-      }
-    } catch (e) { return null; }
-    return -1;
+    const copia = fuera.slice();
+    try { return seguir(guardadas); } catch (e) { copia.forEach((x, i) => { fuera[i] = x; }); return null; }
+  }
+  // Quita todas las parejas que se pueden quitar sin guardar nada más y devuelve las cartas que quedan libres
+  function cerrarParejas(fuera, mias, quitadas) {
+    const f = juego.fichas, esta = j => !fuera[j];
+    for (;;) {
+      const l = [];
+      for (let i = 0; i < f.length; i++) if (!fuera[i] && libreCon(V, esta, i)) l.push(i);
+      const a = l.find(i => mias.includes(f[i].t));
+      if (a !== undefined) { fuera[a] = true; quitadas.push(a); mias.splice(mias.indexOf(f[a].t), 1); continue; }
+      const vistas = {};
+      let par = null;
+      for (const i of l) { if (f[i].t in vistas) { par = [vistas[f[i].t], i]; break; } vistas[f[i].t] = i; }
+      // Con 3 arriba no se puede: la primera de la pareja llenaría el cuarto hueco
+      if (!par || mias.length >= HUECOS - 1) return l;
+      par.forEach(i => { fuera[i] = true; quitadas.push(i); });
+    }
+  }
+  // Cuántas cartas hay que quitar antes de poder tocar esta
+  function estorbos(fuera, i) {
+    const vistas = new Set();
+    const mirar = j => {
+      const v = V[j];
+      const tapan = [];
+      if (v.arriba >= 0 && !fuera[v.arriba]) tapan.push(v.arriba);
+      // Cerrada por los dos lados: basta con abrir el más fácil
+      else if (v.izq >= 0 && !fuera[v.izq] && v.der >= 0 && !fuera[v.der]) tapan.push(v.izq);
+      tapan.forEach(k => { if (!vistas.has(k)) { vistas.add(k); mirar(k); } });
+    };
+    mirar(i);
+    return vistas.size;
+  }
+  // La carta que más sentido tiene subir, de las que permiten terminar:
+  // primero la que deja ver su pareja, luego la que abre otras parejas y luego la que tiene su pareja más a mano
+  function buscar() {
+    const f = juego.fichas, fuera = f.map(s => !puesta(s)), guardadas = arriba().map(s => s.t);
+    if (guardadas.length >= HUECOS - 1) return null;
+    const opciones = sueltas().map(i => {
+      const despues = fuera.slice(), mias = guardadas.concat(f[i].t), quitadas = [];
+      despues[i] = true;
+      const pareja = f.findIndex((s, j) => j !== i && !despues[j] && s.t === f[i].t);
+      const lejos = pareja >= 0 ? estorbos(despues, pareja) : 0;
+      cerrarParejas(despues, mias, quitadas);
+      const sale = !mias.includes(f[i].t);   // su pareja aparece enseguida
+      return { i: i, sale: sale, valor: (sale ? 1000 : 0) + quitadas.length * 20 - lejos };
+    }).sort((a, b) => b.valor - a.valor);
+    let dudosa = null;
+    for (const o of opciones) {
+      fuera[o.i] = true;
+      const r = hayFinal(fuera, guardadas.concat(f[o.i].t));
+      fuera[o.i] = false;
+      if (r) return o;
+      if (r === null && !dudosa) dudosa = o;
+    }
+    return dudosa;
   }
 
   function pista() {
     if (app.querySelector('.velo')) return;
     const l = sueltas(), f = juego.fichas, mias = arriba().map(s => s.t);
     // 1) la pareja de una de arriba · 2) dos iguales libres · 3) la que conviene subir
-    let marcar = l.filter(i => mias.includes(f[i].t)).slice(0, 1);
+    let marcar = l.filter(i => mias.includes(f[i].t)).slice(0, 1), texto = marcar.length ? 'Su pareja está arriba' : '';
     if (!marcar.length && mias.length < HUECOS - 1) for (let a = 0; a < l.length && !marcar.length; a++) {
       const b = l.find((i, k) => k > a && f[i].t === f[l[a]].t);
-      if (b !== undefined) marcar = [l[a], b];
+      if (b !== undefined) { marcar = [l[a], b]; texto = 'Estas dos hacen pareja'; }
     }
     if (!marcar.length) {
-      let i = buscar();
-      if (i === null && mias.length < HUECOS - 1) i = l[0];
-      if (i === null || i < 0) return aviso('Así no hay salida: usa Deshacer o Mezclar');
-      marcar = [i];
+      const o = buscar();
+      if (!o) return aviso('Así no hay salida: usa Deshacer o Mezclar');
+      marcar = [o.i];
+      texto = o.sale ? 'Súbela: su pareja sale enseguida' : 'No hay parejas libres: guarda esta';
     }
     if (yo().monedas === 0) { if (juego.gratis) return; juego.gratis = true; juego.ayudas++; } else cobrar();
     salvar(); estado();
     marcar.forEach(i => { const b = boton(i); if (b) { b.classList.remove('pista'); void b.offsetWidth; b.classList.add('pista'); } });
+    aviso(texto);
   }
   function deshacer() {
     if (!juego.historial.length || yo().monedas === 0 || app.querySelector('.velo')) return;
