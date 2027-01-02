@@ -37,6 +37,8 @@
       guardar(clave(), (leer(clave()) || []).concat(Object.assign({ id: id }, datos)).slice(-50));
       enviar();
     },
+    // Guarda el nivel de Mahjong en la cuenta y devuelve el más alto
+    nivel: n => pedir('/nivel', { nivel: n }),
     duelo: (op, datos) => pedir('/duelo', Object.assign({ op: op }, datos)),
     async ver() {
       await enviar();
