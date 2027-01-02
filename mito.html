@@ -110,7 +110,9 @@ body,#app{height:100vh;height:100dvh}
 <style>
 /* Detector de alta tensión: arriba fijo, en medio la frase o la respuesta, abajo los botones */
 .det{flex:none;height:clamp(118px,25vh,190px);margin-top:clamp(6px,1.4vh,12px)}
-.det svg{display:block;width:100%;height:100%;overflow:visible}
+.det{position:relative}.det svg{display:block;width:100%;height:100%;overflow:visible}
+.det svg.encima{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;transform:translateZ(0)}
+.det svg.fijo{transform:translateZ(0)}
 .det.inicio{height:clamp(88px,19vh,165px)}
 .p .q.marco{margin-top:clamp(9px,1.6vh,14px);background:#090a0b;border-width:2px;box-shadow:inset 0 0 22px #9ba5b644}
 .p .q.marco.ok{border-color:#17e89a;box-shadow:inset 0 0 22px #17e89a44}
@@ -204,50 +206,76 @@ body,#app{height:100vh;height:100dvh}
   let motor = null;
   const punto = (a, r) => { const t = a * Math.PI / 180; return [167 + r * Math.sin(t), 150 - r * Math.cos(t)]; };
   const xy = (a, r) => punto(a, r).map(n => n.toFixed(1)).join(' ');
-  function rayo(de, a, color, grosor, salto, trozos) {
+  // El trazo de un rayo: una línea quebrada entre dos puntos
+  function quebrada(de, a, salto, trozos) {
     const p = [de];
     for (let i = 1; i < trozos; i++) {
       const t = i / trozos;
       p.push([de[0] + (a[0] - de[0]) * t + (Math.random() * 2 - 1) * salto, de[1] + (a[1] - de[1]) * t + (Math.random() * 2 - 1) * salto]);
     }
     p.push(a);
-    const d = 'M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
-    return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + grosor * 2.2 + '" opacity=".65" style="filter:drop-shadow(0 0 7px ' + color + ')"/>' +
-      '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="' + grosor * .6 + '"/>';
+    return 'M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
   }
-  function dibujarDetector(angulo, lado) {
-    const caja = uno('.det');
-    if (!caja) return;
-    const t = Date.now() / 1000;
+  // El brillo se hace con líneas anchas y transparentes: los filtros de sombra traban el iPhone
+  const linea = (d, color, ancho, opacidad, extra) => '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + ancho + '" stroke-linejoin="round" stroke-linecap="round" opacity="' + opacidad + '"' + (extra || '') + '/>';
+  const rayo = (d, color, grosor, clase) => linea(d, color, grosor * 5, .16, clase) + linea(d, color, grosor * 3.2, .3, clase) + linea(d, color, grosor * 2.2, .65, clase) + linea(d, '#fff', grosor * .6, 1, clase);
+
+  // El panel se dibuja una sola vez; encima va una capa ligera con lo que se mueve
+  const REPOSO = 106;
+  function panelDetector(lado) {
     const color = lado === 'v' ? VERDE : lado === 'f' ? ROJO : AZUL;
     const glow = (c, n) => ' style="filter:drop-shadow(0 0 ' + n + 'px ' + c + ')"';
     const trazo = (de, a, r, col, w, extra) => '<path d="M' + xy(de, r) + 'A' + r + ' ' + r + ' 0 0 1 ' + xy(a, r) + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" ' + (extra || '') + '/>';
-    const op = (s) => !lado ? 1 : s === lado ? 1 : .22;
-    // Arcos del cristal de neón, con sus rayitas
-    const arcos = (r, w) => trazo(-76, -27, r, ROJO, w, 'opacity="' + op('f') + '"' + glow(ROJO, lado === 'f' ? 13 : 5)) +
-      trazo(-23, 23, r, AZUL, w, 'opacity="' + (lado ? .25 : 1) + '"' + glow(AZUL, lado ? 2 : 8)) +
-      trazo(27, 76, r, VERDE, w, 'opacity="' + op('v') + '"' + glow(VERDE, lado === 'v' ? 13 : 5));
-    const rayitas = (r1, r2, cada, col) => { let o = ''; for (let k = -76; k <= 76; k += cada) o += '<path d="M' + xy(k, k % 20 === 0 ? r1 - 5 : r1) + 'L' + xy(k, r2) + '" stroke="' + (col || '#9cc0ff') + '" stroke-width="1.5" opacity=".85"/>'; return o; };
-    const punta = punto(angulo, 106);
-    const chispas = (n) => { let o = ''; if (lado) for (let i = 0; i < n; i++) o += rayo(punta, punto((lado === 'f' ? -1 : 1) * (28 + Math.random() * 46), 105 + Math.random() * 30), color, 1.3, 8, 5); return o; };
-    const flecha = rayo([167, 150], punta, color, 3, 5, 7) + '<circle cx="' + punta[0].toFixed(1) + '" cy="' + punta[1].toFixed(1) + '" r="5.5" fill="#fff"' + glow(color, 10) + '/>';
-    const eje = (r) => '<circle cx="167" cy="150" r="' + r + '" fill="#050916" stroke="' + color + '" stroke-width="3"' + glow(color, 9) + '/><path d="M170 138l-9 14h6l-3 11 10-15h-6z" fill="#fff"/>';
+    let bloques = '';
+    for (let k = -76; k <= 76; k += 8) {
+      const s = k < -25 ? 'f' : k > 25 ? 'v' : null, col = s === 'f' ? ROJO : s === 'v' ? VERDE : AZUL, on = !lado || s === lado;
+      bloques += trazo(k - 3, k + 3, 122, col, 15, 'opacity="' + (on ? 1 : .18) + '"' + (on ? glow(col, lado ? 11 : 5) : ''));
+    }
+    let rayitas = '';
+    for (let k = -76; k <= 76; k += 4) rayitas += '<path d="M' + xy(k, k % 20 === 0 ? 95 : 100) + 'L' + xy(k, 108) + '" stroke="#9cc0ff" stroke-width="1.5" opacity=".85"/>';
     const nombre = (x, ancho, txt, col, on) => (on ? '<rect x="' + (x - ancho / 2) + '" y="144" width="' + ancho + '" height="24" rx="12" fill="' + col + '"' + glow(col, 9) + '/>' : '') +
       '<text x="' + x + '" y="161" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="1" fill="' + (on ? '#12030a' : col) + '">' + txt + '</text>';
-    const nombres = nombre(50, 76, 'TROLA', ROJO, lado === 'f') + nombre(283, 86, 'VERDAD', VERDE, lado === 'v');
-    const defs = '<defs><radialGradient id="fondo-det" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#14295c"/><stop offset="1" stop-color="#03050d"/></radialGradient>' +
-      '<radialGradient id="nucleo"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="' + color + '"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></radialGradient></defs>';
-    const panel = (forma) => '<' + forma + ' fill="url(#fondo-det)" stroke="' + color + '" stroke-width="2.5"' + glow(color, 9) + '/>';
-    const marco = panel('rect x="4" y="3" width="326" height="170" rx="22"');
-      let bloques = '';
-      for (let k = -76; k <= 76; k += 8) { const s = k < -25 ? 'f' : k > 25 ? 'v' : null, col = s === 'f' ? ROJO : s === 'v' ? VERDE : AZUL, on = !lado || s === lado;
-        bloques += trazo(k - 3, k + 3, 122, col, 15, 'opacity="' + (on ? 1 : .18) + '"' + (on ? glow(col, lado ? 11 : 5) : '')); }
-      let rayos = '';
-      for (let i = 0; i < 5; i++) rayos += rayo([167, 150], punto(-80 + Math.random() * 160, 34 + Math.random() * 22), color, .7, 6, 5);
-      const giro = (r, w, dash, v) => '<circle cx="167" cy="150" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-dasharray="' + dash + '" stroke-dashoffset="' + (t * v).toFixed(0) + '" opacity=".85"' + glow(color, 5) + '/>';
-      const o = marco + '<svg x="4" y="3" width="326" height="170" viewBox="4 3 326 170" overflow="hidden">' + '<circle cx="167" cy="150" r="' + (50 + Math.sin(t * 9) * 5).toFixed(0) + '" fill="url(#nucleo)" opacity=".7"/>' +
-        bloques + rayitas(100, 108, 4) + giro(40, 3, '22 12', 60) + giro(52, 1.5, '4 8', -40) + rayos + flecha + chispas(3) + eje(19) + '</svg>';
-    caja.innerHTML = '<svg viewBox="0 0 334 176" aria-hidden="true">' + defs + o + nombres + '</svg>';
+    const defs = '<defs><radialGradient id="fondo-det" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#14295c"/><stop offset="1" stop-color="#03050d"/></radialGradient></defs>';
+    const marco = '<rect x="4" y="3" width="326" height="170" rx="22" fill="url(#fondo-det)" stroke="' + color + '" stroke-width="2.5"' + glow(color, 9) + '/>';
+    return '<svg class="fijo" viewBox="0 0 334 176" aria-hidden="true">' + defs + marco + bloques + rayitas +
+      nombre(50, 76, 'TROLA', ROJO, lado === 'f') + nombre(283, 86, 'VERDAD', VERDE, lado === 'v') + '</svg>';
+  }
+  function capaDetector(lado) {
+    const color = lado === 'v' ? VERDE : lado === 'f' ? ROJO : AZUL;
+    const punta = punto(0, REPOSO);
+    // La flecha: tres formas de rayo que se turnan, y se gira entera
+    let flechas = '';
+    for (let i = 0; i < 3; i++) flechas += '<g class="forma"' + (i ? ' display="none"' : '') + '>' + rayo(quebrada([167, 150], punta, 5, 7), color, 3) + '</g>';
+    const giro = (r, w, dash, clase) => '<circle class="' + clase + '" cx="167" cy="150" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-dasharray="' + dash + '" opacity=".85"/>';
+    const chispa = '<g class="chispa">' + linea('', color, 5, .35) + linea('', '#fff', .8, 1) + '</g>';
+    return '<svg class="encima" viewBox="0 0 334 176" aria-hidden="true"><defs><radialGradient id="nucleo"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="' + color + '"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="luz" cx="167" cy="150" r="50" fill="url(#nucleo)" opacity=".7"/>' + giro(40, 3, '22 12', 'g1') + giro(52, 1.5, '4 8', 'g2') +
+      '<g class="chispas">' + chispa.repeat(5) + '</g>' +
+      '<g class="aguja">' + flechas + '<circle cx="' + punta[0].toFixed(1) + '" cy="' + punta[1].toFixed(1) + '" r="10" fill="' + color + '" opacity=".4"/><circle cx="' + punta[0].toFixed(1) + '" cy="' + punta[1].toFixed(1) + '" r="5.5" fill="#fff"/></g>' +
+      '<g class="saltos">' + (lado ? chispa.repeat(3) : '') + '</g>' +
+      '<circle cx="167" cy="150" r="23" fill="' + color + '" opacity=".28"/><circle cx="167" cy="150" r="19" fill="#050916" stroke="' + color + '" stroke-width="3"/><path d="M170 138l-9 14h6l-3 11 10-15h-6z" fill="#fff"/></svg>';
+  }
+  let ultimaChispa = 0;
+  function dibujarDetector(angulo, lado) {
+    const caja = uno('.det');
+    if (!caja) return;
+    const estado = lado || 'azul';
+    const nuevo = caja.dataset.estado !== estado || !caja.firstChild;
+    if (nuevo) { caja.innerHTML = panelDetector(lado) + capaDetector(lado); caja.dataset.estado = estado; }
+    const ahora = Date.now(), t = ahora / 1000, q = s => caja.querySelector(s);
+    q('.aguja').setAttribute('transform', 'rotate(' + angulo.toFixed(1) + ' 167 150)');
+    q('.g1').setAttribute('transform', 'rotate(' + (t * 90 % 360).toFixed(0) + ' 167 150)');
+    q('.g2').setAttribute('transform', 'rotate(' + (-t * 45 % 360).toFixed(0) + ' 167 150)');
+    // Los rayos cambian de forma unas 8 veces por segundo
+    if (!nuevo && ahora - ultimaChispa < 120) return;
+    ultimaChispa = ahora;
+    q('.luz').setAttribute('r', (50 + Math.sin(t * 9) * 5).toFixed(0));
+    const formas = caja.querySelectorAll('.forma'), toca = Math.floor(ahora / 120) % formas.length;
+    formas.forEach((g, i) => g.setAttribute('display', i === toca ? 'inline' : 'none'));
+    const poner = (g, d) => g.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+    caja.querySelectorAll('.chispas .chispa').forEach(g => poner(g, quebrada([167, 150], punto(-80 + Math.random() * 160, 34 + Math.random() * 22), 6, 5)));
+    const punta = punto(angulo, REPOSO);
+    caja.querySelectorAll('.saltos .chispa').forEach(g => poner(g, quebrada(punta, punto((lado === 'f' ? -1 : 1) * (28 + Math.random() * 46), 105 + Math.random() * 30), 8, 5)));
   }
   let anguloAhora = 0;
   const parar = () => clearInterval(motor);
@@ -259,7 +287,7 @@ body,#app{height:100vh;height:100dvh}
       anguloAhora = Math.max(-17, Math.min(17, Math.sin(t * 2.6) * 11 + Math.sin(t * 7.1) * 4 + (Math.random() * 4 - 2)));
       dibujarDetector(anguloAhora, null);
     };
-    parar(); paso(); motor = setInterval(paso, 90);
+    parar(); paso(); motor = setInterval(paso, 50);
   }
   // Respuesta: colores, explicación y botón cambian a la vez; la flecha cae hacia el lado correcto
   function caer(verdad, despues) {
@@ -269,7 +297,7 @@ body,#app{height:100vh;height:100dvh}
       const t = Math.min(1, (Date.now() - inicio) / 550);
       anguloAhora = hasta + (desde - hasta) * Math.cos(t * Math.PI * 2.5) * Math.pow(1 - t, 2);
       dibujarDetector(anguloAhora, lado);
-      if (t === 1) { clearInterval(motor); motor = setInterval(() => { dibujarDetector(hasta, lado); }, 130); }
+      if (t === 1) { clearInterval(motor); motor = setInterval(() => dibujarDetector(hasta, lado), 60); }
     };
     motor = setInterval(cuadro, 40);
     cuadro();

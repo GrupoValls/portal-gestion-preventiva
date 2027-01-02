@@ -36,7 +36,7 @@
     ['campana', '#d18b00', 'Enviar aviso', 'aviso'],
     ['video', '#0f766e', 'Añadir vídeo', 'videos'],
     ['libro', '#c2483a', 'Biblioteca', 'biblio'],
-    ['chat', '#1d4ed8', 'Chat', 'chat'],
+    ['chat', '#6d8a0d', 'Chat', 'chat'],
     ['acta', '#15508f', 'Reunión', 'registro-reunion.html'],
     ['gente', '#5b3a99', 'Acción formativa', 'accion-formativa.html'],
     ['gente', '#55657d', 'Usuarios', 'usuarios']
@@ -68,7 +68,7 @@
 #panel-prl .v[data-tema] .h small{color:#2b476d}
 #panel-prl .v[data-tema] .h .x{position:relative;z-index:1;background:rgba(12,45,87,.1);color:#0c2d57}
 #panel-prl .v[data-tema="aviso"]{--claro:#dcf0df;--medio:#a9d3b4;--borde:#5e9f74}
-#panel-prl .v[data-tema="usuarios"]{--claro:#fbdcd6;--medio:#f0a597;--borde:#cc6455}
+#panel-prl .v[data-tema="usuarios"]{--claro:#eceef1;--medio:#b9c0ca;--borde:#6b7484}
 #panel-prl .v[data-tema="videos"]{--claro:#dcebfc;--medio:#a5c6ef;--borde:#4a7fc1}
 #panel-prl .v[data-tema="biblio"]{--claro:#efbd97;--medio:#c98352;--borde:#8f4a22}
 #panel-prl .v[data-tema="biblio"] .h{background:linear-gradient(135deg,#c98352,#f2c4a0 52%,#cb8453)}#panel-prl .v[data-tema="biblio"] .h small{color:#0c2d57;font-weight:600}
@@ -121,7 +121,7 @@
 #panel-prl .a svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #panel-prl .globo{position:absolute;top:3px;right:50%;margin-right:-34px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#b8202a;color:#fff;font:900 11px/19px system-ui,Arial,sans-serif;font-style:normal;text-align:center}
 #panel-prl .globo:empty{display:none}
-#panel-prl .v[data-tema="chat"]{--claro:#dbe6fd;--medio:#a9c0f4;--borde:#4a6fd0}
+#panel-prl .v[data-tema="chat"]{--claro:#eef8c9;--medio:#c3e25c;--borde:#7a9a10}
 #panel-prl [data-vista="chat"] form{padding:14px}
 #panel-prl .chat-dada{margin-bottom:11px;padding:10px 12px;border-left:4px solid #b8202a;border-radius:10px;background:#fbeeee;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 #panel-prl .chat-dada b{display:block;font-size:12px}
