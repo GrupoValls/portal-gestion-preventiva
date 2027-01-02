@@ -145,7 +145,7 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
       let cuerpo = '<div class="tabs dos">' + [['mahjong', 'Mahjong'], ['loro', 'Rayo Quiz'], ['mito', 'Verdad o trola'], ['duelo', 'Juego a dos'], ['sopa', 'Sopa PRL']].map(j => '<button type="button" data-juego="' + j[0] + '" class="' + (juego === j[0] ? 'on' : '') + '">' + j[1] + '</button>').join('') + '</div>';
       if (!t.top.length) cuerpo += vacia('Nadie ha puntuado todavía.<br>¡Puedes ser el primero!');
       else cuerpo += podio(t.top, p => miles(p.v)) + lista(t, 3, x => fila(x, x.pos, x.n ? x.n + (x.n === 1 ? ' partida' : ' partidas') : '', miles(x.v), 'puntos')) +
-        '<p class="nota">' + (juego === 'sopa' ? 'Suman tus 3 mejores sopas del mes.<br>Fácil 6.000 · Medio 9.000 · Difícil 12.000 como máximo.<br>Cuenta completarla y la rapidez; cada ayuda resta 300.' : juego === 'mahjong' ? 'Suman tus 3 mejores tableros del mes.<br>Fácil 4.000 · Medio 6.000 · Difícil 12.000 · Experto 15.000.<br>Cuenta terminar y la rapidez; cada ayuda resta 500.' : juego === 'duelo' ? 'Suman tus 3 mejores duelos del mes: aciertos, rapidez y victoria.<br>Máximo 30.000. Puntúan 5 al día contra la misma persona.' : 'Suman tus 3 mejores partidas del mes: aciertos y rapidez.<br>Máximo 36.000.') + ' Empieza de cero cada mes.</p>';
+        '<p class="nota">' + (juego === 'sopa' ? 'Suman tus 3 mejores sopas del mes.<br>Fácil 6.000 · Medio 9.000 · Difícil 12.000 como máximo.<br>Cuenta completarla y la rapidez; cada ayuda resta 300.' : juego === 'mahjong' ? 'Suman tus 3 mejores partidas del mes.<br>Empiezas con 12.000 y cada segundo resta 10.<br>Solo cuentan las terminadas.' : juego === 'duelo' ? 'Suman tus 3 mejores duelos del mes: aciertos, rapidez y victoria.<br>Máximo 30.000. Puntúan 5 al día contra la misma persona.' : 'Suman tus 3 mejores partidas del mes: aciertos y rapidez.<br>Máximo 36.000.') + ' Empieza de cero cada mes.</p>';
       return ['Ranking por juego', NOMBRES[juego], cuerpo];
     },
     centro() {
@@ -178,7 +178,7 @@ h2{font-size:14px;font-weight:600;margin:16px 0 8px;color:#dfe0ff}
           : vacia('Aquí verás lo que ganes cada mes.'));
       return ['Mi perfil de juego', 'Historial, medallas y premios', '<div class="grande">' + AV(y, 104) + '<div style="font-size:18px">' + texto(y.apodo) + '</div><p class="sub">' + (y.marco ? 'Marco de ' + ['', 'oro', 'plata', 'bronce'][y.marco] + ': ' + y.marco + 'º del mes pasado' : 'Queda entre los tres primeros del mes y ganarás un marco') + '</p></div>' +
         historial + '<h2>Marcos para los tres primeros</h2><div class="marcos">' + [[1, '1º Oro'], [2, '2º Plata'], [3, '3º Bronce']].map(m => '<div>' + AV(anillo(m[0]), 48) + '<div>' + m[1] + '</div></div>').join('') + '</div>' +
-        '<h2>Medallas</h2><div class="med">' + med('pleno', '#ffb300', '12 de 12') + med('dificil', '#00c98d', 'Primer Mahjong difícil') + med('racha', '#3b6bff', '5 días seguidos<br>+1 BPL') + med('experto', '#ff2d95', 'Primer Mahjong experto') + med('epis', '#ff7a1a', 'Mes sin fallos en EPIs') + med('campeon', '#b14cff', 'Campeón de mes') + '</div>'];
+        '<h2>Medallas</h2><div class="med">' + med('pleno', '#ffb300', '12 de 12') + med('dificil', '#00c98d', 'Mahjong: nivel 11') + med('racha', '#3b6bff', '5 días seguidos<br>+1 BPL') + med('experto', '#ff2d95', 'Mahjong: nivel 30') + med('epis', '#ff7a1a', 'Mes sin fallos en EPIs') + med('campeon', '#b14cff', 'Campeón de mes') + '</div>'];
     }
   };
 
