@@ -81,10 +81,10 @@
     '<div id="chat-fondo"></div>' +
     // Ventana al entrar: el chat está aprendiendo
     '<div id="chat-nota" role="dialog" aria-modal="true" aria-labelledby="chat-nota-titulo" hidden><div>' +
-    '<h2 id="chat-nota-titulo">Chat en formación</h2><section>' +
+    '<h2 id="chat-nota-titulo">Ayúdanos a mejorar</h2><section>' +
     '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#eaf1fb"/><path d="M14 17h36a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H31l-11 9v-9h-6a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4z" fill="#0c2d57"/><g fill="#fff"><circle cx="22" cy="31" r="3"/><circle cx="32" cy="31" r="3"/><circle cx="42" cy="31" r="3"/></g></svg>' +
-    '<p>El asistente se está <b>instruyendo</b> y mejora de forma continua.</p>' +
-    '<p>Si una respuesta no es correcta, escribe <b>«enviar a BPL»</b> y nos llegará tu pregunta con la respuesta para corregirla.</p>' +
+    '<p>Tus preguntas hacen <b>mejor este chat</b>.</p>' +
+    '<p>Cuando algo falle, escribe <b>«enviar a BPL»</b> y lo corregiremos.</p>' +
     '<label><input type="checkbox" id="chat-nota-no">No volver a mostrar</label>' +
     '<button type="button" id="chat-nota-ok">Aceptar</button></section></div></div>');
 
