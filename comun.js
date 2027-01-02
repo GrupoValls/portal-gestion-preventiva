@@ -1548,3 +1548,63 @@ window.ICONO_PERMISO = (function () {
   window.addEventListener('hashchange', mirar);
   mirar();
 })();
+
+/* Cuestionarios: iconos de línea en lugar de los emojis */
+(function () {
+  const pagina = location.pathname.split('/').pop().replace('.html', '');
+  if (!/^(accidente|aviso-mantenimiento|participa|participa-frimancha|solicitud-epis|entrega-epis|registro-reunion|accion-formativa|firmar|permiso-\w+|loto-\w+)$/.test(pagina)) return;
+  const DIBUJOS = {"map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /><path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />", "user": "<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /><path d=\"M5 19a4 4 0 0 1 4 -4h6a4 4 0 0 1 4 4a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2\" />", "shield-check": "<path d=\"M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06\" /><path d=\"M15 19l2 2l4 -4\" />", "writing-sign": "<path d=\"M3 19c3.333 -2 5 -4 5 -6c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 2.877 2.5 4c1.5 2 2.5 2.5 3.5 1c.667 -1 1.167 -1.833 1.5 -2.5c1 2.333 2.333 3.5 4 3.5h2.5\" /><path d=\"M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2\" /><path d=\"M16 7h4\" />", "ambulance": "<path d=\"M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5\" /><path d=\"M6 10h4m-2 -2v4\" />", "tool": "<path d=\"M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5\" />", "helmet": "<path d=\"M12 4a9 9 0 0 1 5.656 16h-11.312a9 9 0 0 1 5.656 -16\" /><path d=\"M20 9h-8.8a1 1 0 0 0 -.968 1.246c.507 2 1.596 3.418 3.268 4.254c2 1 4.333 1.5 7 1.5\" />", "users": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /><path d=\"M3 19a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /><path d=\"M18 15.15a4 4 0 0 1 3 3.85a2 2 0 0 1 -2 2h-1\" />", "lock": "<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /><path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />", "lock-open": "<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6\" /><path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M8 11v-5a4 4 0 0 1 8 0\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /><path d=\"M13.5 6.5l4 4\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /><path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /><path d=\"M9 9l1 0\" /><path d=\"M9 13l6 0\" /><path d=\"M9 17l6 0\" />", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /><path d=\"M12 7v5l3 3\" />", "circle-check": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 12l2 2l4 -4\" />", "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />", "ladder": "<path d=\"M8 3v18\" /><path d=\"M16 3v18\" /><path d=\"M8 14h8\" /><path d=\"M8 10h8\" /><path d=\"M8 6h8\" /><path d=\"M8 18h8\" />", "barrier-block": "<path d=\"M4 8a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1l0 -7\" /><path d=\"M7 16v4\" /><path d=\"M7.5 16l9 -9\" /><path d=\"M13.5 16l6.5 -6.5\" /><path d=\"M4 13.5l6.5 -6.5\" /><path d=\"M17 16v4\" /><path d=\"M5 20h4\" /><path d=\"M15 20h4\" /><path d=\"M17 7v-2\" /><path d=\"M7 7v-2\" />", "bolt": "<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />", "snowflake": "<path d=\"M10 4l2 1l2 -1\" /><path d=\"M12 2v6.5l3 1.72\" /><path d=\"M17.928 6.268l.134 2.232l1.866 1.232\" /><path d=\"M20.66 7l-5.629 3.25l.01 3.458\" /><path d=\"M19.928 14.268l-1.866 1.232l-.134 2.232\" /><path d=\"M20.66 17l-5.629 -3.25l-2.99 1.738\" /><path d=\"M14 20l-2 -1l-2 1\" /><path d=\"M12 22v-6.5l-3 -1.72\" /><path d=\"M6.072 17.732l-.134 -2.232l-1.866 -1.232\" /><path d=\"M3.34 17l5.629 -3.25l-.01 -3.458\" /><path d=\"M4.072 9.732l1.866 -1.232l.134 -2.232\" /><path d=\"M3.34 7l5.629 3.25l2.99 -1.738\" />", "temperature-snow": "<path d=\"M4 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 1 0 -4 0v8.5\" /><path d=\"M4 9h4\" /><path d=\"M14.75 4l1 2h2.25\" /><path d=\"M17 4l-3 5l2 3\" /><path d=\"M20.25 10l-1.25 2l1.25 2\" /><path d=\"M22 12h-6l-2 3\" /><path d=\"M18 18h-2.25l-1 2\" /><path d=\"M17 20l-3 -5h-1\" /><path d=\"M12 9l2.088 .008\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "droplet": "<path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546\" />", "building-factory-2": "<path d=\"M3 21h18\" /><path d=\"M5 21v-12l5 4v-4l5 4h4\" /><path d=\"M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582\" /><path d=\"M9 17h1\" /><path d=\"M14 17h1\" />", "spray": "<path d=\"M4 12a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2l0 -7\" /><path d=\"M6 10v-4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v4\" /><path d=\"M15 7h.01\" /><path d=\"M18 9h.01\" /><path d=\"M18 5h.01\" /><path d=\"M21 3h.01\" /><path d=\"M21 7h.01\" /><path d=\"M21 11h.01\" /><path d=\"M10 7h1\" />", "alert-triangle": "<path d=\"M12 9v4\" /><path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /><path d=\"M12 16h.01\" />", "bulb": "<path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" /><path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" /><path d=\"M9.7 17l4.6 0\" />", "eye": "<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /><path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />", "heart-handshake": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /><path d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\" /><path d=\"M12.5 15.5l2 2\" /><path d=\"M15 13l2 2\" />", "man": "<path d=\"M10 16v5\" /><path d=\"M14 16v5\" /><path d=\"M9 9h6l-1 7h-4l-1 -7\" /><path d=\"M5 11c1.333 -1.333 2.667 -2 4 -2\" /><path d=\"M19 11c-1.333 -1.333 -2.667 -2 -4 -2\" /><path d=\"M10 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />", "camera": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /><path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "upload": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /><path d=\"M7 9l5 -5l5 5\" /><path d=\"M12 4l0 12\" />", "phone": "<path d=\"M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2\" />"};
+  const EMOJI = {"📍": "map-pin", "👷": "user", "🛡": "shield-check", "✍": "writing-sign", "🚑": "ambulance", "✚": "ambulance", "🔧": "tool", "🦺": "shield-check", "👥": "users", "🔒": "lock", "🔓": "lock-open", "🖊": "pencil", "📝": "file-text", "🕘": "clock", "✔": "circle-check", "🔥": "flame", "🪜": "ladder", "🕳": "barrier-block", "⚡": "bolt", "❄": "snowflake", "⚙": "settings", "💧": "droplet", "🏭": "building-factory-2", "🧹": "spray", "🔴": "alert-triangle", "⚠": "alert-triangle", "💡": "bulb", "👀": "eye", "🤝": "heart-handshake", "🧍": "man", "📷": "camera", "📸": "camera", "📎": "upload", "📁": "upload", "📞": "phone"};
+  const permiso = (pagina.match(/^permiso-(\w+)/) || [])[1];
+  const DE_PERMISO = { caliente: 'flame', altura: 'ladder', confinado: 'barrier-block', tension: 'bolt', frigorifico: 'temperature-snow', loto: 'lock' };
+  const busca = new RegExp('(' + Object.keys(EMOJI).join('|') + ')\\uFE0F?', 'u');
+  const svg = nombre => {
+    const caja = document.createElement('span');
+    caja.innerHTML = '<svg class="ico-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + DIBUJOS[nombre] + '</svg>';
+    return caja.firstChild;
+  };
+  const estilo = document.createElement('style');
+  estilo.textContent = '.ico-l{display:inline-block;flex:none;width:1.35em;height:1.35em;vertical-align:-.3em}' +
+    'i.con-linea{display:inline-flex!important;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;font-style:normal}' +
+    'i.con-linea .ico-l{width:1.5em;height:1.5em;min-width:22px;min-height:22px}' +
+    '.cab .ico-l.ico-cab{width:34px;height:34px;color:#fff}' +
+    'header i.con-linea .ico-l,.cab i.con-linea .ico-l,.ac-cab h1 .ico-l,.ep-cab h1 .ico-l,.pm-cab h1 .ico-l,.pc-cab h1 .ico-l{width:34px;height:34px}';
+  // Cabeceras: fuera los círculos de color, dibujo blanco de línea
+  estilo.textContent += 'html body main>.mv-cab>i{border:0!important;background:none!important;width:34px!important;height:34px!important}' +
+    'html body main>.mv-cab>i svg{width:32px!important;height:32px!important;stroke:#fff!important;stroke-width:1.6!important}' +
+    'html body .ac-cab h1 i,html body .ep-cab h1 i,html body .pm-cab h1 i{background:none!important;border:0!important;box-shadow:none!important;color:#fff!important}' +
+    'html body .ac-cab h1 i svg,html body .ep-cab h1 i svg,html body .pm-cab h1 i svg{width:36px!important;height:36px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important}';
+  document.head.appendChild(estilo);
+
+  function cambiar() {
+    // Los dibujos redondos de los permisos pasan a ser de línea
+    if (permiso) document.querySelectorAll('svg.ico-permiso').forEach(viejo => {
+      const nuevo = svg(DE_PERMISO[permiso]);
+      if (viejo.classList.contains('ico-cab')) nuevo.classList.add('ico-cab');
+      const caja = viejo.parentElement;
+      viejo.replaceWith(nuevo);
+      if (caja.tagName === 'I') caja.classList.add('con-linea');
+    });
+    const textos = [], recorrido = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let nodo; (nodo = recorrido.nextNode());) {
+      if (busca.test(nodo.data) && !nodo.parentElement.closest('script,style,option,select,textarea,#chat-caja')) textos.push(nodo);
+    }
+    textos.forEach(nodo => {
+      const caja = nodo.parentElement, trozos = nodo.data.split(new RegExp(busca.source, 'gu'));
+      const solo = caja.tagName === 'I' && !trozos[0].trim() && !(trozos[2] || '').trim();
+      nodo.replaceWith(...trozos.map((t, i) => i % 2 ? svg(EMOJI[t]) : document.createTextNode(t)));
+      if (solo) caja.classList.add('con-linea');
+    });
+  }
+  function empezar() {
+    let pendiente = false;
+    new MutationObserver(() => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; cambiar(); });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    cambiar();
+  }
+  if (document.body) empezar();
+  else addEventListener('DOMContentLoaded', empezar);
+})();

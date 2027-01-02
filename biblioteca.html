@@ -115,7 +115,7 @@
       #portada ~ .lema { margin: 4px 14px 0; font-size: 13px; }
       #portada:not([hidden]) ~ .lema { display: none; }
       #portada ~ footer { padding-top: 2px; padding-bottom: 6px; font-size: 11px; line-height: 1.4; }
-      #portada:not([hidden]) ~ footer { padding-top: 8px; color: #8a93a3; font-size: 10px; }
+      #portada:not([hidden]) ~ footer { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); color: #8a93a3; font-size: 10px; }
     }
     @media (max-width: 999px) {
       html.bajo #portada .ola { height: 36px; }
@@ -492,15 +492,45 @@
   </script>
 <script>
     (function () {
-      var ancho = 0;
-      function medir() {
-        if (innerWidth === ancho) return;
-        ancho = innerWidth;
-        document.documentElement.style.setProperty('--alto', innerHeight + 'px');
-        document.documentElement.classList.toggle('bajo', innerHeight <= 600);
+      // Alto visible de verdad (en iPhone cambia con la barra de Safari). Con el teclado abierto no se toca nada
+      var ancho = 0, alto = 0, espera;
+      function visible() { return Math.min(innerHeight, window.visualViewport ? Math.round(window.visualViewport.height) : innerHeight); }
+      // Si algo se sale por abajo, se encogen el mapa y los botones lo justo
+      function encajar() {
+        var mapa = document.getElementById('mapa'), portada = document.getElementById('portada');
+        var botones = document.querySelectorAll('#centros a'), pie = document.querySelector('main > footer');
+        if (!mapa || !pie) return;
+        mapa.style.height = '';
+        botones.forEach(function (b) { b.style.height = b.style.marginTop = ''; });
+        if (innerWidth >= 1000 || portada.hidden) return;
+        function sobra() { return Math.ceil(pie.getBoundingClientRect().bottom + scrollY - alto); }
+        var s = sobra();
+        if (s > 0) mapa.style.height = Math.max(60, mapa.getBoundingClientRect().height - s - 2) + 'px';
+        s = sobra();
+        if (s > 0 && botones.length) {
+          var h = Math.max(44, botones[0].offsetHeight - Math.ceil(s / botones.length));
+          botones.forEach(function (b) { b.style.height = h + 'px'; });
+        }
+        if (sobra() > 0) botones.forEach(function (b) { b.style.marginTop = '4px'; });
       }
+      function medir() {
+        var escribiendo = document.activeElement && document.activeElement.tagName === 'INPUT';
+        if (escribiendo && innerWidth === ancho) return;
+        ancho = innerWidth;
+        alto = visible();
+        document.documentElement.style.setProperty('--alto', alto + 'px');
+        document.documentElement.classList.toggle('bajo', alto <= 600);
+        encajar();
+      }
+      function luego() { clearTimeout(espera); espera = setTimeout(medir, 120); }
       medir();
-      addEventListener('resize', medir);
+      addEventListener('resize', luego);
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', luego);
+      addEventListener('load', medir);
+      addEventListener('pageshow', medir);
+      addEventListener('hashchange', luego);
+      if (document.fonts) document.fonts.ready.then(medir);
+      setTimeout(medir, 600);
     })();
   </script>
   <script src="comun.js"></script>
