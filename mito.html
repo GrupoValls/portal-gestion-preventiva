@@ -204,7 +204,7 @@ body,#app{height:100vh;height:100dvh}
 
   // Detector de alta tensión: la flecha es un rayo. Azul mientras se piensa; después cae al lado correcto
   const AZUL = '#2fa8ff', ROJO = '#ff4d6a', VERDE = '#17e89a';
-  let motor = null, espera = null;
+  let motor = null;
   const punto = (a, r) => { const t = a * Math.PI / 180; return [167 + r * Math.sin(t), 150 - r * Math.cos(t)]; };
   const xy = (a, r) => punto(a, r).map(n => n.toFixed(1)).join(' ');
   function rayo(de, a, color, grosor, salto, trozos) {
@@ -253,7 +253,7 @@ body,#app{height:100vh;height:100dvh}
     caja.innerHTML = '<svg viewBox="0 0 334 176" aria-hidden="true">' + defs + o + nombres + '</svg>';
   }
   let anguloAhora = 0;
-  const parar = () => { clearInterval(motor); clearTimeout(espera); };
+  const parar = () => clearInterval(motor);
   // Pensando: se mueve sin salir de la zona azul del centro
   function pensar() {
     const inicio = Date.now();
@@ -264,17 +264,19 @@ body,#app{height:100vh;height:100dvh}
     };
     parar(); paso(); motor = setInterval(paso, 90);
   }
-  // Respuesta: cae hacia el lado correcto, rebota un poco y avisa cuando ya ha llegado
+  // Respuesta: colores, explicación y botón cambian a la vez; la flecha cae hacia el lado correcto
   function caer(verdad, despues) {
     const desde = anguloAhora, hasta = verdad ? 52 : -52, inicio = Date.now(), lado = verdad ? 'v' : 'f';
     parar();
-    motor = setInterval(() => {
-      const t = Math.min(1, (Date.now() - inicio) / 850);
+    const cuadro = () => {
+      const t = Math.min(1, (Date.now() - inicio) / 550);
       anguloAhora = hasta + (desde - hasta) * Math.cos(t * Math.PI * 2.5) * Math.pow(1 - t, 2);
-      dibujarDetector(anguloAhora, Math.abs(anguloAhora) > 24 && anguloAhora * hasta > 0 ? lado : null);
+      dibujarDetector(anguloAhora, lado);
       if (t === 1) { clearInterval(motor); motor = setInterval(() => { dibujarDetector(hasta, lado); chispaBoton(); }, 130); }
-    }, 40);
-    espera = setTimeout(despues, 1000);
+    };
+    motor = setInterval(cuadro, 40);
+    cuadro();
+    despues();
   }
 
   // Botones de respuesta: núcleo arriba y nombre debajo (sin movimiento)
@@ -415,7 +417,8 @@ body,#app{height:100vh;height:100dvh}
       uno('.estado').innerHTML = '<p class="marca ' + (acierto ? 'ok' : 'ko') + '" role="status">' + marca + '<span>' + (acierto ? '¡Correcto! +' + miles(puntos) : dice === null ? 'Se acabó el tiempo' : 'Has fallado') + '</span></p>';
       uno('.bot').innerHTML = botonSiguiente(partida.i === 11);
       uno('.chip').textContent = puntosArriba();
-      uno('.bot .sig').onclick = () => { partida.i++; partida.i < 12 ? pregunta() : fin(); };
+      const salio = Date.now();
+      uno('.bot .sig').onclick = () => { if (Date.now() - salio < 450) return; partida.i++; partida.i < 12 ? pregunta() : fin(); };
       reajustar();
     });
   }
