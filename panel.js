@@ -126,8 +126,9 @@
 #panel-prl .chat-dada{margin-bottom:11px;padding:10px 12px;border-left:4px solid #b8202a;border-radius:10px;background:#fbeeee;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 #panel-prl .chat-dada b{display:block;font-size:12px}
 #panel-prl .chat-item{padding:10px 13px;border-bottom:1px solid #e6edf6;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-#panel-prl .chat-item p{font-weight:800}#panel-prl .chat-item small{display:block;color:#667085;font-size:11.5px}
+#panel-prl .chat-item p{font-weight:600}#panel-prl [data-vista="chat"] .t,#panel-prl [data-vista="chat"] .modos button,#panel-prl [data-vista="chat"] .chat-item button{font-weight:600}#panel-prl .chat-item small{display:block;color:#667085;font-size:11.5px}
 #panel-prl .chat-item span{display:block;margin-top:4px;color:#33445f;white-space:pre-wrap}
+#panel-prl .chat-item span.mala,#panel-prl .chat-item span.buena{margin-top:7px;padding:7px 10px;border-left:4px solid #b8202a;border-radius:9px;background:#fbeeee}#panel-prl .chat-item span.buena{border-color:#2e7d32;background:#eaf5ea}#panel-prl .chat-item span b{display:block;font-size:11.5px;font-weight:600}
 #panel-prl .chat-item div{display:flex;gap:8px;margin-top:8px}
 #panel-prl .chat-item button{flex:1;padding:9px 6px;border:1px solid #c6d6ec;border-radius:20px;background:#fff;color:#0c2d57;font:800 12.500px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer}
 #panel-prl .chat-item button.si{border-color:#0c2d57;background:#0c2d57;color:#fff}
@@ -137,7 +138,7 @@
 #panel-prl .aviso:empty{display:none}
 @media (max-height:700px){#panel-prl .h{padding:9px 14px}#panel-prl .m{gap:7px;padding:8px}#panel-prl .k a,#panel-prl .k button{padding:5px 10px}#panel-prl .k b{font-size:23px}#panel-prl .l{gap:7px}#panel-prl .t{padding-top:7px}#panel-prl .r{padding:5px 13px}#panel-prl .a>*{gap:3px;padding:5px 2px}#panel-prl .a i{width:32px;height:32px}#panel-prl .a svg{width:17px;height:17px}#panel-prl .a span{min-height:25px}}
 @media (max-width:999px){
-#panel-prl [data-vista="chat"][data-cara="lista"] form,#panel-prl [data-vista="chat"][data-cara="escribir"] .pub{display:none}
+#panel-prl [data-vista="chat"][data-cara="lista"] form,#panel-prl [data-vista="chat"][data-cara="historico"] form,#panel-prl [data-vista="chat"][data-cara="escribir"] .pub,#panel-prl [data-vista="chat"][data-cara="lista"] .hist,#panel-prl [data-vista="chat"][data-cara="historico"] .pend{display:none}
 }
 @media (min-width:1000px){
 #panel-prl [data-vista="chat"] .modos{display:none}
@@ -210,12 +211,12 @@
     '<div class="c pub"><div class="t">Preguntas del test</div><div class="caja"><p class="nota">Marca con el círculo la respuesta correcta.</p><div data-preguntas></div>' +
     '<button type="button" class="mas">＋ Añadir pregunta</button><p class="error" role="alert"></p><button type="button" class="btn crear">Crear formación y enlace</button><div class="hecho" hidden></div></div>' +
     '<div class="t">Formaciones creadas</div><div data-lista="formaciones"><p class="nada">Cargando…</p></div></div></div>' +
-    '<div class="m dos largo" data-vista="chat" data-cara="lista" hidden><div class="modos"><button type="button" data-cara="lista" aria-pressed="true">Por revisar</button><button type="button" data-cara="escribir" aria-pressed="false">Escribir pregunta</button></div>' +
+    '<div class="m dos largo" data-vista="chat" data-cara="lista" hidden><div class="modos"><button type="button" data-cara="historico" aria-pressed="false">Histórico</button><button type="button" data-cara="lista" aria-pressed="true">Por revisar</button><button type="button" data-cara="escribir" aria-pressed="false">Escribir pregunta</button></div>' +
     '<form class="c" data-form="chat" novalidate><div class="chat-dada" hidden></div><label>Pregunta<textarea name="pregunta" rows="2" maxlength="300" placeholder="Como la preguntaría un trabajador"></textarea></label>' +
     '<label>Respuesta correcta<textarea name="respuesta" rows="6" maxlength="1500" placeholder="Lo que debe contestar el chat"></textarea></label>' +
     '<label>Centros</label><div class="chips" data-varios="centros">' + chips([['todos', 'Todos']].concat(Object.entries(CORTOS).map(([v, n]) => [v.toUpperCase(), n])), 'todos') + '</div>' +
     '<p class="error" role="alert"></p><button class="btn">Guardar en el chat</button><button type="button" class="cancelar" hidden>Cancelar</button></form>' +
-    '<div class="c pub"><div class="t"><span data-total-chat>Por revisar</span></div><div data-lista="pendientes"><p class="nada">Cargando…</p></div><div class="t">Respuestas guardadas</div><div data-lista="aprendidas"><p class="nada">Cargando…</p></div></div></div>' +
+    '<div class="c pub"><div class="t pend"><span data-total-chat>Por revisar</span></div><div class="pend" data-lista="pendientes"><p class="nada">Cargando…</p></div><div class="t hist">Histórico</div><div class="hist" data-lista="aprendidas"><p class="nada">Cargando…</p></div></div></div>' +
     '<p class="aviso" aria-live="polite"></p></div>';
   document.body.appendChild(panel);
 
@@ -764,7 +765,7 @@
   };
   function pintarChat() {
     globo.textContent = pendientes.length || '';
-    vc.querySelector('.modos button').textContent = 'Por revisar' + (pendientes.length ? ' (' + pendientes.length + ')' : '');
+    vc.querySelector('.modos [data-cara="lista"]').textContent = 'Por revisar' + (pendientes.length ? ' (' + pendientes.length + ')' : '');
     q('[data-total-chat]').textContent = 'Por revisar (' + pendientes.length + ')';
     const a = q('[data-lista="pendientes"]'), g = q('[data-lista="aprendidas"]');
     a.textContent = g.textContent = '';
@@ -773,11 +774,18 @@
       ['Escribir la correcta', 'si', () => escribirChat({ reporte: x.id, p: x.p, dada: x.r || 'Sin respuesta', centros: x.centro ? [x.centro] : [] })],
       ['Descartar', 'no', borrarChat('pendiente', x.id, '¿Descartar este aviso?')]
     ]));
-    if (!aprendidas.length) nada('aprendidas', 'Todavía no has guardado ninguna.');
-    aprendidas.forEach(x => tarjeta(g, x.p, x.centros.length ? x.centros.map(c => NOMBRE_CHAT[c]).join(', ') : 'Todos los centros', x.r, [
-      ['Editar', '', () => escribirChat({ id: x.id, p: x.p, r: x.r, centros: x.centros })],
-      ['Borrar', 'no', borrarChat('aprendida', x.id, '¿Borrar esta respuesta del chat?')]
-    ]));
+    if (!aprendidas.length) nada('aprendidas', 'Todavía no has contestado ninguna.');
+    aprendidas.forEach(x => {
+      const centros = x.centros.length ? x.centros.map(c => NOMBRE_CHAT[c]).join(', ') : 'Todos los centros';
+      tarjeta(g, x.p, centros + ' · ' + hace(x.f), x.r, [
+        ['Editar', '', () => escribirChat({ id: x.id, p: x.p, r: x.r, dada: x.dada, centros: x.centros })],
+        ['Borrar', 'no', borrarChat('aprendida', x.id, '¿Borrar esta respuesta del chat?')]
+      ]);
+      const texto = g.lastChild.querySelector('span');
+      texto.className = 'buena';
+      texto.innerHTML = '<b>Tu respuesta</b>' + esc(x.r);
+      if (x.dada) texto.insertAdjacentHTML('beforebegin', '<span class="mala"><b>El chat contestó</b>' + esc(x.dada) + '</span>');
+    });
   }
   function cargarChat() {
     return pedirChat('lista', {}).catch(x => { nada('pendientes', esc(fallo(x))); nada('aprendidas', ''); });
