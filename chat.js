@@ -108,6 +108,39 @@
     $('chat-lista').appendChild(caja);
   }
 
+  const simple = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // Las urgencias no se bloquean nunca ni gastan pregunta
+  const URGENTE = /me (he |acabo de )?(cort|quem|pinch|ca[iy]|golpe|torc|atrap|pillad)|se ha (cortado|quemado|caido|desmayado)|sangr|inconsciente|no respira|desmay|atragant|amputa|descarga|electrocut|corriente|en (el|los) ojos?|hay (un )?(fuego|incendio)|fuga|amoniaco|accidente|urgencia|\b112\b/;
+
+  // Documentos que se ofrecen cuando la pregunta los nombra
+  const RELLENO = ['ficha', 'seguridad', 'tecnica', 'prevenir', 'accidentes', 'medidas', 'equipos', 'trabajo', 'manual', 'manuales', 'fijas', 'limpieza', 'montesano', 'lanzarote', 'ortigal', 'canaria', 'ingles', 'portugues'];
+  async function documentosDe(pregunta) {
+    await cargarFichas();
+    const dicho = ' ' + simple(pregunta).replace(/[^a-z0-9]+/g, ' ') + ' ';
+    const tiene = palabra => dicho.includes(' ' + palabra + ' ') || dicho.includes(' ' + palabra.replace(/s$/, '') + ' ');
+    return todas.filter(f => {
+      if (f.centros && !f.centros.includes(centro)) return false;
+      if (/^Qué hacer/.test(f.titulo)) return false;
+      const nombre = simple(f.titulo.split('· ').pop().replace(/\(.*?\)/g, ''));
+      const palabras = nombre.split(/[^a-z0-9]+/).filter(p => p.length > 2 && !['del', 'las', 'los', 'para', 'con', 'ante', 'una'].includes(p) && !RELLENO.includes(p));
+      if (!palabras.length) return false;
+      return / y /.test(nombre) ? palabras.some(tiene) : palabras.every(tiene);
+    }).slice(0, 2);
+  }
+  function botonFicha(burbuja, ficha) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chat-ficha';
+    const imagen = document.createElement('img');
+    imagen.alt = '';
+    imagen.onload = () => { $('chat-lista').scrollTop = $('chat-lista').scrollHeight; };
+    imagen.src = ficha.mini;
+    b.append(imagen, '🔍 ' + ficha.titulo);
+    b.onclick = () => verFicha(ficha);
+    // Va antes del botón "Cambiar de centro"
+    burbuja.insertBefore(b, burbuja.querySelector(':scope > .chat-opcion'));
+  }
+
   // Cuenta las preguntas de hoy en este dispositivo
   let memoria = null; // por si el navegador no deja guardar
   function cuentaDeHoy() {
@@ -133,7 +166,7 @@
   }
 
   // Fichas (imágenes) que acompañan a algunas respuestas. La lista está en fichas/fichas.json
-  let fichas = null;
+  let fichas = null, todas = [];
   function cargarFichas() {
     if (!fichas) fichas = leerFichas().catch(() => { fichas = null; return new Map(); });
     return fichas;
@@ -145,6 +178,7 @@
       return r.json();
     };
     const lista = await leer('fichas/fichas.json');
+    todas = lista.fichas;
     const bancos = await Promise.all(lista.archivos.map(a => leer('preguntas/' + a)));
     const procedimiento = bancos.map(b => b.procedimiento || '').join('');
     const respuestas = {};
@@ -166,21 +200,11 @@
     }));
     return mapa;
   }
-  async function ponerFicha(burbuja, texto) {
-    const suyas = (await cargarFichas()).get(texto.trim()) || [];
-    suyas.forEach(ficha => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chat-ficha';
-      const imagen = document.createElement('img');
-      imagen.alt = '';
-      imagen.onload = () => { $('chat-lista').scrollTop = $('chat-lista').scrollHeight; };
-      imagen.src = ficha.mini;
-      b.append(imagen, '🔍 ' + ficha.titulo);
-      b.onclick = () => verFicha(ficha);
-      // Va antes del botón "Cambiar de centro"
-      burbuja.insertBefore(b, burbuja.querySelector('.chat-opcion'));
-    });
+  async function ponerFicha(burbuja, texto, pregunta, botones) {
+    let suyas = (await cargarFichas()).get(texto.trim()) || [];
+    // Si la respuesta no trae ficha, se ofrece el documento que nombra la pregunta (dos botones como mucho)
+    if (!suyas.length && pregunta) suyas = (await documentosDe(pregunta)).slice(0, Math.max(0, 2 - botones));
+    suyas.forEach(ficha => botonFicha(burbuja, ficha));
     $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
   }
   function paginaFicha(ruta, alt) {
@@ -293,12 +317,15 @@
       f.textContent = 'Documentos consultados: ' + r.fuentes.join(', ');
       burbuja.appendChild(f);
     }
+    const botones = r.enlaces || [];
+    botones.forEach(enlace => opcion(burbuja, enlace.texto + ' →', () => { location.href = enlace.url; }));
     if (centro && !fijo) opcion(burbuja, 'Cambiar de centro', () => {
       centro = '';
       $('chat-centro').textContent = '';
       mensaje('De acuerdo. Haz tu pregunta y te preguntaré el centro si hace falta.');
     });
-    ponerFicha(burbuja, r.respuesta);
+    const pregunta = (historial.filter(m => m.rol === 'usuario').pop() || {}).texto;
+    ponerFicha(burbuja, r.respuesta, r.aclaracion ? '' : pregunta, botones.length);
   }
 
   async function consultar() {
@@ -322,7 +349,11 @@
             mensaje(nombre, true);
             consultar();
           }));
-        } else terminar(espera, r);
+        } else {
+          // Si el chat pide una aclaración, no cuenta como pregunta
+          if (r.aclaracion) { const c = cuentaDeHoy(); if (c.n) { c.n--; guardar(c); } }
+          terminar(espera, r);
+        }
       }
     } catch (error) {
       espera.textContent = error.message === 'Failed to fetch' ? 'No hay conexión. Inténtalo de nuevo.' : error.message;
@@ -358,7 +389,7 @@
       cargarFichas();
       pintarQuedan();
       if (!$('chat-lista').children.length) {
-        mensaje('Hola 👋 Puedo ayudarte a buscar en la normativa y los documentos de prevención. ¿Qué quieres saber?');
+        mensaje('Hola. Te ayudo con las dudas de prevención. Soy un chat de consulta: no sustituyo a tu superior ni a BPL. ¿Qué quieres saber?');
         proponer();
       }
       // En el móvil no se enfoca: así el teclado no tapa el chat al abrirlo
@@ -425,15 +456,28 @@
     e.preventDefault();
     const texto = $('chat-texto').value.trim();
     if (!texto || ocupado) return;
-    const cuenta = cuentaDeHoy();
-    if (quedan() <= 0) { mensaje('Has llegado al máximo de preguntas de hoy. Vuelve mañana.'); return; }
-    cuenta.n++;
-    guardar(cuenta);
+    const urgente = URGENTE.test(simple(texto));
+    if (quedan() <= 0 && !urgente) {
+      mensaje('Has llegado al máximo de preguntas de hoy. Si es una urgencia, llama al 112 y avisa a tu superior. Para otra duda, consulta con él o con BPL.');
+      return;
+    }
     const ideas = $('chat-ideas');
     if (ideas) ideas.remove();
     $('chat-texto').value = '';
     historial.push({ rol: 'usuario', texto });
     mensaje(texto, true);
+    // "Pásame la ficha del cúter": se da directamente, sin gastar pregunta
+    if (/\b(pasa(me)?|dame|ensena(me)?|muestra(me)?|quiero ver|ver) (la )?(ficha|documento)/.test(simple(texto))) {
+      const halladas = await documentosDe(texto);
+      if (halladas.length) {
+        const r = mensaje(halladas.length === 1 ? 'Aquí la tienes:' : 'Aquí las tienes:');
+        historial.push({ rol: 'asistente', texto: r.textContent });
+        halladas.forEach(f => botonFicha(r, f));
+        $('chat-lista').scrollTop = $('chat-lista').scrollHeight;
+        return;
+      }
+    }
+    if (!urgente) { const cuenta = cuentaDeHoy(); cuenta.n++; guardar(cuenta); }
     consultar();
   };
 })();
